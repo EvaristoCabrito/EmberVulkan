@@ -7,7 +7,8 @@
   {"hero": "malrec", "poses": ["attack", "cast"], "factor": 2.0, "why": "the user, 2026-10-17: Malrec's casting and ATT are far too slow (his clips run 3.33 s at 10.8 fps, then the fight plays them at its pace: more than 5 s a cast)"}
  ],
  "pingpong": [
-  {"hero": "familiar2", "poses": ["idle"], "why": "the user, 2026-11-03: the Familiar Maior's idle back and forth"}
+  {"hero": "familiar2", "poses": ["idle"], "why": "the user, 2026-11-03: the Familiar Maior's idle back and forth"},
+  {"hero": "witch", "poses": ["idle"], "why": "the user, 2026-11-26: \"please make the Witch Unit pingpong\", \"during idle that is\""}
  ],
  "reversed": [
   {"hero": "birolhoLegs", "pose": "fold", "from": "unfold", "label": "Fechar os membros", "why": "the user, 2026-11-25: no video of his limbs closing; the opening played backwards"}
