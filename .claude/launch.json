@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "background-work",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-I", "tools/status-app/server.py", "--port", "8737"],
+      "port": 8737
+    }
+  ]
+}
