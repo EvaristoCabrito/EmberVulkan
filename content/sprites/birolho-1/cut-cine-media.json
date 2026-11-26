@@ -4013,8 +4013,8 @@
      ]
     ]
    },
-   "scaleTo": 610,
-   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)"
+   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)",
+   "scaleTo": 610
   },
   {
    "clip": "move-down",
@@ -5212,8 +5212,8 @@
      ]
     ]
    },
-   "scaleTo": 610,
-   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)"
+   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)",
+   "scaleTo": 610
   },
   {
    "clip": "move",
@@ -5813,8 +5813,8 @@
      ]
     ]
    },
-   "scaleTo": 610,
-   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)"
+   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)",
+   "scaleTo": 610
   }
  ],
  "bodyAtWhy": "docs/SPRITE_STANDARD.md: every standing pose has the ball where the idle has it, or he jumps sideways as a pose starts",

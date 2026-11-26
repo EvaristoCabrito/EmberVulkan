@@ -245,24 +245,24 @@
     0
    ],
    "frameCountFrom": 94,
-   "figurePx": 667.4,
-   "scaledTo": 609.8,
+   "figurePx": 873.9,
+   "scaledTo": 609.5,
    "frames": 36,
    "frameMs": 108.79629629629629,
    "nat": [
-    879,
-    879
+    671,
+    671
    ],
    "crop": [
-    5,
-    4,
-    869,
-    870
+    3,
+    3,
+    664,
+    664
    ],
    "box": {
-    "w": 7.11482,
-    "h": 7.11482,
-    "foot": 0.11059
+    "w": 5.43361,
+    "h": 5.43361,
+    "foot": 0.0835
    },
    "pattern": "content/sprites/birolho-1/move-up-media36-r02/move-up-{}.png"
   },
@@ -315,24 +315,24 @@
     0
    ],
    "frameCountFrom": 65,
-   "figurePx": 970.2,
-   "scaledTo": 610.2,
+   "figurePx": 838.1,
+   "scaledTo": 610.1,
    "frames": 36,
    "frameMs": 75.23148148148147,
    "nat": [
-    617,
-    578
+    715,
+    669
    ],
    "crop": [
+    4,
     3,
-    3,
-    611,
-    570
+    707,
+    660
    ],
    "box": {
-    "w": 4.99603,
-    "h": 4.68024,
-    "foot": 0.12582
+    "w": 5.7835,
+    "h": 5.41142,
+    "foot": 0.14611
    },
    "pattern": "content/sprites/birolho-1/move-left-media36-r02/move-left-{}.png"
   },
@@ -350,24 +350,24 @@
     0
    ],
    "frameCountFrom": 65,
-   "figurePx": 970.2,
-   "scaledTo": 610.2,
+   "figurePx": 838.1,
+   "scaledTo": 610.1,
    "frames": 36,
    "frameMs": 75.23148148148147,
    "nat": [
-    617,
-    578
+    715,
+    669
    ],
    "crop": [
+    4,
     3,
-    3,
-    611,
-    570
+    707,
+    660
    ],
    "box": {
-    "w": 4.99603,
-    "h": 4.68024,
-    "foot": 0.12582
+    "w": 5.7835,
+    "h": 5.41142,
+    "foot": 0.14611
    },
    "pattern": "content/sprites/birolho-1/move-media36-r02/move-{}.png"
   }

@@ -53,6 +53,11 @@ def apply_pingpong(over, roster):
                 print(f"{pp['hero']} {p['pose']}: back and forth, {n} frames at {per:.2f} ticks ({len(old)} -> {len(p['pace'])} ticks)")
 
 
+# APPLY_SKIP_INCOMPLETE=1 (the user, 2026-11-26: "vai fazer tudo ao mesmo tempo"): a set or clip whose frames another cut is rewriting
+# right now is left as it was in the manifest and the roster instead of stopping the whole apply; its own apply puts it in afterwards.
+SKIP_INCOMPLETE = os.environ.get("APPLY_SKIP_INCOMPLETE") == "1"
+
+
 def apply_reversed(over, roster):
     """"reversed": a pose that is another pose of the same hero played backwards, the same art and frames (the user, 2026-11-25: "porque
     ele precisa de um fechar e não pode rodar de trás para frente quando ele abre?"): e.g. "fold" = "unfold" backwards for a unit with no
@@ -104,9 +109,12 @@ def main():
     for c in over["clips"]:
         pattern = os.path.join(ROOT, c["frames"]["pattern"]).replace("\\", "/")
         count = c["frames"]["count"]
-        for i in range(1, count + 1):
-            if not os.path.exists(pattern.replace("{}", str(i))):
-                raise SystemExit(f"missing frame {pattern.replace('{}', str(i))}")
+        gone = next((i for i in range(1, count + 1) if not os.path.exists(pattern.replace("{}", str(i)))), None)
+        if gone is not None:
+            if SKIP_INCOMPLETE:
+                print(f"{c['set']}/{c['clip']}: frames being rewritten right now, left as it was")
+                continue
+            raise SystemExit(f"missing frame {pattern.replace('{}', str(gone))}")
         fps = 1000.0 / c["frameMs"]
         hit = 0
         for s in manifest["sets"]:
@@ -161,6 +169,10 @@ def main():
         cut = load(os.path.join(cut_dir, cut_spec.get("result", "cut-result.json")))["clips"]
         spec = {c["clip"]: c for c in cut_spec["clips"]}
         clips = []
+        if SKIP_INCOMPLETE and any(not os.path.exists(os.path.join(ROOT, r["pattern"]).replace("{}", str(i)))
+                                   for r in cut.values() for i in range(1, r["frames"] + 1)):
+            print(f"{st['set']}: frames being rewritten right now (another cut), left as it was")
+            continue
         for name, r in cut.items():
             pattern = os.path.join(ROOT, r["pattern"]).replace("\\", "/")
             for i in range(1, r["frames"] + 1):
