@@ -1,5 +1,17 @@
 # Veo prompts for character sprites
 
+## THE LIGHT STANDARD — the same in EVERY prompt, for EVERY character, EVERY time (the user, 2026-11-26)
+
+The light and backdrop paragraph is the user's own text from Garam's casting prompt (2026-11-24), word for word, in every prompt of every
+character; no other light wording, no light described anywhere else in the prompt, never reworded:
+
+```
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, with clean photorealistic detail. The background keeps exactly the same brightness and color throughout.
+```
+
+The move paragraph describes only the motion: never the costume, the weapon's side or the colours (the reference carries the design; words
+about it make the generator draw another person).
+
 ## THE PROMPT FORMAT (the user's own, 2026-11-19: "this is a prompt, not what you're shitting out")
 
 Every prompt for a character move is written in THIS format, as plain text, one prompt only, no options and no explanation around it.
@@ -12,7 +24,7 @@ CRITICAL CAMERA AND FRAMING — ABSOLUTE PRIORITY: The camera must remain COMPLE
 
 The ENTIRE character, including <head, both feet, hands, full cloak, the whole weapon from tip to end>, must remain COMPLETELY INSIDE THE FRAME AT ALL TIMES. Leave GENEROUS empty space on all four sides, including above the <weapon> and below the boots. Nothing may touch or cross the frame boundaries.
 
-Preserve <his/her> exact design, anatomy, proportions, <armor, cloak, weapon, colors, textures> and original <left-facing profile / front-facing opening stance>. Plain, evenly lit LIGHT NEUTRAL-GRAY background with a matching floor. Fixed studio lighting.
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, with clean photorealistic detail. The background keeps exactly the same brightness and color throughout.
 
 Audio: <the move's sound effects only>. No music or voices.
 ```

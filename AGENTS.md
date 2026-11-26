@@ -31,6 +31,12 @@ ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
 - **Dizer a verdade do que existe.** Não chame de pronto o que está só num arquivo; diga o que está no jogo, o que está só no disco e o que
   não foi feito. Nunca afirme algo que você não verificou.
 
+## REGRA PERMANENTE: a mesma luz em todo prompt de vídeo, de todo personagem, sempre
+O usuário, 2026-11-26: "eu preciso de um padrão de luz para todos os personagens e todos os prompts ... quantas vezes eu tenho que pedir",
+"igual os prompts do Garam". Todo prompt de vídeo (Veo ou outro gerador), de qualquer personagem, leva o parágrafo de luz e fundo do prompt
+de conjuração do Garam, palavra por palavra, e nenhuma outra frase sobre luz: está em `docs/VEO_PROMPTS.md`, "THE LIGHT STANDARD". O
+parágrafo do movimento descreve só o movimento, nunca a roupa, a arma ou as cores (a imagem de referência leva o design).
+
 ## REGRA PERMANENTE: modo de teste = mesmo jogo, só recursos infinitos
 Ler antes de tocar em qualquer código do jogo. Vale para todo agente de código (Claude, Codex, Cursor, Copilot, qualquer outro).
 
