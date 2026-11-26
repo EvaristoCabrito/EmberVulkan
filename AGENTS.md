@@ -35,7 +35,8 @@ ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
 O usuário, 2026-11-26: "eu não aguento mais repetir as mesmas regras de prompt". Qualquer prompt de vídeo, de qualquer personagem, é
 montado a partir de `docs/VEO_PROMPTS.md`, "THE ONE TEMPLATE": preencher só os campos < > e copiar o resto palavra por palavra (o
 enquadramento, nada aparecendo na tela, a luz do Garam, o áudio), seguindo as regras do movimento logo abaixo dele (só o movimento, nada
-atinge o personagem, arqueiro sem flecha, idle ativo e calmo, as durações). Nunca escrever um prompt de cabeça.
+atinge o personagem, arqueiro sem flecha, idle ativo e calmo, as durações). Nunca escrever um prompt de cabeça. Regra número 1: nunca
+"breathing" / "respirar" em prompt nenhum, nem no movimento nem no áudio (respirar não é ação).
 
 ## REGRA PERMANENTE: a mesma luz em todo prompt de vídeo, de todo personagem, sempre
 O usuário, 2026-11-26: "eu preciso de um padrão de luz para todos os personagens e todos os prompts ... quantas vezes eu tenho que pedir",
