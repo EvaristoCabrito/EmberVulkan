@@ -124,8 +124,7 @@ Add one of these after the block above.
 
 **Idle (a loop)**
 ```
-The character stands still in a relaxed ready pose, holding the [STAFF] upright, breathing slowly and naturally with only tiny
-movements, eyes forward. The video ends in exactly the same pose, position and stillness it starts with, so it loops seamlessly.
+(OLD, DO NOT USE: the idle is THE ONE TEMPLATE's calm, restrained active idle, never breathing, never standing still.)
 No turning, no gestures, no steps.
 ```
 Why: the idle is played as a loop. Voss's and Isolde's idles show a jump where the loop restarts because their videos never come back
