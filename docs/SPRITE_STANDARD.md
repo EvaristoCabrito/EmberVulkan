@@ -35,6 +35,9 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
   que na parada.
 - **Um chão**: os clipes de uma mesma tomada usam a mesma linha de chão. Quem flutua: o chão é o que se mede onde ele pousa (o corpo na
   mesma altura em toda pose flutuando).
+- **Volta ao ponto zero** (o usuário, 2026-11-26: "todos personagens precisam voltar ao ponto zero depois de uma ação ou reação"): o
+  idle de toda unidade começa no quadro 0, ela parada na posição inicial, e toca de ida e volta a partir dele; depois de qualquer ação ou
+  reação (ataque, habilidade, dano, andar, a pose que segue uma habilidade) o idle recomeça do quadro 0, nunca de onde um relógio estiver.
 - **Passada medida**: o número de passadas de cada laço de andar sai de `tools/scripts/sprites/walk_stride.py` sobre o laço cortado; nunca
   o 1.0 de fábrica. Andar para cima / para baixo (nome do clipe termina em `-up` / `-down`): as pernas se sobrepõem e o contorno delas
   repete a cada passada inteira, não a cada passo; o `walk_stride.py` mede nessas vistas a passada pelo período de cada pé (o ponto mais
