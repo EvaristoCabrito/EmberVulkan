@@ -31,6 +31,12 @@ ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
 - **Dizer a verdade do que existe.** Não chame de pronto o que está só num arquivo; diga o que está no jogo, o que está só no disco e o que
   não foi feito. Nunca afirme algo que você não verificou.
 
+## REGRA PERMANENTE: todo prompt de vídeo sai do modelo único
+O usuário, 2026-11-26: "eu não aguento mais repetir as mesmas regras de prompt". Qualquer prompt de vídeo, de qualquer personagem, é
+montado a partir de `docs/VEO_PROMPTS.md`, "THE ONE TEMPLATE": preencher só os campos < > e copiar o resto palavra por palavra (o
+enquadramento, nada aparecendo na tela, a luz do Garam, o áudio), seguindo as regras do movimento logo abaixo dele (só o movimento, nada
+atinge o personagem, arqueiro sem flecha, idle ativo e calmo, as durações). Nunca escrever um prompt de cabeça.
+
 ## REGRA PERMANENTE: a mesma luz em todo prompt de vídeo, de todo personagem, sempre
 O usuário, 2026-11-26: "eu preciso de um padrão de luz para todos os personagens e todos os prompts ... quantas vezes eu tenho que pedir",
 "igual os prompts do Garam". Todo prompt de vídeo (Veo ou outro gerador), de qualquer personagem, leva o parágrafo de luz e fundo do prompt

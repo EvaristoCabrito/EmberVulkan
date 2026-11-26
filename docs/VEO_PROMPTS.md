@@ -1,5 +1,35 @@
 # Veo prompts for character sprites
 
+## THE ONE TEMPLATE — every prompt of every character is built from this, and only this (the user, 2026-11-26: "eu não aguento mais repetir as mesmas regras de prompt")
+
+Fill the two < > fields; copy every other line word for word. Plain text, one prompt per move, no options, no explanation. The reference
+image is the character's `Attachments/StartFrames/<Name>StartWide.png`.
+
+```
+<LOOP if the move ends where it starts: idle, walk, attack, special, cast><Name> <Move> — <seconds> seconds: <the motion only, see the rules below>. One single <move>, with no additional movements.<LOOP>
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. <He/She> occupies no more than 45% of the frame height (a fall: 30–35% standing, with enough floor on both sides for the whole body lying down), centered, with generous empty space on all four sides. <His/Her> whole body and everything <he/she> carries, every weapon tip included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, with clean photorealistic detail. The background keeps exactly the same brightness and color throughout.
+
+Audio: only <his/her> own sound effects (<the sounds of this move>). No music, soundtrack, narration, or dialogue.
+```
+
+The rules for the motion paragraph:
+- **Only the motion.** Never the costume, the colours, the weapon's side or what the character looks like: the reference carries the design;
+  words about it make the generator draw another person.
+- **Nothing hits them, nothing appears.** A hit is felt pain ("suddenly feels a sharp pain inside <his/her> body. Nothing touches
+  <him/her> and nothing hits <him/her>"); a fall is strength leaving the body. No attacker, no projectile, unless the user asks for one.
+- **An archer holds no arrow** unless the move is a shot: "<He/She> has NO ARROWS on <his/her> bow or in <his/her> hands ... NO ARROWS".
+- **Idle (8 s):** a calm, restrained ACTIVE idle, never standing still: relaxes from the ready stance and lowers the weapon to rest, the
+  hands in their usual positions, shifts the weight subtly, scans the surroundings with small natural head movements, smoothly resumes the
+  original ready stance; "Calm, restrained active-idle behavior with a perfectly seamless loop."
+- **Durations:** idle 8 s; walk 6 s (never 8); hit 4 s; fall 6 s; turn around 4 s + 2 s still on the back = 6 s; any other short move 4 s.
+- **The light** is only the Garam paragraph above: no other word about light anywhere in the prompt.
+- **Audio** is only the character's own sounds: no music, narration, voice-over or speech (the sounds are cut from the video).
+
 ## THE LIGHT STANDARD — the same in EVERY prompt, for EVERY character, EVERY time (the user, 2026-11-26)
 
 The light and backdrop paragraph is the user's own text from Garam's casting prompt (2026-11-24), word for word, in every prompt of every
