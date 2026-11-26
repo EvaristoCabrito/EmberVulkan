@@ -12,11 +12,12 @@ Preserve the supplied reference exactly, maintaining the original design, anatom
 The move paragraph describes only the motion: never the costume, the weapon's side or the colours (the reference carries the design; words
 about it make the generator draw another person).
 
-**An idle is an action, never standing still** (the user, 2026-11-26: "a menina nem se mexe no idle, isso não é idle ... quantas vezes eu
-vou ter que explicar por dia"): like Garam's idle (he raises the axe to his shoulder and lowers it again), every idle prompt has a clear,
-visible action with the character's own weapon or gear (lift it, check it, look around over each shoulder, roll the shoulders, shift the
-weight) that ends in the exact first pose so the video loops; and it says "every movement is clear and visible, never frozen, never
-standing still".
+**An idle is a calm, restrained ACTIVE idle, never standing still** (the user, 2026-11-26: "a menina nem se mexe no idle, isso não é
+idle", then his own text for Neera): the character relaxes from the ready stance and lowers the weapon to rest, keeping the hands in their
+usual positions, shifts the weight subtly, scans the surroundings with small natural head movements, then smoothly resumes the original
+ready stance: "Calm, restrained active-idle behavior with a perfectly seamless loop." No big gestures, nothing drawn or loaded (an archer:
+"She has NO ARROWS on her bow or in her hands ... NO ARROWS"), and "keep her entire body, <cloak, weapon and its tips> fully inside the
+frame throughout".
 
 ## THE PROMPT FORMAT (the user's own, 2026-11-19: "this is a prompt, not what you're shitting out")
 
