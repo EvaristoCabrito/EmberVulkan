@@ -27,13 +27,15 @@ The rules for the motion paragraph:
   words about it make the generator draw another person.
 - **Nothing hits them, nothing appears.** A hit is felt pain ("suddenly feels a sharp pain inside <his/her> body. Nothing touches
   <him/her> and nothing hits <him/her>"); a fall is strength leaving the body. No attacker, no projectile, unless the user asks for one.
-- **An archer holds no arrow** unless the move is a shot (the user, 2026-11-26: "NO ARROW NO ARROW ..."): the prompt's very first words
-  are "NO ARROW. NO ARROW." and its very last words are "NO ARROW. NO ARROW.", and the motion paragraph says "<He/She> has NO ARROWS on
-  <his/her> bow or in <his/her> hands".
+- **An archer's IDLE holds no arrow** (the user, 2026-11-26: "NO ARROW NO ARROW ...", "só no idle"): only in the idle prompt, its very
+  first words are "NO ARROW. NO ARROW." and its very last words are "NO ARROW. NO ARROW.", and the motion paragraph says "<He/She> has NO
+  ARROWS on <his/her> bow or in <his/her> hands".
 - **Idle (8 s):** a calm, restrained ACTIVE idle, never standing still: relaxes from the ready stance and lowers the weapon to rest, the
   hands in their usual positions, shifts the weight subtly, scans the surroundings with small natural head movements, smoothly resumes the
   original ready stance; "Calm, restrained active-idle behavior with a perfectly seamless loop."
-- **Durations:** idle 8 s; walk 6 s (never 8); hit 4 s; fall 6 s; turn around 4 s + 2 s still on the back = 6 s; any other short move 4 s.
+- **Durations:** idle 8 s; walk right / left 6 s (never 8); walk up and walk down are ONE video of 10 s, 5 s going up (seen from
+  behind) then 5 s coming down (seen from the front), like every unit of the game (the user, 2026-11-26: "5 / 5 como todos os personagens
+  do jogo"; the cut takes both halves from it); hit 4 s; fall 6 s; turn around 4 s + 2 s still on the back = 6 s; any other short move 4 s.
 - **The light and the colors** are only the LIGHT AND COLOR block and the Garam paragraph above, word for word (the user, 2026-11-26: "eu
   não vejo nenhuma uniformização de cores e luzes nesses prompts"): no other word about light or color anywhere in the prompt. A spell's own
   glow is the only exception, and only in a cast / special prompt, described as the effect, never as light on the character.
