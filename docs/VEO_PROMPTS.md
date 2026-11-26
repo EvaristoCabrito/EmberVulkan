@@ -12,6 +12,12 @@ Preserve the supplied reference exactly, maintaining the original design, anatom
 The move paragraph describes only the motion: never the costume, the weapon's side or the colours (the reference carries the design; words
 about it make the generator draw another person).
 
+**An idle is an action, never standing still** (the user, 2026-11-26: "a menina nem se mexe no idle, isso não é idle ... quantas vezes eu
+vou ter que explicar por dia"): like Garam's idle (he raises the axe to his shoulder and lowers it again), every idle prompt has a clear,
+visible action with the character's own weapon or gear (lift it, check it, look around over each shoulder, roll the shoulders, shift the
+weight) that ends in the exact first pose so the video loops; and it says "every movement is clear and visible, never frozen, never
+standing still".
+
 ## THE PROMPT FORMAT (the user's own, 2026-11-19: "this is a prompt, not what you're shitting out")
 
 Every prompt for a character move is written in THIS format, as plain text, one prompt only, no options and no explanation around it.
