@@ -166,6 +166,31 @@ def edge_key(rgb, alpha, plate, solid=0.97, reach=10, minsep=40.0):
     return np.dstack([fg, an * 255.0]).astype(np.float32)
 
 
+def solid_body(rgb, alpha, plate, key):
+    """`solidBody` (the user, 2026-11-26, the Familiar Radiante: "se eu ver mais uma bolha sumir, mais uma transparência"; "tudo faded";
+    the old familiar4 he prefers is 17% half-clear against 30% in the remakes): a glass-like figure drawn as the video shows it, solid.
+    The model's alpha ramped up: from `lo` it rises, from `hi` it is solid, so the see-through body is opaque with the video's own
+    colour (the wall seen through the glass is part of the look) and only the outer edge stays soft. The small bright things the model
+    drops or keeps faint (the orbs, the sparks): a top-hat on the frame's brightness (the frame minus its grey opening over `blob` px, so
+    a light that spreads over the wall or the floor does not count) from `brightLow` to `brightHigh` levels is alpha too, within `near`
+    px of the figure. The colour unmixed from the wall plate where the alpha is not full."""
+    from scipy import ndimage
+    a = alpha.astype(np.float32) / 255.0
+    s = np.clip((a - key.get("lo", 0.04)) / (key.get("hi", 0.30) - key.get("lo", 0.04)), 0, 1)
+    c = rgb.astype(np.float32)
+    lum = c @ np.array([0.299, 0.587, 0.114], np.float32)
+    blob = int(key.get("blob", 31))
+    top = lum - ndimage.grey_opening(lum, size=(blob, blob))
+    k = np.clip((top - key.get("brightLow", 14.0)) / (key.get("brightHigh", 50.0) - key.get("brightLow", 14.0)), 0, 1)
+    near = ndimage.distance_transform_edt(alpha < 8) <= key.get("near", 250)
+    an = np.maximum(s, np.where(near, k, 0)).astype(np.float32)
+    an = np.where(an < 0.03, 0.0, an)
+    un = np.clip((c - (1 - an[..., None]) * plate) / np.maximum(an[..., None], 1e-3), 0, 255)
+    fg = np.where((an >= 0.999)[..., None], c, un)
+    fg = np.where((an <= 0)[..., None], 0, fg)
+    return np.dstack([fg, an * 255.0]).astype(np.float32)
+
+
 def wall_key(rgb, alpha, plate, key):
     """A clip's `wallKey` (the cast, 2026-10-20): inside a region of the video, whatever differs from the wall is figure too.
     The model drops a bright light against the dark wall as background and the staff's head with it (the cast's flash and
@@ -392,6 +417,9 @@ def main():
             lo, hi = c["wallKey"].get("frames", [c["first"], c["last"]])
             frames = [unmix(rgb[i], *wall_key(rgb[i], alpha[i], plate, c["wallKey"])) if lo <= c["first"] + i <= hi
                       else unmix(rgb[i], alpha[i], plate) for i in range(len(rgb))]
+        elif c.get("solidBody", spec.get("solidBody")):
+            key = c.get("solidBody", spec.get("solidBody"))
+            frames = [solid_body(rgb[i], alpha[i], plate, key if isinstance(key, dict) else {}) for i in range(len(rgb))]
         elif c.get("edgeKey", spec.get("edgeKey")):
             frames = [edge_key(rgb[i], alpha[i], plate) for i in range(len(rgb))]
         else:

@@ -18,6 +18,7 @@ todo conjunto novo ou refeito segue este arquivo, campo por campo. As ferramenta
 | (trava) | o `video_sprite.py` recusa `loopMin`/`loopMax` em qualquer clipe a cortar (2026-11-25): o spec com laço curto nem corta |
 | parada (`base`) | o vídeo de parada inteiro em `pingpong`, ou em `loop` com o trecho inteiro como laço (sem `loopMin`/`loopMax`) |
 | andar (`walk`, `walkLeft`, `walkUp`, `walkDown`) | `kind: walk`, `mode: loop`, o vídeo inteiro daquela vista e o **maior laço possível, o trecho inteiro** (sem `loopMin`/`loopMax`: o corte toca todos os quadros de `first` a `last`); esquerda e direita / cima e baixo do mesmo vídeo combinado |
+| figura de vidro / que brilha (`solidBody`) | o corpo translúcido sai sólido, com a cor do próprio vídeo, e as bolhas, orbes e faíscas que o matte deixa fracas ficam pela luz delas (o usuário, 2026-11-26, o Familiar Radiante: "se eu ver mais uma bolha sumir, mais uma transparência", "tudo faded"): `"solidBody": {"lo": 0.04, "hi": 0.30, "brightLow": 14, "brightHigh": 50, "blob": 31, "near": 250}` no spec; no lugar do `edgeKey` |
 | ataques e especiais | `impactFrame` no quadro do golpe; efeito de luz que o matte apaga (arma dentro do brilho): `wallKey` na região do efeito, só nos quadros dele |
 | queda | `standUntil` no último quadro em pé; o último quadro fica |
 | `version` | versão nova a cada refação (`r01`, `v1121`...); Média `media64-`, Leve `media36-`, Cinemática `cine-` com a mesma |
