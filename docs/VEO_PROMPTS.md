@@ -27,7 +27,9 @@ The rules for the motion paragraph:
   words about it make the generator draw another person.
 - **Nothing hits them, nothing appears.** A hit is felt pain ("suddenly feels a sharp pain inside <his/her> body. Nothing touches
   <him/her> and nothing hits <him/her>"); a fall is strength leaving the body. No attacker, no projectile, unless the user asks for one.
-- **An archer holds no arrow** unless the move is a shot: "<He/She> has NO ARROWS on <his/her> bow or in <his/her> hands ... NO ARROWS".
+- **An archer holds no arrow** unless the move is a shot (the user, 2026-11-26: "NO ARROW NO ARROW ..."): the prompt's very first words
+  are "NO ARROW. NO ARROW." and its very last words are "NO ARROW. NO ARROW.", and the motion paragraph says "<He/She> has NO ARROWS on
+  <his/her> bow or in <his/her> hands".
 - **Idle (8 s):** a calm, restrained ACTIVE idle, never standing still: relaxes from the ready stance and lowers the weapon to rest, the
   hands in their usual positions, shifts the weight subtly, scans the surroundings with small natural head movements, smoothly resumes the
   original ready stance; "Calm, restrained active-idle behavior with a perfectly seamless loop."
