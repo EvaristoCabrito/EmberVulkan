@@ -12,6 +12,8 @@ Nothing else appears on screen at any moment: no attacker, no other person, no p
 
 CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. <He/She> occupies no more than 45% of the frame height (a fall: 30–35% standing, with enough floor on both sides for the whole body lying down), centered, with generous empty space on all four sides. <His/Her> whole body and everything <he/she> carries, every weapon tip included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
 
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
 Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, with clean photorealistic detail. The background keeps exactly the same brightness and color throughout.
 
 Audio: only <his/her> own sound effects (<the sounds of this move>). No music, soundtrack, narration, or dialogue.
@@ -27,7 +29,9 @@ The rules for the motion paragraph:
   hands in their usual positions, shifts the weight subtly, scans the surroundings with small natural head movements, smoothly resumes the
   original ready stance; "Calm, restrained active-idle behavior with a perfectly seamless loop."
 - **Durations:** idle 8 s; walk 6 s (never 8); hit 4 s; fall 6 s; turn around 4 s + 2 s still on the back = 6 s; any other short move 4 s.
-- **The light** is only the Garam paragraph above: no other word about light anywhere in the prompt.
+- **The light and the colors** are only the LIGHT AND COLOR block and the Garam paragraph above, word for word (the user, 2026-11-26: "eu
+  não vejo nenhuma uniformização de cores e luzes nesses prompts"): no other word about light or color anywhere in the prompt. A spell's own
+  glow is the only exception, and only in a cast / special prompt, described as the effect, never as light on the character.
 - **Audio** is only the character's own sounds: no music, narration, voice-over or speech (the sounds are cut from the video).
 
 ## THE LIGHT STANDARD — the same in EVERY prompt, for EVERY character, EVERY time (the user, 2026-11-26)
