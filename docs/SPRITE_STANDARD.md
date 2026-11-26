@@ -38,6 +38,9 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
 - **Volta ao ponto zero** (o usuário, 2026-11-26: "todos personagens precisam voltar ao ponto zero depois de uma ação ou reação"): o
   idle de toda unidade começa no quadro 0, ela parada na posição inicial, e toca de ida e volta a partir dele; depois de qualquer ação ou
   reação (ataque, habilidade, dano, andar, a pose que segue uma habilidade) o idle recomeça do quadro 0, nunca de onde um relógio estiver.
+  Quando o ponto zero fica no meio do vídeo (a pose da imagem de referência; Neera, quadro 30), o clipe da parada leva `zeroFrame` com
+  esse quadro do vídeo e `mode: loop`: o `video_sprite.py` monta o trecho inteiro de ida e volta como um laço que começa nele
+  (zero → último → primeiro → zero), e o laço nunca perde a parte antes do zero.
 - **Passada medida**: o número de passadas de cada laço de andar sai de `tools/scripts/sprites/walk_stride.py` sobre o laço cortado; nunca
   o 1.0 de fábrica. Andar para cima / para baixo (nome do clipe termina em `-up` / `-down`): as pernas se sobrepõem e o contorno delas
   repete a cada passada inteira, não a cada passo; o `walk_stride.py` mede nessas vistas a passada pelo período de cada pé (o ponto mais

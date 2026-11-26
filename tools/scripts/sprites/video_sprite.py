@@ -550,6 +550,15 @@ def main():
             # its first, every frame the video's own; it starts and ends on the idle pose it was cut beside
             frames = frames + frames[-2::-1]
             info["thereAndBack"] = True
+        if "zeroFrame" in c:
+            # `zeroFrame` (the user, 2026-11-26, Neera's idle: "o loop inteiro se iniciando sempre do ponto parado inicial, depois ping
+            # pong"; the zero point is where she stands in her reference pose): the whole stretch back and forth as one loop that
+            # starts on that video frame: zero -> last -> first -> zero, every frame the video's own; the game plays it as a `loop`
+            # and starts it (and starts it again after any action) on its frame 0, the zero point
+            r = c["zeroFrame"] - c["first"]
+            cycle = frames + frames[-2:0:-1]
+            frames = cycle[r:] + cycle[:r]
+            info["zeroFrame"] = c["zeroFrame"]
         # `frameCount` (a clip's or the spec's; the user, 2026-10-22, "Slime36 with 36 frames per animation"): that many of the
         # clip's frames, picked evenly from its first to its last, each kept as it is (no blend); the clip keeps its duration
         n_full = len(frames)
