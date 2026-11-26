@@ -23,6 +23,9 @@ The rules for the motion paragraph:
 - **RULE NUMBER ONE: NEVER "breathing" / "breathes" / "breath" in any prompt, in the motion or in the audio** (the user, 2026-11-26:
   "não tem ação de respirar, respirar não é uma ação, é natural, você não pede para uma pessoa respirar ... nunca colocar BREATHING NO
   IDLE, é a regra número 1"). Only actions are written.
+- **NEVER "death" / "dies" / "dying" / "dead" / "kill" / "killed" in any prompt, in the title, the motion or the audio: the video models
+  block the prompt on those words. Always write "fall" / "falls" / "collapses" / "lies still"** (the user, 2026-11-26: "remember the
+  models will block the word death you say fall instead ... its very important"). A hit-and-death video is "Hit React and Fall".
 - **Only the motion.** Never the costume, the colours, the weapon's side or what the character looks like: the reference carries the design;
   words about it make the generator draw another person.
 - **Nothing hits them, nothing appears.** A hit is felt pain ("suddenly feels a sharp pain inside <his/her> body. Nothing touches
