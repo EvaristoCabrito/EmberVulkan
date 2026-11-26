@@ -1,6 +1,9 @@
 """EmberEngineB background work: a read-only status page of every sprite job running on this PC.
 
-    python -I tools/status-app/server.py [--port 8737] [--once]
+    python -I tools/status-app/server.py [--port 8737] [--once] [--open]
+
+STATUS.bat (in the EmberEngineB folder) starts it with pythonw (no window) and --open: the page opens in the default browser; when the reader is
+already running, --open only opens the page.
 
 http://127.0.0.1:8737/ is the page (index.html next to this file), /api/status the data it shows. The user, 2026-11-26: "cant you just
 make a proper app that shows what youre doing and doesnt look like a DOS trash?"; it replaces the console progress tables.
@@ -17,10 +20,12 @@ import ctypes
 import json
 import os
 import re
+import socket
 import sys
 import threading
 import time
 import traceback
+import webbrowser
 from ctypes import wintypes
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -1664,17 +1669,38 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
+class Server(ThreadingHTTPServer):
+    """One reader per port: on Windows a reused address would let a second copy share the port, so the port is held exclusively."""
+    allow_reuse_address = False
+    daemon_threads = True
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8737)
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--open", action="store_true", help="open the page in the default browser")
     a = ap.parse_args()
     if a.once:
         sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps(snapshot(), ensure_ascii=False, indent=1))
         return
-    srv = ThreadingHTTPServer(("127.0.0.1", a.port), Handler)
-    print(f"status page on http://127.0.0.1:{a.port}/ (read-only)", flush=True)
+    url = f"http://127.0.0.1:{a.port}/"
+    try:
+        srv = Server(("127.0.0.1", a.port), Handler)
+    except OSError:
+        if a.open:                 # the reader already runs (STATUS.bat clicked again, or the app's own preview): only show the page
+            webbrowser.open(url)
+            return
+        raise
+    print(f"status page on {url} (read-only)", flush=True)
+    if a.open:
+        threading.Timer(0.3, webbrowser.open, args=(url,)).start()
     srv.serve_forever()
 
 
