@@ -6,28 +6,9 @@
 <title>Background Work</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c2 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-5 0-9 2-12z' fill='%23e2611b'/%3E%3C/svg%3E">
 <style>
+/* always dark, whatever the Windows theme (the user, 2026-11-26: "não vai fazer fundo branco não") */
 :root {
-  --bg: #f6f4f1; --surface: #ffffff; --surface-2: #faf8f5; --border: #e8e2da; --border-strong: #d9d1c6;
-  --text: #1f1b16; --muted: #6b6359; --faint: #9a9187;
-  --accent: #e2611b; --accent-2: #f59e0b; --accent-soft: #fdebdf; --accent-ink: #9a3a06;
-  --ok: #2f8a57; --ok-soft: #e3f3ea; --warn: #b26b00; --warn-soft: #fcf1dc; --bad: #c2412d; --bad-soft: #fbe5e0;
-  --info: #3a6ea5; --info-soft: #e5eef8; --bar-bg: #efe9e1;
-  --shadow: 0 1px 2px rgba(31,27,22,.05), 0 6px 18px rgba(31,27,22,.06);
   --radius: 16px;
-  color-scheme: light;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #14110e; --surface: #1d1915; --surface-2: #24201b; --border: #332c25; --border-strong: #463d34;
-    --text: #f2ece5; --muted: #b5aa9d; --faint: #857a6e;
-    --accent: #ff8a3d; --accent-2: #fbbf24; --accent-soft: #3a2416; --accent-ink: #ffb784;
-    --ok: #4cc283; --ok-soft: #16301f; --warn: #e8ad3f; --warn-soft: #382a12; --bad: #f2806b; --bad-soft: #3b1d17;
-    --info: #86b6ea; --info-soft: #172739; --bar-bg: #2d2721;
-    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28);
-    color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
   --bg: #14110e; --surface: #1d1915; --surface-2: #24201b; --border: #332c25; --border-strong: #463d34;
   --text: #f2ece5; --muted: #b5aa9d; --faint: #857a6e;
   --accent: #ff8a3d; --accent-2: #fbbf24; --accent-soft: #3a2416; --accent-ink: #ffb784;
@@ -91,9 +72,7 @@ section.block { margin-bottom: 28px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
 .job-top { display: flex; align-items: center; gap: 12px; }
 .avatar { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 18px;
-  background: hsl(var(--h) 70% 92%); color: hsl(var(--h) 55% 30%); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .avatar { background: hsl(var(--h) 35% 22%); color: hsl(var(--h) 70% 80%); } }
-:root[data-theme="dark"] .avatar { background: hsl(var(--h) 35% 22%); color: hsl(var(--h) 70% 80%); }
+  background: hsl(var(--h) 35% 22%); color: hsl(var(--h) 70% 80%); }
 .job-titles { min-width: 0; flex: 1; }
 .job-unit { font-size: 17px; font-weight: 650; line-height: 1.2; }
 .job-what { color: var(--muted); font-size: 14px; }
