@@ -69,6 +69,7 @@ add_library(EmberEngine STATIC
   render/vfx/TurnUndead.cpp
   render/vfx/LightingSpellFx.cpp
   render/vfx/WaterFx.cpp
+  render/vfx/FireBolt.cpp
   render/MeshScene.cpp
   render/MeshBuild.cpp
   render/BoardGround.cpp

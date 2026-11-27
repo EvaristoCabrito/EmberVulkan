@@ -1266,6 +1266,7 @@ bool SpellEffects::active(float now) const {
   if (std::any_of(frosts_.begin(), frosts_.end(), [&](const FrostLine& f) { return !f.done(now); })) return true;
   if (std::any_of(ices_.begin(), ices_.end(), [&](const IceSpell& s) { return !s.done(now); })) return true;
   if (std::any_of(waters_.begin(), waters_.end(), [&](const WaterSpell& s) { return !s.done(now); })) return true;
+  if (std::any_of(fireBolts_.begin(), fireBolts_.end(), [&](const FireBolt& b) { return !b.done(now); })) return true;
   if (std::any_of(arcanes_.begin(), arcanes_.end(), [&](const ArcaneSpell& s) { return !s.done(now); })) return true;
   if (std::any_of(holySpells_.begin(), holySpells_.end(), [&](const HolySpell& s) { return !s.done(now); })) return true;
   if (std::any_of(poisons_.begin(), poisons_.end(), [&](const PoisonSpell& s) { return !s.done(now) && !s.standing(); })) return true;
@@ -1332,6 +1333,8 @@ void SpellEffects::build(float now, const Camera& camera, bool flat, float flatT
   for (const FrostLine& f : frosts_) f.build(now, vfx_, vfxLights);
   std::erase_if(waters_, [&](const WaterSpell& s) { return s.done(now); });
   for (const WaterSpell& s : waters_) s.build(now, camera, vfx_, vfxLights);
+  std::erase_if(fireBolts_, [&](const FireBolt& b) { return b.done(now); });
+  for (const FireBolt& b : fireBolts_) b.build(now, camera, vfx_, vfxLights);
   std::erase_if(ices_, [&](const IceSpell& s) { return s.done(now); });
   for (const IceSpell& s : ices_) s.build(now, camera, vfx_, vfxLights);
   std::erase_if(arcanes_, [&](const ArcaneSpell& s) { return s.done(now); });

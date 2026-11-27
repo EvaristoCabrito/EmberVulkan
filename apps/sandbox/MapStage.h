@@ -9914,6 +9914,21 @@ class MapStage final : public Stage {
         const HandBoltFx::Card card = su < unitBoltCard_.size() ? unitBoltCard_[su] : HandBoltFx::Card{unitWorld(su)};
         spellFx_.handBolts().start(striker, *hb, card, to.feet, cardHeightOf(to), now_, length, x.impact,
                                    static_cast<uint32_t>(now_ * 1000.0f) ^ (static_cast<uint32_t>(striker) * 0x9e37u));
+      } else if (const CastHand* hand = castHandFor(strikerKey, pose); hand && hand->projectile > 0.0f && hand->releaseFrame > 0) {
+        // A plain attack thrown from the palm (cast-hands.json "projectile" on the attack pose; the Bruxa's, the user 2026-11-26: "also a
+        // smaller version for her ranged ATT"): a small ball of fire kindles in her hand, flies straight to the body as the hand lets go,
+        // bursts there, and the blow lands as it arrives.
+        const size_t su = static_cast<size_t>(striker);
+        const ember::Hero* entry = su < unitCatalog_.size() ? unitCatalog_[su] : nullptr;
+        if (const ember::HeroPose* hp = entry ? entry->find(pose) : nullptr; hp && hp->frames > 0) {
+          const SpellEffects::Spot to = unitSpot(static_cast<size_t>(target));
+          const glm::vec3 palm = palmOf(*hp, *hand, unitSize(strikerKey), unitWorld(su), to.feet);
+          const glm::vec3 body = to.feet + glm::vec3(0.0f, cardHeightOf(to) * 0.55f, 0.0f);
+          const float release = now_ + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
+          x.impact = release + FireBolt::flightSeconds(palm, body);
+          x.end = std::max(x.end, x.impact + 0.5f / actionRate() + kExchangeGap / actionRate());
+          spellFx_.fireBolt(palm, body, release - 0.3f, release, x.impact, hand->projectile, true);
+        }
       }
     }
     if (s.type == StepType::Move && (s.kind == "leapingStrike" || s.kind == "poleVault") && striker >= 0 && s.path.size() >= 2) {
@@ -10235,36 +10250,46 @@ class MapStage final : public Stage {
       // the look the user chose (its charge on the hand is placed by vfx/StormBolt).
       const std::string fxKind = s.kind == "witchStitchRupture" ? "witchStitch" : s.kind;
       float spellStart = fxStart;  // when the effect starts: as the pose ends, or so it lets go on the art's own release frame
-      if (magic && fromHands) {
-        const std::string releasePose = turnToCast || (isMissile && missileAimedAway && missileIndex > 0) ? std::string("castBack") : pose;
+      float projectileArrive = -1.0f;  // a ball of fire thrown from the palm (cast-hands.json "projectile"): when it lands
+      const std::string releasePose = turnToCast || (isMissile && missileAimedAway && missileIndex > 0) ? std::string("castBack") : pose;
+      if (magic && fromHands)
         if (const float share = castHandsShare(strikerKey, releasePose); share > 0.0f && casterSpot.cardHeight > 0.0f)
           casterSpot.body = casterSpot.feet + glm::vec3(0.0f, share * casterSpot.cardHeight, 0.0f);
-        // The palm itself (cast-hands.json "at"): the point of the art on the card as the pose is drawn, its palm toward the target
-        // (the user, 2026-11-26: "make it fly straight from his hands on the casting animation").
+      // The palm itself (cast-hands.json "at"): the point of the art on the card as the pose is drawn, its palm toward the target (the
+      // user, 2026-11-26: "make it fly straight from his hands on the casting animation"); for the spells its entry lists ("spells"),
+      // every spell thrown from the hands when it lists none.
+      {
         const ember::Hero* entry = static_cast<size_t>(striker) < unitCatalog_.size() ? unitCatalog_[static_cast<size_t>(striker)] : nullptr;
         const ember::HeroPose* hp = entry ? entry->find(releasePose) : nullptr;
-        if (const CastHand* hand = castHandFor(strikerKey, releasePose); hand && hp && !spots.empty()) {
-          const float size = unitSize(strikerKey);
-          const glm::vec3 right = glm::length(glm::vec3(lastCamera_.right.x, 0.0f, lastCamera_.right.z)) > 0.0f && !flat_
-                                      ? glm::normalize(glm::vec3(lastCamera_.right.x, 0.0f, lastCamera_.right.z))
-                                      : glm::vec3(1.0f, 0.0f, 0.0f);
-          glm::vec3 toward(0.0f);
-          for (const SpellEffects::Spot& t : spots) toward += t.feet - casterSpot.feet;
-          const float side = glm::dot(toward, right) >= 0.0f ? 1.0f : -1.0f;
-          const float across = (hand->aimsLeft ? 0.5f - hand->at.x : hand->at.x - 0.5f) * hp->boxW * size;
-          casterSpot.body = casterSpot.feet + right * (side * across) + glm::vec3(0.0f, ((1.0f - hand->at.y) * hp->boxH - hp->foot) * size, 0.0f);
+        const CastHand* hand = magic ? castHandFor(strikerKey, releasePose) : nullptr;
+        if (hand && hand->covers(s.kind, fromHands) && hp && !spots.empty()) {
+          glm::vec3 mean(0.0f);
+          for (const SpellEffects::Spot& t : spots) mean += t.feet;
+          mean /= static_cast<float>(spots.size());
+          const SpellEffects::Spot* aimed = &spots.front();  // the area's middle hex (or the one body)
+          for (const SpellEffects::Spot& t : spots)
+            if (glm::length(t.feet - mean) < glm::length(aimed->feet - mean)) aimed = &t;
+          casterSpot.body = palmOf(*hp, *hand, unitSize(strikerKey), casterSpot.feet, mean);
           // the spell's own gathering ends on the art's release frame (the pose's whole length still plays; the step waits for it)
           if (hand->releaseFrame > 0 && !turnToCast && hp->frames > 0) {
-            const float gather = fxKind == "waterJet" ? WaterSpell::kJetGather : 0.0f;
             const float release = now_ + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
-            spellStart = std::max(now_, release - gather);
             x.release = std::min(x.release, release);
+            if (hand->projectile > 0.0f) {
+              // the Bruxa's Ignite (the user, 2026-11-26: "a fire ball ... a projetile for her ignite only"): a ball of fire her cast's
+              // size kindles in her palm, flies straight to the aimed hex as her hand lets go, and the area catches fire as it lands
+              const glm::vec3 to = aimed->feet + glm::vec3(0.0f, 0.35f, 0.0f);
+              projectileArrive = release + FireBolt::flightSeconds(casterSpot.body, to);
+              spellFx_.fireBolt(casterSpot.body, to, release - 0.35f, release, projectileArrive, hand->projectile, false);
+            } else {
+              spellStart = std::max(now_, release - (fxKind == "waterJet" ? WaterSpell::kJetGather : 0.0f));
+            }
           }
         }
       }
       int look = spellLook(fxKind, static_cast<size_t>(striker));
       if (s.kind == "abyssalSwap" && s.att < battle_->units().size())
         look = battle_->units()[s.att].level >= 20 ? 3 : battle_->units()[s.att].level >= 12 ? 2 : 1;
+      if (projectileArrive >= 0.0f) spellStart = std::max(now_, projectileArrive - spellFx_.leadIn(fxKind, look, casterSpot, spots));
       if (magic) {  // the effect starts as the pose ends and runs its own lead to the hit
         x.impact = spellStart + spellFx_.leadIn(fxKind, look, casterSpot, spots);
         x.end = std::max(x.end, x.impact + 0.8f + kExchangeGap / actionRate());
@@ -10821,11 +10846,28 @@ class MapStage final : public Stage {
   // of the art (u from the left as drawn facing right, v from the top); "aims": "left" = the pose throws toward the art's left side
   // (the Sahagin looks one way and thrusts his palm the other), so it is drawn turned that its palm faces the target; "releaseFrame"
   // (1-based, of the pose's frames) = the frame the art lets the spell go, which the spell's own release meets.
+  // "spells": the spells (kinds) the entry is for, every spell thrown from the hands when absent; "projectile": a ball of fire of this
+  // radius thrown straight from the palm (vfx/FireBolt: the Bruxa's Ignite; on an attack pose, her plain attack's smaller one).
   struct CastHand {
     glm::vec2 at{0.5f};
     bool aimsLeft = false;
     int releaseFrame = 0;
+    std::vector<std::string> spells;
+    float projectile = 0.0f;
+    bool covers(const std::string& kind, bool fromHands) const {
+      return spells.empty() ? fromHands : std::find(spells.begin(), spells.end(), kind) != spells.end();
+    }
   };
+  // The palm as drawn when the pose lets go: the art's point on the unit's card (its pose's box, feet on `feet`), turned so the hand the
+  // art throws with faces `toward` (cast-hands.json "aims").
+  glm::vec3 palmOf(const ember::HeroPose& hp, const CastHand& hand, float size, glm::vec3 feet, glm::vec3 toward) const {
+    const glm::vec3 right = glm::length(glm::vec3(lastCamera_.right.x, 0.0f, lastCamera_.right.z)) > 0.0f && !flat_
+                                ? glm::normalize(glm::vec3(lastCamera_.right.x, 0.0f, lastCamera_.right.z))
+                                : glm::vec3(1.0f, 0.0f, 0.0f);
+    const float side = glm::dot(toward - feet, right) >= 0.0f ? 1.0f : -1.0f;
+    const float across = (hand.aimsLeft ? 0.5f - hand.at.x : hand.at.x - 0.5f) * hp.boxW * size;
+    return feet + right * (side * across) + glm::vec3(0.0f, ((1.0f - hand.at.y) * hp.boxH - hp.foot) * size, 0.0f);
+  }
   static const CastHand* castHandFor(const std::string& key, const std::string& pose) {
     static const std::unordered_map<std::string, CastHand> hands = [] {
       std::unordered_map<std::string, CastHand> out;
@@ -10840,6 +10882,9 @@ class MapStage final : public Stage {
               h.at = {s["at"][0].get<float>(), s["at"][1].get<float>()};
               h.aimsLeft = s.value("aims", std::string()) == "left";
               h.releaseFrame = s.value("releaseFrame", 0);
+              if (s.contains("spells") && s["spells"].is_array())
+                for (const auto& sp : s["spells"]) if (sp.is_string()) h.spells.push_back(sp.get<std::string>());
+              h.projectile = s.value("projectile", 0.0f);
               out[k + "/" + p] = h;
             }
       return out;

@@ -1001,7 +1001,7 @@
    "set": "witch",
    "version": "v01",
    "hero": "witch",
-   "newHero": {"name": "Bruxa", "group": "monster", "sprite": "witch", "reversed": false},
+   "newHero": {"name": "Bruxa de Fogo", "group": "monster", "sprite": "witch", "reversed": false},
    "cut": "content/sprites/witch/cut.json",
    "why": "the user, 2026-11-18: the Witch, a new rank C fire caster from five videos (Attachments/Witch): idle, ember-smoke blow and fireball cast, walk, hit and fall; Alta + 64 + 36; an enemy on Todas as Unidades",
    "poses": {"idle": "base", "attack": "atk", "cast": "cast", "walk": "move", "walkUp": "move-up", "walkDown": "move-down", "hit": "hit", "death": "death"},
