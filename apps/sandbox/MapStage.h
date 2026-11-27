@@ -9636,6 +9636,16 @@ class MapStage final : public Stage {
     if (std::abs(screenX) > 0.05f) unitFacing_[ui] = screenX > 0.0f ? 1 : -1;
   }
 
+  // Turn a unit's card to a point of the board (the middle of an area spell's hexes), as faceToward turns it to a unit. The board
+  // heading is left as it is: an area has no single hex to head for.
+  void faceTowardPoint(size_t ui, glm::vec2 at) {
+    if (ui < unitWalk_.size() && unitWalk_[ui].mover.facingLocked()) return;
+    const glm::vec2 d = at - unitPos_[ui];
+    const float yaw = flat_ ? 0.0f : cam_.yaw;
+    const float screenX = d.x * std::cos(yaw) - d.y * std::sin(yaw);
+    if (std::abs(screenX) > 0.05f) unitFacing_[ui] = screenX > 0.0f ? 1 : -1;
+  }
+
   // `offHand`: the blow is the off-hand weapon's (Ember commitOffHandAction: its own dice, its own sheet).
   void attack(size_t attackerUi, size_t defenderUi, bool offHand = false) {
     ember::BattleStep strike;
@@ -9748,8 +9758,26 @@ class MapStage final : public Stage {
         }
       }
     }
+    // A spell aimed at an area turns its caster to where it was aimed (the user, 2026-11-27: "make sure Neera points to the same side
+    // as her target"): the aimed unit when it has one (centerId), else the middle of the hexes it falls on, not whoever it hit first
+    // (Chuva de Flechas: the first one hit can stand on the other side of the caster, or nobody at all). A spell around the caster has
+    // its middle on the caster: no turn.
+    bool aimedFace = false;
+    if (striker >= 0 && s.type == StepType::Spell && !support && !s.centerId && !s.tiles.empty()) {
+      glm::vec2 mid{0.0f};
+      for (const ember::BattleHex& h : s.tiles) {
+        const ember::Cell& c = board_->cell(h.x, h.y);
+        mid += glm::vec2(static_cast<float>(c.x), static_cast<float>(c.z));
+      }
+      mid /= static_cast<float>(s.tiles.size());
+      faceTowardPoint(static_cast<size_t>(striker), mid);
+      aimedFace = true;
+    }
+    if (striker >= 0 && s.type == StepType::Spell && s.centerId) {
+      if (const int c = sceneUnitOf(static_cast<int>(*s.centerId)); c >= 0 && c != striker) target = c;
+    }
     if (striker >= 0 && target >= 0 && striker != target) {
-      if (!isMissile || missileIndex == 0) {
+      if ((!isMissile || missileIndex == 0) && !aimedFace) {
         faceToward(static_cast<size_t>(striker), static_cast<size_t>(target));
       }
       if (!support && !s.rearSure) faceToward(static_cast<size_t>(target), static_cast<size_t>(striker));  // Salto de Vara: struck from behind, unseen
