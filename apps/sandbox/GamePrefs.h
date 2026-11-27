@@ -54,16 +54,26 @@ struct GamePrefs {
   // before). Read when a map opens; MeshScene streams within it, the characters' sprites served first. Saved as "meshTextures"; a
   // file with only the old "textures3d" keeps its look ("media" was the cooked size = Alta, "leve" one size under = Média).
   std::string textures3d = "alta";
-  // Opções > Gráficos / Jogo > Câmera cinematográfica (actionCamera): moves camera during combat actions and enemy turns.
-  bool cinematicCamera = true;
+  // Opções > Gráficos > Câmera: the camera's type (the user, 2026-11-26: "não deveria ter opção de desligar a camera e ponto final
+  // apenas se houvesse de trocar o estilo", "vai me dar um menu para escolher todos os tipos de camera incluir a primeira e criar
+  // uma nova"). None is "off": every type frames the blows, shots and spells and follows an enemy that walks; they differ in what
+  // the camera does while a unit walks (MapStage::applyActionShot):
+  //   "original"     the first one: on the player's own walk the camera stays in the player's hand;
+  //   "segue"        it follows the player's walking unit too, the unit held in the middle;
+  //   "profundidade" it follows across the screen and lets the depth play (the unit goes away / comes nearer);
+  //   "travelling"   the new one, the default ("tudo entra ligado"): it swings behind the walker's shoulder and looks down its way,
+  //                  low, as the shots at range do, and gives the player's view back when the walk ends.
+  std::string cameraType = "travelling";
+  static constexpr const char* kCameraTypes[4] = {"original", "segue", "profundidade", "travelling"};
+  static int cameraTypeIndex(const std::string& v) {
+    for (int i = 0; i < 4; ++i)
+      if (v == kCameraTypes[i]) return i;
+    return 3;
+  }
   // Opções > Gráficos > Giro da câmera em paradas (the user, 2026-11-26: "eu simplesmente não sei se eu gosto ou não dos 30 graus
   // até alguém me dar a gloriosa oportunidade de testar"): ON, the turn buttons go 30 degrees a press and a turn by hand comes to
   // rest on the nearest 30; OFF, 15 degrees a press and free by hand. ON by default (the user, 2026-11-26: "tudo entra ligado").
   bool cameraTurnStops = true;
-  // Opções > Gráficos > Câmera de profundidade no andar (the user, 2026-11-26: the best depth the camera can give the movement;
-  // "tudo entra ligado"): ON, the camera that follows a walking unit follows it across the screen but lets the depth play, so a
-  // unit walking into the board is seen going away and one coming out of it coming nearer; OFF, the camera stays on the unit.
-  bool walkDepthCamera = true;
 
   // Personagens / Invocações / Inimigos, in the menu's order (EmberMenus): "cine-media" / "cine-leve" = Cinemática Média / Leve
   // (the user, 2026-11-21): every frame at ~610 px of figure, Leve that held at half (MapStage ArtTier).
@@ -111,9 +121,8 @@ struct GamePrefs {
     if (artChoice(enemyArt)) p.enemies = enemyArt;
     else p.enemies = p.characters == "extra" ? "leve" : p.characters;
     p.partyLight = j.value("partyLight", p.partyLight);
-    p.cinematicCamera = j.value("cinematicCamera", p.cinematicCamera);
+    p.cameraType = kCameraTypes[cameraTypeIndex(j.value("cameraType", p.cameraType))];
     p.cameraTurnStops = j.value("cameraTurnStops", p.cameraTurnStops);
-    p.walkDepthCamera = j.value("walkDepthCamera", p.walkDepthCamera);
     const std::string tex = j.value("meshTextures", std::string());
     if (tex == "alta" || tex == "media" || tex == "leve" || tex == "extra") p.textures3d = tex;
     else if (j.value("textures3d", std::string()) == "leve") p.textures3d = "media";
@@ -125,7 +134,7 @@ struct GamePrefs {
                               {"dialogueLanguage", dialogueLanguage}, {"subtitleLanguage", subtitleLanguage},
                               {"subtitles", subtitles},   {"dialogueScale", dialogueScale},     {"characterArt", characters},
                               {"summonArt", summons},     {"enemyArt", enemies},                {"partyLight", partyLight}, {"meshTextures", textures3d},
-                              {"cinematicCamera", cinematicCamera}, {"cameraTurnStops", cameraTurnStops}, {"walkDepthCamera", walkDepthCamera}};
+                              {"cameraType", cameraType}, {"cameraTurnStops", cameraTurnStops}};
     std::error_code ec;
     std::filesystem::create_directories(path().parent_path(), ec);
     const std::filesystem::path tmp = path().string() + ".tmp";

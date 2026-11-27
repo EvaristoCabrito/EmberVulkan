@@ -164,7 +164,6 @@ struct MapStageOptions {
   int fogLook = 11;  // the fog look shown first (render/FogLooks.h numbers): 011 = 009 in grey (the user, 2026-11-06: "cinza normal")
   int cardStance = 1;  // the panel's "Cards" at the start: 0 em pé (vertical), 1 para a câmera (--cards N)
   int barsFade = 1;    // the panel's "Vida perto" at the start: 0 OFF, 1 bars near the camera fade (--bars-fade N)
-  int actionCamera = 1;  // the panel's "Câmera de ação" at the start: 0 OFF, 1 cinema (--action-camera N)
   int floorImage = 1;  // the panel's "Chão do vão" at the start (--floor N)
   int windFog = 1;     // the panel's "Névoa do vento" at the start (--wind-fog N)
   // Luz das janelas (indoor maps): -1 as the map says (on for the watchtower's roofed floors), 0 OFF, 1 real (--window-light N)
@@ -385,7 +384,6 @@ class MapStage final : public Stage {
     gridLook_ = 2;  // Show only tactical movement, route, target and cursor regions; no board-wide hex outlines.
     cardStance_ = std::clamp(options.cardStance, 0, 1);
     barsFade_ = std::clamp(options.barsFade, 0, 1);
-    actionCamera_ = std::clamp(options.actionCamera, 0, 1);
     floorChoice_ = std::clamp(options.floorImage, 0, 1);
     windFogChoice_ = std::clamp(options.windFog, 0, 1);
     waterLook_ = std::clamp(options.waterLook, 0, 4);
@@ -2259,9 +2257,6 @@ class MapStage final : public Stage {
       // screen (drawHealthBars).
       static const char* kBars[2] = {"OFF", "somem"};
       dropdown("Vida perto", barsFade_, 2, [](int i) { return std::string(kBars[i]); });
-      // The action camera (the shots of every blow, shot and spell; applyActionShot): OFF = the camera is only the player's.
-      static const char* kActionCamera[2] = {"OFF", "cinema"};
-      dropdown("Câmera de ação", actionCamera_, 2, [](int i) { return std::string(kActionCamera[i]); });
     }
     {
       // Every water of the map in one place: the original or a numbered look (looks/water/README.md), the same on the board's
@@ -10280,6 +10275,7 @@ class MapStage final : public Stage {
           for (const SpellEffects::Spot& t : spots)
             if (glm::length(t.feet - mean) < glm::length(aimed->feet - mean)) aimed = &t;
           casterSpot.body = palmOf(*hp, *hand, unitSize(strikerKey), casterSpot.feet, mean);
+          casterSpot.fromBody = hand->beam;
           // the spell's own gathering ends on the art's release frame (the pose's whole length still plays; the step waits for it)
           if (hand->releaseFrame > 0 && !turnToCast && hp->frames > 0) {
             const float release = now_ + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
@@ -10290,6 +10286,8 @@ class MapStage final : public Stage {
               const glm::vec3 to = aimed->feet + glm::vec3(0.0f, 0.35f, 0.0f);
               projectileArrive = release + FireBolt::flightSeconds(casterSpot.body, to);
               spellFx_.fireBolt(casterSpot.body, to, release - 0.35f, release, projectileArrive, hand->projectile, false);
+            } else if (hand->beam) {
+              beamRelease = release;  // the Birolho's lightning leaves his mouth at the glow's peak in the art
             } else {
               spellStart = std::max(now_, release - (fxKind == "waterJet" ? WaterSpell::kJetGather : 0.0f));
             }
@@ -12514,8 +12512,10 @@ class MapStage final : public Stage {
     float holdUntil = 0.0f;     // the shot stays this long after the action (a death)
     int follow = -1;            // a scene unit the pivot follows while it walks (an enemy's turn)
     bool keep = false;          // the followed walk is the player's own: the view is not given back when it ends
-    bool anchored = false;      // walkDepthCamera: `anchor` is set
-    glm::vec3 anchor{0.0f};     // walkDepthCamera: the pivot as the follow began (the depth is measured from it)
+    bool anchored = false;      // camera type "profundidade": `anchor` is set
+    glm::vec3 anchor{0.0f};     // ... the pivot as the follow began (the depth is measured from it)
+    bool aimed = false;         // camera type "travelling": `aimYaw` is set
+    float aimYaw = 0.0f;        // ... the turn behind the walker's shoulder, taken as the walk began
     // The view the player had (restored when the shot ends), and the goal as the shot left it last frame (a goal that differs
     // at the next frame was moved by the player: the shot is dropped).
     glm::vec3 playerTarget{0.0f}, wroteTarget{0.0f};
@@ -12536,7 +12536,9 @@ class MapStage final : public Stage {
 
   bool actionCameraOn() const {
     if (measuring_ || !options_.battleScript.empty()) return false;
-    if (!gamePrefs().cinematicCamera || actionCamera_ != 1) return false;
+    // No switch turns the camera off (the user, 2026-11-26: "não deveria ter opção de desligar a camera e ponto final apenas se
+    // houvesse de trocar o estilo"): the Escolhas panel's "Câmera de ação", Opções' "Câmera cinematográfica" (the two had to be on
+    // together) and --action-camera are gone; Opções > Gráficos > Câmera picks the type (GamePrefs::cameraType).
     return !flat_ && scene_ && battle_ && board_;
   }
   // A unit standing on a hex the player sees (without fog of war: everyone).
@@ -12552,7 +12554,7 @@ class MapStage final : public Stage {
       s.playerTarget = target_, s.playerYaw = yaw_, s.playerPitch = pitch_, s.playerDistance = distance_;
       shot_ = s;
     }
-    shot_->keys.clear(), shot_->key = 0, shot_->follow = -1, shot_->keep = false, shot_->anchored = false, shot_->holdUntil = 0.0f;
+    shot_->keys.clear(), shot_->key = 0, shot_->follow = -1, shot_->keep = false, shot_->anchored = false, shot_->aimed = false, shot_->holdUntil = 0.0f;
     return *shot_;
   }
   static float wrapAngle(float a) { return std::remainder(a, 2.0f * std::numbers::pi_v<float>); }
@@ -12728,14 +12730,16 @@ class MapStage final : public Stage {
       shot_.reset(), shotLiftGoal_ = 0.0f;
       return;
     }
+    // Opções > Gráficos > Câmera (GamePrefs::cameraType): what the camera does while a unit walks. No type is "off".
+    const std::string& cameraType = gamePrefs().cameraType;
     // An enemy walking on seen ground: the pivot follows it leading ahead smoothly.
     if (!exchange_ && enemyTurn_ && !enemyTurn_->struck && enemyTurn_->unit < unitWalk_.size() && unitWalk_[enemyTurn_->unit].active() &&
         unitOnLitHex(enemyTurn_->unit)) {
       const int eu = static_cast<int>(enemyTurn_->unit);
       if (!s || s->follow != eu) s = &openShot(), s->follow = eu;
-    } else if (!exchange_ && !enemyTurn_) {
-      // The player's own unit walking is followed the same way (docs/WALK_DEPTH_STUDY.md, 4: a camera that stands still while
-      // the unit walks gives the walk no depth), and the view stays with it where it stops.
+    } else if (!exchange_ && !enemyTurn_ && cameraType != "original") {
+      // The player's own unit walking is followed too, in every type but the first one ("original": the camera stays in the
+      // player's hand on his own walk).
       const int pu = battle_ && !battle_->roaming() && turnUnit_ >= 0 ? sceneUnitOf(turnUnit_) : selected_;
       if (pu >= 0 && static_cast<size_t>(pu) < unitWalk_.size() && unitWalk_[static_cast<size_t>(pu)].mover.active() &&
           unitOnLitHex(static_cast<size_t>(pu)) && (!s || s->follow != pu))
@@ -12756,12 +12760,12 @@ class MapStage final : public Stage {
         if (enemyTurn_ && enemyTurn_->target >= 0 && static_cast<size_t>(enemyTurn_->target) < unitPos_.size()) {
           pos = (pos + unitWorld(static_cast<size_t>(enemyTurn_->target))) * 0.5f;
         }
-        // Opções > Câmera de profundidade no andar (GamePrefs::walkDepthCamera; the user, 2026-11-26): a pivot held on the unit keeps
+        // "profundidade" (the user, 2026-11-26): a pivot held on the unit keeps
         // it the same size all the way, so a walk into the board never reads as going away: the world slides and the figure stays.
         // The pivot follows the unit across the screen in full but leaves the depth alone while the unit is within half the way
         // from the pivot to the screen's top or bottom edge (on the ground: distance x tan(half the lens) / sin(tilt)); past that
-        // band it follows by the excess, so the unit never leaves the picture. It lands on the unit when the walk ends.
-        if (gamePrefs().walkDepthCamera) {
+        // band it follows by the excess, so the unit never leaves the picture. The view stays where the walk leaves it.
+        if (cameraType == "profundidade") {
           if (!s->anchored) s->anchor = target_, s->anchored = true;
           const glm::vec2 right{std::cos(yaw_), -std::sin(yaw_)}, into{-std::sin(yaw_), -std::cos(yaw_)};
           const glm::vec2 rel{pos.x - s->anchor.x, pos.z - s->anchor.z};
@@ -12771,14 +12775,31 @@ class MapStage final : public Stage {
           const glm::vec2 at = glm::vec2(s->anchor.x, s->anchor.z) + right * across + into * follow;
           pos.x = at.x, pos.z = at.y;
         }
+        // "travelling" (the new type, the user 2026-11-26: "criar uma nova"): the camera swings behind the walker's shoulder and
+        // looks down its way, low, the unit walking into the picture: the turn the shots at range take (shotYaw: the eye on the
+        // start's side of the walk's end, off the line by cameraConfig_.shoulderAngle, never past kShotYawRange from the player's
+        // turn) at their tilt (cameraConfig_.rangedPitch); the zoom stays the player's. Aimed once, as the walk begins.
+        if (cameraType == "travelling") {
+          if (!s->aimed) {
+            const glm::vec2 end = mv.pointAhead(1e6f);
+            s->aimYaw = shotYaw(unitWorld(fu), {end.x, pos.y, end.y}, cameraConfig_.shoulderAngle), s->aimed = true;
+          }
+          yaw_ = s->aimYaw, pitch_ = cameraConfig_.rangedPitch;
+        }
         target_ = pos, shotLiftGoal_ = 0.0f;
       } else if (!exchange_ && !enemyTurn_) {
-        // The player's own walk is over. With the depth camera the view stays where the walk left it, the unit standing as far into
-        // the board as it walked: gliding back onto it here undid the whole effect a second after it showed (the user, 2026-11-26:
-        // "essa camera de profundidade ao andar nao faz nada"). Without it, the view rests on the unit as before.
-        if (s->keep && fu < unitPos_.size() && !gamePrefs().walkDepthCamera) target_ = unitWorld(fu);
+        // The walk is over with no blow. An enemy's: the player's view comes back. The player's own: "travelling" gives back his
+        // turn and tilt with the pivot on the unit; "profundidade" leaves the view where the walk left it (gliding back onto the
+        // unit undid the effect a second after it showed: "essa camera de profundidade ao andar nao faz nada"); "segue" rests on it.
+        if (s->keep && fu < unitPos_.size()) {
+          if (cameraType == "travelling") {
+            shot_->playerTarget = unitWorld(fu);
+            return endShot(true);
+          }
+          if (cameraType != "profundidade") target_ = unitWorld(fu);
+        }
         return endShot(!s->keep);
-      }  // its turn ended with no blow
+      }
     } else {
       while (s->key < s->keys.size() && now_ >= s->keys[s->key].at) {
         const ShotKey& k = s->keys[s->key++];
@@ -17059,7 +17080,6 @@ class MapStage final : public Stage {
   int gridLook_ = 2;  // Tactical overlays only; the terrain's permanent hex outlines stay hidden.
   int cardStance_ = 1;  // panel "Cards": 0 em pé (vertical), 1 para a câmera (leaning back with the tilt, upright on screen)
   int barsFade_ = 1;    // panel "Vida perto": 0 OFF (bars always shown), 1 the bars of units near the camera fade away
-  int actionCamera_ = 1;  // panel "Câmera de ação": 0 OFF, 1 cinema (the shots of every action: applyActionShot)
   static constexpr float kBarsFadeFrom = 0.30f, kBarsFadeTo = 0.45f;  // the card's share of the screen's height
   static constexpr float kAirCardHeight = 2.0f;                         // world units: a unit's card, the yardstick of the particles' fade
   // Ember DIR_ACTION_WALK: sprites whose walks are drawn for each side, never mirrored while moving.

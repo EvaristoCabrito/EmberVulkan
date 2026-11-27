@@ -770,12 +770,13 @@ class OptionsDialog {
                               [&](int v) { prefs.textures3d = v == 1 ? "media" : v == 2 ? "leve" : v == 3 ? "extra" : "alta", prefsChanged = true; }));
       // Luz do grupo (ours, the user 2026-10-28): the world map at night lit around the party; OFF by default.
       s.rows.push_back(toggle("##gfxpartylight", tr("Luz do grupo à noite", "Party light at night"), prefs.partyLight, false, &prefsChanged));
-      // Câmera cinematográfica (actionCamera): moves camera during combat actions and enemy turns.
-      s.rows.push_back(toggle("##cinematiccam", tr("Câmera cinematográfica", "Cinematic camera"), prefs.cinematicCamera, false, &prefsChanged));
+      // Câmera: one drop-down with every type, none of them "off" (GamePrefs::cameraType, in kCameraTypes' order).
+      s.rows.push_back(select("##camtype", tr("Câmera", "Camera"), GamePrefs::cameraTypeIndex(prefs.cameraType),
+                              {{tr("Original", "Original"), true}, {tr("Segue quem anda", "Follows walks"), true},
+                               {tr("Profundidade", "Depth"), true}, {tr("Travelling", "Travelling"), true}},
+                              [&](int v) { prefs.cameraType = GamePrefs::kCameraTypes[v], prefsChanged = true; }));
       // Giro em paradas (GamePrefs::cameraTurnStops): for the user to try the 30 degree stops against the free turn.
       s.rows.push_back(toggle("##camturnstops", tr("Giro da câmera em paradas de 30°", "Camera turn in 30° stops"), prefs.cameraTurnStops, false, &prefsChanged));
-      // Câmera de profundidade no andar (GamePrefs::walkDepthCamera).
-      s.rows.push_back(toggle("##camwalkdepth", tr("Câmera de profundidade no andar", "Depth camera on walks"), prefs.walkDepthCamera, false, &prefsChanged));
       // Tela cheia: ember-btn ember-btn-ghost ember-btn-sm w-full py-1.5 mt-1
       s.rows.push_back(Row{36.0f, [&](ImVec2 at, float rw) {
                              ImGui::SetCursorScreenPos(at);
