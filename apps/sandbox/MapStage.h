@@ -12773,7 +12773,10 @@ class MapStage final : public Stage {
         }
         target_ = pos, shotLiftGoal_ = 0.0f;
       } else if (!exchange_ && !enemyTurn_) {
-        if (s->keep && fu < unitPos_.size()) target_ = unitWorld(fu);  // the player's own walk is over: the view glides onto the unit
+        // The player's own walk is over. With the depth camera the view stays where the walk left it, the unit standing as far into
+        // the board as it walked: gliding back onto it here undid the whole effect a second after it showed (the user, 2026-11-26:
+        // "essa camera de profundidade ao andar nao faz nada"). Without it, the view rests on the unit as before.
+        if (s->keep && fu < unitPos_.size() && !gamePrefs().walkDepthCamera) target_ = unitWorld(fu);
         return endShot(!s->keep);
       }  // its turn ended with no blow
     } else {
