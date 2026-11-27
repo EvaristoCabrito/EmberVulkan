@@ -7,6 +7,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "render/VfxGeometry.h"
+#include "render/vfx/ArcaneKitParts.h"
 #include "render/vfx/ThreeMath.h"
 
 namespace ember {
@@ -324,6 +325,7 @@ void ArmsFx::reflectHit(glm::vec3 from, float fromHeight, glm::vec3 to, float to
   e.start = start, e.impact = std::max(impact, start + 0.12f);
   e.dir = flatDir(to - from, glm::vec3(0.0f, 0.0f, 1.0f));
   e.seed = 0x3ef9u + 7919u * ++serial_;
+  e.look = reflectLook_;
   effects_.push_back(std::move(e));
 }
 
@@ -1333,7 +1335,38 @@ void ArmsFx::buildReflectWard(const Effect& e, float now, const Camera& camera, 
   }
 }
 
+// The Reflexo's bounce out of the arcane texture kit (2026-11-27), in the ward's rune gold: the runes flash on the warded one as the
+// spell turns back, a trail of energy flies to its caster, and where it lands a ring and shards.
+void ArmsFx::buildReflectHitKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  const glm::vec3 colour{1.0f, 0.74f, 0.26f}, eye = camera.position;
+  const arcanekit::Parts p = arcanekit::begin(frame, eye).in(colour);
+  const float k = scaleOf(e.height), kf = scaleOf(e.radius);
+  const glm::vec3 a = e.from + kUp * (e.radius * 0.55f), b = e.feet + kUp * (e.height * 0.5f);
+  const float t = now - e.start, flight = std::max(e.impact - e.start, 1e-3f), seed = hash01(e.seed, 0, 9) * 10.0f;
+  const glm::vec3 way = glm::length(b - a) > 1e-3f ? glm::normalize(b - a) : e.dir;
+  if (t < 0.45f) {
+    p.runes(pulled(a, eye, kPull), way, e.radius * (0.3f + 0.25f * easeOut(0.0f, 0.3f, t)), 0.2f * kf, 1.2f, t, 0.95f, ease(0.1f, 0.45f, t), seed, e.from);
+    lights.push_back({a, colour, 6.0f * (1.0f - ease(0.0f, 0.45f, t)), 2.4f * kf});
+  }
+  if (now < e.impact + 0.1f) {
+    const float head = std::clamp(t / flight, 0.0f, 1.0f), tail = std::clamp((t - 0.15f) / flight, 0.0f, 1.0f);
+    if (head > tail + 0.02f) {
+      const glm::vec3 tip = pulled(glm::mix(a, b, head), eye, kPull * 0.7f);
+      p.trail(pulled(glm::mix(a, b, tail), eye, kPull * 0.7f), tip, 0.09f * k, t, 0.95f, 0.0f, seed, e.feet);
+      p.shell(tip, glm::vec3(0.1f * k), t, 1.6f, 1.0f, 0.0f, seed, e.feet);
+      lights.push_back({glm::mix(a, b, head), colour, 8.0f, 2.6f * k});
+    }
+  }
+  const float age = now - e.impact;
+  if (age >= 0.0f && age < 0.9f) {
+    p.wave(pulled(b, eye, kPull), way, (0.2f + 0.6f * easeOut(0.0f, 0.45f, age)) * k, 1.2f * k, t, 1.0f - ease(0.2f, 0.7f, age), ease(0.3f, 0.7f, age) * 0.8f, seed, e.feet);
+    p.shards(b, 8, age, 1.0f * k, 0.06f * k, e.height * 0.6f, e.seed, t, e.feet);
+    lights.push_back({b, colour, 9.0f * (1.0f - ease(0.0f, 0.5f, age)), 2.6f * k});
+  }
+}
+
 void ArmsFx::buildReflectHit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  if (e.look >= 2) return buildReflectHitKit(e, now, camera, frame, lights);
   const Draw draw{frame};
   const glm::vec3 eye = camera.position;
   const float k = scaleOf(e.height), kf = scaleOf(e.radius);

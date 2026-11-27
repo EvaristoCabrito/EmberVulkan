@@ -2,7 +2,7 @@
 
 // The arcane spells out of the arcane texture kit (2026-11-27, the user: "recriar o efeito de todas as magias arcanas com o novo
 // shader", "sem exageros elas crescem de acordo com o tier de cada magia"). Every part is a real mesh carrying the kit's grey
-// textures read through the purple ramp (VfxMaterial::ArcaneSurface, shaders/vfx.hlsl; the textures: content/fx/arcane-kit,
+// textures read through a colour ramp (purple for the plain arcane spells, each other spell its own colour) (VfxMaterial::ArcaneSurface, shaders/vfx.hlsl; the textures: content/fx/arcane-kit,
 // tools/scripts/fx/arcane_textures.py): bands of runes, walls and shells of energy, rings and trails of it, shards. No flat 2D part.
 //
 // One spell = one recipe at its tier's size (tier 0 the familiars' and monsters', 1 .. 6 the heroes'):
@@ -37,6 +37,10 @@
 
 namespace ember {
 
+namespace arcanekit {
+struct Parts;
+}
+
 class ArcaneKitFx {
  public:
   struct Target {
@@ -48,6 +52,8 @@ class ArcaneKitFx {
   // The spell's tier (0 the familiars' and the monsters'), which sets its size.
   static int tier(const std::string& kind);
   // The size a tier draws at: 1 at tier 3, a little smaller below, a little larger above.
+  // The spell's own colour (x < 0: the purple ramp).
+  static glm::vec3 colour(const std::string& kind);
   static float tierScale(int tier) { return 0.8f + 0.07f * static_cast<float>(tier); }
 
   // `targets`: the foe (Bolt, Seize); the summons (Bond); the area's middle first (Blast: `radius` its reach, `bodies` who stands
@@ -70,8 +76,9 @@ class ArcaneKitFx {
     int tier = 1;
     float start = 0.0f, release = 0.0f, impact = 0.0f, end = 0.0f;
     uint32_t seed = 0;
+    glm::vec3 colour{-1.0f};
   };
-  struct Parts;
+  using Parts = arcanekit::Parts;
   void bolt(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;
   void seize(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;
   void ward(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;

@@ -67,6 +67,8 @@ class ConjurerFx {
   bool active(float now) const;
   float latestEnd() const;
   void clear() { effects_.clear(); }
+  // The familiars' spells' version: 1 the first, 2 the arcane texture kit's (the default).
+  void setFamiliarLook(int look) { familiarLook_ = look; }
   void build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
 
  private:
@@ -109,6 +111,10 @@ class ConjurerFx {
   std::vector<Effect> effects_;
   uint32_t serial_ = 0;
   int mirrorLook_ = 1;  // the last Imagem Espelhada cast's version
+  int familiarLook_ = 2;  // the familiars' spells (Permuta Abissal, Banquete Arcano, Ressonância Geminada): 1 the first, 2 the arcane texture kit's
+  void buildAbyssalSwapKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
+  void buildArcaneBanquetKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
+  void buildTwinResonanceKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   uint32_t bandFirst_ = 0, ringTubeFirst_ = 0, crystalFirst_ = 0, bandCount_ = 0, ringTubeCount_ = 0, crystalCount_ = 0;
   uint32_t quadFirst_ = 0, sphereFirst_ = 0, discFirst_ = 0, columnFirst_ = 0, haloFirst_ = 0, lanceFirst_ = 0, phantomFirst_ = 0, halfHaloFirst_ = 0;
   uint32_t quadCount_ = 0, sphereCount_ = 0, discCount_ = 0, columnCount_ = 0, haloCount_ = 0, lanceCount_ = 0, phantomCount_ = 0, halfHaloCount_ = 0;

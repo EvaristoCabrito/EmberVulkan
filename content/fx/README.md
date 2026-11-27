@@ -146,6 +146,20 @@ through the purple ramp, on real meshes only, each at its tier's size (`ArcaneKi
 | Detonar Invocação, Pesadelo, Dissipar Magia | 02 | Blast: runes closing over the area, a shell running out to its edge, rings, shards |
 | Troca de Lugar | 02 | Swap: walls of energy round both bodies, a trail joining them |
 | Portal | 02 | Gate: a ring of energy, runes round it, a lens of energy inside |
+| Lâmina Arcana (the light on the blade) | 02 | Blade: runes round the weapon hand, a trail along the blade |
+| Teia dos Sonhos | 03 | 02's web (`vfx/DreamWeb`) with the kit's Blast round it as the shot lands |
+| Globo de Invulnerabilidade (the standing bubble) | with its cast's version | `MageFx::buildGlobeKit` |
+| Reflexo Arcano (the bounce) | with the ward's version | `ArmsFx::buildReflectHitKit` |
+| Permuta Abissal, Banquete Arcano, Ressonância Geminada | the familiars' default (`ConjurerFx::setFamiliarLook`) | `ConjurerFx::build...Kit` |
+| Peso Sepulcral | the default (`BurialWeightFx::setLook`) | `BurialWeightFx::buildKit` |
+
+Colours (the user, 2026-11-27: "use other colors not all spells purple, keep og portal colors"): the purple ramp is the plain arcane
+one (Míssil Mágico, Força Fantasmagórica, Imagem Espelhada, Troca de Lugar, Detonar Invocação, Lâmina Arcana); every other spell
+keeps its own colour through the same ramp built on it (`kitRamp` in `shaders/vfx.hlsl`, a draw's `pad[0]`; `ArcaneKitFx::colour`):
+Portal the first Portal's electric blue (and its upright oval), Força Fantasma red-magenta, Costura da Bruxa blood red, Reflexo
+Arcano rune gold, Globo blue, Nuvem de Adagas steel, Dissipar Magia pale blue, Pesadelo indigo, Elo de Sacrifício blood, Teia dos
+Sonhos the silk's lilac, Permuta Abissal indigo, Banquete Arcano the colour of the magic it eats, Ressonância Geminada amber, Peso
+Sepulcral ember red.
 
 Never touched: Feixe de Luz, Luz Ancorada, Halo Luminoso (the user, 2026-11-27); the Nuvem de Adagas' daggers.
 

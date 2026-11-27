@@ -378,7 +378,7 @@ class SpellEffects {
   // its size by its tier): the version of each spell that is the kit's, its newest, the heroes'; 0 = the spell has none.
   static int arcaneKitLook(const std::string& kind) {
     if (kind == "magicMissile" || kind == "magicMissileV2") return 6;
-    if (kind == "phantasmalForce") return 3;
+    if (kind == "phantasmalForce" || kind == "webOfDreams") return 3;
     if (kind == "phantasmalForce2" || kind == "fantomForce" || kind == "witchStitch" || kind == "arcaneReflection" || kind == "globeOfInvulnerability" ||
         kind == "cloudOfDaggers" || kind == "sacrificeBond" || kind == "detonateSummon" || kind == "nightmare" || kind == "dispelMagic" || kind == "placeSwap" ||
         kind == "warp" || kind == "arcaneBlade")

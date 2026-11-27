@@ -7,6 +7,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "render/VfxGeometry.h"
+#include "render/vfx/ArcaneKitParts.h"
 #include "render/vfx/ThreeMath.h"
 
 namespace ember {
@@ -477,9 +478,13 @@ void ConjurerFx::build(float now, const Camera& camera, VfxFrame& frame, std::ve
   for (const Effect& e : effects_) {
     switch (e.kind) {
       case Kind::Swap: if (now >= e.start) buildSwap(e, now, camera, frame, lights); break;
-      case Kind::AbyssalSwap: if (now >= e.start) buildAbyssalSwap(e, now, camera, frame, lights); break;
-      case Kind::ArcaneBanquet: if (now >= e.start) buildArcaneBanquet(e, now, camera, frame, lights); break;
-      case Kind::TwinResonance: buildTwinResonance(e, now, camera, frame, lights); break;
+      case Kind::AbyssalSwap:
+        if (now >= e.start) familiarLook_ >= 2 ? buildAbyssalSwapKit(e, now, camera, frame, lights) : buildAbyssalSwap(e, now, camera, frame, lights);
+        break;
+      case Kind::ArcaneBanquet:
+        if (now >= e.start) familiarLook_ >= 2 ? buildArcaneBanquetKit(e, now, camera, frame, lights) : buildArcaneBanquet(e, now, camera, frame, lights);
+        break;
+      case Kind::TwinResonance: familiarLook_ >= 2 ? buildTwinResonanceKit(e, now, camera, frame, lights) : buildTwinResonance(e, now, camera, frame, lights); break;
       case Kind::Lance: if (now >= e.start - kLanceLead) buildLance(e, now, camera, frame, lights); break;
       case Kind::MirrorBurst: if (now >= e.impact - kMirrorLead) buildMirrorBurst(e, now, camera, frame, lights); break;
       case Kind::Mirror: buildMirror(e, now, camera, frame, lights); break;
@@ -612,6 +617,107 @@ void ConjurerFx::buildArcaneBanquet(const Effect& e, float now, const Camera& ca
     const glm::vec3 beam = glm::mix(start, finish, travel);
     lights.push_back({beam, identity, 2.4f + 2.6f * alpha, 2.0f});
   }
+}
+
+// The familiars' spells out of the arcane texture kit (2026-11-27), each in its own colour.
+// Permuta Abissal, the rifts' indigo: at both ends a rift opens (a narrow shell of energy standing upright, runes round it); when the
+// swap goes through a trail joins the two as they close.
+void ConjurerFx::buildAbyssalSwapKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  const glm::vec3 colour{0.36f, 0.26f, 0.9f}, eye = camera.position;
+  const glm::vec3 right = flatDir(camera.right, glm::vec3(1.0f, 0.0f, 0.0f));
+  const float age = now - e.start, opening = ease(0.0f, 0.14f, age);
+  const float close = 1.0f - ease(e.impact, e.impact + (e.resisted ? 0.24f : 0.34f), now);
+  const float alpha = opening * close;
+  if (alpha <= 0.002f) return;
+  const arcanekit::Parts p = arcanekit::begin(frame, eye).in(colour);
+  const float seed = hash01(e.seed, 0, 9) * 10.0f, widen = 1.0f + 0.05f * static_cast<float>(e.tier);
+  glm::vec3 mids[2];
+  for (int end = 0; end < 2; ++end) {
+    const glm::vec3 feet = end == 0 ? e.from : e.centre;
+    const float height = end == 0 ? e.fromHeight : e.height, fe = static_cast<float>(end);
+    const glm::vec3 toward = flatDir(eye - feet, glm::vec3(0.0f, 0.0f, 1.0f));
+    const glm::vec3 centre = feet - toward * 0.48f + kUp * (height * 0.5f);
+    mids[end] = pulled(centre, eye, kPull * 0.65f);
+    const float collapse = std::max(0.035f, close);
+    auto stand = [&](float width, float tall, float depth) {
+      glm::mat4 m(1.0f);
+      m[0] = glm::vec4(right * width * collapse * widen, 0.0f), m[1] = glm::vec4(toward * depth, 0.0f), m[2] = glm::vec4(kUp * tall * opening, 0.0f), m[3] = glm::vec4(mids[end], 1.0f);
+      return m;
+    };
+    p.draw(p.sphere, p.sphereCount, stand(0.34f, height * 0.58f, 0.1f), arcanekit::kBody, age, 1.2f, 0.9f * alpha, {2.0f, 3.0f}, -0.5f, seed + fe, 0.2f, 0.8f, 1.0f - alpha, centre);
+    p.draw(p.band, p.bandCount, stand(0.42f, height * 0.64f, 0.14f), arcanekit::kRunes, age, 1.4f, 0.9f * alpha, {2.0f, 1.0f}, end == 0 ? 0.5f : -0.5f, seed + 2.0f + fe, 0.0f, 0.0f,
+           1.0f - alpha, centre);
+    lights.push_back({centre, colour, 1.5f + 5.0f * alpha, 2.6f});
+  }
+  if (!e.resisted && now >= e.impact) {
+    p.trail(mids[0], mids[1], 0.07f * widen, age, 0.9f * alpha, 1.0f - close, seed, e.from);
+    p.trail(mids[1], mids[0], 0.07f * widen, age + 2.0f, 0.9f * alpha, 1.0f - close, seed + 5.0f, e.centre);
+  }
+}
+
+// Banquete Arcano, in the colour of the magic it eats: a husk of energy on the foe and on the familiar, and, when it goes through,
+// a trail of it flying from the foe into the familiar.
+void ConjurerFx::buildArcaneBanquetKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  const glm::vec3 eye = camera.position;
+  const glm::vec3 right = flatDir(camera.right, glm::vec3(1.0f, 0.0f, 0.0f));
+  const float age = now - e.start, opening = ease(0.0f, 0.13f, age);
+  const float collapse = 1.0f - ease(e.impact, e.impact + (e.resisted ? 0.2f : 0.44f), now);
+  const float alpha = opening * collapse;
+  if (alpha <= 0.002f) return;
+  const glm::vec3 identity = e.buff == "rally" || e.buff == "mantle" ? glm::vec3(1.0f, 0.52f, 0.2f)
+                             : e.buff == "daggers" || e.buff == "reflection" ? glm::vec3(0.3f, 0.72f, 1.0f)
+                             : e.buff == "mirror" ? glm::vec3(0.72f, 0.8f, 1.0f) : e.buff == "empower" ? glm::vec3(0.95f, 0.48f, 0.96f) : glm::vec3(0.63f, 0.4f, 1.0f);
+  const arcanekit::Parts p = arcanekit::begin(frame, eye).in(identity);
+  const float seed = hash01(e.seed, 0, 9) * 10.0f;
+  for (int end = 0; end < 2; ++end) {
+    const glm::vec3 feet = end == 0 ? e.from : e.centre;
+    const float height = end == 0 ? e.fromHeight : e.height, fe = static_cast<float>(end);
+    const glm::vec3 toward = flatDir(eye - feet, glm::vec3(0.0f, 0.0f, 1.0f));
+    const glm::vec3 centre = feet - toward * 0.5f + kUp * (height * 0.52f);
+    const float envelope = end == 0 && !e.resisted ? (now < e.impact ? 1.0f : 0.62f) : 1.0f;
+    glm::mat4 m(1.0f);
+    m[0] = glm::vec4(right * (0.3f * collapse * envelope), 0.0f), m[1] = glm::vec4(kUp * (height * 0.42f * opening), 0.0f), m[2] = glm::vec4(toward * 0.08f, 0.0f);
+    m[3] = glm::vec4(pulled(centre, eye, kPull * 0.7f), 1.0f);
+    p.draw(p.sphere, p.sphereCount, m, arcanekit::kBody, age, 1.1f, 0.85f * alpha, {2.0f, 2.5f}, -0.4f, seed + fe, 0.18f, 0.8f, 1.0f - alpha, centre);
+    p.runes(pulled(feet + kUp * 0.16f, eye, kGroundPull), kUp, 0.5f * collapse * envelope + 0.1f, 0.18f, end == 0 ? 0.4f : -0.4f, age, 0.85f * alpha, 1.0f - alpha, seed + 2.0f + fe, feet);
+    lights.push_back({centre, identity, 1.5f + 4.2f * alpha, 2.3f});
+  }
+  const float travel = e.resisted ? 0.0f : ease(e.impact, e.impact + 0.36f, now);
+  if (travel > 0.0f && travel < 1.0f) {
+    const glm::vec3 start = e.from + kUp * (e.fromHeight * 0.48f), finish = e.centre + kUp * (e.height * 0.48f);
+    const glm::vec3 head = glm::mix(start, finish, travel), tail = glm::mix(start, finish, std::max(0.0f, travel - 0.45f));
+    p.trail(pulled(tail, eye, kPull * 0.55f), pulled(head, eye, kPull * 0.55f), 0.08f, age, 0.95f * alpha, 0.0f, seed, e.from);
+    lights.push_back({head, identity, 2.4f + 2.6f * alpha, 2.0f});
+  }
+}
+
+// Ressonância Geminada, its amber: trails of energy between the two bodies (one, two or three by its tier), a knot running along
+// them, runes turning at each body's chest; it stands while the rules keep it.
+void ConjurerFx::buildTwinResonanceKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  if (e.bodies.size() != 2 || now < e.start) return;
+  const glm::vec3 colour{1.0f, 0.57f, 0.12f}, eye = camera.position;
+  const float age = std::max(0.0f, now - e.start);
+  const float fade = e.endAt < 0.0f ? 1.0f : 1.0f - ease(e.endAt, e.endAt + 0.35f, now);
+  if (fade <= 0.002f) return;
+  const arcanekit::Parts p = arcanekit::begin(frame, eye).in(colour);
+  const Target& a = e.bodies[0];
+  const Target& b = e.bodies[1];
+  const glm::vec3 from = pulled(a.feet + kUp * (bodyHeight(a.height) * 0.56f), eye, kPull), to = pulled(b.feet + kUp * (bodyHeight(b.height) * 0.56f), eye, kPull);
+  const glm::vec3 side = flatDir(glm::cross(to - from, kUp), glm::vec3(1.0f, 0.0f, 0.0f));
+  const float pulse = std::fmod(age, 2.0f) / 2.0f, seed = hash01(e.seed, 0, 9) * 10.0f, burnIn = 1.0f - ease(0.0f, 0.4f, age);
+  const int filaments = e.tier >= 4 ? 3 : e.tier >= 2 ? 2 : 1;
+  for (int strand = 0; strand < filaments; ++strand) {
+    const glm::vec3 off = side * ((static_cast<float>(strand) - static_cast<float>(filaments - 1) * 0.5f) * (e.tier >= 4 ? 0.12f : 0.07f));
+    const float thick = (0.04f + 0.008f * static_cast<float>(std::min(e.tier, 5))) * (strand == 0 ? 1.0f : 0.65f), fs = static_cast<float>(strand);
+    p.trail(strand & 1 ? to + off : from + off, strand & 1 ? from + off : to + off, thick, age, fade * (strand == 0 ? 0.9f : 0.62f), burnIn, seed + fs, a.feet);
+    const float along = std::fmod(pulse + fs * 0.16f, 1.0f);
+    p.shell(glm::mix(from, to, strand & 1 ? 1.0f - along : along) + off, glm::vec3(0.06f + 0.012f * static_cast<float>(e.tier)), age, 1.6f, fade, burnIn, seed + fs, a.feet);
+  }
+  p.runes(from, to - from, 0.26f, 0.1f, 0.5f, age, 0.8f * fade, burnIn, seed, a.feet);
+  p.runes(to, from - to, 0.26f, 0.1f, 0.5f, age, 0.8f * fade, burnIn, seed + 3.0f, b.feet);
+  const float intensity = fade * (2.2f + 2.2f * (0.5f + 0.5f * std::sin(pulse * kTau)));
+  lights.push_back({from, colour, intensity, 1.8f});
+  lights.push_back({to, colour, intensity, 1.8f});
 }
 
 // --- Troca de Lugar -------------------------------------------------------------------------------------------------------

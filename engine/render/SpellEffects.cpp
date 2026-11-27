@@ -240,7 +240,7 @@ float SpellEffects::impactDelay(const std::string& kind, int look, const Spot& c
     return ArcaneSpell::lead(kind == "phantasmalForce" || kind == "phantasmalForce2" ? ArcaneSpell::Style::Phantasmal : ArcaneSpell::Style::Missile, caster.feet,
                              targets.front().feet);
   if (kind == "spectralBolt" && !targets.empty()) return ArmsFx::spectralFlight(caster.feet, areaCentre(targets).feet);
-  if (kind == "webOfDreams" && look >= 1) return look == 2 ? DreamWeb::kShotTravel : WebOfDreams::kShotTravel;
+  if (kind == "webOfDreams" && look >= 1) return look >= 2 ? DreamWeb::kShotTravel : WebOfDreams::kShotTravel;
   if ((kind == "burningHands" || kind == "poisonBreath") && look >= 1) return BurningHands::kRelease;
   if (isBolt(kind, look) && !targets.empty()) {
     const SpellBolt::Style style = kind == "divineBolt" ? SpellBolt::Style::Divine : SpellBolt::Style::Arcane;
@@ -366,7 +366,7 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
       kind != "provoke" && kind != "luminousHalo" && kind != "warp")
     return false;
   // The arcane spells out of the arcane texture kit (vfx/ArcaneKitFx): each one's newest version, its size by its tier.
-  if (isArcaneKit(kind, look)) {
+  if (isArcaneKit(kind, look) && kind != "webOfDreams") {  // (Teia dos Sonhos 03 is 02's web with the kit's cast round it: below)
     auto target = [](const Spot& s) { return ArcaneKitFx::Target{s.feet, heightOf(s)}; };
     const ArcaneKitFx::Target from = target(caster);
     std::vector<ArcaneKitFx::Target> reached, bodies;
@@ -391,6 +391,8 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
       reached.push_back(target(targets.front()));
       release = std::max(start, impact - glm::length(targets.front().feet - caster.feet) / ArcaneSpell::kMissileSpeed);
     }
+    if (kind == "globeOfInvulnerability") mage_.setGlobeLook(2);  // its bubble stands in the same version (MapStage syncGlobes)
+    if (kind == "arcaneReflection") arms_.setReflectLook(2);      // its bounce too (MapStage: reflectHit)
     arcaneKit_.cast(kind, from, reached, bodies, radius, start, release, impact);
     return true;
   }
@@ -463,6 +465,7 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
         if (s.cardHeight > 0.0f) bodies.push_back({s.feet, s.cardHeight});
       mage_.dispel(centre.feet, radius, std::move(bodies), impact);
     } else {
+      mage_.setGlobeLook(1);
       daggers_.summon(caster.feet, caster.cardHeight, impact);  // the cast's flash on the caster; the bubble itself rises from the stage (syncGlobes)
     }
     return true;
@@ -553,6 +556,7 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
     return true;
   }
   if (kind == "arcaneReflection") {  // the ward on the caster (its bounce comes from the stage: reflectHit)
+    arms_.setReflectLook(1);
     arms_.reflectWard(caster.feet, caster.cardHeight, impact);
     return true;
   }
@@ -878,7 +882,7 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
     for (const Spot& s : targets) cells.push_back(s.feet + glm::vec3(0.0f, 0.04f, 0.0f));
     const bool poison = kind == "poisonBreath";
     burns_.emplace_back(BurningHands(classicOrigin(caster), cells, poison, start, look), poison);
-  } else if (kind == "webOfDreams" && look == 2 && !targets.empty()) {
+  } else if (kind == "webOfDreams" && look >= 2 && !targets.empty()) {
     // Ours (vfx/DreamWeb): the shot from the caster, the floor on every hex, the net over the zone's middle hex (the rules list the
     // area row by row: the nearest hex to its mean, not the first), each unit in it wrapped.
     const glm::vec3 centre = areaCentre(targets).feet;
@@ -897,6 +901,8 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
     dreamWebs_.emplace_back(caster.body, centre, std::move(hexes), std::clamp(static_cast<int>(std::lround(reach / std::sqrt(3.0f))), 1, 3), std::move(inside), start,
                             false);
     dreamWebs_.back().id = ++webSerial_;
+    // 03: the arcane texture kit round it as the shot lands (runes closing over the zone, a shell and rings running out to its edge)
+    if (look == 3) arcaneKit_.cast(kind, {caster.feet, heightOf(caster)}, {{centre, 1.8f}}, {}, reach + 1.0f, start, start, impact);
   } else if (kind == "webOfDreams") {
     // The zone on the aimed hex (WEB_OF_DREAMS.size 1: webZoneRadiusTiles = sqrt 3 + 1); the units in it wrapped. It holds
     // as Ember's preview does (2.6 s after the cast), then releases.

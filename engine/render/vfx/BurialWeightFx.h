@@ -7,6 +7,7 @@
 #include <vector>
 
 #include "render/VfxDraw.h"
+#include "render/vfx/ArcaneKitParts.h"
 
 namespace ember {
 
@@ -21,11 +22,14 @@ class BurialWeightFx {
   void rootMove(int id, glm::vec3 feet, float height) { if (auto it=roots_.find(id); it!=roots_.end()) it->second.feet=feet, it->second.height=std::clamp(height,1.0f,4.0f); }
   void rootEnd(int id, float now) { if (auto it=roots_.find(id); it!=roots_.end()) it->second.end=now; }
   void clear() { fields_.clear(); roots_.clear(); }
+  // Its version: 1 the first, 2 the arcane texture kit's (the default).
+  void setLook(int look) { look_ = look; }
   bool active(float) const { return !fields_.empty() || !roots_.empty(); }
 
   void build(float now, VfxFrame& frame, std::vector<VfxLight>& lights) {
     std::erase_if(fields_, [now](const auto& item) { return item.second.end >= 0.0f && now >= item.second.end + 1.2f; });
     std::erase_if(roots_, [now](const auto& item) { return item.second.end >= 0.0f && now >= item.second.end + 0.7f; });
+    if (look_ >= 2) return buildKit(now, frame, lights);
     for (const auto& [id, r] : roots_) {
       (void)id;
       const float fade=r.end<0.0f?0.42f:std::clamp((r.end+0.7f-now)/0.7f,0.0f,1.0f);
@@ -94,6 +98,36 @@ class BurialWeightFx {
     }
   }
  private:
+  // Peso Sepulcral out of the arcane texture kit (2026-11-27), in its own ember red: a low, flattened shell of energy pressing on the
+  // middle hex, runes lying round it and round every hex beside it, a ring of energy running out as it slams down, shards lifting;
+  // on a body it roots, runes turning round its legs. The first version stays below (look 1).
+  void buildKit(float now, VfxFrame& frame, std::vector<VfxLight>& lights) {
+    const glm::vec3 colour{0.85f, 0.3f, 0.18f}, up{0.0f, 1.0f, 0.0f};
+    if (fields_.empty() && roots_.empty()) return;
+    const glm::vec3 above = (fields_.empty() ? roots_.begin()->second.feet : fields_.begin()->second.centre) + up * 60.0f;
+    const arcanekit::Parts p = arcanekit::begin(frame, above).in(colour);
+    for (const auto& [id, r] : roots_) {
+      const float fade = r.end < 0.0f ? 1.0f : std::clamp((r.end + 0.7f - now) / 0.7f, 0.0f, 1.0f), age = now - r.start;
+      p.runes(r.feet + up * (r.height * 0.23f), up, 0.4f, 0.14f, 0.3f, age, 0.75f, std::max(1.0f - fade, 1.0f - std::clamp(age / 0.3f, 0.0f, 1.0f)), static_cast<float>(id), r.feet);
+    }
+    for (const auto& [id, f] : fields_) {
+      const float age = std::max(0.0f, now - f.start), seed = static_cast<float>(id) * 1.7f;
+      const float fade = f.end < 0.0f ? 1.0f : std::clamp((f.end + 1.2f - now) / 1.2f, 0.0f, 1.0f);
+      const float slam = std::clamp(age / 0.24f, 0.0f, 1.0f), gone = std::max(1.0f - fade, 1.0f - slam);
+      const float radius = 0.8f + static_cast<float>(f.tier) * 0.12f;
+      p.shell(f.centre + up * (0.5f - 0.38f * slam), glm::vec3(radius, 0.26f, radius), age, 0.7f, 0.5f, gone, seed, f.centre);
+      for (size_t i = 0; i < f.cells.size(); ++i)
+        p.runes(f.cells[i] + up * 0.1f, up, i == 0 ? 0.72f : 0.3f, i == 0 ? 0.2f : 0.12f, i & 1 ? 0.12f : -0.12f, age, i == 0 ? 0.85f : 0.6f, gone, seed + static_cast<float>(i), f.centre);
+      if (age < 0.7f) {
+        const float t = std::clamp(age / 0.45f, 0.0f, 1.0f), out = 1.0f - (1.0f - t) * (1.0f - t);
+        p.wave(f.centre + up * 0.1f, up, 0.2f + (radius * 1.25f - 0.2f) * out, 1.2f, age, 1.0f - std::clamp((age - 0.25f) / 0.45f, 0.0f, 1.0f), 0.0f, seed, f.centre);
+      }
+      p.shards(f.centre + up * 0.12f, 6 + 2 * f.tier, age, radius, 0.05f, 0.7f, static_cast<uint32_t>(id) * 7919u + 17u, age, f.centre);
+      lights.push_back({f.centre + up * 0.2f, colour, fade * (0.7f + static_cast<float>(f.tier) * 0.45f) * (1.0f - slam * 0.35f), 3.0f});
+    }
+  }
+
+  int look_ = 2;
   struct Root { glm::vec3 feet; float height,start,end; };
   struct Field { std::vector<glm::vec3> cells; glm::vec3 centre; int tier; float start, end; };
   std::unordered_map<int, Field> fields_;

@@ -261,6 +261,17 @@ float3 arcaneRamp(float v) {
   return lerp(c, float3(1.0, 0.95, 1.0), smoothstep(0.8, 1.0, v));
 }
 
+// The arcane kit's colours for a spell with its own (a draw's pad.x: 0xRRGGBB; 0 = the purple ramp above): the same ramp built on that
+// colour, near black at the edges, the colour itself in the body, almost white at the core.
+float3 kitRamp(float v, uint packed) {
+  if (packed == 0u) return arcaneRamp(v);
+  const float3 t = float3((packed >> 16u) & 255u, (packed >> 8u) & 255u, packed & 255u) / 255.0;
+  float3 c = lerp(t * 0.06, t * 0.38, smoothstep(0.0, 0.3, v));
+  c = lerp(c, t, smoothstep(0.3, 0.58, v));
+  c = lerp(c, lerp(t, 1.0, 0.6), smoothstep(0.58, 0.8, v));
+  return lerp(c, lerp(t, 1.0, 0.94), smoothstep(0.8, 1.0, v));
+}
+
 // The sphere a fire's volume lies in (xyz centre, w radius).
 float4 fireBound(VfxDraw d) {
   if (d.color.z < 0.5) return float4(d.params1.xyz + float3(0.0, d.params0.z * 0.575, 0.0), length(float2(d.params0.w * kFireBound, d.params0.z * 0.575)));
@@ -1267,7 +1278,7 @@ float4 PSMain(VSOut i) : SV_Target0 {
     }
     a = cover * d.params0.w;
     if (a < 0.004) discard;
-    c = arcaneRamp(v) * (1.0 + 2.2 * pow(v, 4.0)) * d.params0.z;
+    c = kitRamp(v, d.pad.x) * (1.0 + 2.2 * pow(v, 4.0)) * d.params0.z;
   } else if (d.material == kMaterialGasVolume) {
     // Poison gas, a real volume (the study of 2026-11-13: lit smoke, heavy, slow, a sickly body and a faint glow inside). The eye's
     // ray is walked through the gas up to whatever the scene has there (its depth), so the ground, the walls and the bodies cut it

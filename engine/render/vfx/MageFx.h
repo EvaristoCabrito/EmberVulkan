@@ -39,6 +39,8 @@ class MageFx {
   int globeStart(glm::vec3 centre, float radius, float height, float now);
   void globeHeight(int id, float height);
   void globeEnd(int id, float now);
+  // The version the next globe stands in: 1 the first, 2 the arcane texture kit's (the cast's own version).
+  void setGlobeLook(int look) { globeLook_ = look; }
   // A spell the bubble stopped: a flash on its surface toward `at` (the struck one's chest), at `now`.
   void globeRipple(glm::vec3 at, float now);
 
@@ -63,6 +65,7 @@ class MageFx {
     float height = 2.0f;
     float start = 0.0f, finish = -1.0f;
     uint32_t seed = 0;
+    int look = 1;
   };
   struct Ripple {
     glm::vec3 at{0.0f};
@@ -72,6 +75,8 @@ class MageFx {
   };
   void buildDispel(const Dispel& d, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildGlobe(const Globe& g, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
+  void buildGlobeKit(const Globe& g, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
+  int globeLook_ = 1;
   void buildRipple(const Ripple& r, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
 
   std::vector<Dispel> dispels_;

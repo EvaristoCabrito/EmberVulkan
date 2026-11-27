@@ -85,6 +85,8 @@ class ArmsFx {
   void reflectWard(glm::vec3 feet, float height, float impact);
   // ... a spell sent back from the warded unit (`from`, its card `fromHeight`) to `to` (its caster), landing at `impact`.
   void reflectHit(glm::vec3 from, float fromHeight, glm::vec3 to, float toHeight, float start, float impact);
+  // The version the next bounce plays in: 1 the first, 2 the arcane texture kit's (the ward's own version).
+  void setReflectLook(int look) { reflectLook_ = look; }
   // The circle on the hex at `at`; the familiar comes at `impact`.
   void summon(Summon style, glm::vec3 at, float impact);
   // Tendril swipe all around the caster at `feet` (its card `height`) over `hexes` hitting `bodies`.
@@ -134,8 +136,11 @@ class ArmsFx {
     std::vector<glm::vec3> hexes;
     std::vector<Target> targets;
     uint32_t seed = 0;
+    int look = 1;  // ReflectHit: the version
     float end() const;
   };
+  int reflectLook_ = 1;
+  void buildReflectHitKit(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildProvoke(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildShieldBash(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildBullRush(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);

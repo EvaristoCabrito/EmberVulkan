@@ -10410,7 +10410,7 @@ class MapStage final : public Stage {
             {spots[0].feet, a.size >= 4 ? 3.0f : 1.8f}, {spots[1].feet, b.size >= 4 ? 3.0f : 1.8f}, s.resonancePercent, tier, x.impact);
       }
       // Teia dos Sonhos 02: the units standing in the zone are wrapped; the web stands for as long as the rules keep the zone (syncWebs).
-      const ember::Battle::WebZone* webZone = s.kind == "webOfDreams" && look == 2 ? webZoneOf(s.tiles) : nullptr;
+      const ember::Battle::WebZone* webZone = s.kind == "webOfDreams" && look >= 2 ? webZoneOf(s.tiles) : nullptr;
       const int webBefore = spellFx_.newestWeb();
       if (webZone) spellFx_.webUnits(webUnitsIn(*webZone));
       if (s.type == StepType::Potion && !spots.empty()) {
@@ -10501,7 +10501,7 @@ class MapStage final : public Stage {
           break;
         }
       if (at == webFx_.size()) {
-        if (!resumed || spellsMenu_.look("webOfDreams", false) != 2 || !battle_->inBounds(z.center.x, z.center.y)) continue;
+        if (!resumed || spellsMenu_.look("webOfDreams", false) < 2 || !battle_->inBounds(z.center.x, z.center.y)) continue;
         std::vector<SpellEffects::Spot> spots;
         for (const ember::BattleHex& h : z.cells)
           if (battle_->cell(h.x, h.y).terrain != "void") spots.push_back(hexSpot(h));

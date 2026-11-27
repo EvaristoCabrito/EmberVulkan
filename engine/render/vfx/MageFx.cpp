@@ -7,6 +7,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "render/VfxGeometry.h"
+#include "render/vfx/ArcaneKitParts.h"
 
 namespace ember {
 
@@ -125,6 +126,7 @@ int MageFx::globeStart(glm::vec3 centre, float radius, float height, float now) 
   Globe g;
   g.id = ++serial_, g.centre = centre, g.radius = std::max(radius, 1.0f), g.height = std::max(height, g.radius), g.start = now;
   g.seed = 0x3a9fu + 7919u * ++seedSerial_;
+  g.look = globeLook_;
   globes_.push_back(g);
   return g.id;
 }
@@ -252,7 +254,34 @@ void MageFx::buildDispel(const Dispel& d, float now, const Camera& camera, VfxFr
 
 // --- Globo de Invulnerabilidade ------------------------------------------------------------------------------------------------
 
+// The Globo's bubble out of the arcane texture kit (2026-11-27), in the globe's own blue: a thin shell of energy over the whole
+// body, the smoke drifting slowly over it; a band of runes turning at its foot and a second high on it the other way; as it rises
+// a ring of energy runs up it. It burns in and is eaten away.
+void MageFx::buildGlobeKit(const Globe& g, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  const float age = now - g.start;
+  if (age < 0.0f) return;
+  const float leave = g.finish < 0.0f ? 0.0f : ease(g.finish, g.finish + 0.7f, now);
+  if (leave >= 1.0f) return;
+  const glm::vec3 colour{0.3f, 0.72f, 1.0f};
+  const arcanekit::Parts p = arcanekit::begin(frame, camera.position).in(colour);
+  const float grow = 0.2f + 0.8f * easeOut(0.0f, 0.55f, age), R = g.radius * grow, H = g.height * grow;
+  const float gone = std::max(1.0f - ease(0.0f, 0.6f, age), leave), seed = hash01(g.seed, 0, 1) * 10.0f;
+  const float breathe = 0.5f + 0.5f * std::sin(age * 1.3f + seed);
+  p.draw(p.sphere, p.sphereCount, glm::translate(glm::mat4(1.0f), g.centre) * glm::scale(glm::mat4(1.0f), glm::vec3(R, H, R)), arcanekit::kBody, age * 0.5f,
+         0.5f + 0.1f * breathe, 0.3f, {4.0f, 2.5f}, -0.12f, seed, 0.12f, 0.8f, gone, g.centre);
+  p.runes(pulled(g.centre + kUp * 0.18f, camera.position, kGroundPull), kUp, R, 0.3f, 0.1f, age, 0.8f, gone, seed, g.centre);
+  p.runes(g.centre + kUp * (H * 0.62f), kUp, R * 0.785f, 0.22f, -0.14f, age, 0.5f, gone, seed + 2.0f, g.centre);
+  float flash = 0.0f;
+  if (age < 0.8f) {
+    const float y = H * 0.95f * ease(0.0f, 0.6f, age);
+    flash = 1.0f - ease(0.3f, 0.8f, age);
+    p.wave(g.centre + kUp * y, kUp, R * std::sqrt(std::max(0.02f, 1.0f - (y / H) * (y / H))) + 0.05f, 1.3f, age, flash, 0.0f, seed, g.centre);
+  }
+  lights.push_back({g.centre + kUp * (H * 0.5f), colour, (1.6f + 0.4f * breathe) * (1.0f - leave) + 6.0f * flash, std::max(3.0f, R * 1.6f)});
+}
+
 void MageFx::buildGlobe(const Globe& g, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  if (g.look >= 2) return buildGlobeKit(g, now, camera, frame, lights);
   const Draw draw{frame};
   const glm::vec3 eye = camera.position;
   const float age = now - g.start;
