@@ -245,8 +245,8 @@ void WaterSpell::buildJet(float now, const Camera&, VfxFrame& frame, std::vector
   const Target& target = hexes_.front();
   const glm::vec3 body = target.feet + kUp * (target.height > 0.0f ? target.height * 0.55f : 0.9f);
   const float flight = std::max(impact_ - release_, 0.05f);
-  const float dist = glm::length(body - hand_);
-  auto path = [&](float s) { return glm::mix(hand_, body, s) + kUp * (std::sin(kPi * s) * 0.12f * dist); };
+  // straight from the palm to the body, no arc (the user, 2026-11-26: "make it fly straight from his hands on the casting animation")
+  auto path = [&](float s) { return glm::mix(hand_, body, s); };
 
   // The gathering: an orb of water grows at the hand, wobbling, drops spiralling in to it.
   if (now < release_ + 0.04f) {

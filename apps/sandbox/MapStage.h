@@ -4774,7 +4774,9 @@ class MapStage final : public Stage {
       // The Besteiro Salteador's shot (BrigandCrossbowman atk) is drawn aiming left while his idle stands as drawn right: read as his
       // idle, he shot away from his target (the user, 2026-10-28: "ele não está virando para o lado onde atira").
       // Isolde's counter-staff (counter-staff-r01) strikes right with the glowing red gem head, matching her idle.
-      const bool drawnLeft = (u.sprite == "BrigandCrossbowman" && shown == "attack");
+      // A cast thrown toward the art's left (content/fx/cast-hands.json "aims": "left", the Sahagin's) is drawn so that palm faces its target.
+      const CastHand* leftHand = castHandFor(entry ? entry->key : u.key, shown);
+      const bool drawnLeft = (u.sprite == "BrigandCrossbowman" && shown == "attack") || (leftHand && leftHand->aimsLeft);
       const bool reversed = drawnLeft || (unitReversed_[ui] != 0 && !drawnRight);
       const bool mirror = diagonalWalk ? unitWalk_[ui].lean == -1 :!leftCut && ((unitFacing_[ui] == -1) != reversed);
       // Tática (Ember UnitActor.update with flatTop): flat over its own row's cards by half a row step, no shadow.
@@ -10227,17 +10229,40 @@ class MapStage final : public Stage {
       // A spell leaves the caster's hands at their height in the pose it lets go in (content/fx/cast-hands.json: the cast pose, or the
       // back still after the turn), not at the body's middle, the hip. The spells thrown from the hands (fromHands); the lightning keeps
       // the look the user chose (its charge on the hand is placed by vfx/StormBolt).
+      const std::string fxKind = s.kind == "witchStitchRupture" ? "witchStitch" : s.kind;
+      float spellStart = fxStart;  // when the effect starts: as the pose ends, or so it lets go on the art's own release frame
       if (magic && fromHands) {
         const std::string releasePose = turnToCast || (isMissile && missileAimedAway && missileIndex > 0) ? std::string("castBack") : pose;
         if (const float share = castHandsShare(strikerKey, releasePose); share > 0.0f && casterSpot.cardHeight > 0.0f)
           casterSpot.body = casterSpot.feet + glm::vec3(0.0f, share * casterSpot.cardHeight, 0.0f);
+        // The palm itself (cast-hands.json "at"): the point of the art on the card as the pose is drawn, its palm toward the target
+        // (the user, 2026-11-26: "make it fly straight from his hands on the casting animation").
+        const ember::Hero* entry = static_cast<size_t>(striker) < unitCatalog_.size() ? unitCatalog_[static_cast<size_t>(striker)] : nullptr;
+        const ember::HeroPose* hp = entry ? entry->find(releasePose) : nullptr;
+        if (const CastHand* hand = castHandFor(strikerKey, releasePose); hand && hp && !spots.empty()) {
+          const float size = unitSize(strikerKey);
+          const glm::vec3 right = glm::length(glm::vec3(lastCamera_.right.x, 0.0f, lastCamera_.right.z)) > 0.0f && !flat_
+                                      ? glm::normalize(glm::vec3(lastCamera_.right.x, 0.0f, lastCamera_.right.z))
+                                      : glm::vec3(1.0f, 0.0f, 0.0f);
+          glm::vec3 toward(0.0f);
+          for (const SpellEffects::Spot& t : spots) toward += t.feet - casterSpot.feet;
+          const float side = glm::dot(toward, right) >= 0.0f ? 1.0f : -1.0f;
+          const float across = (hand->aimsLeft ? 0.5f - hand->at.x : hand->at.x - 0.5f) * hp->boxW * size;
+          casterSpot.body = casterSpot.feet + right * (side * across) + glm::vec3(0.0f, ((1.0f - hand->at.y) * hp->boxH - hp->foot) * size, 0.0f);
+          // the spell's own gathering ends on the art's release frame (the pose's whole length still plays; the step waits for it)
+          if (hand->releaseFrame > 0 && !turnToCast && hp->frames > 0) {
+            const float gather = fxKind == "waterJet" ? WaterSpell::kJetGather : 0.0f;
+            const float release = now_ + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
+            spellStart = std::max(now_, release - gather);
+            x.release = std::min(x.release, release);
+          }
+        }
       }
-      const std::string fxKind = s.kind == "witchStitchRupture" ? "witchStitch" : s.kind;
       int look = spellLook(fxKind, static_cast<size_t>(striker));
       if (s.kind == "abyssalSwap" && s.att < battle_->units().size())
         look = battle_->units()[s.att].level >= 20 ? 3 : battle_->units()[s.att].level >= 12 ? 2 : 1;
       if (magic) {  // the effect starts as the pose ends and runs its own lead to the hit
-        x.impact = fxStart + spellFx_.leadIn(fxKind, look, casterSpot, spots);
+        x.impact = spellStart + spellFx_.leadIn(fxKind, look, casterSpot, spots);
         x.end = std::max(x.end, x.impact + 0.8f + kExchangeGap / actionRate());
       } else if (const float delay = spellFx_.impactDelay(fxKind, look, casterSpot, spots); delay > 0.0f) {
         x.impact = now_ + delay;
@@ -10267,7 +10292,7 @@ class MapStage final : public Stage {
         // its colour by what it does (Ember POTIONS effect)
         const std::string effect = s.potion == "disease" ? "disease" : s.potion.starts_with("mana") ? "mana" : "heal";
         spellFx_.potion(effect, look, spots.front(), now_, x.impact, striker);
-      } else if (!(doubleStrikeStep && comboIndex > 0) && spellFx_.cast(fxKind, look, casterSpot, spots, fxStart, x.impact, striker) && storm) {
+      } else if (!(doubleStrikeStep && comboIndex > 0) && spellFx_.cast(fxKind, look, casterSpot, spots, spellStart, x.impact, striker) && storm) {
         iceFx_.push_back({storm->center, storm->casterId, spellFx_.newestStorm()});
         spellFx_.stormStand(spellFx_.newestStorm());
       }
@@ -10787,6 +10812,36 @@ class MapStage final : public Stage {
     }();
     const auto it = shares.find(key + "/" + pose);
     return it == shares.end() ? 0.0f : it->second;
+  }
+  // content/fx/cast-hands.json, a pose given as {"at": [u, v], "aims": "left", "releaseFrame": n}: the palm the spell leaves from, a point
+  // of the art (u from the left as drawn facing right, v from the top); "aims": "left" = the pose throws toward the art's left side
+  // (the Sahagin looks one way and thrusts his palm the other), so it is drawn turned that its palm faces the target; "releaseFrame"
+  // (1-based, of the pose's frames) = the frame the art lets the spell go, which the spell's own release meets.
+  struct CastHand {
+    glm::vec2 at{0.5f};
+    bool aimsLeft = false;
+    int releaseFrame = 0;
+  };
+  static const CastHand* castHandFor(const std::string& key, const std::string& pose) {
+    static const std::unordered_map<std::string, CastHand> hands = [] {
+      std::unordered_map<std::string, CastHand> out;
+      std::ifstream in("content/fx/cast-hands.json", std::ios::binary);
+      const nlohmann::json j = in ? nlohmann::json::parse(in, nullptr, false) : nlohmann::json();
+      if (!j.is_object() || !j.contains("units") || !j["units"].is_object()) return out;
+      for (const auto& [k, v] : j["units"].items())
+        if (v.is_object())
+          for (const auto& [p, s] : v.items())
+            if (s.is_object() && s.contains("at") && s["at"].is_array() && s["at"].size() == 2) {
+              CastHand h;
+              h.at = {s["at"][0].get<float>(), s["at"][1].get<float>()};
+              h.aimsLeft = s.value("aims", std::string()) == "left";
+              h.releaseFrame = s.value("releaseFrame", 0);
+              out[k + "/" + p] = h;
+            }
+      return out;
+    }();
+    const auto it = hands.find(key + "/" + pose);
+    return it == hands.end() ? nullptr : &it->second;
   }
   // content/fx/hand-bolts.json: the pose of a unit (catalog key) whose art throws a bolt from its hands, and where its glow is on each
   // frame (HandBoltFx). Null for every other unit and pose.

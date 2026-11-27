@@ -3,6 +3,9 @@
  "units": {
   "voss": {"cast": 0.83, "castBack": 0.71},
   "isolde": {"cast": 0.87, "castBack": 0.61},
-  "aldric": {"cast": 0.62, "castBack": 0.63}
- }
+  "aldric": {"cast": 0.62, "castBack": 0.63},
+  "sahagin": {"cast": {"at": [0.32, 0.29], "aims": "left", "releaseFrame": 43,
+              "why": "the user, 2026-11-26: \"make it fly straight from his hands on the casting animation\". He looks right and thrusts his palm to the left: the water leaves the palm on frame 43 of 117 (u 0.32, v 0.29 of the frame, measured on the cut frames 40-52); drawn turned so that palm faces the target, the jet straight from it"}}
+ },
+ "palmNote": "A pose may be {\"at\": [u, v], \"aims\": \"left\", \"releaseFrame\": n} (MapStage castHandFor): the palm as a point of the art (u from the left as drawn facing right, v from the top), the side of the art it throws to, the frame the art lets go on (1-based)."
 }
