@@ -4675,7 +4675,7 @@ class MapStage final : public Stage {
       }
       uint32_t frame = 0;
       if (p && unfoldClock >= 0.0f) {
-        frame = static_cast<uint32_t>(p->pace[std::min(static_cast<size_t>(unfoldClock * artRate(ui, p) * 240.0f), p->pace.size() - 1)]);
+        frame = static_cast<uint32_t>(p->pace[std::min(static_cast<size_t>(unfoldClock * 240.0f), p->pace.size() - 1)]);
       } else if (p) {
         // A walk plays as in its video (the user, 2026-11-26: "they must move like in the videos period"; "tem que tocar igual
         // no vídeo e adaptar para menos frames nas resoluções baixas"): the whole clip at the video's own speed, the unit moving as
@@ -4687,8 +4687,11 @@ class MapStage final : public Stage {
         // ... 25 % faster than the video (the user, 2026-11-26 4:12 AM: "fazer os movimentos 25% mais rápidos")
         if (walking && !shot)
           walkClock = static_cast<float>(unitWalk_[ui].travelled / walkSpeed(*p, entry ? entry->key : u.key, entry && entry->group == "npc") * 1.25);
-        // every tier at its one pace (artRate: Alta 24, Média 14, Leve 8 pictures a second)
-        const float clock = (shot ? std::max(0.0f, time - shot->start) * shot->rate : walking ? walkClock : time) * artRate(ui, p);
+        // Every tier on the video's own clock (the user, 2026-11-27, choosing between the two: "a"): a pose lasts what it lasts in
+        // its video in Alta, Média and Leve alike; the copies with fewer frames show fewer pictures over the same time (mapped
+        // below). The rule of one pace a tier (24 / 14 / 8 pictures a second, dc70da02) made every Média / Leve pose last its
+        // frame count over that pace, 4.5 s whatever the video: Kael's 9.3 s walk in 4.5 s, his 1.5 s front walk in 4.5 s too.
+        const float clock = shot ? std::max(0.0f, time - shot->start) * shot->rate : walking ? walkClock : time;
         if (shot || p->doneAt >= 0) {
           // A one-shot pose plays through once and keeps its last frame (replayed after 0.5 s when it is the chosen pose).
           const size_t tick = shot ? std::min(static_cast<size_t>(clock * 240.0f), p->doneAt >= 0 ? static_cast<size_t>(p->doneAt) : p->pace.size() - 1)
@@ -4707,7 +4710,7 @@ class MapStage final : public Stage {
           if (!unitWasIdle_[ui]) unitIdleAt_[ui] = time;
           idleClock = time - unitIdleAt_[ui];
         }
-        frame = loopFrame(u.pace, u.frames, static_cast<double>(idleClock) * artRate(ui, scenePose(u, entry)) * 240.0);
+        frame = loopFrame(u.pace, u.frames, static_cast<double>(idleClock) * 240.0);
       }
       if (ui < unitWasIdle_.size()) unitWasIdle_[ui] = (!p && !u.pace.empty()) ? 1 : 0;
       // A copy with fewer frames (Voss's 64 / 36-frame Média / Leve, the user 2026-10-22) plays on the full clip's timing: the
@@ -9554,7 +9557,7 @@ class MapStage final : public Stage {
     if (!p || p->pace.empty()) return std::nullopt;
     // Art cut from video carries its own release (cut.json releaseFrame: the first frame the arrow is off the bow; Neera's remake,
     // the user 2026-11-20: the video's own flying arrow is taken out of the frames from there and the game's arrow flies instead).
-    if (p->release >= 0) return p->release * static_cast<float>(p->pace.size()) / 240.0f / artRate(ui, p);
+    if (p->release >= 0) return p->release * static_cast<float>(p->pace.size()) / 240.0f;
     // Neera's Hydra+ attack (neera-hydra atk, the user 2026-10-22): the arrow on the string in 17-26, gone from 27.
     static const std::pair<const char*, int> kRelease[] = {{"neera/neera-v2-001:atk", 27}, {"neera/neera-v2-001:atk-left", 27}, {"neera-hydra:atk", 27},
                                                            {"BaseCrossbowman:atk", 21},    {"BrigandCrossbowman:atk", 18},
@@ -9563,7 +9566,7 @@ class MapStage final : public Stage {
     for (const auto& [name, frame] : kRelease) {
       if (id != name) continue;
       for (size_t tick = 0; tick < p->pace.size(); ++tick)
-        if (p->pace[tick] >= frame - 1) return static_cast<float>(tick) / 240.0f / artRate(ui, p);
+        if (p->pace[tick] >= frame - 1) return static_cast<float>(tick) / 240.0f;
     }
     return std::nullopt;
   }
@@ -9614,38 +9617,8 @@ class MapStage final : public Stage {
     const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
     const ember::HeroPose* p = entry ? entry->find(pose) : nullptr;
     if (!p || p->pace.empty()) return 0.8f;
-    return static_cast<float>(p->doneAt >= 0 ? p->doneAt : static_cast<int>(p->pace.size())) / 240.0f / artRate(ui, p);
+    return static_cast<float>(p->doneAt >= 0 ? p->doneAt : static_cast<int>(p->pace.size())) / 240.0f;
   }
-  // The tiers' one pace (the user, 2026-11-27: "24 14 8 para todas as unidades do jogo, em tudo", "Isolde e Voss"): every pose of
-  // every unit shows 24 pictures a second drawn from its full clip (Alta, Cinemática), 14 from its Média copy, 8 from its Leve copy
-  // (Extra baixa too), the rate Isolde's and Voss's already had. No frame is touched: the pose's clock runs artRate times the full
-  // clip's, so in Média / Leve a long pose is played faster and a short one slower than its video, and every wait of the fight
-  // (poseSeconds, the arrow's release) follows that clock.
-  float artRate(size_t ui, const ember::HeroPose* p) const {
-    if (!p || p->pace.empty() || !scene_ || ui >= scene_->units.size()) return 1.0f;
-    float& fullRate = fullRates_[p];  // the full clip's own pictures a second: its frame changes over its pace's length
-    if (fullRate <= 0.0f) {
-      size_t runs = 1;
-      for (size_t i = 1; i < p->pace.size(); ++i) runs += p->pace[i] != p->pace[i - 1] ? 1 : 0;
-      fullRate = static_cast<float>(runs) * 240.0f / static_cast<float>(p->pace.size());
-    }
-    const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
-    const ArtTier& t = artTier(scene_->units[ui], entry);
-    const std::string& set = artSet(*p, t);
-    float shown = fullRate;  // pictures a second as the copy maps onto the full clip's timing
-    const SpriteClipId clip = sprites_.find(set, p->clip);
-    if (clip != kNoSpriteClip) {
-      const uint32_t n = sprites_.header(clip).frames, full = static_cast<uint32_t>(p->frames);
-      if (n > 0 && full > n) {
-        const uint32_t step = lightStepOf(p, t);
-        shown = step > 0 ? fullRate / static_cast<float>(step) : fullRate * static_cast<float>(n) / static_cast<float>(full);
-      }
-    }
-    const float wanted = !p->light.empty() && set == p->light ? kLeveRate : !p->medium.empty() && set == p->medium ? kMediaRate : kAltaRate;
-    return shown > 0.0f ? wanted / shown : 1.0f;
-  }
-  static constexpr float kAltaRate = 24.0f, kMediaRate = 14.0f, kLeveRate = 8.0f;
-  mutable std::unordered_map<const ember::HeroPose*, float> fullRates_;
   // How far into a unit's strike pose the blow lands: the pose's own moment (art cut from video), else kImpactShare.
   float poseImpact(size_t ui, const std::string& pose) const {
     const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
