@@ -346,45 +346,6 @@ struct CameraConfig {
   }
 };
 
-// The one table of walk views (content/data/walk-views.json): 12 rows, one each 30 degrees of where a step goes on screen
-// (row = (2 x the step's board direction - the camera's stop) mod 12). The game reads nothing else to pick a walk.
-struct WalkViews {
-  struct View {
-    ember::SpriteFacing4 walk = ember::SpriteFacing4::Right;
-    bool mirror = false;  // the back / front walk turned over (left and right swapped only)
-    int side = 0;         // the side the unit is left facing: 1 right, -1 left, 0 as it was
-  };
-  // `views`: the camera tilted under `steepFrom` above the horizon (the board's depth is squeezed on screen, so a hex diagonal
-  // crosses the screen more than it climbs it: the side walks); `steep`: from there up, and the flat view (the diagonals climb:
-  // the back and the front walk, the left ones mirrored). The file's "why" holds the geometry.
-  std::array<View, 12> views{}, steep{};
-  float steepFrom = 0.6154f;  // radians; the file's "steepFromDegrees" (35.26: sin = 1 / tan 60)
-  static WalkViews load(const std::filesystem::path& path = "content/data/walk-views.json") {
-    WalkViews t;
-    std::ifstream in(path, std::ios::binary);
-    const nlohmann::json j = in ? nlohmann::json::parse(in, nullptr, false) : nlohmann::json();
-    auto rows = [&](const char* key, std::array<View, 12>& out) {
-      if (!j.is_object() || !j.contains(key) || !j[key].is_array() || j[key].size() != 12) return false;
-      for (size_t i = 0; i < 12; ++i) {
-        const auto& r = j[key][i];
-        const std::string w = r.value("walk", "right");
-        out[i].walk = w == "up" ? ember::SpriteFacing4::Up : w == "down" ? ember::SpriteFacing4::Down
-                      : w == "left" ? ember::SpriteFacing4::Left : ember::SpriteFacing4::Right;
-        out[i].mirror = r.value("mirror", false);
-        out[i].side = r.value("side", 0);
-      }
-      return true;
-    };
-    if (!rows("views", t.views)) {
-      logError("walk views: {} is missing or does not hold 12 rows; every walk shows the side walk", path.string());
-      return t;
-    }
-    if (!rows("viewsSteep", t.steep)) t.steep = t.views;
-    t.steepFrom = glm::radians(j.value("steepFromDegrees", glm::degrees(t.steepFrom)));
-    return t;
-  }
-};
-
 class MapStage final : public Stage {
   friend struct BattleTalk;
   friend struct NpcTalk;
@@ -1845,7 +1806,7 @@ class MapStage final : public Stage {
   // the pivot (the user, 2026-10-19: "não pode deixar sair tanto assim do tabuleiro": with the edge allowed to reach the screen's
   // centre, a corner left three quarters of the screen off the board); the farther the zoom, the nearer the middle (never past
   // it). Tilt and zoom stay in range.
-  // The camera's turn rests on the stops the walk views are tabled for (content/data/walk-views.json: one row each 30 degrees).
+  // The camera's turn by its buttons and by hand rests on stops 30 degrees apart.
   // dir +1 / -1: the next stop that way; 0: the nearest.
   static float yawStop(float yaw, int dir) {
     const float step = std::numbers::pi_v<float> / 6.0f;
@@ -6389,34 +6350,54 @@ class MapStage final : public Stage {
     clampGoal();
   }
 
-  // Six walking directions from four walks, by one table (content/data/walk-views.json; the user, 2026-11-26: the direction comes
-  // from the hex, never from a screen vector; "temos mirror das costas e de frente"): the step's index in the board's own table of
-  // neighbours and the camera's stop (30 degrees each) pick the row, integers only. Set once as the step starts, held to the next hex.
-  const WalkViews::View* stepView(ember::BattleHex from, ember::BattleHex to) const {
-    const ember::AxialHex a = ember::oddRToAxial(from.x, from.y), b = ember::oddRToAxial(to.x, to.y);
-    const int dir = ember::axialDirectionIndex(b.q - a.q, b.r - a.r);
-    if (dir < 0) return nullptr;
-    const int stop = flat_ ? 0 : static_cast<int>(std::lround(cam_.yaw / (std::numbers::pi_v<float> / 6.0f)));
-    const std::array<WalkViews::View, 12>& rows = flat_ || cam_.pitch >= walkViews_.steepFrom ? walkViews_.steep : walkViews_.views;
-    return &rows[static_cast<size_t>(((2 * dir - stop) % 12 + 12) % 12)];
-  }
+  // The view of a walk, as a real figure walking the board would show it to this camera (the user, 2026-11-26, after the view was
+  // picked one hex at a time off a table: "i never see their backs and at other point it was always showing their backs when
+  // walking sideways its pure nonsense"). Two things decide it:
+  //  - where the unit is GOING, not where this one hex lies: a straight line up the screen is, on most camera turns, a zigzag of
+  //    diagonal hexes, and read hex by hex it showed the side, flipped, the side, flipped, and never the back. The heading is the
+  //    step before, this one and the next together;
+  //  - how that heading runs on the SCREEN: the camera looks down at `pitch` above the horizon, which squeezes the board's depth
+  //    by sin(pitch), so a heading that goes `away` into the board and `across` it climbs the screen by away x sin(pitch). The back
+  //    / front walk treads into the screen and the side walk across it, so the back / front is right only where the heading
+  //    climbs the screen more than it crosses it: away x sin(pitch) > across.
+  // Set once as the step starts and held to the next hex; the view on show holds on a little past the line (15 %).
   void syncUnitFacing(size_t ui, auto& w) {  // w: a Walk (declared further down)
     if (ui >= unitFacing_.size()) return;
     const ember::HexStepMover& m = w.mover;
+    const glm::vec2 a = m.currentHex().worldPos, b = m.targetHex().worldPos;
     w.hasBefore = w.steps > 0;
     if (w.hasBefore) w.before = w.from;
-    w.from = m.currentHex().worldPos, ++w.steps;
-    const WalkViews::View* v = stepView({m.currentHex().x, m.currentHex().y}, {m.targetHex().x, m.targetHex().y});
-    if (!v) return;
-    w.dir = v->walk;
-    w.lean = v->mirror ? -1 : 1;
-    if (v->side != 0) unitFacing_[ui] = v->side;
+    w.from = a, ++w.steps;
+    glm::vec2 d = b - a;
+    if (w.hasBefore) d += a - w.before;
+    if (const ember::HexWaypoint* next = m.nextQueued()) d += next->worldPos - b;
+    if (glm::length(d) < 1e-3f) d = b - a;  // there and back: this step alone
+    const float dist = glm::length(d);
+    if (dist < 1e-4f) return;
+    const float yaw = flat_ ? 0.0f : cam_.yaw;
+    const float across = d.x * std::cos(yaw) - d.y * std::sin(yaw);    // + right on screen
+    const float away = -(d.x * std::sin(yaw) + d.y * std::cos(yaw));   // + into the screen
+    const float climb = std::abs(away) * (flat_ ? 1.0f : std::sin(std::clamp(cam_.pitch, 0.0873f, 1.5708f)));
+    const bool wasVertical = w.steps > 1 && (w.dir == ember::SpriteFacing4::Up || w.dir == ember::SpriteFacing4::Down);
+    const float hold = w.steps <= 1 ? 1.0f : wasVertical ? 1.0f / 1.15f : 1.15f;
+    const bool leans = std::abs(across) > dist * 0.2588f;  // over 15 degrees off straight into / out of the screen
+    if (climb > std::abs(across) * hold) {
+      w.dir = away > 0.0f ? ember::SpriteFacing4::Up : ember::SpriteFacing4::Down;
+      w.lean = leans ? (across > 0.0f ? 1 : -1) : 0;  // the back / front walk turned over on a heading that leans left
+      if (leans) unitFacing_[ui] = across > 0.0f ? 1 : -1;
+    } else {
+      const bool right = std::abs(across) > 1e-4f ? across > 0.0f : unitFacing_[ui] > 0;
+      w.dir = right ? ember::SpriteFacing4::Right : ember::SpriteFacing4::Left;
+      w.lean = 0;
+      unitFacing_[ui] = right ? 1 : -1;
+    }
   }
 
-  // A step that goes left on screen, by the same table: the walk's sound for that side.
-  bool stepGoesLeft(const ember::BattleUnit&, ember::BattleHex from, ember::BattleHex to) const {
-    const WalkViews::View* v = stepView(from, to);
-    return v && v->side < 0;
+  // A walk that sets off to the left on screen: the walk's sound for that side.
+  bool stepGoesLeft(const ember::BattleUnit& u, ember::BattleHex from, ember::BattleHex to) const {
+    const glm::vec2 d = anchorWorld(u, to) - anchorWorld(u, from);
+    const float yaw = flat_ ? 0.0f : cam_.yaw;
+    return d.x * std::cos(yaw) - d.y * std::sin(yaw) < 0.0f;
   }
 
   // Where a walking unit is: along its route with the corners rounded (from the middle of one hex side to the middle of the
@@ -12478,7 +12459,6 @@ class MapStage final : public Stage {
     bool written = false;
   };
   CameraConfig cameraConfig_ = CameraConfig::load();
-  WalkViews walkViews_ = WalkViews::load();
   std::optional<ActionShot> shot_;
   float shotLift_ = 0.0f, shotLiftGoal_ = 0.0f;  // the frame's lift (eye and look point together), gliding like the rest
   static constexpr float kShotShoulder = 0.6109f;   // 35 deg: over the shoulder, the eye this far off the line between the two
