@@ -1382,7 +1382,7 @@ float4 PSMain(VSOut i) : SV_Target0 {
     //   0 a body (a closed mesh): black, eaten through by a noise that creeps over it, lit only at its rim and at the eaten edges
     //   1 a tendril (a tube: u from its root to its tip, v round it): black smoke, thinner and more eaten toward the tip; `eaten`
     //     draws it back (it reaches out and retracts)
-    //   2 fragments (instanced facetted meshes; c = alpha, seed): black shards with a thin rim, drifting in and out of existence
+    //   2 fragments (instanced facetted meshes; c = alpha, seed, 1 = always there): black shards with a thin rim, drifting in and out of existence
     //   3 light theft (a shell round the effect): no light of its own; the scene behind it darker, greyer and pulled inward
     const MeshFrame f = loadFrame(push.frame);
     const float t = d.params0.x, mode = d.params0.y, creep = d.params1.z, seed = d.params1.w;
@@ -1420,7 +1420,8 @@ float4 PSMain(VSOut i) : SV_Target0 {
       rim = pow(1.0 - facing, 2.5);
     } else {
       const float sd = i.particleC.y + seed;
-      const float here = smoothstep(0.38, 0.52, noise2(float2(t * 1.3 + sd * 17.0, sd * 5.0)));  // in and out of existence
+      // in and out of existence (c.z = 1: simply there, a drop or a splinter thrown out)
+      const float here = max(smoothstep(0.38, 0.52, noise2(float2(t * 1.3 + sd * 17.0, sd * 5.0))), saturate(i.particleC.z));
       cover = here * saturate(i.particleC.x);
       rim = pow(1.0 - facing, 2.0);
     }

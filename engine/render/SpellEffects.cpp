@@ -92,6 +92,8 @@ int SpellEffects::looks(const std::string& kind) {
   // (vfx/AcidCloud), 02 the blanket of gas. All vfx/PoisonFx.
   if (kind == "minorVenom") return 1;
   if (kind == "creepingPlague" || kind == "blackPestilence") return 2;
+  // The darkness spells: 01 the flipbook cards (Lança de Ossos: vfx/ConjurerFx's), 02 ours in 3D, the Darkness material (vfx/DarknessFx).
+  if (isDarkness(kind, 2)) return 2;
   // Tempestade de Gelo: 01 Ember's Blizzard2D (the enemies'), 02 ours in 3D (the heroes'): vfx/IceStorm.
   // ... 03: 02's storm with its ice in the ice look (vfx/IceFx, 2026-11-12).
   if (kind == "iceStorm") return 3;
@@ -166,6 +168,9 @@ int SpellEffects::classicLook(const std::string& kind) {
   if (kind == "causticVenom" || kind == "poisonBreath") return 3;
   if (kind == "minorVenom") return 1;
   if (kind == "creepingPlague" || kind == "blackPestilence") return 2;
+  // The darkness in 3D (vfx/DarknessFx) is the heroes'; the enemies keep each spell's first version (the user, 2026-11-27: "criar
+  // novas versões sem apagar as originais").
+  if (isDarkness(kind, 2)) return 2;
   if (kind == "phantasmalForce") return 2;                           // the arcane energy (01 = PhantasmalForceVFX, the enemies')
   if (kind == "phantasmalForce2") return 1;                          // Força Fantasmagórica 02's effect
   if (kind == "mirrorImage") return 2;                               // the arcane kit's textures on meshes (01 = the first, the enemies')
@@ -339,6 +344,7 @@ bool SpellEffects::cast(const std::string& kind, int look, const Spot& caster, c
     if (isIce(kind, look) && !ices_.empty()) end = std::max(end, ices_.back().end());
     if (isWater(kind, look) && !waters_.empty()) end = std::max(end, waters_.back().end());
     if (isPoison(kind, look) && !poisons_.empty()) end = std::max(end, poisons_.back().end());
+    if (isDarkness(kind, look) && !darks_.empty()) end = std::max(end, darks_.back().end());
     if (isHolyLight(kind, look) && !holySpells_.empty()) end = std::max(end, holySpells_.back().end());
     if (isArcane(kind, look) && !arcanes_.empty()) end = std::max(end, arcanes_.back().end());
     end = std::max(end, arms_.latestEnd());
@@ -661,6 +667,23 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
   // The Conjurador's spells (ConjurerFx, ours, 3D). Targets: Troca de Lugar the ally's hex then the caster's own; Lança de Osso the
   // line's hexes (the bodies struck keep their card height); Imagem Espelhada the ally; Detonar Invocação the blast's hexes (the
   // summon's first, the bodies in it with a card height); Elo / Fortalecer the summons; Pesadelo the area's hexes.
+  if (kind == "shroudOfShadows") shroudLook_ = look;  // its field (zoneStart) is drawn in the version cast
+  if (isDarkness(kind, look)) {
+    // The darkness (vfx/DarknessFx): what the rules strike, an area's aimed hex first; a body standing there keeps its card height.
+    if (targets.empty()) return false;
+    std::vector<DarknessSpell::Target> struck;
+    const bool one = kind == "markOfRuin" || kind == "lifeDrain" || kind == "hemorrhage" || kind == "curseOfDecay" || kind == "devouringVoid";
+    for (const Spot& s : targets) struck.push_back({s.feet, one ? heightOf(s) : s.cardHeight});
+    const DarknessSpell::Style style = kind == "markOfRuin" ? DarknessSpell::Style::Mark : kind == "boneLance" ? DarknessSpell::Style::Lance
+                                       : kind == "lifeDrain" ? DarknessSpell::Style::Drain : kind == "shroudOfShadows" ? DarknessSpell::Style::ShroudCast
+                                       : kind == "hemorrhage" ? DarknessSpell::Style::Hemorrhage : kind == "profaneSilence" ? DarknessSpell::Style::Silence
+                                       : kind == "curseOfDecay" ? DarknessSpell::Style::Decay : kind == "soulHarvest" ? DarknessSpell::Style::Harvest
+                                       : DarknessSpell::Style::Void;
+    // the lance is let go as the first's is (its flight's length by the line's)
+    const float from = kind == "boneLance" ? std::max(start, impact - ConjurerFx::lanceSeconds(targets.size())) : start;
+    darks_.emplace_back(style, caster.feet, heightOf(caster), std::move(struck), from, impact, static_cast<uint32_t>(random() * 4294967295.0f));
+    return true;
+  }
   if (isConjurer(kind)) {
     std::vector<ConjurerFx::Target> bodies;
     for (const Spot& s : targets)
@@ -1308,6 +1331,7 @@ bool SpellEffects::active(float now) const {
   if (std::any_of(arcanes_.begin(), arcanes_.end(), [&](const ArcaneSpell& s) { return !s.done(now); })) return true;
   if (std::any_of(holySpells_.begin(), holySpells_.end(), [&](const HolySpell& s) { return !s.done(now); })) return true;
   if (std::any_of(poisons_.begin(), poisons_.end(), [&](const PoisonSpell& s) { return !s.done(now) && !s.standing(); })) return true;
+  if (std::any_of(darks_.begin(), darks_.end(), [&](const DarknessSpell& s) { return !s.done(now) && !s.standing(); })) return true;
   return std::any_of(elements_.begin(), elements_.end(), [&](const Element& e) { return e.end > now; });
 }
 
@@ -1381,6 +1405,8 @@ void SpellEffects::build(float now, const Camera& camera, bool flat, float flatT
   for (const HolySpell& s : holySpells_) s.build(now, camera, vfx_, vfxLights);
   std::erase_if(poisons_, [&](const PoisonSpell& s) { return s.done(now); });
   for (const PoisonSpell& s : poisons_) s.build(now, camera, vfx_, vfxLights);
+  std::erase_if(darks_, [&](const DarknessSpell& s) { return s.done(now); });
+  for (const DarknessSpell& s : darks_) s.build(now, camera, vfx_, vfxLights);
   std::erase_if(storms_, [&](const IceStorm& s) { return s.done(now); });
   if (!storms_.empty()) {
     // Ember's two sheets, only when a storm of version 01 is on the board.

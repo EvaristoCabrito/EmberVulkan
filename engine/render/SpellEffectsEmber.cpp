@@ -100,6 +100,13 @@ int SpellEffects::zoneStart(const std::string& kind, const std::string& element,
     light.lightIntensity = 6.0f + 1.2f * static_cast<float>(std::min<size_t>(hexes.size(), 37));
     light.lightRadius = 3.0f + 0.9f * std::sqrt(static_cast<float>(hexes.size()));
     light.flickerLight = 0.35f;
+  } else if (kind == "shroudOfShadows" && shroudLook_ >= 2) {
+    // 02: low black smoke creeping over every hex, the area's light stolen (vfx/DarknessFx), standing until zoneEnd
+    std::vector<DarknessSpell::Target> cells;
+    cells.reserve(hexes.size());
+    for (const Spot& h : hexes) cells.push_back({h.feet, 0.0f});
+    darks_.emplace_back(DarknessSpell::Style::ShroudZone, centre, 0.0f, std::move(cells), now, now, static_cast<uint32_t>(random() * 4294967295.0f));
+    darks_.back().id = id;
   } else if (kind == "shroudOfShadows") {
     // A shroud of smoke over the area: dark smoke columns on every hex, drifting rings on the ground, a dim violet light.
     for (const Spot& h : hexes) {
@@ -164,6 +171,8 @@ void SpellEffects::zoneEnd(int id, float now) {
     if (cloud.id == id) cloud.stop(now);
   for (PoisonSpell& gas : poisons_)
     if (gas.id == id) gas.stop(now);
+  for (DarknessSpell& dark : darks_)
+    if (dark.id == id) dark.stop(now);
   for (Element& e : elements_)
     if (e.zone == id && e.end > now) e.end = now + std::max(e.fadeOut, 0.3f), e.zone = 0;
 }
