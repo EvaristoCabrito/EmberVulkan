@@ -2498,7 +2498,8 @@ class OverworldStage : public Stage {
     ImDrawList* dl = ImGui::GetForegroundDrawList();
     dl->AddRectFilled({0, 0}, size, IM_COL32(0, 0, 0, static_cast<int>(89 * (1.0f - closing))));
     if (const UiImage* icon = warpRune_ ? uiImage(std::filesystem::path("content/ui/spells/rune.png")) : uiImage(paths_.artRoot / "game/icons/warp-portal.png")) {
-      const float h = size.y * 0.58f, w = h * static_cast<float>(icon->width) / static_cast<float>(icon->height);
+      // 25 % bigger than the 0.58 of the screen it was (the user, 2026-11-27: "aumentar o portal da magia warp em 25%")
+      const float h = size.y * 0.58f * 1.25f, w = h * static_cast<float>(icon->width) / static_cast<float>(icon->height);
       const float sx = (0.42f + 0.58f * form) * (1.0f + 0.08f * closing), sy = (0.5f + 0.5f * form) * (1.0f + 0.12f * closing);
       const ImVec2 c{size.x / 2, size.y / 2};
       dl->AddImage(icon->texture, {c.x - w * sx / 2, c.y - h * sy / 2}, {c.x + w * sx / 2, c.y + h * sy / 2}, {0, 0}, {1, 1}, IM_COL32(255, 255, 255, static_cast<int>(255 * alpha)));

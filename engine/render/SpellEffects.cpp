@@ -1143,12 +1143,17 @@ void SpellEffects::bladeSkill(const Spot& caster, float start, float impact) {
 
 // Portal: uses the loose effect Portal 01 (warp-v2-main-flipbook-4x4)
 void SpellEffects::warp(const Spot& caster, const std::vector<Spot>& targets, float start, float /*impact*/) {
+  // the portal 25 % bigger (the user, 2026-11-27: "aumentar o portal da magia warp em 25%")
+  const auto portal = [&](const Spot& at) {
+    const size_t before = elements_.size();
+    play("warp-v2-main-flipbook-4x4", at, start);
+    if (elements_.size() > before) elements_.back().height *= 1.25f;
+  };
   if (targets.empty()) {
-    play("warp-v2-main-flipbook-4x4", caster, start);
+    portal(caster);
     return;
   }
-  for (const Spot& s : targets)
-    play("warp-v2-main-flipbook-4x4", s, start);
+  for (const Spot& s : targets) portal(s);
 }
 
 void SpellEffects::play(const std::string& clipName, const Spot& at, float start) {

@@ -4653,6 +4653,8 @@ class MapStage final : public Stage {
         }
       } else if (walking && entry) {
         p = walkPose(*entry, unitWalk_[ui].dir, unitFacing_[ui], u.sprite, shown);
+        if (unitWalk_[ui].towardCamera && unitWalk_[ui].dir == ember::SpriteFacing4::Left)
+          if (const ember::HeroPose* dl = entry->find("walkDownLeft"); dl && !dl->pace.empty()) p = dl, shown = "walkDownLeft";
         // A sheet with an "unfold" pose (the Birolho's limbs coming out of his floating body, the user, 2026-11-19: "just before he walks")
         // plays it whole, at its own speed, where he stands (updateUnits holds the first step until it is over), then the walk
         if (const ember::HeroPose* uf = entry->find("unfold"); uf && !uf->pace.empty()) {
@@ -4686,7 +4688,7 @@ class MapStage final : public Stage {
         // the clip at its video's own speed: the ground covered over the speed the unit moves at is the seconds walked
         // ... 25 % faster than the video (the user, 2026-11-26 4:12 AM: "fazer os movimentos 25% mais rápidos")
         if (walking && !shot)
-          walkClock = static_cast<float>(unitWalk_[ui].travelled / walkSpeed(*p, entry ? entry->key : u.key, entry && entry->group == "npc") * 1.25);
+          walkClock = static_cast<float>(unitWalk_[ui].travelled / walkSpeed(*p, entry ? entry->key : u.key, entry && entry->group == "npc"));  // the video's own speed
         // Every tier on the video's own clock (the user, 2026-11-27, choosing between the two: "a"): a pose lasts what it lasts in
         // its video in Alta, Média and Leve alike; the copies with fewer frames show fewer pictures over the same time (mapped
         // below). The rule of one pace a tier (24 / 14 / 8 pictures a second, dc70da02) made every Média / Leve pose last its
@@ -4741,7 +4743,7 @@ class MapStage final : public Stage {
       // The up / down walks are filmed straight: as drawn on the right diagonals, turned over on the left ones (about the hex, addCard).
       const bool diagonalWalk = shown == "walkUp" || shown == "walkDown";
       const bool verticalWalk = shown == "walkBack" || shown == "walkFront";
-      const bool leftCut = shown == "walkLeft" || shown == "attackLeft" || shown == "attack2Left" || shown == "castLeft" ||
+      const bool leftCut = shown == "walkLeft" || shown == "walkDownLeft" || shown == "attackLeft" || shown == "attack2Left" || shown == "castLeft" ||
                            verticalWalk || (walking && kDirectionalWalk.contains(u.sprite)) || ownSides;
       // Ember UnitActor.drawnReversed: Kael Final's idle is drawn turned left, but his walk and attacks face right
       // (and the old Kael's attacks), so those poses are not reversed: reading his idle for them walked him backwards.
@@ -6386,12 +6388,17 @@ class MapStage final : public Stage {
     if (climb > std::abs(across) * hold) {
       w.dir = away > 0.0f ? ember::SpriteFacing4::Up : ember::SpriteFacing4::Down;
       w.lean = leans ? (across > 0.0f ? 1 : -1) : 0;  // the back / front walk turned over on a heading that leans left
+      w.towardCamera = false;
       if (leans) unitFacing_[ui] = across > 0.0f ? 1 : -1;
     } else {
       const bool right = std::abs(across) > 1e-4f ? across > 0.0f : unitFacing_[ui] > 0;
       w.dir = right ? ember::SpriteFacing4::Right : ember::SpriteFacing4::Left;
       w.lean = 0;
       unitFacing_[ui] = right ? 1 : -1;
+      // more walking angles (the user, 2026-11-27, Neera: "ela agora vai ter também um andar diagonal com o left antigo, wire it all
+      // up for more walking angles"): a side heading leaning more than 15 degrees toward the camera walks the sheet's diagonal
+      // walk down that side when it has one ("walkDownLeft"), never turned over
+      w.towardCamera = away < -dist * 0.2588f;
       // A left walk filmed in three-quarters toward the camera (content/walk-left-front.json: Neera's, the user, 2026-11-27: "upper left
       // hex on Neera is mirrored wrong and she just glides", "faz ela andar de costas daquele ângulo") is drawn walking away from the
       // camera on a left heading into the screen: there it is the back walk, turned over to the left as every back walk on a left
@@ -6544,7 +6551,25 @@ class MapStage final : public Stage {
   // How fast a unit crosses the board, apart from its walk clip (the user, 2026-11-26: "as animações não influenciam na velocidade
   // em que as unidades se deslocam"; the game's 0.22 s a hex "ta muito rápido, faz um negócio normal", "quanto mais rápido pior"):
   // a hex in walkStepSeconds(), every unit alike.
-  float walkSpeed(const ember::HeroPose&, const std::string&, bool) const { return std::sqrt(3.0f) / walkStepSeconds(); }
+  // NOW (the user, 2026-11-27: "eu só quero que eles andem naturalmente como nos vídeos, não importa como"; measured that morning: every
+  // unit's body crossed 5 to 38 times the ground its feet covered, the Voss 16): every unit crosses the board as fast as the feet in its
+  // own walk video cover the ground (walk-speeds.json: world units a second at size 1, walk_speed.py; times the unit's own size), and
+  // its walk clip plays at the video's own speed, so the planted foot stays planted. A clip with no measure takes its set's side walk
+  // ("<set>/move"); one with none at all (fliers) the game's step.
+  float walkSpeed(const ember::HeroPose& p, const std::string& key, bool npc) const {
+    static const std::map<std::string, float> feet = [] {
+      std::map<std::string, float> out;
+      std::ifstream in("content/data/walk-speeds.json", std::ios::binary);
+      const nlohmann::json j = in ? nlohmann::json::parse(in, nullptr, false) : nlohmann::json();
+      if (j.is_object())
+        for (const auto& [k, v] : j.items()) if (v.is_number()) out[k] = v.get<float>();
+      return out;
+    }();
+    auto it = feet.find(p.set + "/" + p.clip);
+    if (it == feet.end()) it = feet.find(p.set + "/move");
+    if (it == feet.end() || it->second <= 0.0f) return std::sqrt(3.0f) / walkStepSeconds();
+    return it->second * unitSize(key, npc);
+  }
   float walkStepSeconds() const { return stepSeconds(); }  // the game's step: "deslocar mais rápido de lugar" (the user, 2026-11-26)
   // The seconds a unit's walk along a route takes at its own feet's speed (each hex in the direction it is walked), the old fixed
   // step where a pose has no loop to read: when its effects, the foes' reactions and the next step come.
@@ -12034,7 +12059,9 @@ class MapStage final : public Stage {
     // Ours: the spell's own shape on the board (its area round the target, its line, its cone), when a battle is on.
     // (With no battle on, the Elementalista's ice still shows its shape, laid out from the caster toward the target on the ground:
     // the Lança's line of seven hexes, the Zero Absoluto's hex and the six round it, the Vendaval's cone of five rows.)
-    if (!battle_ && kind == "acidCloud") {  // the field itself: started here (the rules start it in a battle), the last test's ended
+    // the field itself, always started here: the spell test never runs the rules, which start it in a fight (the user, 2026-11-27, in
+    // Teste de Magias: "as duas versões da magia névoa ácida estão desaparecidas", "nada acontece"); the last test's ended
+    if (kind == "acidCloud") {
       const SpellEffects::Spot them = unitSpot(target);
       std::vector<SpellEffects::Spot> field{them};
       for (int k = 0; k < 6; ++k) {
@@ -12047,6 +12074,16 @@ class MapStage final : public Stage {
       if (testAcidZone_) spellFx_.zoneEnd(testAcidZone_, start);
       spellFx_.cast(kind, look, unitSpot(hero), field, start, start + 0.4f, static_cast<int>(hero));
       testAcidZone_ = spellFx_.zoneStart("acidCloud", "poison", field, start + 0.4f);
+      return;
+    }
+    // The Globo's bubble, started here too (the user, 2026-11-27: "a magia globo de invulnerabilidade costumava ser absurdamente foda,
+    // agora ela apenas fizzles"): in a fight the rules raise it (syncGlobes) and the spell test never runs them, so only the cast's flash
+    // showed. The rules' own globe: radius 1 round the caster, its dome over the caster's card (globeHeight); the last test's ended.
+    if (kind == "globeOfInvulnerability") {
+      const SpellEffects::Spot me = unitSpot(hero);
+      if (testGlobe_) spellFx_.mage().globeEnd(testGlobe_, start);
+      spellFx_.cast(kind, look, me, {me}, start, start + 0.4f, static_cast<int>(hero));
+      testGlobe_ = spellFx_.mage().globeStart(me.feet, std::sqrt(3.0f) + 1.0f, me.cardHeight * 1.12f + 0.3f, start + 0.4f);
       return;
     }
     if (!battle_ && (kind == "iceLance" || kind == "absoluteZero" || kind == "glacialGale" || kind == "poisonBreath" || kind == "minorVenom" ||
@@ -16222,6 +16259,7 @@ class MapStage final : public Stage {
   std::vector<EffectInstance> effectList_;
   std::vector<SpellEffects::Light> fxLights_;
   int fxTestCycle_ = -1;
+  int testGlobe_ = 0;      // the Globo the spell test last started (ended by the next test)
   int testAcidZone_ = 0;  // the Névoa Ácida field the spell test last started (ended by the next test)
   // runScript
   size_t scriptStep_ = 0;
@@ -16811,6 +16849,7 @@ class MapStage final : public Stage {
     std::string fadeSound;         // its walk cue, faded out when it arrives (a monster's own)
     ember::SpriteFacing4 dir = ember::SpriteFacing4::Right;  // this step's walk as the camera sees it (syncUnitFacing)
     int lean = 0;                  // an up / down step's side on screen: -1 left, +1 right, 0 straight
+    bool towardCamera = false;     // a side step that comes toward the camera (a diagonal down the screen): its "walkDownLeft"
     int steps = 0;                 // steps started so far
     glm::vec2 from{0.0f};          // where this step started
     glm::vec2 before{0.0f};        // where the step before it started (hasBefore)
