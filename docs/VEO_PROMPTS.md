@@ -3,7 +3,8 @@
 ## THE ONE TEMPLATE — every prompt of every character is built from this, and only this (the user, 2026-11-26: "eu não aguento mais repetir as mesmas regras de prompt")
 
 Fill the two < > fields; copy every other line word for word. Plain text, one prompt per move, no options, no explanation. The reference
-image is the character's `Attachments/StartFrames/<Name>StartWide.png`.
+image is a frame of the character's own idle stance (see SEAMLESS BY CONSTRUCTION below; 2026-11-27); a character with no idle video yet
+uses its `Attachments/StartFrames/<Name>StartWide.png`, and its idle prompt fixes the stance every later move starts and ends in.
 
 ```
 <LOOP if the move ends where it starts: idle, walk, attack, special, cast><Name> <Move> — <seconds> seconds: <the motion only, see the rules below>. One single <move>, with no additional movements.<LOOP>
@@ -20,6 +21,26 @@ Audio: only <his/her> own sound effects (<the sounds of this move>). No music, s
 ```
 
 The rules for the motion paragraph:
+- **SEAMLESS BY CONSTRUCTION — every move joins the idle** (the user, 2026-11-27, on the Armored Lancer's hit react that ended in another
+  pose: "your prompt is very much flawed it doesnt even try to create the ilusion of seamless sprites"; "salva tudo"):
+  - **The reference image is a frame of the unit's own idle** (its rest / ready stance, saved as `<Name>...Stance-ref.png` in the unit's
+    folder), never a portrait still and never the first frame of another move. "Return to the starting stance" alone is not enough: the
+    generator returns to whatever the reference shows.
+  - **Every move begins in exactly the pose of the reference image, holding still for the first half second**, and **ends in exactly
+    that pose, holding perfectly still for the last half second, "so the final moment is identical to the first"**. Write the pose out
+    in words (where each hand is, where the weapon is held), not just "the starting stance".
+  - **The fall only begins there** (it never comes back: "queda não volta, é morte"): it starts in the reference pose for half a second
+    and ends lying completely still for the last two seconds.
+  - The feet stay planted and the grip does not change unless the move itself is a step or a grip change.
+  - The idle itself: the same reference pose at its first and last moment.
+  - Before writing a move, look at the unit's existing videos: which stance do its idle and other moves start and end in? The new move
+    starts and ends in the idle's stance.
+- **A weapon never morphs**: "The <weapon> stays rigid and keeps exactly the same shape and length the whole time, never bending,
+  morphing or changing" in the motion paragraph.
+- **A weapon never rises above the head** (the weapon rule skill): "The weapon tip never rises above his shoulders at any moment." in the
+  motion paragraph.
+- **NO NEGATIVE PROMPTS, EVER** (the user, 2026-11-27: "nao existe negativos, pura e simplesmente não existe negativos e ponto final não
+  gastar mais tokens com negativos"): never write a negative prompt, never a "Negative prompt:" block, for any move of any character.
 - **RULE NUMBER ONE: NEVER "breathing" / "breathes" / "breath" in any prompt, in the motion or in the audio** (the user, 2026-11-26:
   "não tem ação de respirar, respirar não é uma ação, é natural, você não pede para uma pessoa respirar ... nunca colocar BREATHING NO
   IDLE, é a regra número 1"). Only actions are written.
