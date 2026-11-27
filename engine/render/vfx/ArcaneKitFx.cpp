@@ -179,13 +179,13 @@ struct ArcaneKitFx::Parts {
 
 bool ArcaneKitFx::handles(const std::string& kind) {
   static const char* kKinds[] = {"magicMissile", "magicMissileV2", "phantasmalForce", "phantasmalForce2", "fantomForce", "witchStitch", "arcaneReflection",
-                                 "globeOfInvulnerability", "cloudOfDaggers", "sacrificeBond", "detonateSummon", "nightmare", "dispelMagic", "placeSwap", "warp"};
+                                 "globeOfInvulnerability", "cloudOfDaggers", "sacrificeBond", "detonateSummon", "nightmare", "dispelMagic", "placeSwap", "warp", "arcaneBlade"};
   return std::any_of(std::begin(kKinds), std::end(kKinds), [&](const char* k) { return kind == k; });
 }
 
 int ArcaneKitFx::tier(const std::string& kind) {
   // world/Spells.cpp's tiers
-  if (kind == "magicMissile" || kind == "magicMissileV2" || kind == "phantasmalForce" || kind == "placeSwap") return 1;
+  if (kind == "magicMissile" || kind == "magicMissileV2" || kind == "phantasmalForce" || kind == "placeSwap" || kind == "arcaneBlade") return 1;
   if (kind == "arcaneReflection" || kind == "dispelMagic" || kind == "warp") return 3;
   if (kind == "cloudOfDaggers" || kind == "nightmare") return 4;
   if (kind == "detonateSummon" || kind == "sacrificeBond" || kind == "globeOfInvulnerability") return 5;
@@ -208,8 +208,9 @@ void ArcaneKitFx::cast(const std::string& kind, const Target& caster, const std:
   else if (kind == "detonateSummon" || kind == "nightmare" || kind == "dispelMagic") e.recipe = Recipe::Blast, e.end = impact + 1.3f;
   else if (kind == "placeSwap") e.recipe = Recipe::Swap, e.end = impact + 1.0f;
   else if (kind == "warp") e.recipe = Recipe::Gate, e.end = impact + 1.1f;
+  else if (kind == "arcaneBlade") e.recipe = Recipe::Blade, e.end = impact + 0.7f;
   else e.recipe = Recipe::Ward, e.end = impact + 1.0f;
-  if ((e.recipe == Recipe::Bolt || e.recipe == Recipe::Seize) && e.targets.empty()) return;
+  if ((e.recipe == Recipe::Bolt || e.recipe == Recipe::Seize || e.recipe == Recipe::Blade) && e.targets.empty()) return;
   if (e.recipe == Recipe::Swap && e.targets.size() < 2) return;
   effects_.push_back(std::move(e));
 }
@@ -242,6 +243,7 @@ void ArcaneKitFx::build(float now, const Camera& camera, VfxFrame& frame, std::v
       case Recipe::Blast: blast(e, now, p, lights); break;
       case Recipe::Swap: swap(e, now, p, lights); break;
       case Recipe::Gate: gate(e, now, p, lights); break;
+      case Recipe::Blade: blade(e, now, p, lights); break;
     }
   }
 }
@@ -449,6 +451,29 @@ void ArcaneKitFx::gate(const Effect& e, float now, const Parts& p, std::vector<V
     if (now >= e.impact) p.shards(mid, 6, now - e.impact, 1.1f * s, 0.06f * s, 1.4f, e.seed + static_cast<uint32_t>(i), t, spot.feet);
     lights.push_back({mid, kLight, (2.0f + 6.0f * open) * (1.0f - close) * s, 3.0f});
   }
+}
+
+// Lâmina Arcana: the light on the blade before the blow.
+void ArcaneKitFx::blade(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const {
+  const float s = e.scale, t = now - e.start, seed = hash01(e.seed, 0, 9) * 10.0f;
+  const Target& foe = e.targets.front();
+  const float h = e.caster.height, k = std::clamp(h / 2.0f, 0.7f, 1.4f) * s;
+  glm::vec3 flat = foe.feet - e.caster.feet;
+  flat.y = 0.0f;
+  flat = glm::dot(flat, flat) > 1e-6f ? glm::normalize(flat) : glm::vec3(0.0f, 0.0f, 1.0f);
+  const glm::vec3 along = glm::normalize(flat * 0.85f - kUp * 0.2f);
+  const glm::vec3 hand = pulled(e.caster.feet + kUp * (h * 0.5f) + flat * (0.3f * k), p.eye, kPull);
+  const float gather = ease(e.start, e.impact, now), age = now - e.impact, fade = ease(0.0f, 0.25f, std::max(age, 0.0f));
+  // the runes round the weapon hand and the trail along the blade, growing as the blow comes
+  p.runes(hand, along, 0.24f * k, 0.12f * k, 0.7f, t, 0.95f, std::max(1.0f - ease(e.start, e.start + (e.impact - e.start) * 0.5f, now), fade), seed, e.caster.feet);
+  p.trail(hand, hand + along * (0.7f * k * (0.3f + 0.7f * gather)), 0.07f * k, t, 0.95f * gather, fade, seed, e.caster.feet);
+  if (age >= 0.0f) {
+    const glm::vec3 chest = foe.feet + kUp * (foe.height * 0.5f);
+    p.wave(pulled(chest, p.eye, kPull), along, (0.15f + 0.45f * easeOut(0.0f, 0.4f, age)) * k, 1.1f * k, t, 1.0f - ease(0.15f, 0.55f, age), ease(0.2f, 0.55f, age) * 0.8f, seed, foe.feet);
+    p.shards(chest, 5, age, 0.8f * k, 0.055f * k, foe.height * 0.5f, e.seed, t, foe.feet);
+    lights.push_back({chest, kLight, 6.0f * s * (1.0f - ease(0.0f, 0.4f, age)), 2.2f});
+  }
+  lights.push_back({hand, kLight, (1.0f + 3.0f * gather) * (1.0f - fade) * s, 2.0f});
 }
 
 }  // namespace ember

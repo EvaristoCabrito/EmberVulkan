@@ -372,7 +372,7 @@ class SpellEffects {
     if (kind == "phantasmalForce") return 3;
     if (kind == "phantasmalForce2" || kind == "fantomForce" || kind == "witchStitch" || kind == "arcaneReflection" || kind == "globeOfInvulnerability" ||
         kind == "cloudOfDaggers" || kind == "sacrificeBond" || kind == "detonateSummon" || kind == "nightmare" || kind == "dispelMagic" || kind == "placeSwap" ||
-        kind == "warp")
+        kind == "warp" || kind == "arcaneBlade")
       return 2;
     return 0;
   }

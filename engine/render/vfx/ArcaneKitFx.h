@@ -19,6 +19,8 @@
 //            body in it flares.
 //   Swap     Troca de Lugar: a wall of energy burns in round both bodies, a trail joins them while they change places, the walls
 //            are eaten away.
+//   Blade    Lâmina Arcana (the light on the blade before the blow): runes turn round the weapon hand and a short trail of energy
+//            runs along the blade toward the foe, growing as the blow comes; where it lands a small ring and a few shards.
 //   Gate     Portal: at every hex it names a gate stands up facing the eye: a ring of energy, runes turning round it, a lens of
 //            energy inside; it opens before the beat, holds, and closes.
 //
@@ -59,7 +61,7 @@ class ArcaneKitFx {
   void build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
 
  private:
-  enum class Recipe { Bolt, Seize, Ward, Bond, Blast, Swap, Gate };
+  enum class Recipe { Bolt, Seize, Ward, Bond, Blast, Swap, Gate, Blade };
   struct Effect {
     Recipe recipe = Recipe::Ward;
     Target caster;
@@ -76,6 +78,7 @@ class ArcaneKitFx {
   void blast(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;
   void swap(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;
   void gate(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;
+  void blade(const Effect& e, float now, const Parts& p, std::vector<VfxLight>& lights) const;
 
   std::vector<Effect> effects_;
   uint32_t serial_ = 0;
