@@ -209,7 +209,7 @@ inline std::optional<MissionEntry> campaignMission(const ember::Campaign& campai
   if (map.own) missionTextsFromDraft(e, map.file);
   std::error_code ec;
   if (!std::filesystem::exists(map.file, ec)) {
-    error = "O mapa " + map.stem + " (" + m->title + ") não existe (" + map.file.generic_string() + ").";
+    error = tr("O mapa ", "The map ") + map.stem + " (" + m->title + ")" + tr(" não existe (", " does not exist (") + map.file.generic_string() + ").";
     return std::nullopt;
   }
   // Every mission in the Locais plays: its game files (the campaign's party on it, its scene, its rules) are made from its map the

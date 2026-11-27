@@ -5008,7 +5008,7 @@ static void echoTwinResonance(Battle& b, size_t source, size_t struck, int hpLos
     const int actual = std::min(target.hp, damage);
     target.hp = std::max(0, target.hp - damage);
     BattleEffect echo;
-    echo.unit = paired, echo.amount = actual, echo.text = "Ressonância Geminada";
+    echo.unit = paired, echo.amount = actual, echo.text = pick("Ressonância Geminada", "Twin Resonance");
     if (target.hp <= 0) markDead(target, rng), echo.died = true;
     out.push_back(std::move(echo));
     b.noteDamage(caster, paired, actual, true);
@@ -5150,7 +5150,7 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
       const double resistance = std::clamp(target.combat.resistance("arcane") - att.mag / 2.0 - step.resistanceBonus, 0.0, 100.0);
       if (rng() * 100.0 < resistance) {
         BattleEffect resisted;
-        resisted.unit = targetId, resisted.miss = true, resisted.text = "Resistiu";
+        resisted.unit = targetId, resisted.miss = true, resisted.text = pick("Resistiu", "Resisted");
         out.push_back(std::move(resisted));
         return;
       }
@@ -5202,7 +5202,7 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
       att.cond.twinResonancePercent = step.resonancePercent;
       for (size_t targetId : {first, second}) {
         BattleEffect linked;
-        linked.unit = targetId, linked.status = true, linked.text = std::format("Ressonância Geminada · {}%", step.resonancePercent);
+        linked.unit = targetId, linked.status = true, linked.text = std::format("{} · {}%", pick("Ressonância Geminada", "Twin Resonance"), step.resonancePercent);
         out.push_back(std::move(linked));
       }
       return;
@@ -5293,7 +5293,7 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
       BattleUnit f = makeSummon(b, att, *sp, it->second, step.tiles.front(), roll);
       b.units().push_back(std::move(f));  // `att` and every reference into the battle's units end here
       BattleEffect e;
-      e.unit = b.units().size() - 1, e.status = true, e.text = "Invocado";
+      e.unit = b.units().size() - 1, e.status = true, e.text = pick("Invocado", "Summoned");
       out.push_back(e);
       return;
     }
@@ -5554,7 +5554,7 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
     trainHealing(att, rng);
     b.noteAware(step.att, kSupportCe, kSupportVe);
     BattleEffect e{step.def, 0, false, false, true, false, false};
-    e.text = "curado";
+    e.text = pick("curado", "cured");
     out.push_back(e);
     return;
   }
@@ -5567,14 +5567,14 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
       reapplyGear(t);
       gained += step.dice > 0 ? rollDice(step.dice, step.faces, step.bonus, rng) : 0;
       BattleEffect e{id, 0, false, false, true, false, false};
-      e.text = "alimentado";
+      e.text = pick("alimentado", "fed");
       out.push_back(e);
     }
     b.addLootRations(gained);
     b.noteAware(step.att, kSupportCe, kSupportVe);
     if (gained > 0 && !step.ids.empty()) {
       BattleEffect e{step.att, gained, false, false, true, false, false};
-      e.text = std::format("+{} {}", gained, gained == 1 ? "ração" : "rações");
+      e.text = std::format("+{} {}", gained, gained == 1 ? pick("ração", "ration") : pick("rações", "rations"));
       out.push_back(e);
     }
     return;
@@ -5591,7 +5591,7 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
       curePlayerDisease(target);
       trainHealing(att, rng);
       BattleEffect e{step.def, 0, false, false, true, false, false};
-      e.text = "curado";
+      e.text = pick("curado", "cured");
       out.push_back(e);
       return;
     }
@@ -5609,7 +5609,7 @@ void resolveStepImpl(Battle& b, const BattleStep& step, Mulberry32& rng, std::ve
       if (restored <= 0) return;
       att.bag[slot] -= 1;
       BattleEffect e{step.def, restored, false, false, true, false, false};
-      e.text = std::format("+{} magia", restored);
+      e.text = std::format("+{} {}", restored, pick("magia", restored == 1 ? "spell" : "spells"));
       out.push_back(e);
       return;
     }

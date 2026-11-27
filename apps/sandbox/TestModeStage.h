@@ -277,7 +277,8 @@ class TestModeStage : public Stage {
     // aguento mais ficar carregando tela"; "um único mapa com monstro, um único botão"): one button, Monster Testing 1's battle at
     // once, with no world map and no briefing in between (the same testMission and play as the briefing's "Entrar").
     const char* kQuick = "monster-testing-a";
-    const char* label = "Mapa de monstro";
+    const std::string labelText = tr("Mapa de monstro", "Monster map");
+    const char* label = labelText.c_str();
     const float bw = sans()->CalcTextSizeA(16.0f, FLT_MAX, 0.0f, label).x + 32;
     const bool quick = cardButton("##quick", {x, y + 4}, {bw, 40}, IM_COL32(17, 17, 17, 102), kBorder);
     dl->AddText(sans(), 16.0f, {x + 16, y + 15}, kFg, label);
@@ -307,8 +308,11 @@ class TestModeStage : public Stage {
     const bool twoCols = size.x >= 768;
     const float cardW = twoCols ? (listW - 12) / 2 : listW;
     const char* titles[2] = {"Classic Tactical", "RPG Map"};
-    const char* texts[2] = {"O mapa de sempre: escolha qualquer local desbloqueado e vá direto pra missão.",
-                            "O grupo viaja hexágono por hexágono; cada passo custa um dia — suprimentos, encontros e recuperação entram em jogo."};
+    const std::string textA = tr("O mapa de sempre: escolha qualquer local desbloqueado e vá direto pra missão.",
+                                 "The usual map: pick any unlocked place and go straight to the mission."),
+                      textB = tr("O grupo viaja hexágono por hexágono; cada passo custa um dia — suprimentos, encontros e recuperação entram em jogo.",
+                                 "The party travels hex by hex; each step costs a day: supplies, encounters and recovery come into play.");
+    const char* texts[2] = {textA.c_str(), textB.c_str()};
     float h = 0;
     for (const char* t : texts) h = std::max(h, 16 + 30.0f + 4 + sans()->CalcTextSizeA(14.0f, FLT_MAX, cardW - 40, t).y + 16);
     const float x0 = (size.x - listW) * 0.5f;
@@ -631,7 +635,7 @@ class TestModeStage : public Stage {
     }
     // test mode's note
     const ImVec2 n = ImGui::GetCursorScreenPos();
-    dl->AddText(sans(), 12.0f, {n.x, n.y + 4}, kMuted, "Modo teste: todos os capítulos estão abertos.");
+    dl->AddText(sans(), 12.0f, {n.x, n.y + 4}, kMuted, tr("Modo teste: todos os capítulos estão abertos.", "Test mode: every chapter is open.").c_str());
     ImGui::Dummy({inner, 20});
     ImGui::End();
     ImGui::PopStyleColor();
@@ -696,11 +700,13 @@ class TestModeStage : public Stage {
       const float h = 12 + 8 + 40 + 8 + 16 + (custom ? 24 : 0) + 8 + 16 + 12;
       dl->AddRectFilled({x, y}, {x + w, y + h}, IM_COL32(17, 17, 17, 204));
       dl->AddRect({x, y}, {x + w, y + h}, kBorder);
-      const ImVec2 lt = sans()->CalcTextSizeA(14.0f, FLT_MAX, 0, "Qualidade gráfica");
+      const std::string qualityLabel = tr("Qualidade gráfica", "Graphics quality");
+      const ImVec2 lt = sans()->CalcTextSizeA(14.0f, FLT_MAX, 0, qualityLabel.c_str());
       dl->AddRectFilled({x + 10, y - 9}, {x + 18 + lt.x, y + 9}, kBg);
-      dl->AddText(sans(), 14.0f, {x + 14, y - 8}, kFg, "Qualidade gráfica");
+      dl->AddText(sans(), 14.0f, {x + 14, y - 8}, kFg, qualityLabel.c_str());
       const char* ids[3] = {"low", "medium", "high"};
-      const char* labels[3] = {"Baixa", "Média", "Alta"};
+      const bool enLabels = uiEnglish();
+      const char* labels[3] = {enLabels ? "Low" : "Baixa", enLabels ? "Medium" : "Média", enLabels ? "High" : "Alta"};
       const float bw = (w - 24 - 16) / 3;
       for (int i = 0; i < 3; ++i) {
         const bool pressed = !custom && g.quality == ids[i];
@@ -754,7 +760,7 @@ class TestModeStage : public Stage {
     slider("##sunEl", "Sol — altura", g.sunElevation, 5.0f, 85.0f);
     if (g.sunMoved) {
       if (cardButton("##sunreset", {x, y}, {160, 36}, 0, kBorder)) g.sunMoved = false, g.sunAzimuth = 53.13f, g.sunElevation = 45.0f, changed = true;
-      dl->AddText(sans(), 14.0f, {x + 16, y + 9}, kFg, "Sol padrão");
+      dl->AddText(sans(), 14.0f, {x + 16, y + 9}, kFg, tr("Sol padrão", "Default sun").c_str());
       y += 36 + 12;
     }
     wrapped(dl, sans(), 12.0f, {x, y + 4}, kMuted, "Salvo neste computador. Vale em qualquer combate aberto depois.", w);
@@ -794,7 +800,7 @@ class TestModeStage : public Stage {
     dl->AddLine({0, headerH}, {size.x, headerH}, kBorder);
     if (backButton("##scenback", {16, 16})) screen_ = Screen::WorldMap;
     caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, "Modo teste", 0.18f);
-    dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, kFg, "Cenários");
+    dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, kFg, tr("Cenários", "Scenarios").c_str());
     {
       const std::string gold = std::format("{} Gold", static_cast<long long>(session_.save.value("ember", kTestEmber)));
       const ImVec2 ts = sans()->CalcTextSizeA(14.0f, FLT_MAX, 0, gold.c_str());

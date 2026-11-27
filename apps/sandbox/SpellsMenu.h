@@ -314,7 +314,7 @@ class SpellsMenu {
 
     const std::string query = searchBuffer_;
     if (!query.empty()) {
-      ImGui::SeparatorText("Resultados da Busca");
+      ImGui::SeparatorText(tr("Resultados da Busca", "Search results").c_str());
       int matches = 0;
       for (const SpellEntry& s : allSpells()) {
         if (matchesSpellSearch(s, query)) {
@@ -329,7 +329,7 @@ class SpellsMenu {
         }
       }
       if (matches == 0) {
-        ImGui::TextDisabled("Nenhuma magia ou habilidade encontrada.");
+        ImGui::TextDisabled("%s", tr("Nenhuma magia ou habilidade encontrada.", "No spell or skill found.").c_str());
       }
     } else if (viewMode_ == 0) {
       // --- Organizado por Tier (T1 a T10 + Truques / Especiais T0) ---
@@ -497,7 +497,7 @@ class SpellsMenu {
     }
     ImGui::SameLine();
     if (available == 0) {
-      ImGui::TextDisabled("sem efeito ainda");
+      ImGui::TextDisabled("%s", tr("sem efeito ainda", "no effect yet").c_str());
     } else {
       ImGui::BeginDisabled(current == 0);
       if (ImGui::Button("Testar")) test(s.kind, current);

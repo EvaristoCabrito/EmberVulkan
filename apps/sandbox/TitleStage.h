@@ -367,10 +367,10 @@ class TitleStage : public Stage {
     dl->AddRectFilled(a, {b.x, headerH}, IM_COL32(0, 0, 0, 51));
     dl->AddLine({0, headerH}, {b.x, headerH}, IM_COL32(255, 255, 255, 26));
     ImGui::SetCursorScreenPos({rem_, (headerH - 2.25f * rem_) * 0.5f});
-    if (plateButton("##back", {6.0f * rem_, 2.25f * rem_}, "‹  Voltar")) screen_ = Screen::Title;
+    if (plateButton("##back", {6.0f * rem_, 2.25f * rem_}, ("‹  " + tr("Voltar", "Back")).c_str())) screen_ = Screen::Title;
     const float hx = rem_ + 6.0f * rem_ + 0.75f * rem_;
-    spacedText(dl, uiFont(UiFont::Ui), 0.65f * rem_, {hx, 0.9f * rem_}, IM_COL32(184, 154, 112, 255), "MISSÕES", 0.18f, false);
-    dl->AddText(uiFont(UiFont::Display), 1.9f * rem_, {hx, 0.9f * rem_ + 0.65f * rem_ + 0.25f * rem_}, IM_COL32(241, 220, 192, 255), "Nova campanha");
+    spacedText(dl, uiFont(UiFont::Ui), 0.65f * rem_, {hx, 0.9f * rem_}, IM_COL32(184, 154, 112, 255), tr("MISSÕES", "MISSIONS").c_str(), 0.18f, false);
+    dl->AddText(uiFont(UiFont::Display), 1.9f * rem_, {hx, 0.9f * rem_ + 0.65f * rem_ + 0.25f * rem_}, IM_COL32(241, 220, 192, 255), tr("Nova campanha", "New campaign").c_str());
 
     // the cards: 3 columns, max 64rem wide, centred
     const float listW = std::min(64.0f * rem_, size.x - 1.5f * rem_);

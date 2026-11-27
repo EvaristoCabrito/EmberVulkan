@@ -313,7 +313,7 @@ class InnScreen {
     if (npc.shop) drawShop(colW, c);
     ImGui::EndChild();
     ImGui::SetCursorScreenPos({x0, size.y - 60});
-    if (button("##leave", "‹  Sair da Adega", colW, 44, false)) leave = true;
+    if (button("##leave", "‹  " + tr("Sair da Adega", "Leave the Cellar"), colW, 44, false)) leave = true;
     return leave;
   }
 
@@ -322,10 +322,15 @@ class InnScreen {
     const int cost = static_cast<int>(party.size()) * c.data.restPrice;
     panel(colW, 12, [&](float w) {
       kicker("Descanso · uma noite");
-      text("Dormir na estalagem avança um dia, recupera 75% do HP perdido e restaura todos os usos de feitiço.", 14.0f, IM_COL32(240, 240, 240, 230), w);
-      text(std::format("Prévia do custo · {} pessoas × {} Gold = {} Gold", party.size(), c.data.restPrice, cost), 14.0f, kFg, w);
+      text(tr("Dormir na estalagem avança um dia, recupera 75% do HP perdido e restaura todos os usos de feitiço.",
+              "Sleeping at the inn advances one day, recovers 75% of lost HP and restores every spell use."), 14.0f, IM_COL32(240, 240, 240, 230), w);
+      text(uiEnglish() ? std::format("Cost preview · {} people × {} Gold = {} Gold", party.size(), c.data.restPrice, cost)
+                       : std::format("Prévia do custo · {} pessoas × {} Gold = {} Gold", party.size(), c.data.restPrice, cost),
+           14.0f, kFg, w);
       const int day = c.save.value("gameClock", 0);
-      text(std::format("Após dormir: {} Gold · Dia {} → {}", std::max(0, ember(c) - cost), day, day + 1), 12.0f, kMuted, w);
+      text(uiEnglish() ? std::format("After sleeping: {} Gold · Day {} → {}", std::max(0, ember(c) - cost), day, day + 1)
+                       : std::format("Após dormir: {} Gold · Dia {} → {}", std::max(0, ember(c) - cost), day, day + 1),
+           12.0f, kMuted, w);
       if (!restNote_.empty() && now_ - restAt_ < 3.5f) text(restNote_, 14.0f, kAccent, w);
       if (button("##rest", std::format("Passar a Noite · {} Gold", cost), w, 40, true, party.empty() || ember(c) < cost)) {
         int healed = 0;
@@ -366,12 +371,12 @@ class InnScreen {
           text(reward, 12.0f, kMuted, w);
         }
         ImGui::PushID(id.c_str());
-        if (status == "available" && button("##accept", "Aceitar missão", w, 40, true)) apply(c, c.rules.acceptQuest(c.save, id));
+        if (status == "available" && button("##accept", tr("Aceitar missão", "Accept mission"), w, 40, true)) apply(c, c.rules.acceptQuest(c.save, id));
         const ember::Json rewardWeapons = q->value("rewardWeapons", ember::Json::array());
         const ember::Json ownedWeapons = c.save.value("weapons", ember::Json::object());
         const bool hasUnownedWeaponReward = std::any_of(rewardWeapons.begin(), rewardWeapons.end(), [&](const ember::Json& weapon) { return weapon.is_string() && !ownedWeapons.contains(weapon.get<std::string>()); });
         const bool rewardBagFull = hasUnownedWeaponReward && !c.world.bagHasRoom(c.save, 1);
-        if (status == "ready" && rewardBagFull) text("Libere espaço na mochila para receber a arma.", 12.0f, kMuted, w);
+        if (status == "ready" && rewardBagFull) text(tr("Libere espaço na mochila para receber a arma.", "Free a backpack slot to receive the weapon."), 12.0f, kMuted, w);
         if (status == "ready" && button("##turnin", std::format("Entregar · {} Gold", q->value("reward", 0)), w, 40, true, rewardBagFull)) apply(c, c.rules.turnInQuest(c.save, id));
         ImGui::PopID();
       });
@@ -399,8 +404,8 @@ class InnScreen {
       const int mealAll = static_cast<int>(mealTargets.size()) * c.data.mealPrice;
       panel(w, 12,
             [&](float iw) {
-              text(std::format("Refeição para {} · {} Gold", hero_, c.data.mealPrice), 14.0f, kFg, iw);
-              text("Enche a saciedade até 120% · bônus de 20%", 12.0f, kMuted, iw);
+              text(uiEnglish() ? std::format("Meal for {} · {} Gold", hero_, c.data.mealPrice) : std::format("Refeição para {} · {} Gold", hero_, c.data.mealPrice), 14.0f, kFg, iw);
+              text(tr("Enche a saciedade até 120% · bônus de 20%", "Fills satiety up to 120% · 20% bonus"), 12.0f, kMuted, iw);
               hungerBar(c, hero_, iw);
               const double full = ember::Overworld::fullness(c.save.value("heroHunger", ember::Json::object()).value(hero_, ember::Json()));
               const bool cannot = ember(c) < c.data.mealPrice || full >= 120 || c.save.value("unitHp", ember::Json::object()).value(hero_, 1) <= 0;
@@ -421,7 +426,9 @@ class InnScreen {
                                                                     : std::format("{} comeram por {} Gold · Gold não deu pros demais.", fed, fed * c.data.mealPrice);
                 noteAt_ = now_;
               }
-              text(std::format("Prévia: {} {} podem comer · total {} Gold", mealTargets.size(), mealTargets.size() == 1 ? "pessoa" : "pessoas", mealAll), 12.0f,
+              text(uiEnglish() ? std::format("Preview: {} {} can eat · total {} Gold", mealTargets.size(), mealTargets.size() == 1 ? "person" : "people", mealAll)
+                                : std::format("Prévia: {} {} podem comer · total {} Gold", mealTargets.size(), mealTargets.size() == 1 ? "pessoa" : "pessoas", mealAll),
+                   12.0f,
                    kMuted, iw);
             },
             true);
@@ -536,7 +543,9 @@ class InnScreen {
     ImGui::SetCursorScreenPos({x0, top});
     ImGui::BeginChild("##smithbody", {colW + 16, size.y - top - 16}, 0, ImGuiWindowFlags_NoBackground);
     panel(colW, 12, [&](float w) {
-      text("“Aço, sangue, alma — tudo é forjado.” Ele não fala mais que isso. Aponta pra bigorna e espera você escolher.", 14.0f, IM_COL32(240, 240, 240, 230), w);
+      text(tr("“Aço, sangue, alma — tudo é forjado.” Ele não fala mais que isso. Aponta pra bigorna e espera você escolher.",
+              "“Steel, blood, soul: everything is forged.” He says no more than that. He points at the anvil and waits for you to choose."),
+           14.0f, IM_COL32(240, 240, 240, 230), w);
     });
     panel(colW, 12, [&](float w) {
       kicker("Equipamento exibido");
@@ -559,7 +568,7 @@ class InnScreen {
         weaponRow(c, *equipped, enh, w, 80, true, [&](float bx, float by) {
           const std::optional<int> next = enh < c.data.weaponMaxEnh ? std::optional<int>(c.data.enhCost[static_cast<size_t>(enh)]) : std::nullopt;
           ImGui::SetCursorScreenPos({bx, by});
-          if (button("##upgrade", next ? std::format("+1 · {} Gold", *next) : std::string("Máx."), 132, 26, true, !next || ember(c) < *next, 10.0f)) {
+          if (button("##upgrade", next ? std::format("+1 · {} Gold", *next) : tr("Máx.", "Max"), 132, 26, true, !next || ember(c) < *next, 10.0f)) {
             std::optional<ember::Json> s = c.rules.upgradeWeapon(c.save, equippedId);
             smithNote_ = s ? equipped->name + " aprimorada." : "Falta Gold ou a arma já está no máximo.";
             apply(c, std::move(s));
@@ -587,7 +596,9 @@ class InnScreen {
       if (const std::vector<ember::InnRules::UnknownItem> unknowns = c.rules.unknownItems(c.save); !unknowns.empty()) {
         ImGui::Dummy({1, 4});
         kicker("Itens desconhecidos");
-        text("O ferreiro paga pouco por itens desconhecidos. Um Mago Negro pode identificá-los no mapa do mundo.", 11.0f, kMuted, w);
+        text(tr("O ferreiro paga pouco por itens desconhecidos. Um Mago Negro pode identificá-los no mapa do mundo.",
+                 "The blacksmith pays little for unknown items. A Black Mage can identify them on the world map."),
+              11.0f, kMuted, w);
         for (size_t i = 0; i < unknowns.size(); ++i) {
           const ember::InnRules::UnknownItem& u = unknowns[i];
           const ImVec2 a = ImGui::GetCursorScreenPos();
@@ -676,11 +687,13 @@ class InnScreen {
       std::stable_sort(gear.begin(), gear.end(), byPrice);
       ImGui::Dummy({1, 4});
       kicker("Anéis");
-      text("Cabem nos dois dedos da paper doll. Compra dois se quiser testar os dois espaços.", 11.0f, kMuted, w);
+      text(tr("Cabem nos dois dedos da paper doll. Compra dois se quiser testar os dois espaços.", "They fit both fingers of the paper doll. Buy two if you want to try both slots."),
+           11.0f, kMuted, w);
       gearGrid(c, rings, w, bagFull);
       ImGui::Dummy({1, 4});
       kicker("Armaduras e acessórios");
-      text("Estoque básico da estalagem. As peças superiores pertencem ao ferreiro da cidade.", 11.0f, kMuted, w);
+      text(tr("Estoque básico da estalagem. As peças superiores pertencem ao ferreiro da cidade.", "The inn's basic stock. The better pieces belong to the town blacksmith."),
+           11.0f, kMuted, w);
       gearGrid(c, gear, w, bagFull);
       if (!smithNote_.empty()) text(smithNote_, 14.0f, kAccent, w);
     });
@@ -713,7 +726,7 @@ class InnScreen {
     if (enh < 0) line = (wpn.recommendedLevel ? std::format("Nv. {} · ", *wpn.recommendedLevel) : "") + wpn.dice + " · " + wpn.range + std::format(" · {} Gold", wpn.price);
     dl->AddText(ui, 11.0f, {tx, y}, kMuted, line.c_str(), nullptr, tw), y += 15;
     if (enh < 0 && !wpn.magic.empty()) dl->AddText(ui, 11.0f, {tx, y}, kMuted, wpn.magic.c_str(), nullptr, tw), y += ui->CalcTextSizeA(11.0f, FLT_MAX, tw, wpn.magic.c_str()).y + 2;
-    spacedText(dl, ui, 10.0f, {tx, y}, kMuted, "MÃO PRINCIPAL", 0.05f, false), y += 14;
+    spacedText(dl, ui, 10.0f, {tx, y}, kMuted, tr("MÃO PRINCIPAL", "MAIN HAND").c_str(), 0.05f, false), y += 14;
     if (!wpn.bonusClass.empty() && !cls.empty())
       dl->AddText(ui, 11.0f, {tx, y}, wpn.bonusClass == cls ? kAccent : kMuted, ("+10% dano · " + wpn.bonusClassName).c_str());
     ImGui::SetCursorScreenPos(a);
@@ -806,22 +819,27 @@ class InnScreen {
     ImGui::SetCursorScreenPos({x0, top});
     ImGui::BeginChild("##healerbody", {colW + 16, size.y - top - 16}, 0, ImGuiWindowFlags_NoBackground);
     panel(colW, 12, [&](float w) {
-      text("“Uma Cura Média restaura 25% do HP máximo. Cinco Gold por conjuração; no máximo quatro por pessoa.”", 14.0f, kFg, w);
-      text("Cada conjuração mostra a Cura Média sobre o personagem tratado.", 12.0f, kMuted, w);
+      text(tr("“Uma Cura Média restaura 25% do HP máximo. Cinco Gold por conjuração; no máximo quatro por pessoa.”",
+              "“A Medium Heal restores 25% of max HP. Five Gold per cast; at most four per person.”"),
+           14.0f, kFg, w);
+      text(tr("Cada conjuração mostra a Cura Média sobre o personagem tratado.", "Each cast shows the Medium Heal on the treated character."), 12.0f, kMuted, w);
     });
     std::vector<std::string> ailing;
     for (const std::string& h : party)
       if (c.rules.diseased(c.save, h) || c.rules.poisoned(c.save, h)) ailing.push_back(h);
     const int ailCost = static_cast<int>(ailing.size()) * c.data.healerAilmentPrice;
     panel(colW, 12, [&](float w) {
-      text("Curar doenças e venenos", 14.0f, kFg, w);
+      text(tr("Curar doenças e venenos", "Cure diseases and poisons"), 14.0f, kFg, w);
       std::string names;
       for (size_t i = 0; i < ailing.size(); ++i) names += (i ? ", " : "") + ailing[i];
-      text(ailing.empty() ? std::string("Ninguém do grupo está doente ou envenenado.")
-                          : std::format("Tratamento de {} · {} {} × {} Gold.", names, ailing.size(), ailing.size() == 1 ? "pessoa" : "pessoas", c.data.healerAilmentPrice),
+      text(ailing.empty() ? tr("Ninguém do grupo está doente ou envenenado.", "No one in the party is sick or poisoned.")
+           : uiEnglish() ? std::format("Treatment for {} · {} {} × {} Gold.", names, ailing.size(), ailing.size() == 1 ? "person" : "people", c.data.healerAilmentPrice)
+                         : std::format("Tratamento de {} · {} {} × {} Gold.", names, ailing.size(), ailing.size() == 1 ? "pessoa" : "pessoas", c.data.healerAilmentPrice),
            12.0f, kMuted, w);
-      text(std::format("Prévia do custo · {} Gold · após o tratamento: {} Gold", ailCost, std::max(0, ember(c) - ailCost)), 14.0f, kFg, w);
-      if (button("##cure", std::format("Tratar doenças e venenos · {} Gold", ailCost), w, 36, false, busy || ailing.empty() || ailCost > ember(c))) {
+      text(uiEnglish() ? std::format("Cost preview · {} Gold · after treatment: {} Gold", ailCost, std::max(0, ember(c) - ailCost))
+                       : std::format("Prévia do custo · {} Gold · após o tratamento: {} Gold", ailCost, std::max(0, ember(c) - ailCost)),
+           14.0f, kFg, w);
+      if (button("##cure", uiEnglish() ? std::format("Treat diseases and poisons · {} Gold", ailCost) : std::format("Tratar doenças e venenos · {} Gold", ailCost), w, 36, false, busy || ailing.empty() || ailCost > ember(c))) {
         int count = 0;
         std::optional<ember::Json> next = c.rules.cureAilments(c.save, ailing, count);
         healerNote_ = !next ? "O Curandeiro não conseguiu tratar o grupo." : count == 0 ? "Ninguém precisava de tratamento."
@@ -854,11 +872,11 @@ class InnScreen {
         if (c.rules.diseased(c.save, h) || c.rules.poisoned(c.save, h))
           text(c.rules.diseased(c.save, h) && c.rules.poisoned(c.save, h) ? "Doente · Envenenado" : c.rules.diseased(c.save, h) ? "Doente" : "Envenenado", 12.0f, kDanger,
                w - 226);
-        if (hp <= 0) text("Caído · não pode receber cura", 12.0f, kMuted, w - 226);
-        if (glow) text(std::format("Cura Média · +{} HP", healingAmount_), 12.0f, kAmber, w - 226);
+        if (hp <= 0) text(tr("Caído · não pode receber cura", "Fallen · cannot be healed"), 12.0f, kMuted, w - 226);
+        if (glow) text(std::format("{} · +{} HP", tr("Cura Média", "Medium Heal"), healingAmount_), 12.0f, kAmber, w - 226);
         ImGui::EndGroup();
         const float bx = a.x + w - 140;
-        d->AddText(uiFont(UiFont::Ui), 10.0f, {bx + 20, a.y}, kMuted, "CONJURAÇÕES");
+        d->AddText(uiFont(UiFont::Ui), 10.0f, {bx + 20, a.y}, kMuted, tr("CONJURAÇÕES", "CASTS").c_str());
         ImGui::PushID(h.c_str());
         ImGui::SetCursorScreenPos({bx, a.y + 16});
         if (small("##less", "−", busy || chosen <= 0)) casts_[h] = chosen - 1;
@@ -873,8 +891,9 @@ class InnScreen {
     }
     const int selCost = selectedCount * c.data.healerCastPrice, allCost = allCount * c.data.healerCastPrice;
     panel(colW, 12, [&](float w) {
-      text(std::format("Prévia da seleção · {} conjurações · {} Gold", selectedCount, selCost), 14.0f, kFg, w);
-      text(std::format("Após a seleção: {} Gold", std::max(0, ember(c) - selCost)), 12.0f, kMuted, w);
+      text(uiEnglish() ? std::format("Selection preview · {} casts · {} Gold", selectedCount, selCost) : std::format("Prévia da seleção · {} conjurações · {} Gold", selectedCount, selCost),
+           14.0f, kFg, w);
+      text(std::format("{}: {} Gold", tr("Após a seleção", "After the selection"), std::max(0, ember(c) - selCost)), 12.0f, kMuted, w);
       if (!healerNote_.empty()) text(healerNote_, 14.0f, kAmber, w);
       auto treat = [&](bool all) {
         const int cost = all ? allCost : selCost;
@@ -889,10 +908,12 @@ class InnScreen {
         }
         lastCast_ = now_ - 1;
       };
-      if (button("##treatsel", std::format("Curar seleção · {} Gold", selCost), (w - 8) / 2, 40, true, busy || selectedCount == 0 || selCost > ember(c))) treat(false);
+      if (button("##treatsel", std::format("{} · {} Gold", tr("Curar seleção", "Heal selection"), selCost), (w - 8) / 2, 40, true, busy || selectedCount == 0 || selCost > ember(c))) treat(false);
       ImGui::SameLine();
       if (button("##treatall", std::format("Curar todos · {} Gold", allCost), (w - 8) / 2, 40, false, busy || allCount == 0 || allCost > ember(c))) treat(true);
-      text(std::format("Curar todos: {} conjurações necessárias · {} Gold", allCount, allCost), 12.0f, kMuted, w);
+      text(uiEnglish() ? std::format("Heal everyone: {} casts needed · {} Gold", allCount, allCost)
+                       : std::format("Curar todos: {} conjurações necessárias · {} Gold", allCount, allCost),
+           12.0f, kMuted, w);
     });
     ImGui::EndChild();
   }

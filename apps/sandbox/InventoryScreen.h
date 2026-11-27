@@ -176,7 +176,7 @@ class InventoryScreen {
     ImGui::SetCursorScreenPos({a.x + 8, a.y + 8});
     if (emberPlate("##back", {84, 36}, [](ImDrawList* d, ImVec2 p, ImVec2 q, ImU32 ink) {
           iconChevronLeft(d, {p.x + 18, (p.y + q.y) / 2}, 16, ink);
-          d->AddText(uiFont(UiFont::Ui), 12.0f, {p.x + 30, (p.y + q.y) / 2 - 7}, ink, "Voltar");
+          d->AddText(uiFont(UiFont::Ui), 12.0f, {p.x + 30, (p.y + q.y) / 2 - 7}, ink, tr("Voltar", "Back").c_str());
         }))
       close = true;
     const std::string cls = c.rules.heroClass(c.save, hero_);
@@ -262,7 +262,7 @@ class InventoryScreen {
     split.Split(dl, 2);
     split.SetCurrentChannel(dl, 1);
     const float inner = std::min(384.0f, size.x - 24) - 32;
-    std::string label = "Mão Principal";
+    std::string label = tr("Mão Principal", "Main Hand");
     for (const auto& [id, l] : c.data.equipmentSlots)
       if (id == slot) label = l;
     const ImVec2 head = ImGui::GetCursorScreenPos();
@@ -324,7 +324,7 @@ class InventoryScreen {
             !c.rules.weaponUnknown(c.save, w.id))  // an unknown weapon is not wielded (Identificar first)
           owned.push_back(&w);
       std::stable_sort(owned.begin(), owned.end(), [](const auto* a, const auto* b) { return a->power < b->power; });
-      if (owned.empty()) ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + inner), ImGui::TextColored(ImColor(kMuted), "Nenhuma arma no saco ainda. Compre uma com o Ferreiro."), ImGui::PopTextWrapPos();
+      if (owned.empty()) ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + inner), ImGui::TextColored(ImColor(kMuted), "%s", tr("Nenhuma arma no saco ainda. Compre uma com o Ferreiro.", "No weapons in the bag yet. Buy one from the Blacksmith.").c_str()), ImGui::PopTextWrapPos();
       for (const ember::InnWeapon* w : owned) {
         const int e = c.save["weapons"].value(w->id, 0);
         std::vector<std::pair<std::string, ImU32>> lines{{w->dice + " · " + w->range, kMuted}};
@@ -336,7 +336,7 @@ class InventoryScreen {
         }
       }
     } else if (slot == "offHand" && c.rules.offHandBlocked(c.save, hero_)) {
-      ImGui::TextColored(ImColor(kMuted), "Arma principal de duas mãos — sem mão livre para a secundária.");
+      ImGui::TextColored(ImColor(kMuted), "%s", tr("Arma principal de duas mãos — sem mão livre para a secundária.", "Two-handed main weapon: no hand free for the off-hand.").c_str());
     } else {
       auto wearerOf = [&](const std::string& id) -> std::string {
         const ember::Json allWorn = c.save.value("equipment", ember::Json::object());  // a named copy: items() of a temporary dangles
@@ -372,7 +372,7 @@ class InventoryScreen {
           break;
         }
       }
-      if (!shown) ImGui::TextColored(ImColor(kMuted), "Nenhum item na Mochila para esse espaço ainda.");
+      if (!shown) ImGui::TextColored(ImColor(kMuted), "%s", tr("Nenhum item na Mochila para esse espaço ainda.", "No item in the Backpack for this slot yet.").c_str());
     }
     ImGui::Dummy({0, 0});  // the rows end with SetCursorScreenPos: an item after it, as ImGui asks
     const ImVec2 a = ImGui::GetWindowPos(), b{a.x + ImGui::GetWindowSize().x, a.y + ImGui::GetWindowSize().y};
@@ -396,7 +396,7 @@ class InventoryScreen {
     ImGui::SetCursorScreenPos({a.x + 8, a.y + 12});
     if (emberPlate("##back", {84, 36}, [](ImDrawList* d, ImVec2 p, ImVec2 q, ImU32 ink) {
           iconChevronLeft(d, {p.x + 18, (p.y + q.y) / 2}, 16, ink);
-          d->AddText(uiFont(UiFont::Ui), 12.0f, {p.x + 30, (p.y + q.y) / 2 - 7}, ink, "Voltar");
+          d->AddText(uiFont(UiFont::Ui), 12.0f, {p.x + 30, (p.y + q.y) / 2 - 7}, ink, tr("Voltar", "Back").c_str());
         }))
       close = true;
     if (const UiImage* icon = uiImage(std::filesystem::path(kBagArt))) imageContain(dl, *icon, {a.x + 104, a.y + 6}, {a.x + 140, a.y + 42});
@@ -551,7 +551,8 @@ class InventoryScreen {
     auto unknownEntry = [&](const ember::InnRules::UnknownItem& u) {
       Entry e;
       e.name = u.label, e.icon = unknownItemArt();
-      e.tip = u.label + "\nIdentifique com um Mago Negro (feitiço de campo) para ver o nome e os atributos.\nNão pode ser equipado nem usado; o Ferreiro compra por " +
+      e.tip = u.label + tr("\nIdentifique com um Mago Negro (feitiço de campo) para ver o nome e os atributos.\nNão pode ser equipado nem usado; o Ferreiro compra por ",
+                     "\nIdentify it with a Black Mage (field spell) to see its name and attributes.\nIt cannot be equipped or used; the Blacksmith buys it for ") +
               std::to_string(u.sell) + " Gold.";
       e.discard = [u](Context& c) {
         c.save = c.rules.discardUnknown(c.save, u);
@@ -671,7 +672,7 @@ class InventoryScreen {
       const ImVec2 ts = ui->CalcTextSizeA(12.0f, FLT_MAX, 0, "Equipar em");
       dl->AddText(ui, 12.0f, {centre.x - ts.x / 2, centre.y + 8}, kMuted, "Equipar em");
       ImGui::SetCursorScreenPos({centre.x - 36, centre.y + 26});
-      if (emberTextPlate("##choiceback", {72, 26}, "Voltar", 11.0f)) sheetChoosing_ = false;
+      if (emberTextPlate("##choiceback", {72, 26}, tr("Voltar", "Back").c_str(), 11.0f)) sheetChoosing_ = false;
       const size_t n = sheet_->equipChoices.size();
       for (size_t i = 0; i < n; ++i) {
         const float ang = -std::numbers::pi_v<float> / 2 + static_cast<float>(i) * 2 * std::numbers::pi_v<float> / static_cast<float>(n);
@@ -725,7 +726,7 @@ class InventoryScreen {
         ImGui::SetCursorScreenPos({at.x, at.y + 4});
         ImGui::SetNextItemWidth(inner);
         ImGui::PushFont(ui, 13.0f);
-        ImGui::InputTextWithHint("##runenote", "Nota da runa (ex.: entrada da cripta)", runeNote_, sizeof(runeNote_));
+        ImGui::InputTextWithHint("##runenote", tr("Nota da runa (ex.: entrada da cripta)", "Rune note (e.g. crypt entrance)").c_str(), runeNote_, sizeof(runeNote_));
         ImGui::PopFont();
         if (ImGui::IsItemDeactivatedAfterEdit()) {
           c.save = ember::FieldSpells::setRuneNote(c.save, sheet_->rune, runeNote_);
@@ -747,8 +748,9 @@ class InventoryScreen {
       const bool discard = ImGui::InvisibleButton("##discard", {inner, 40});
       ImGui::EndDisabled();
       emberSlot(dl, {at.x, at.y + 92}, {at.x + inner, at.y + 132});
-      const ImVec2 ts = ui->CalcTextSizeA(14.0f, FLT_MAX, 0, "Jogar Fora");
-      dl->AddText(ui, 14.0f, {at.x + (inner - ts.x) / 2, at.y + 104}, sheet_->discard ? kDanger : IM_COL32(240, 240, 240, 102), "Jogar Fora");
+      const std::string discardLabel = tr("Jogar Fora", "Discard");
+      const ImVec2 ts = ui->CalcTextSizeA(14.0f, FLT_MAX, 0, discardLabel.c_str());
+      dl->AddText(ui, 14.0f, {at.x + (inner - ts.x) / 2, at.y + 104}, sheet_->discard ? kDanger : IM_COL32(240, 240, 240, 102), discardLabel.c_str());
       if (discard) sheetConfirm_ = true;
       // The disabled buttons, dimmed.
       if (!canEquip && sheet_->rune.empty()) dl->AddRectFilled(at, {at.x + inner, at.y + 40}, IM_COL32(17, 17, 17, 150));

@@ -1749,7 +1749,7 @@ int runWindow(const Options& o) {
         pending = std::move(preparingEntry);
       } else {
         logWarn("{}: its game files could not be made ({})", preparingEntry->draftId, r.error);
-        campaignNote = "Não foi possível preparar " + preparingEntry->title + " (" + r.error + ").";
+        campaignNote = tr("Não foi possível preparar ", "Could not prepare ") + preparingEntry->title + " (" + r.error + ").";
         arriveFrom.clear(), preserveKnockouts = false;
         playing.clear();
         if (testSession) {

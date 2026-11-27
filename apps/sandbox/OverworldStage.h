@@ -809,7 +809,10 @@ class OverworldStage : public Stage {
       if (emberTextPlate("##feed", {w, h}, label, 14.0f)) {
         const int heroes = static_cast<int>(partyHeroes().size());
         const int fed = feedAll();
-        showHint(fed == 0 ? "Ninguém comeu — sem rações ou já saciados." : fed == heroes ? "Todos comeram." : std::format("{} comeram — rações não deram pros demais.", fed));
+        showHint(fed == 0 ? tr("Ninguém comeu — sem rações ou já saciados.", "No one ate: no rations, or everyone is full.")
+                 : fed == heroes ? tr("Todos comeram.", "Everyone ate.")
+                 : uiEnglish() ? std::format("{} ate; the rations did not reach the others.", fed)
+                               : std::format("{} comeram — rações não deram pros demais.", fed));
       }
     }
     // Fome
@@ -821,7 +824,7 @@ class OverworldStage : public Stage {
     }
     // Rações
     {
-      const std::string text = std::format("Rações {}", static_cast<long long>(num(save_, "rations", 0)));
+      const std::string text = std::format("{} {}", tr("Rações", "Rations"), static_cast<long long>(num(save_, "rations", 0)));
       const float w = ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, text.c_str()).x + 16.0f;
       place(w);
       emberPlate("##rations", {w, h}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32) { d->AddText(ui, 14.0f, {a.x + 8, (a.y + b.y) * 0.5f - 8}, kMuted, text.c_str()); });
@@ -866,11 +869,11 @@ class OverworldStage : public Stage {
     }
     // Missões
     {
-      const float w = 12 + 16 + 8 + ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, "Missões").x + 12;
+      const float w = 12 + 16 + 8 + ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, tr("Missões", "Missions").c_str()).x + 12;
       place(w);
       if (emberPlate("##quests", {w, 40.0f}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32 ink) {
             iconBook(d, {a.x + 20, (a.y + b.y) * 0.5f}, 16, ink);
-            d->AddText(ui, 14.0f, {a.x + 36, (a.y + b.y) * 0.5f - 8}, ink, "Missões");
+            d->AddText(ui, 14.0f, {a.x + 36, (a.y + b.y) * 0.5f - 8}, ink, tr("Missões", "Missions").c_str());
           }))
         questLog_ = true;
     }
@@ -1343,7 +1346,7 @@ class OverworldStage : public Stage {
       if (pos.value("col", 0) == loc.col && pos.value("row", 0) == loc.row && !event_ && !briefing_) enterLocation(loc, st);
       return;
     }
-    if (!test()) return showHint("Ande até lá primeiro.");
+    if (!test()) return showHint(tr("Ande até lá primeiro.", "Walk there first."));
     // Modo teste: a distant pin is a free jump (teleportOverworld), then the place opens.
     save_ = ember::Overworld::teleport(save_, {loc.col, loc.row});
     write();
@@ -1365,7 +1368,7 @@ class OverworldStage : public Stage {
       const ember::InterludeState state = ember::interludeState(save_);
       if (state == ember::InterludeState::NotStarted) {
         std::string why;
-        if (!ember::interludeBegin(*interlude_, save_, &why)) return showHint("Interlúdio: " + why);
+        if (!ember::interludeBegin(*interlude_, save_, &why)) return showHint(tr("Interlúdio: ", "Interlude: ") + why);
         write();
         logInfo("interlude: begun; the historical party is in, {} pending", interlude_->missions.front());
         return openMission(interlude_->missions.front(), true);
@@ -1887,7 +1890,7 @@ class OverworldStage : public Stage {
         else pick = m->id;
       }
       if (optionalCrossing) {
-        dl->AddText(ui, 14.0f, {a.x + 16, a.y + 66 + objH}, kAccent, "Travessia concluída · escolha como seguir");
+        dl->AddText(ui, 14.0f, {a.x + 16, a.y + 66 + objH}, kAccent, tr("Travessia concluída · escolha como seguir", "Crossing complete · choose how to go on").c_str());
         const float bw = (inner - 40) / 2;
         if (emberBigButton("##pass", "PASSAR SEM ENTRAR", {a.x + 16, a.y + 90 + objH}, {bw, 40}, false, 12.0f)) open_.reset();
         if (emberBigButton("##again", "EXPLORAR DE NOVO", {a.x + 24 + bw, a.y + 90 + objH}, {bw, 40}, true, 12.0f)) pick = m->id;
@@ -2533,17 +2536,17 @@ class OverworldStage : public Stage {
       dl->AddText(ui, 14.0f, {a.x + 12, a.y + 10}, kAccent,
                   std::format("Grupo ativo · {} de {} (entra nos mapas)", heroes.size(), ember::Overworld::kActivePartyMax).c_str());
       row(heroes, a.y + 34, "active");
-      dl->AddText(ui, 14.0f, {a.x + 12, a.y + 124}, kMuted, "Reserva · clique num herói para trocá-lo de fila");
+      dl->AddText(ui, 14.0f, {a.x + 12, a.y + 124}, kMuted, tr("Reserva · clique num herói para trocá-lo de fila", "Reserve · click a hero to move them to the other row").c_str());
       row(reserve, a.y + 148, "reserve");
       if (clicked) {
         std::vector<std::string> active = heroes;
         if (const auto it = std::ranges::find(active, *clicked); it != active.end()) {
           if (active.size() > 1) active.erase(it);
-          else showHint("O grupo ativo precisa de pelo menos um herói.");
+          else showHint(tr("O grupo ativo precisa de pelo menos um herói.", "The active party needs at least one hero."));
         } else if (active.size() < ember::Overworld::kActivePartyMax) {
           active.push_back(*clicked);
         } else {
-          showHint("O grupo ativo já tem 6. Mande alguém para a reserva primeiro.");
+          showHint(tr("O grupo ativo já tem 6. Mande alguém para a reserva primeiro.", "The active party already has 6. Send someone to the reserve first."));
         }
         if (active != heroes) {
           save_["partyActive"] = active;
@@ -2558,7 +2561,7 @@ class OverworldStage : public Stage {
     {
       const ImVec2 a = ImGui::GetCursorScreenPos();
       slot(a, {a.x + inner, a.y + 120});
-      dl->AddText(ui, 14.0f, {a.x + 12, a.y + 12}, kMuted, "O líder anda pelo mapa e pelas áreas livres.");
+      dl->AddText(ui, 14.0f, {a.x + 12, a.y + 12}, kMuted, tr("O líder anda pelo mapa e pelas áreas livres.", "The leader walks the map and the free areas.").c_str());
       float x = a.x + 12;
       for (const std::string& hero : heroes) {
         ImGui::SetCursorScreenPos({x, a.y + 40});
@@ -2600,7 +2603,7 @@ class OverworldStage : public Stage {
                   "A linha de frente começa nas posições mais próximas do inimigo; a retaguarda, nas mais distantes. Clique em duas casas para "
                   "trocá-las de lugar (vale a casa vazia). Mapas com aberturas perigosas ou posições especiais preservam sua formação própria.",
                   nullptr, inner - 24);
-      if (emberBigButton("##saveformation", "SALVAR FORMAÇÃO", {a.x + 12, a.y + 72}, {180, 44}, true, 13.0f)) {
+      if (emberBigButton("##saveformation", tr("SALVAR FORMAÇÃO", "SAVE FORMATION").c_str(), {a.x + 12, a.y + 72}, {180, 44}, true, 13.0f)) {
         // cleanPartyFormation: heroes once each, empty cells kept up to the board's size, trailing empties dropped.
         ember::Json out = ember::Json::array();
         std::set<std::string> seen;
@@ -2619,9 +2622,9 @@ class OverworldStage : public Stage {
         }
       }
       if (formationSaved_ == "test")
-        dl->AddText(ui, 14.0f, {a.x + 204, a.y + 86}, kAccent, "✓ Formação salva nesta sessão de teste (o modo teste nunca grava no save real).");
-      if (formationSaved_ == "saved") dl->AddText(ui, 14.0f, {a.x + 204, a.y + 86}, kAccent, "✓ Formação salva — conferida no arquivo do save.");
-      if (formationSaved_ == "failed") dl->AddText(ui, 14.0f, {a.x + 204, a.y + 86}, kDanger, "Não foi possível salvar a formação. Tente de novo.");
+        dl->AddText(ui, 14.0f, {a.x + 204, a.y + 86}, kAccent, tr("✓ Formação salva nesta sessão de teste (o modo teste nunca grava no save real).", "✓ Formation saved for this test session (test mode never writes the real save).").c_str());
+      if (formationSaved_ == "saved") dl->AddText(ui, 14.0f, {a.x + 204, a.y + 86}, kAccent, tr("✓ Formação salva — conferida no arquivo do save.", "✓ Formation saved: checked in the save file.").c_str());
+      if (formationSaved_ == "failed") dl->AddText(ui, 14.0f, {a.x + 204, a.y + 86}, kDanger, tr("Não foi possível salvar a formação. Tente de novo.", "Could not save the formation. Try again.").c_str());
       const float cx = a.x + inner / 2;
       float y = a.y + 124;
       emberKicker(dl, {cx - 36, y}, 13.0f, "INIMIGO");
@@ -2722,7 +2725,7 @@ class OverworldStage : public Stage {
           dl->AddText(ui, 12.0f, {x + 12, y + 32}, kMuted, help.c_str());
           y += 56;
         }
-        if (others < 1) dl->AddText(ui, 14.0f, {x + 12, y}, kMuted, "As afinidades aparecerão quando outro personagem entrar no grupo.", nullptr, cardW - 24);
+        if (others < 1) dl->AddText(ui, 14.0f, {x + 12, y}, kMuted, tr("As afinidades aparecerão quando outro personagem entrar no grupo.", "Affinities will show once another character joins the party.").c_str(), nullptr, cardW - 24);
         rowH = std::max(rowH, h1);
         ++n;
       }
@@ -2805,9 +2808,12 @@ class OverworldStage : public Stage {
     }
     ImGui::SetCursorScreenPos({x0, rowTop + rowH + 8});
     ImGui::Dummy({inner, 1});
-    text(std::format("Treino na estrada: cada personagem pode treinar uma skill por vez enquanto o grupo viaja — +0,1 a cada {}h de viagem. Trocar de skill "
-                     "recomeça a contagem.",
-                     static_cast<int>(stepHours)),
+    text(uiEnglish() ? std::format("Road training: each character can train one skill at a time while the party travels: +0.1 every {}h of travel. "
+                                   "Switching skills restarts the count.",
+                                   static_cast<int>(stepHours))
+                     : std::format("Treino na estrada: cada personagem pode treinar uma skill por vez enquanto o grupo viaja — +0,1 a cada {}h de viagem. Trocar de skill "
+                                   "recomeça a contagem.",
+                                   static_cast<int>(stepHours)),
          12.0f, kMuted, UiFont::Ui, inner);
     (void)gain;
   }
@@ -2851,9 +2857,11 @@ class OverworldStage : public Stage {
     ImGui::GetWindowDrawList()->ChannelsSetCurrent(0);
     emberPanel(ImGui::GetWindowDrawList(), a, b);
     ImGui::GetWindowDrawList()->ChannelsSetCurrent(1);
-    title("Dica · Treino na estrada", 18.0f);
-    text("Abra o menu Party e explore a aba Skills. Toque em “Treinar” numa skill de cada personagem: ela sobe sozinha enquanto o grupo viaja, +0,1 a cada 12h de "
-         "estrada. Uma skill por vez — nada treina até você escolher.",
+    title(tr("Dica · Treino na estrada", "Tip · Road training"), 18.0f);
+    text(tr("Abra o menu Party e explore a aba Skills. Toque em “Treinar” numa skill de cada personagem: ela sobe sozinha enquanto o grupo viaja, +0,1 a cada 12h de "
+            "estrada. Uma skill por vez — nada treina até você escolher.",
+            "Open the Party menu and explore the Skills tab. Tap “Train” on one skill of each character: it rises on its own while the party travels, +0.1 "
+            "every 12h on the road. One skill at a time: nothing trains until you choose."),
          14.0f, kMuted, UiFont::Ui, std::min(448.0f, size.x - 64));
     ImGui::Dummy({1, 8});
     const ImVec2 at = ImGui::GetCursorScreenPos();
@@ -2875,20 +2883,26 @@ class OverworldStage : public Stage {
     ImGui::InvisibleButton("##introveil", size);
     ImGui::GetWindowDrawList()->AddRectFilled({0, 0}, size, IM_COL32(17, 17, 17, 230));
     beginPanel("##intro", size, 448, size.y * 0.9f);
-    kicker("Sistema", 12.0f);
-    title("Movimento e fome", 24.0f);
+    kicker(tr("Sistema", "System"), 12.0f);
+    title(tr("Movimento e fome", "Movement and hunger"), 24.0f);
     const float w = 408;
-    text("Clique no personagem no mapa para ver os hexágonos que o grupo pode alcançar e escolher para onde ir. Cada passo custa um dia.", 14.0f, kMuted, UiFont::Ui, w);
-    ImGui::Dummy({1, 6});
-    text("Cada herói tem uma barra de saciedade. Ela desce ao longo da marcha pelo mapa e um pouco a cada ação em combate. Rações (compradas na Estalagem ou "
-         "achadas em batalha) e refeições na Estalagem enchem essa barra de volta.",
+    text(tr("Clique no personagem no mapa para ver os hexágonos que o grupo pode alcançar e escolher para onde ir. Cada passo custa um dia.",
+            "Click the character on the map to see the hexes the party can reach and choose where to go. Each step costs a day."),
          14.0f, kMuted, UiFont::Ui, w);
     ImGui::Dummy({1, 6});
-    text("Se ela chegar a zero e o grupo continuar sem comer, começa o status de Fome: uma penalidade de −10% em todos os atributos, que piora a cada dia faminto "
-         "até um teto de −90%.",
+    text(tr("Cada herói tem uma barra de saciedade. Ela desce ao longo da marcha pelo mapa e um pouco a cada ação em combate. Rações (compradas na Estalagem ou "
+            "achadas em batalha) e refeições na Estalagem enchem essa barra de volta.",
+            "Each hero has a satiety bar. It drops along the march across the map and a little with every action in combat. Rations (bought at the Inn or "
+            "found in battle) and meals at the Inn fill it back up."),
          14.0f, kMuted, UiFont::Ui, w);
     ImGui::Dummy({1, 6});
-    text("Fique de olho na barra e mantenha rações na mochila antes de partir.", 14.0f, kMuted, UiFont::Ui, w);
+    text(tr("Se ela chegar a zero e o grupo continuar sem comer, começa o status de Fome: uma penalidade de −10% em todos os atributos, que piora a cada dia faminto "
+            "até um teto de −90%.",
+            "If it reaches zero and the party keeps going without food, the Hunger status starts: a −10% penalty to every attribute, worsening with each hungry "
+            "day up to a cap of −90%."),
+         14.0f, kMuted, UiFont::Ui, w);
+    ImGui::Dummy({1, 6});
+    text(tr("Fique de olho na barra e mantenha rações na mochila antes de partir.", "Keep an eye on the bar and carry rations in the backpack before setting out."), 14.0f, kMuted, UiFont::Ui, w);
     ImGui::Dummy({1, 10});
     const ImVec2 at = ImGui::GetCursorScreenPos();
     if (emberBigButton("##introok", "ENTENDI", at, {w, 44}, true, 13.0f)) {
