@@ -56,6 +56,10 @@ struct GamePrefs {
   std::string textures3d = "alta";
   // Opções > Gráficos / Jogo > Câmera cinematográfica (actionCamera): moves camera during combat actions and enemy turns.
   bool cinematicCamera = true;
+  // Opções > Gráficos > Giro da câmera em paradas (the user, 2026-11-26: "eu simplesmente não sei se eu gosto ou não dos 30 graus
+  // até alguém me dar a gloriosa oportunidade de testar"): ON, the turn buttons go 30 degrees a press and a turn by hand comes to
+  // rest on the nearest 30; OFF (the default, as the camera always was), 15 degrees a press and free by hand.
+  bool cameraTurnStops = false;
 
   // Personagens / Invocações / Inimigos, in the menu's order (EmberMenus): "cine-media" / "cine-leve" = Cinemática Média / Leve
   // (the user, 2026-11-21): every frame at ~610 px of figure, Leve that held at half (MapStage ArtTier).
@@ -104,6 +108,7 @@ struct GamePrefs {
     else p.enemies = p.characters == "extra" ? "leve" : p.characters;
     p.partyLight = j.value("partyLight", p.partyLight);
     p.cinematicCamera = j.value("cinematicCamera", p.cinematicCamera);
+    p.cameraTurnStops = j.value("cameraTurnStops", p.cameraTurnStops);
     const std::string tex = j.value("meshTextures", std::string());
     if (tex == "alta" || tex == "media" || tex == "leve" || tex == "extra") p.textures3d = tex;
     else if (j.value("textures3d", std::string()) == "leve") p.textures3d = "media";
@@ -115,7 +120,7 @@ struct GamePrefs {
                               {"dialogueLanguage", dialogueLanguage}, {"subtitleLanguage", subtitleLanguage},
                               {"subtitles", subtitles},   {"dialogueScale", dialogueScale},     {"characterArt", characters},
                               {"summonArt", summons},     {"enemyArt", enemies},                {"partyLight", partyLight}, {"meshTextures", textures3d},
-                              {"cinematicCamera", cinematicCamera}};
+                              {"cinematicCamera", cinematicCamera}, {"cameraTurnStops", cameraTurnStops}};
     std::error_code ec;
     std::filesystem::create_directories(path().parent_path(), ec);
     const std::filesystem::path tmp = path().string() + ".tmp";

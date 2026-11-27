@@ -1740,6 +1740,8 @@ class MapStage final : public Stage {
       if (rightDown_ && std::hypot(e.button.x - rightDown_->x, e.button.y - rightDown_->y) <= kClickSlop) {
         if (!spellMode_.empty() || attackMode_ || offHandMode_ || examineMode_ || pendingFoe_ >= 0)
           cancelAction();
+      } else if (rightDown_ && !flat_ && gamePrefs().cameraTurnStops) {
+        yaw_ = yawStop(yaw_, 0);  // with the option on, a turn by hand comes to rest on the nearest stop
       }
       rightDown_.reset();
     }
@@ -1807,6 +1809,14 @@ class MapStage final : public Stage {
   // the pivot (the user, 2026-10-19: "não pode deixar sair tanto assim do tabuleiro": with the edge allowed to reach the screen's
   // centre, a corner left three quarters of the screen off the board); the farther the zoom, the nearer the middle (never past
   // it). Tilt and zoom stay in range.
+  // Opções > Giro da câmera em paradas de 30° (GamePrefs::cameraTurnStops, OFF by default): the next stop that way (dir +1 / -1)
+  // or the nearest (0).
+  static float yawStop(float yaw, int dir) {
+    const float step = std::numbers::pi_v<float> / 6.0f;
+    const float k = yaw / step;
+    const float n = dir > 0 ? std::floor(k + 1e-3f) + 1.0f : dir < 0 ? std::ceil(k - 1e-3f) - 1.0f : std::round(k);
+    return n * step;
+  }
   void clampGoal() {
     pitch_ = std::clamp(pitch_, minPitch(), kMaxPitch);
     distance_ = std::clamp(distance_, cameraConfig_.minDistance, maxDistance_);
@@ -2008,7 +2018,7 @@ class MapStage final : public Stage {
                      ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoSavedSettings);
     ImGui::PushFont(nullptr, kPlateText);
     // Ember: h-7 px-2, 10 px uppercase, letter spacing 0.14 em.
-    const char* label = flat_ ? "TÁTICA" : "NORMAL";
+    const char* label = flat_ ? (uiEnglish() ? "TACTICAL" : "TÁTICA") : "NORMAL";
     if (plate("##view", {spacedWidth(label) + 16.0f, kPlate}, [&](ImDrawList* dl, ImVec2 a, ImVec2 b, ImU32 ink) {
           const float w = spacedWidth(label);
           drawSpaced(dl, {std::round((a.x + b.x - w) * 0.5f), std::round((a.y + b.y - ImGui::GetTextLineHeight()) * 0.5f)}, ink, label);
@@ -2019,9 +2029,9 @@ class MapStage final : public Stage {
     ImGui::SameLine();
     if (plate("##up", {kPlate, kPlate}, barIcon("chevron-up"))) pitch_ = std::clamp(pitch_ + kTiltStep, minPitch(), kMaxPitch);
     ImGui::SameLine();
-    if (plate("##left", {kPlate, kPlate}, barIcon("chevron-left"))) yaw_ += kTurnStep;
+    if (plate("##left", {kPlate, kPlate}, barIcon("chevron-left"))) yaw_ = gamePrefs().cameraTurnStops ? yawStop(yaw_, 1) : yaw_ + kTurnStep;
     ImGui::SameLine();
-    if (plate("##right", {kPlate, kPlate}, barIcon("chevron-right"))) yaw_ -= kTurnStep;
+    if (plate("##right", {kPlate, kPlate}, barIcon("chevron-right"))) yaw_ = gamePrefs().cameraTurnStops ? yawStop(yaw_, -1) : yaw_ - kTurnStep;
     ImGui::SameLine();
     if (plate("##reset", {kPlate, kPlate}, barIcon("rotate-ccw"))) {
       if (flat_) setFlat(false);
@@ -4678,15 +4688,10 @@ class MapStage final : public Stage {
         // The Média / Leve copies map onto the full clip's timing below. The old way (every unit at one fixed step, the clip
         // stretched to it) played Aldric's 6 s walk in 1.5 s.
         float walkClock = 0.0f;
-        // The unit crosses the board at the game's step (the user, 2026-11-26: "não é o movimento mas sim o fato deles não
-        // descolar") and the clip keeps its feet on the ground: it advances by the ground covered at its video's own stride
-        // (walk-speeds.json: the ground the video's feet cover a second), so each stride spans what it spans in the video ("acertar
-        // o ritmo do caminhar"). A clip with no feet to read (fliers) plays at its video's speed.
-        if (walking && !shot) {
-          const float size = unitSize(entry ? entry->key : u.key, entry && entry->group == "npc");
-          walkClock = static_cast<float>(unitWalk_[ui].travelled /
-                                         (p->groundSpeed > 0.0f ? p->groundSpeed * size : walkSpeed(*p, entry ? entry->key : u.key, entry && entry->group == "npc")));
-        }
+        // the clip at its video's own speed: the ground covered over the speed the unit moves at is the seconds walked
+        // ... 25 % faster than the video (the user, 2026-11-26 4:12 AM: "fazer os movimentos 25% mais rápidos")
+        if (walking && !shot)
+          walkClock = static_cast<float>(unitWalk_[ui].travelled / walkSpeed(*p, entry ? entry->key : u.key, entry && entry->group == "npc") * 1.25);
         const float clock = shot ? std::max(0.0f, time - shot->start) * shot->rate : walking ? walkClock : time;
         if (shot || p->doneAt >= 0) {
           // A one-shot pose plays through once and keeps its last frame (replayed after 0.5 s when it is the chosen pose).
@@ -5749,11 +5754,6 @@ class MapStage final : public Stage {
   // The Cinemática copy only once it is cooked (the copies are cut as the sets are cut again, the user 2026-11-21): else the Média one.
   const std::string& artSet(const ember::HeroPose& p, const ArtTier& t) const {
     if (t.cinema && !p.cinema.empty() && sprites_.find(p.cinema, p.clip) != kNoSpriteClip) return p.cinema;
-    // A walk in Média / Leve draws every frame of its video (the Cinemática copy, ~610 px, Leve halving it): it plays at the
-    // video's speed, and 36 frames over Aldric's 6 s loop were 6 a second, slow and choppy (the user, 2026-11-26: "tem que tocar
-    // igual no vídeo e adaptar para menos frames nas resoluções baixas"; "é lento demais e nada a ver com o vídeo").
-    if ((t.light || t.medium) && p.pose.starts_with("walk") && !p.cinema.empty() && sprites_.find(p.cinema, p.clip) != kNoSpriteClip)
-      return p.cinema;
     if (t.light && !p.light.empty()) return p.light;
     return t.medium && !p.medium.empty() ? p.medium : p.set;
   }
@@ -6513,7 +6513,11 @@ class MapStage final : public Stage {
   // (the user, 2026-11-26: "they must move like in the videos period"); a clip with no feet to read (fliers) at the game's step.
   // Every unit crosses the board at the game's step (a hex in stepSeconds); its walk clip plays at the video's own speed on top
   // of it. walk-speeds.json (the videos' feet, walk_speed.py) is kept for the day the feet are to keep to the ground.
-  float walkSpeed(const ember::HeroPose&, const std::string&, bool) const { return std::sqrt(3.0f) / stepSeconds(); }
+  // How fast a unit crosses the board, apart from its walk clip (the user, 2026-11-26: "as animações não influenciam na velocidade
+  // em que as unidades se deslocam"; the game's 0.22 s a hex "ta muito rápido, faz um negócio normal", "quanto mais rápido pior"):
+  // a hex in walkStepSeconds(), every unit alike.
+  float walkSpeed(const ember::HeroPose&, const std::string&, bool) const { return std::sqrt(3.0f) / walkStepSeconds(); }
+  float walkStepSeconds() const { return stepSeconds(); }  // the game's step: "deslocar mais rápido de lugar" (the user, 2026-11-26)
   // The seconds a unit's walk along a route takes at its own feet's speed (each hex in the direction it is walked), the old fixed
   // step where a pose has no loop to read: when its effects, the foes' reactions and the next step come.
   float routeSeconds(size_t ui, const std::vector<ember::BattleHex>& route) {
@@ -7065,6 +7069,11 @@ class MapStage final : public Stage {
       const int reach = maxDist > 0 ? maxDist : 5;
       return en ? std::format("Target: Ally within {} hexes · Swap places", reach)
                 : std::format("Alvo: Aliado a até {} hexes · Troca de lugar", reach);
+    }
+    if (ember::spellIsSummon(kind)) {
+      const int r = maxDist > 0 ? maxDist : ember::summonRange(kind);
+      return en ? std::format("Target: Free hex · Reach {} hex{}", r, r > 1 ? "es" : "")
+                : std::format("Alvo: Hex livre · Alcance {} hex{}", r, r > 1 ? "es" : "");
     }
     if (ember::spellTargetsGroundOrFreeHex(kind)) {
       const int r = maxDist > 0 ? maxDist : 5;
@@ -7890,6 +7899,14 @@ class MapStage final : public Stage {
     }
     const int active = battle_->activeUnit();
     return active == unitBattle_[static_cast<size_t>(selected_)] && battle_->units()[static_cast<size_t>(active)].side == "player" && result_.empty();
+  }
+
+  // Scene index of the party unit whose combat turn is currently waiting on the player (-1 in free roam or on an enemy's turn).
+  int activePlayerUi() const {
+    if (!battle_ || battle_->roaming() || !result_.empty()) return -1;
+    const int active = battle_->activeUnit();
+    if (active < 0 || battle_->units()[static_cast<size_t>(active)].side != "player" || !battle_->units()[static_cast<size_t>(active)].alive) return -1;
+    return sceneUnitOf(active);
   }
 
   // Something is playing that input must not cut into: a walk, a strike, an enemy's turn, the battle's end.
@@ -12162,13 +12179,14 @@ class MapStage final : public Stage {
   }
 
   // What a step did, on screen: numbers, misses, heals, the struck unit's hit or death pose.
-  void showEffects(const std::vector<ember::BattleEffect>& fx, const std::string& spellKind = "", const std::string& element = "") {
+  void showEffects(const std::vector<ember::BattleEffect>& fx, const std::string& spellKind = "", const std::string& element = "", bool bySpell = false) {
     for (const ember::BattleEffect& e : fx) {
       const int ui = sceneUnitOf(static_cast<int>(e.unit));
       if (ui < 0) continue;
       const size_t u = static_cast<size_t>(ui);
       if (e.miss) {  // "Errou", or what took the blow instead (Imagem Espelhada: "Ilusão")
-        popups_.push_back({u, e.text.empty() ? "Errou" : e.text, e.text.empty() ? IM_COL32(200, 200, 200, 255) : IM_COL32(196, 150, 232, 255), now_, false});
+        // in the English layout "MISS" (the user, 2026-11-26: "ao invés de ERROU escrevesse MISS quando estiver na versão com layout ingles")
+        popups_.push_back({u, e.text.empty() ? tr("Errou", "Miss") : tr(e.text), e.text.empty() ? IM_COL32(200, 200, 200, 255) : IM_COL32(196, 150, 232, 255), now_, false});
         continue;
       }
       if (e.moved && !e.pushed && e.amount == 0 && !e.died) continue;  // a charge's walk: nothing to say
@@ -12181,7 +12199,7 @@ class MapStage final : public Stage {
       }
       if (e.heal) {
         // a heal's +HP, else what a cure, a meal or a mana potion did ("curado", "+2 rações", "+3 magia")
-        popups_.push_back({u, e.text.empty() ? "+" + std::to_string(e.amount) : e.text, IM_COL32(170, 226, 150, 255), now_, false});
+        popups_.push_back({u, e.text.empty() ? "+" + std::to_string(e.amount) : tr(e.text), IM_COL32(170, 226, 150, 255), now_, false});
         continue;
       }
       if (e.pushed) {  // Vendaval Glacial: the card goes to its new hex at once
@@ -12192,7 +12210,7 @@ class MapStage final : public Stage {
         if (e.amount == 0 && !e.died && !e.status && e.text.empty()) continue;  // only its card moved
       }
       if (e.status && !e.died) {  // a condition's word (our spells): violet, no hit pose
-        popups_.push_back({u, e.text, IM_COL32(196, 150, 232, 255), now_, false});
+        popups_.push_back({u, tr(e.text), IM_COL32(196, 150, 232, 255), now_, false});
         continue;
       }
       ImU32 numColor = e.crit || !e.text.empty() ? IM_COL32(255, 214, 102, 255) : IM_COL32(255, 255, 255, 255);
@@ -12216,7 +12234,7 @@ class MapStage final : public Stage {
         else if (el == "darkness") numColor = IM_COL32(195, 130, 250, 255);
         else if (!spellKind.empty() || !element.empty()) numColor = IM_COL32(220, 175, 255, 255);
       }
-      popups_.push_back({u, e.text.empty() ? std::to_string(e.amount) : e.text, numColor, now_,
+      popups_.push_back({u, e.text.empty() ? std::to_string(e.amount) : tr(e.text), numColor, now_,
                          e.crit || !e.text.empty()});
       // The struck unit's own hit / death cues (the engine's per-frame watch of hitAt / diedAt).
       if (!e.died || sounds(e.unit, "hitOnDeath") != ember::Json(false)) playCues(sounds(e.unit, "hit"));
@@ -12230,7 +12248,10 @@ class MapStage final : public Stage {
         // Ancestral's "hit2", the user 2026-10-22) plays it, and a hit landing while it plays lets it play on; every other unit
         // plays its hit again, as before.
         const OneShot& was = unitShot_[u];
-        const bool reacting = (was.pose == "hit" || was.pose == "hit2") && now_ - was.start <= poseSeconds(u, was.pose) / was.rate;
+        // A spell's hit on a unit with art of its own for it ("hitMagic": Vespera's sparks on her armour, the user 2026-11-26: "she has
+        // the spark react for spells, it's a new thing"): that reaction instead of the plain one, by the pose's data, any unit.
+        const bool magic = bySpell && hasPose(u, "hitMagic");
+        const bool reacting = (was.pose == "hit" || was.pose == "hit2" || was.pose == "hitMagic") && now_ - was.start <= poseSeconds(u, was.pose) / was.rate;
         const int action = exchange_ ? actionSerial_ : -1;
         const bool sameAction = action >= 0 && u < unitHitAction_.size() && unitHitAction_[u] == action;
         if ((reacting || sameAction) && hasPose(u, "hit2")) {
@@ -12238,6 +12259,8 @@ class MapStage final : public Stage {
             unitShot_[u] = {"hit2", now_, false, kClipRate};
             logInfo("{}: second hit in a row: pose hit2", battle_->units()[e.unit].name);
           }
+        } else if (magic) {
+          if (!(reacting && was.pose == "hitMagic")) unitShot_[u] = {"hitMagic", now_, false, kClipRate};
         } else {
           unitShot_[u] = {"hit", now_, false, kClipRate};
         }
@@ -12297,7 +12320,7 @@ class MapStage final : public Stage {
         }
         if (!later.empty()) pendingFx_.push_back({std::max(flightEnd, now_ + later.front().delay / actionRate()), later});
       }
-      showEffects(fx, s.kind, !x.element.empty() ? x.element : ember::elementOf(s.kind));
+      showEffects(fx, s.kind, !x.element.empty() ? x.element : ember::elementOf(s.kind), s.type == ember::BattleStep::Type::Spell);
       // Esmagar na Pedra (Kael's): the push stopped by the stone, its impact landed: grit and a crack behind the foe
       for (const ember::BattleEffect& e : fx)
         if (!e.text.empty() && (e.text.find("pedra") != std::string::npos || e.text.find("stone") != std::string::npos))
@@ -12881,7 +12904,8 @@ class MapStage final : public Stage {
         bool validHover = aimValid(b, *hover_) || (ember::spellSelfArea(spellMode_) && spellArmed_);
         if (direction && !(*hover_ == from)) validHover = true;
         if (ember::spellTargetsGroundOrFreeHex(spellMode_)) {
-          validHover = std::any_of(spellZone_.begin(), spellZone_.end(), [&](const ember::BattleHex& zh) { return zh == *hover_; });
+          if (ember::spellIsSummon(spellMode_)) validHover = aimValid(b, *hover_);
+          else validHover = std::any_of(spellZone_.begin(), spellZone_.end(), [&](const ember::BattleHex& zh) { return zh == *hover_; });
         }
         add(*hover_, IM_COL32(8, 12, 16, 242), 0.985f, border(0.985f));
         add(*hover_, validHover ? IM_COL32(255, 230, 140, 255) : IM_COL32(231, 133, 115, 242), 0.94f, border(0.94f));
@@ -12924,6 +12948,15 @@ class MapStage final : public Stage {
       }
       add(at, IM_COL32(12, 20, 25, 217), 0.98f, border(0.98f));
       add(at, player ? IM_COL32(220, 226, 235, 71) : IM_COL32(231, 133, 115, 255), 0.94f, border(0.94f));
+    }
+    if (const int turnUi = activePlayerUi(); turnUi >= 0 && turnUi != selected_ && !unitWalk_[static_cast<size_t>(turnUi)].active()) {
+      const ember::BattleUnit& au = battle_->units()[static_cast<size_t>(unitBattle_[static_cast<size_t>(turnUi)])];
+      const ember::BattleHex at{au.x, au.y};
+      add(at, IM_COL32(220, 226, 235, 3), 1.035f, border(1.035f));
+      add(at, IM_COL32(220, 226, 235, 6), 1.01f, border(1.01f));
+      add(at, IM_COL32(220, 226, 235, 10), 0.985f, border(0.985f));
+      add(at, IM_COL32(12, 20, 25, 217), 0.98f, border(0.98f));
+      add(at, IM_COL32(220, 226, 235, 71), 0.94f, border(0.94f));
     }
     // The foes in reach of a strike (Ember GRID_ENEMY_TARGET: its fill and border).
     for (const auto& [t, from] : targets_) {
@@ -13043,7 +13076,8 @@ class MapStage final : public Stage {
         bool validHover = aimValid(b, *hover_) || (selfArea && spellArmed_);
         if (direction && !(*hover_ == from)) validHover = true;
         if (ember::spellTargetsGroundOrFreeHex(spellMode_)) {
-          validHover = std::any_of(spellZone_.begin(), spellZone_.end(), [&](const ember::BattleHex& zh) { return zh == *hover_; });
+          if (ember::spellIsSummon(spellMode_)) validHover = aimValid(b, *hover_);
+          else validHover = std::any_of(spellZone_.begin(), spellZone_.end(), [&](const ember::BattleHex& zh) { return zh == *hover_; });
         }
         flag(*hover_, Renderer::kGridHover | (validHover ? 0u : Renderer::kGridHoverBlocked));
       }
@@ -13091,6 +13125,10 @@ class MapStage final : public Stage {
           }
       }
       flag({u.x, u.y}, player ? Renderer::kGridActive : Renderer::kGridActiveFoe);
+    }
+    if (const int turnUi = activePlayerUi(); turnUi >= 0 && turnUi != selected_ && !unitWalk_[static_cast<size_t>(turnUi)].active()) {
+      const ember::BattleUnit& au = battle_->units()[static_cast<size_t>(unitBattle_[static_cast<size_t>(turnUi)])];
+      flag({au.x, au.y}, Renderer::kGridActive);
     }
     // The foes in reach of a strike.
     for (const auto& [t, from] : targets_) {
@@ -13262,7 +13300,7 @@ class MapStage final : public Stage {
       ImGui::Text("%s %d / %d", tr("PA do alvo", "Target AP").c_str(), d.ap, ember::apMax(*battle_, d));
       if (f.canCounter) ImGui::Text("Contra-ataque %d  ·  %.0f%%  ·  %s", f.dmgBack, f.hitBack, apLabel(ember::apCounterCost(*battle_, d, a, target->second)).c_str());
       else if (!ember::apCanCounter(*battle_, d, a, target->second)) ImGui::TextDisabled("%s", tr("Sem contra-ataque (sem PA)", "No counter (no AP)").c_str());
-      else ImGui::TextDisabled("Sem contra-ataque");
+      else ImGui::TextDisabled("%s", tr("Sem contra-ataque", "No counter").c_str());
       if (battle_->examined(d.id)) {
         const ember::ApExamine e = ember::apExamine(*battle_, ab, db);
         ImGui::TextColored(ImVec4(0.89f, 0.59f, 0.27f, 1.0f), "%s", (uiEnglish() ? e.labelEn : e.labelPt).c_str());
@@ -14080,12 +14118,16 @@ class MapStage final : public Stage {
   }
   // F1..F12: the socket's spell / potion, as a click on it.
   void pressHotbar(int slot) {
-    if (hotbarEdit_ || pauseOpen_ || leaveConfirmOpen_ || battleInventory_ || statusSheet_.isOpen() || !battle_ || !myTurn() || busy()) return;
-    const size_t me = static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)]);
+    const int turnUi = battle_ ? (battle_->roaming() ? (myTurn() ? selected_ : -1) : activePlayerUi()) : -1;
+    if (hotbarEdit_ || pauseOpen_ || leaveConfirmOpen_ || battleInventory_ || statusSheet_.isOpen() || !battle_ || turnUi < 0 || busy()) return;
+    const size_t me = static_cast<size_t>(unitBattle_[static_cast<size_t>(turnUi)]);
     const ember::BattleUnit& u = battle_->units()[me];
     const std::string kind = hotbarOf(me)[static_cast<size_t>(slot)];
     const bool canAct = battle_->roaming() ? true : !u.acted;
-    if (const std::optional<SocketState> s = socketState(me, kind, canAct); s && s->usable) startSpell(kind);
+    if (const std::optional<SocketState> s = socketState(me, kind, canAct); s && s->usable) {
+      if (selected_ != turnUi) select(turnUi);
+      startSpell(kind);
+    }
   }
 
   // "Atalhos": the hero's 12 sockets on top, everything it can put in them below; drag one into a socket (a socket dragged
@@ -14297,8 +14339,13 @@ class MapStage final : public Stage {
             const ember::Forecast fc = forecastFor(ab, db, t->second);
             const bool off = offHandFrom(ab, db, t->second);
             const int cost = ember::apCost(*battle_, battle_->units()[ab], off ? ember::ApAction::offHand() : ember::ApAction::attack());
-            line = (apText.empty() ? std::string() : apText + " · ") + (fc.canCounter ? std::format("{:.0f}% em {} · contra {:.0f}%", fc.hitOut, battle_->units()[db].name, fc.hitBack)
-                                                   : std::format("{:.0f}% em {} · sem contra", fc.hitOut, battle_->units()[db].name)) + " · " + apLabel(cost);
+            const std::string foeName = tr(battle_->units()[db].name);
+            line = (apText.empty() ? std::string() : apText + " · ") +
+                   (uiEnglish() ? (fc.canCounter ? std::format("{:.0f}% on {} · counter {:.0f}%", fc.hitOut, foeName, fc.hitBack)
+                                                 : std::format("{:.0f}% on {} · no counter", fc.hitOut, foeName))
+                                : (fc.canCounter ? std::format("{:.0f}% em {} · contra {:.0f}%", fc.hitOut, foeName, fc.hitBack)
+                                                 : std::format("{:.0f}% em {} · sem contra", fc.hitOut, foeName))) +
+                   " · " + apLabel(cost);
           }
         } else if (selected_ >= 0 && hover_ && !spellMode_.empty()) {
           const int target = battle_->unitAt(hover_->x, hover_->y);
@@ -14380,7 +14427,7 @@ class MapStage final : public Stage {
     // the actions row; free roam (Ember's explore missions) shows how to play it instead
     if (battle_->roaming()) drawExploreRow(a, b);
     else drawActionsRow(a, b);
-    const bool mine = myTurn() && !busy();
+    const bool mine = (battle_->roaming() ? myTurn() : activePlayerUi() >= 0) && !busy();
     const bool turns = !battle_->roaming();  // free roam has no turns to end
     // The command buttons follow the row's commands (Atacar .. Fugir) in one group on the right; the icons stay on the left
     // (the user, 2026-10-25: "Botão de atacar e tudo mais na direita", "ONLY COMMAND not the icons").
@@ -14395,7 +14442,7 @@ class MapStage final : public Stage {
       float trailing = labelW(logLabel) + gap;
       if (options_.world) trailing += labelW(questLabel) + gap;
       if (finishing) trailing += labelW(finishLabel) + gap;
-      if (turns) trailing += labelW("Fim do turno") + gap;
+      if (turns) trailing += labelW(tr("Fim do turno", "End turn").c_str()) + gap;
       else if (explores_) trailing += labelW(tr("Sair", "Leave")) + gap;
       hudRightEdge_ = io.DisplaySize.x - 20.0f - trailing;
       // Ember's footer: "Encerrar missão" / "Usar waypoint" once the end is on offer
@@ -14423,7 +14470,7 @@ class MapStage final : public Stage {
       }
     } else {
       ImGui::SameLine();
-      if (emberButton("##endturn", "Fim do turno", false, mine && turns)) endUnitTurn();
+      if (emberButton("##endturn", tr("Fim do turno", "End turn").c_str(), false, mine && turns)) endUnitTurn();
     }
     // the row's width this frame: next frame it starts that far from the right edge (the whole bar on the right, the user,
     // 2026-10-25: "Botão de atacar e tudo mais na direita")
@@ -14440,13 +14487,15 @@ class MapStage final : public Stage {
     const float rowY = b.y - 32.0f - 10.0f;
     barRowX_ = std::max(a.x + 10.0f, std::round(ImGui::GetIO().DisplaySize.x - 20.0f - barRowW_));
     ImGui::SetCursorScreenPos({a.x + 10.0f, rowY});
-    const bool mine = myTurn() && !busy();
+    const int turnUi = activePlayerUi();
+    const bool mine = turnUi >= 0 && !busy();
+    const bool inspectingOther = mine && selected_ >= 0 && selected_ != turnUi;
     // The actor's battle index, read once: Esperar and a failed Fugir combate let go of the unit (select(-1)) mid-row, and the
     // rest of the row is still drawn this frame (reading unitBattle_[selected_] after that indexed -1: the crash of 2026-10-17).
-    const size_t me = mine ? static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)]) : 0;
+    const size_t me = mine ? static_cast<size_t>(unitBattle_[static_cast<size_t>(turnUi)]) : 0;
     const ember::BattleUnit* actor = mine ? &battle_->units()[me] : nullptr;
     const bool canAct = actor && !actor->acted;
-    if (actor) {  // a party unit (myTurn)
+    if (actor) {  // a party unit (activePlayerUi)
       // The 12 sockets (F1..F12) and "Atalhos"; they shrink when the commands on the right leave less room.
       const float spacing = ImGui::GetStyle().ItemSpacing.x;
       const float editW = 32.0f;  // the "Atalhos" icon button (square)
@@ -14461,8 +14510,10 @@ class MapStage final : public Stage {
         if (i > 0) ImGui::SameLine();
         const std::string& kind = bar[static_cast<size_t>(i)];
         const std::optional<SocketState> s = socketState(me, kind, canAct);
-        if (spellSocket(std::format("##slot{}", i).c_str(), s ? kind : std::string(), s ? s->uses : 0, s && s->usable, s && spellMode_ == kind, side, i, s ? s->cost : -1))
+        if (spellSocket(std::format("##slot{}", i).c_str(), s ? kind : std::string(), s ? s->uses : 0, s && s->usable, s && spellMode_ == kind, side, i, s ? s->cost : -1)) {
+          if (selected_ != turnUi) select(turnUi);
           startSpell(kind);
+        }
       }
       ImGui::SameLine();
       if (emberIconButton("##hotbaredit", "keyboard", hotbarEdit_, true)) hotbarEdit_ = !hotbarEdit_, hotbarHero_ = static_cast<int>(me);
@@ -14474,23 +14525,31 @@ class MapStage final : public Stage {
     // Action Points: every command shows its cost and is dead while the unit cannot pay it.
     const int attackCost = actor ? ember::apCost(*battle_, *actor, ember::ApAction::attack()) : 0;
     const std::string attackLabel = actor ? "Atacar · " + apLabel(attackCost) : std::string("Atacar");
-    if (emberButton("##attack", attackLabel.c_str(), true, canAct && spellMode_.empty() && actor && ember::apCanAfford(*actor, attackCost)))
-      attackMode_ = !attackMode_, offHandMode_ = false, examineMode_ = false, refreshReach();
+    if (emberButton("##attack", attackLabel.c_str(), true, canAct && spellMode_.empty() && actor && ember::apCanAfford(*actor, attackCost))) {
+      if (selected_ != turnUi) select(turnUi), attackMode_ = true, refreshReach();
+      else attackMode_ = !attackMode_, offHandMode_ = false, examineMode_ = false, refreshReach();
+    }
     if (actor && (actor->combat.offHandWeapon || actor->combat.offHandShield)) {  // Ember's "Mão Secundária": the dagger or katar strikes, or the shield bashes
       ImGui::SameLine();
       const int offCost = ember::apCost(*battle_, *actor, ember::ApAction::offHand());
       const std::string offLabel = tr("Mão Secundária", "Off-hand") + " · " + apLabel(offCost);
       if (emberButton("##offhand", offLabel.c_str(), offHandMode_, canAct && spellMode_.empty() && ember::apCanAfford(*actor, offCost))) {
-        offHandMode_ = !offHandMode_;
-        attackMode_ = false, examineMode_ = false;
-        refreshReach();
+        if (selected_ != turnUi) select(turnUi), offHandMode_ = true, refreshReach();
+        else {
+          offHandMode_ = !offHandMode_;
+          attackMode_ = false, examineMode_ = false;
+          refreshReach();
+        }
       }
     }
     if (actor && canAct && actor->lockpick > 0 && battle_->adjacentLock(me) >= 0) {
       ImGui::SameLine();  // Ember's "Arrombar": a Gazua opens the chest or door beside the hero
       const int lockCost = ember::apCost(*battle_, *actor, ember::ApAction::lockpick());
       const std::string lockLabel = tr("Arrombar", "Pick lock") + " · " + apLabel(lockCost);
-      if (emberButton("##lockpick", lockLabel.c_str(), false, spellMode_.empty() && ember::apCanAfford(*actor, lockCost), 32.0f, "lockpick.png")) openLock();
+      if (emberButton("##lockpick", lockLabel.c_str(), false, spellMode_.empty() && ember::apCanAfford(*actor, lockCost), 32.0f, "lockpick.png")) {
+        if (selected_ != turnUi) select(turnUi);
+        openLock();
+      }
     }
     if (actor && turnsOn()) {  // Examinar (world/ActionPoints.h apExamine): a look at a foe for its AP, its own action of the bar
       ImGui::SameLine();
@@ -14498,9 +14557,12 @@ class MapStage final : public Stage {
       const std::string examineLabel = tr("Examinar", "Examine") + " · " + apLabel(examineCost);
       const bool examineOk = spellMode_.empty() && ember::apCanAfford(*actor, examineCost) && (canAct || !ember::apRules().examine.spendsAction);
       if (emberButton("##examine", examineLabel.c_str(), examineMode_, examineOk)) {
-        examineMode_ = !examineMode_;
-        attackMode_ = false, offHandMode_ = false, pendingFoe_ = -1;
-        refreshReach();
+        if (selected_ != turnUi) select(turnUi), examineMode_ = true, refreshReach();
+        else {
+          examineMode_ = !examineMode_;
+          attackMode_ = false, offHandMode_ = false, pendingFoe_ = -1;
+          refreshReach();
+        }
       }
     }
     ImGui::SameLine();
@@ -14511,17 +14573,24 @@ class MapStage final : public Stage {
     // Cancelar: leaves the attack / spell aim; else takes back the last walk (one per click, each giving back only
     // its own movement). A walk made before an action cannot be taken back once the unit has acted.
     const bool aiming = !spellMode_.empty() || attackMode_ || offHandMode_ || examineMode_ || pendingFoe_ >= 0;
-    const bool canUndo = actor && !undo_.empty() && undo_.back().unit == static_cast<size_t>(selected_) && undo_.back().acted == actor->acted;
-    if (emberButton("##cancel", "Cancelar", false, mine && (aiming || canUndo))) {
-      if (aiming) cancelAction();
-      else undoMove();
+    const bool canUndo = actor && !undo_.empty() && undo_.back().unit == static_cast<size_t>(turnUi) && undo_.back().acted == actor->acted;
+    if (emberButton("##cancel", "Cancelar", false, mine && (inspectingOther || aiming || canUndo))) {
+      if (inspectingOther) select(turnUi);
+      else if (aiming) cancelAction();
+      else {
+        if (selected_ != turnUi) select(turnUi);
+        undoMove();
+      }
     }
     // Fugir combate (Ember GameApp "fleeable" + engine canAttemptFlee / attemptFlee): a random encounter only, by the hero whose turn it
     // is once any hex of its body is on the battlefield's edge; the roll is 60 + DEX / 3 % (DEX with the affinity bonus).
     if (actor && canFlee(*actor)) {
       ImGui::SameLine();
       const std::string label = tr("Fugir combate · ", "Flee battle · ") + std::format("{:.0f}%", fleeChance(*actor));
-      if (emberButton("##flee", label.c_str(), false, canAct && !aiming) || (canAct && !aiming && scriptPressed("flee"))) attemptFlee();
+      if (emberButton("##flee", label.c_str(), false, canAct && !aiming) || (canAct && !aiming && scriptPressed("flee"))) {
+        if (selected_ != turnUi) select(turnUi);
+        attemptFlee();
+      }
     }
   }
 
@@ -14616,8 +14685,10 @@ class MapStage final : public Stage {
   }
 
   void endUnitTurn() {
-    if (selected_ < 0) return;
-    battle_->units()[static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)])].moved = true;
+    if (!battle_ || battle_->roaming()) return;
+    const int active = battle_->activeUnit();
+    if (active < 0 || battle_->units()[static_cast<size_t>(active)].side != "player") return;
+    battle_->units()[static_cast<size_t>(active)].moved = true;
     select(-1);
   }
 
