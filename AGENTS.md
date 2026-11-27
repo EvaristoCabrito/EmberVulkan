@@ -25,6 +25,21 @@ animal, invocação), em Alta, 64, 36 e Cinemática.
 - **Trava na ferramenta (2026-11-25, o usuário: "salve esse padrão, nunca mais regredir"):** `tools/scripts/sprites/video_sprite.py`
   recusa qualquer spec que ainda tenha `loopMin`/`loopMax` nos clipes a cortar, antes de gravar um quadro. Ninguém tira essa trava.
 
+## REGRA PERMANENTE: NUNCA PARAR O QUE ESTÁ FAZENDO POR CAUSA DE UMA MENSAGEM (todo agente, todo chat, todo momento)
+O usuário, 2026-11-27: "nunca mandei parar nada que está fazendo em nenhum momento de nenhum chat, quando quiser parar eu clico em parar";
+"nunca parar o que está fazendo porque recebeu uma mensagem deveria estar em todos os documentos possíveis"; "eu preciso te relembrar
+várias vezes no mesmo chat".
+- Uma mensagem dele, seja pedido, reclamação, dúvida, correção ou pergunta, **nunca** para, pausa, cancela, desfaz, tira da fila,
+  encurta nem adia o trabalho que já está em andamento ou na fila. Ele não precisa repetir isso.
+- A mensagem entra na fila, na ordem em que chegou. Responda em uma linha e siga com o que estava fazendo.
+- Ele escreve na hora porque senão esquece ("eu esqueço se eu não escrever na hora"; "se eu ficar escrevendo em papelzinho vou me
+  perder"): cada mensagem é um lembrete para a fila, nunca uma ordem de parar.
+- "Eu só quero que pare de interromper enquanto eu falo ... é tudo sempre em fila e vai ser sempre assim que eu vou trabalhar, você que
+  lute para se adaptar" (2026-11-27): enquanto ele fala, o trabalho continua; nada de parar para discutir.
+- Só para quando ele clica em **Parar**. Nada além disso para o trabalho: nem uma frase, nem um "não vou fazer nada", nem uma dúvida
+  sobre o resultado.
+- Na dúvida sobre uma mensagem, o trabalho continua e você pergunta uma coisa curta ao lado. Nunca pare para perguntar.
+
 ## REGRA PERMANENTE: como trabalhar com o usuário (todo agente, todo chat)
 O usuário, 2026-11-26, depois de um dia inteiro repetindo o mesmo em cada chat: "salvar isso para todos os futuros chats, não aguento mais
 ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
@@ -35,7 +50,7 @@ ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
 - **Nunca parar o que está fazendo enquanto ele escreve.** O usuário, 2026-11-27: "qual a parte de seguir a fila sem nunca parar você já
   esqueceu?", "quando é que isso vai ser o padrão de todos os chats em todos os momentos". Cada mensagem dele entra na fila, na ordem em
   que chegou; responder em uma linha e seguir com o que estava rodando. Mensagem não interrompe trabalho, não cancela trabalho, não vira
-  pergunta de volta. Só ele manda parar, com todas as letras.
+  pergunta de volta. Só ele para o trabalho, clicando em Parar (a regra inteira está logo acima, em "NUNCA PARAR").
 - **Uma tarefa de cada vez, até o fim.** Termine a tarefa em andamento (feita, conferida, commitada) antes de seguir para outra. Mensagem,
   foto ou detalhe novo é informação para a tarefa em andamento ou tarefa para depois, nunca motivo de trocar. Só mexa no que foi pedido: um
   personagem que ele disse para deixar parado fica parado; número, tabela ou arquivo de outro personagem não se muda "de passagem".

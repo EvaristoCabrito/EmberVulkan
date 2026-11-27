@@ -1,5 +1,8 @@
 # O padrão de um conjunto de sprites (abrir antes de qualquer sprite)
 
+**Antes de tudo (AGENTS.md):** nunca parar, pausar, desfazer, tirar da fila ou encurtar o trabalho em andamento por causa de uma mensagem
+do usuário. Ele escreve na hora para não esquecer; a mensagem entra na fila e o trabalho segue. Só para quando ele clica em Parar.
+
 O usuário, 2026-11-25: o andar, as animações e o recorte do **Kael** (`content/sprites/kael-v3/cut.json`) são a qualidade que ele aprova;
 todo conjunto novo ou refeito segue este arquivo, campo por campo. As ferramentas são as do pipeline do `AGENTS.md` (matte com
 `video_matte.py`, corte com `video_sprite.py`); aqui está **como** usá-las. Na dúvida, abrir o `cut.json` do Kael e fazer igual.
