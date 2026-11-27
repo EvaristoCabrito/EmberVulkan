@@ -8,7 +8,8 @@
  ],
  "pingpong": [
   {"hero": "familiar2", "poses": ["idle"], "why": "the user, 2026-11-03: the Familiar Maior's idle back and forth"},
-  {"hero": "witch", "poses": ["idle"], "why": "the user, 2026-11-26: \"please make the Witch Unit pingpong\", \"during idle that is\""}
+  {"hero": "witch", "poses": ["idle"], "why": "the user, 2026-11-26: \"please make the Witch Unit pingpong\", \"during idle that is\""},
+  {"hero": "garam", "poses": ["idle"], "why": "the user, 2026-11-27: \"also give garam a pingpong\""}
  ],
  "reversed": [
   {"hero": "birolhoLegs", "pose": "fold", "from": "unfold", "label": "Fechar os membros", "why": "the user, 2026-11-25: no video of his limbs closing; the opening played backwards"}
