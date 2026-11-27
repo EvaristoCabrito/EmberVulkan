@@ -1013,16 +1013,10 @@ void SpellEffects::bolt(const Spot& target, float at, float scale) {
   flash.lightColor = kBolt, flash.lightIntensity = 40.0f * scale, flash.lightRadius = 6.0f, flash.lightDecay = 1.5f;
 }
 
-// Relâmpago / Choque: the caster gathers lightning in a ring, then each struck hex takes a bolt (a beat apart).
+// Relâmpago / Choque: each struck hex takes a bolt (a beat apart); nothing on the caster (the user, 2026-11-27: "tirar o lighting do
+// caster de todas as magias de lighting menos chain lighting").
 void SpellEffects::lightning(const Spot& caster, const std::vector<Spot>& targets, float start, float impact, bool shock) {
-  Element& ring = add(nullptr, start, impact - start + 0.15f);
-  ring.from = ring.to = caster.feet;
-  ring.pivot = {0.5f, 0.45f};
-  ring.height = 1.9f;
-  ring.fadeIn = 0.1f, ring.fadeOut = 0.2f;
-  ring.pull = 0.8f, ring.softness = 0.3f;
-  ring.lightColor = kBolt, ring.lightIntensity = 4.0f, ring.lightRadius = 2.5f;
-  burst("lightning-v3-particles-flipbook-4x4", caster.body, std::max(start, impact - 0.3f), 0.4f, 1.2f, glm::vec3(1.2f), 0.6f);
+  (void)caster, (void)start;
   for (size_t i = 0; i < targets.size(); ++i) bolt(targets[i], impact + 0.05f * static_cast<float>(i), shock ? 0.75f : 1.0f);
 }
 

@@ -44,13 +44,12 @@ class Lightning {
   bool done(float now) const { return now >= end(); }
   void build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
   // Thrown from a point of the caster (the Birolhos' mouth, the user 2026-11-26: "ajustar o raio do Birolho para sair exatamente da boca
-  // dele no momento em que ele esta dando casting"): its flare sits there and every bolt leaves from there to the body, not from the sky.
+  // dele no momento em que ele esta dando casting"): every bolt leaves from there to the body, not from the sky.
   void fromHand(glm::vec3 at) { hand_ = at, fromHand_ = true; }
 
   static constexpr float kStagger = 0.05f;
 
  private:
-  void buildCaster(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
   void buildStrike(size_t index, float age, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
 
   glm::vec3 hand_{0.0f}, feet_{0.0f};

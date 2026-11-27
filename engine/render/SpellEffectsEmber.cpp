@@ -650,7 +650,7 @@ void SpellEffects::iceLance(const Spot& caster, const std::vector<Spot>& line, f
 // their neighbours a beat later.
 void SpellEffects::thunderstorm(const Spot& caster, const std::vector<Spot>& hexes, float start, float impact) {
   const glm::vec3 centre = hexes.front().feet;
-  burst("lightning-v3-particles-flipbook-4x4", caster.body, std::max(start, impact - 0.4f), 0.5f, 1.2f, glm::vec3(1.2f), 0.6f);
+  (void)caster;  // nothing on the caster (the user, 2026-11-27: "tirar o lighting do caster de todas as magias de lighting menos chain lighting")
   const float radius = 1.0f;
   for (const Spot& h : hexes) {
     if (hexDistance(h.feet, centre) > radius + 0.1f && random() > 0.35f) continue;
@@ -925,14 +925,7 @@ void SpellEffects::glacialGale(const Spot& caster, const std::vector<Spot>& cone
 
 // The sky darkens for a breath; four (or five) columns of lightning fall almost at once, their echoes round them.
 void SpellEffects::wrathOfTheSkies(const Spot& caster, const std::vector<Spot>& targets, float start, float impact) {
-  Element& ring = add(nullptr, start, impact - start + 0.15f);
-  ring.from = ring.to = caster.feet;
-  ring.pivot = {0.5f, 0.45f};
-  ring.height = 2.2f;
-  ring.fadeIn = 0.1f, ring.fadeOut = 0.2f;
-  ring.color = glm::vec3(1.2f);
-  ring.pull = 0.8f, ring.softness = 0.3f;
-  ring.lightColor = kStorm, ring.lightIntensity = 6.0f, ring.lightRadius = 3.0f;
+  (void)caster;  // nothing on the caster (the user, 2026-11-27: "tirar o lighting do caster de todas as magias de lighting menos chain lighting")
   for (const Spot& t : targets) {
     Element& cloud = add("fire-v2-smoke-4x4", start, impact - start + 1.0f);
     cloud.from = cloud.to = t.feet + glm::vec3(0.0f, 5.0f, 0.0f);

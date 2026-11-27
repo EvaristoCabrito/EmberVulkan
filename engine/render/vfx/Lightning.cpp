@@ -188,45 +188,14 @@ Lightning::Lightning(glm::vec3 casterFeet, float casterHeight, std::vector<Targe
   hand_ = casterFeet + kUp * (casterHeight_ * 0.7f);
 }
 
+// Nothing on the caster: no flare, arcs or light at the hand (the user, 2026-11-27: "tirar o lighting do caster de todas as magias de
+// lighting menos chain lighting"); the bolts alone, from the sky (or the Birolhos' mouth) to the body.
 void Lightning::build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
   if (now < start_ || done(now)) return;
-  buildCaster(now, camera, frame, lights);
   for (size_t i = 0; i < targets_.size(); ++i) {
     const float age = now - (impact_ + kStagger * static_cast<float>(i));
     if (age >= (refined_ ? -0.2f : 0.0f)) buildStrike(i, age, camera, frame, lights);  // (04: its pre-beam marks the body first)
   }
-}
-
-// The cast gathers: a ring on the ground, a crackling flare and arcs at the hand, sparks, a cold light rising.
-void Lightning::buildCaster(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
-  const float release = impact_ + 0.12f;
-  if (now >= release) return;
-  const Draw draw{frame, now};
-  const glm::vec3 eye = camera.position;
-  const float k = std::clamp(casterHeight_ / 2.0f, 0.7f, 1.4f) * scale_;
-  const float f = ease(start_, impact_, now), fade = 1.0f - ease(impact_, release, now);
-  const uint32_t quad = frame.addVertices(quadGeometry()), disc = frame.addVertices(discGeometry());
-  std::vector<VfxInstance> streaks;
-  const glm::vec3 hand = pulled(hand_, eye, kPull);
-  const uint32_t flicker = static_cast<uint32_t>(std::max(0.0f, (now - start_) / 0.05f));
-
-  // (no ring on the ground: never in any lightning; the user, 2026-11-25)
-  const float flare = (0.25f + 0.45f * f) * k * (0.75f + 0.25f * hash01(seed_, flicker, 5));
-  streaks.push_back(streak(hand, glm::vec3(0.0f), flare, (0.5f + 0.5f * f) * fade, kCore, 2.6f));
-  for (uint32_t i = 0; i < 5; ++i) {
-    const glm::vec3 d = sphereDir(hash01(seed_, i + flicker * 7, 6), hash01(seed_, i + flicker * 7, 7));
-    const float u = hash01(seed_, i + flicker * 7, 8);
-    streaks.push_back(streak(hand + d * (0.25f + 0.5f * u) * k, d * 0.1f * k, 0.02f * k, (1.0f - u) * fade, kEnergy, 2.4f));
-  }
-  // Two small arcs jumping off the hand, a new shape every 0.05 s.
-  for (uint32_t a = 0; a < 2; ++a) {
-    const glm::vec3 d = glm::normalize(sphereDir(hash01(seed_, a + flicker * 3, 9), hash01(seed_, a + flicker * 3, 10)) + kUp * 0.5f);
-    const three::CatmullRom path = jagged(hand_, hand_ + d * (0.55f + 0.4f * f) * k, 6, 0.09f * k, 0.0f, seed_ + a * 977u, flicker, eye);
-    const std::vector<VfxVertex> tube = vfxgeo::tube(path, 18, 0.012f * k, 5);
-    draw(frame.addVertices(tube), tube.size(), glm::mat4(1.0f), kLightning, 3.2f, (0.4f + 0.6f * f) * fade, kEnergy, glm::vec4(kCore, 1.2f), hand_);
-  }
-  draw(quad, quadGeometry().size(), glm::mat4(1.0f), kStreak, 1.0f, 1.0f, glm::vec3(1.0f), glm::vec4(0.9f, 0.95f, 1.0f, 0.0f), hand_, &streaks);
-  lights.push_back({hand_, kLight, (4.0f + 14.0f * f) * fade, 3.5f * k});
 }
 
 // One bolt on one body.

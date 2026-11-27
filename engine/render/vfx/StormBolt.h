@@ -8,8 +8,8 @@
 //                from the sky to the body, forks leaving it downward, twigs leaving the forks. Each generation has fewer levels than
 //                the one it leaves (so it ends), is thinner and dimmer, and runs out to a point. Drawn as flat ribbons turned to the
 //                eye at every point: the kinks stay sharp at any distance.
-//   The cast     the charge is drawn in to the caster's hand (motes, arcs off the hand, a ring closing in),
-//                then thrown up: a thin bolt leaves the hand for the sky a moment before the sky answers.
+//   The cast     nothing on the caster (the user, 2026-11-27: "tirar o lighting do caster de todas as magias de lighting menos chain
+//                lighting"): only Cadeia de Raios gathers the charge in the hand.
 //   The body     knows it first: a ring closes in round its feet, thin streamers reach up off its head, a faint thread of light
 //                marks the path (the pre-beam).
 //   The strike   the stepped leader comes down the tree in jumps, dim, forks and all, a bright point at its tip; the return stroke
@@ -74,15 +74,13 @@ class StormBolt {
     bool stands = true;
     uint32_t seed = 0;
   };
-  void buildCaster(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
   void buildCloud(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
   void buildStrike(const Strike& strike, float age, float time, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
 
   Style style_ = Style::Bolt;
-  glm::vec3 hand_{0.0f}, feet_{0.0f}, cloudAt_{0.0f};
+  glm::vec3 feet_{0.0f}, cloudAt_{0.0f};
   float casterHeight_ = 2.0f, scale_ = 1.0f, start_ = 0.0f, impact_ = 0.0f, last_ = 0.0f, tail_ = 1.0f, cloudRadius_ = 0.0f;
   std::vector<Strike> strikes_;
-  BoltLimb thrown_;  // the thin bolt the caster throws up to the sky
   uint32_t seed_ = 0;
 };
 

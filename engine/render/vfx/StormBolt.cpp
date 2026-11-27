@@ -24,7 +24,6 @@ constexpr float kForewarn = 0.5f;       // the body's warning starts
 constexpr float kLeader = 0.14f;        // the stepped leader starts down
 constexpr float kSteps = 7.0f;          // ... in this many jumps
 constexpr float kShapeSeconds = 0.05f;  // the arcs take a new shape (3 frames)
-constexpr float kThrow = 0.22f;         // the caster throws the charge up, this long before the first return stroke
 
 constexpr glm::vec3 kLight{0.72f, 0.84f, 1.0f};    // the light it throws
 constexpr glm::vec3 kEnergy{0.42f, 0.6f, 1.0f};    // the glow round the bolt: blue leaning to violet
@@ -463,16 +462,9 @@ Pen penFor(float time, const Camera& camera, VfxFrame& frame, std::vector<VfxLig
 StormBolt::StormBolt(Style style, glm::vec3 casterFeet, float casterHeight, const std::vector<Target>& targets, float start, float impact, float scale, uint32_t seed)
     : style_(style), feet_(casterFeet), casterHeight_(std::clamp(casterHeight, 1.0f, 4.0f)), scale_(scale), start_(start), impact_(std::max(impact, start + 0.1f)),
       seed_(seed) {
-  hand_ = casterFeet + kUp * (casterHeight_ * 0.7f);
   const float k = scale_;
   const bool cloud = style_ == Style::Storm || style_ == Style::Wrath;
   tail_ = style_ == Style::Wrath ? 1.0f + kSecond : 1.0f;
-  // What the caster throws up: a thin bolt from the hand to the sky, thinning as it climbs.
-  {
-    const glm::vec3 lean{(hash01(seed_, 1, 70) - 0.5f) * 2.4f, 0.0f, (hash01(seed_, 2, 70) - 0.5f) * 2.4f};
-    const Line line = arcLine(fractalLine(hand_, hand_ + kUp * (9.0f * k) + lean, 5, 0.07f, seed_ + 0x51u), 1.0f, 0.3f);
-    thrown_.points = line.points, thrown_.along = line.along, thrown_.width = line.width;
-  }
   // The cloud: over the middle of what is struck, wide enough to cover it.
   if (cloud && !targets.empty()) {
     glm::vec3 middle{0.0f};
@@ -513,38 +505,12 @@ StormBolt::StormBolt(Style style, glm::vec3 casterFeet, float casterHeight, cons
   }
 }
 
+// Nothing on the caster: no charge in the hand, nothing thrown up to the sky (the user, 2026-11-27: "tirar o lighting do caster de
+// todas as magias de lighting menos chain lighting"); only Cadeia de Raios (ChainBolt) gathers in the hand.
 void StormBolt::build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
   if (now < start_ || done(now)) return;
-  if (style_ != Style::Echo) buildCaster(now, camera, frame, lights);
   if (cloudRadius_ > 0.0f) buildCloud(now, camera, frame, lights);
   for (const Strike& s : strikes_) buildStrike(s, now - s.at, now, camera, frame, lights);
-}
-
-// The cast: the charge drawn in to the hand, then thrown up to the sky.
-void StormBolt::buildCaster(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
-  const float thrownAt = impact_ - kThrow, release = impact_ + 0.1f;
-  if (now >= release) return;
-  const Pen pen = penFor(now, camera, frame, lights);
-  const float k = std::clamp(casterHeight_ / 2.0f, 0.7f, 1.4f) * scale_;
-  const float f = ease(start_, std::max(thrownAt, start_ + 0.05f), now), fade = 1.0f - ease(impact_, release, now);
-  std::vector<VfxInstance> streaks;
-  drawGather(pen, feet_, hand_, k, f, fade, now - start_, seed_, streaks);
-  // the charge thrown up: a thin bolt climbing from the hand to the sky in a few hundredths of a second, held a moment, then its trace.
-  // Choque: only the arcs gathering in the hand, nothing thrown up (the user, 2026-11-25: "só os raios gathering nas mãos deles sem
-  // lançar ao céu"); its bolt falls from the sky onto the body.
-  if (style_ != Style::Shock && now >= thrownAt && now < thrownAt + 0.2f) {
-    const float age = now - thrownAt;
-    const std::vector<BoltLimb> limbs{thrown_};
-    if (age < 0.08f) {
-      drawTree(pen, limbs, 0, 0.05f * k, 1.6f, 0.4f, kEnergy, kCore, age / 0.035f, hand_);
-      drawTree(pen, limbs, 0, 0.02f * k, 4.6f, 1.0f, kEnergy, kCore, age / 0.035f, hand_);
-      streaks.push_back(streak(pulled(hand_, pen.eye, kPull), glm::vec3(0.0f), 1.1f * k, 0.9f, kCore, 3.0f));
-      lights.push_back({hand_, kLight, 26.0f * fade, 6.5f * k});
-    } else {
-      drawTree(pen, limbs, 0, 0.03f * k, 0.9f, 0.4f * (1.0f - ease(0.08f, 0.2f, age)), kViolet, kViolet, 3.0f, hand_);
-    }
-  }
-  drawStreaks(pen, streaks, hand_);
 }
 
 // The cloud of Tempestade Elétrica and Ira dos Céus: dark gas gathering over the area from the cast on, lit from inside whenever one
