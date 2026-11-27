@@ -354,23 +354,33 @@ struct WalkViews {
     bool mirror = false;  // the back / front walk turned over (left and right swapped only)
     int side = 0;         // the side the unit is left facing: 1 right, -1 left, 0 as it was
   };
-  std::array<View, 12> views{};
+  // `views`: the camera tilted under `steepFrom` above the horizon (the board's depth is squeezed on screen, so a hex diagonal
+  // crosses the screen more than it climbs it: the side walks); `steep`: from there up, and the flat view (the diagonals climb:
+  // the back and the front walk, the left ones mirrored). The file's "why" holds the geometry.
+  std::array<View, 12> views{}, steep{};
+  float steepFrom = 0.6154f;  // radians; the file's "steepFromDegrees" (35.26: sin = 1 / tan 60)
   static WalkViews load(const std::filesystem::path& path = "content/data/walk-views.json") {
     WalkViews t;
     std::ifstream in(path, std::ios::binary);
     const nlohmann::json j = in ? nlohmann::json::parse(in, nullptr, false) : nlohmann::json();
-    if (!j.is_object() || !j.contains("views") || !j["views"].is_array() || j["views"].size() != 12) {
+    auto rows = [&](const char* key, std::array<View, 12>& out) {
+      if (!j.is_object() || !j.contains(key) || !j[key].is_array() || j[key].size() != 12) return false;
+      for (size_t i = 0; i < 12; ++i) {
+        const auto& r = j[key][i];
+        const std::string w = r.value("walk", "right");
+        out[i].walk = w == "up" ? ember::SpriteFacing4::Up : w == "down" ? ember::SpriteFacing4::Down
+                      : w == "left" ? ember::SpriteFacing4::Left : ember::SpriteFacing4::Right;
+        out[i].mirror = r.value("mirror", false);
+        out[i].side = r.value("side", 0);
+      }
+      return true;
+    };
+    if (!rows("views", t.views)) {
       logError("walk views: {} is missing or does not hold 12 rows; every walk shows the side walk", path.string());
       return t;
     }
-    for (size_t i = 0; i < 12; ++i) {
-      const auto& r = j["views"][i];
-      const std::string w = r.value("walk", "right");
-      t.views[i].walk = w == "up" ? ember::SpriteFacing4::Up : w == "down" ? ember::SpriteFacing4::Down
-                        : w == "left" ? ember::SpriteFacing4::Left : ember::SpriteFacing4::Right;
-      t.views[i].mirror = r.value("mirror", false);
-      t.views[i].side = r.value("side", 0);
-    }
+    if (!rows("viewsSteep", t.steep)) t.steep = t.views;
+    t.steepFrom = glm::radians(j.value("steepFromDegrees", glm::degrees(t.steepFrom)));
     return t;
   }
 };
@@ -6377,7 +6387,8 @@ class MapStage final : public Stage {
     const int dir = ember::axialDirectionIndex(b.q - a.q, b.r - a.r);
     if (dir < 0) return nullptr;
     const int stop = flat_ ? 0 : static_cast<int>(std::lround(cam_.yaw / (std::numbers::pi_v<float> / 6.0f)));
-    return &walkViews_.views[static_cast<size_t>(((2 * dir - stop) % 12 + 12) % 12)];
+    const std::array<WalkViews::View, 12>& rows = flat_ || cam_.pitch >= walkViews_.steepFrom ? walkViews_.steep : walkViews_.views;
+    return &rows[static_cast<size_t>(((2 * dir - stop) % 12 + 12) % 12)];
   }
   void syncUnitFacing(size_t ui, auto& w) {  // w: a Walk (declared further down)
     if (ui >= unitFacing_.size()) return;

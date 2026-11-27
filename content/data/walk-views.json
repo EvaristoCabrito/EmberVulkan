@@ -1,11 +1,27 @@
 {
- "about": "A tabela única das vistas de andar (o usuário, 2026-11-26: direção vem do hex, uma tabela só; \"temos mirror das costas e de frente\"). O jogo pega a direção do passo na tabela de vizinhos do tabuleiro (engine/world/HexMovement.h kAxialDirs: 0 L, 1 NE, 2 NO, 3 O, 4 SO, 5 SE) e a parada da câmera (de 30 em 30 graus), e cai numa das 12 linhas abaixo: linha = (2 x direção - parada) mod 12. Nenhuma conta de tela escolhe a vista. 'turn' é para onde o passo vai na tela, em graus (0 = direita, 90 = fundo, 180 = esquerda, 270 = frente). 'walk': right = walk, left = walkLeft (ou o walk espelhado em quem não tem), up = walkUp (costas), down = walkDown (frente). 'mirror': a vista de costas / de frente espelhada (só troca esquerda e direita; nunca faz frente de costas). 'side': o lado em que a unidade fica virada ao parar (1 direita, -1 esquerda, 0 mantém). 2026-11-26, o usuário: \"eles ficam muito de costas enquanto deveriam aparecer de lado\": as diagonais para o fundo (60 e 120) mostram o lado; de costas só o passo reto para o fundo (90).",
+ "about": "A tabela única das vistas de andar (o usuário, 2026-11-26: direção vem do hex, uma tabela só; \"temos mirror das costas e de frente\"). O jogo pega a direção do passo na tabela de vizinhos do tabuleiro (engine/world/HexMovement.h kAxialDirs: 0 L, 1 NE, 2 NO, 3 O, 4 SO, 5 SE) e a parada da câmera (de 30 em 30 graus), e cai numa das 12 linhas: linha = (2 x direção - parada) mod 12. Nenhuma conta de tela escolhe a vista. 'turn' é para onde o passo vai no chão visto pela câmera, em graus (0 = direita, 90 = fundo, 180 = esquerda, 270 = frente). 'walk': right = walk, left = walkLeft (ou o walk espelhado em quem não tem), up = walkUp (costas), down = walkDown (frente). 'mirror': a vista de costas / de frente espelhada (só troca esquerda e direita; nunca faz frente de costas). 'side': o lado em que a unidade fica virada ao parar (1 direita, -1 esquerda, 0 mantém).",
+ "why": "A geometria (2026-11-26, o usuário: \"eles ficam muito de costas enquanto deveriam aparecer de lado\"; \"faz os 2\"): a câmera olha de cima com inclinação p acima do horizonte, e isso achata a profundidade na tela: um passo que vai 'turn' graus para o fundo sobe na tela só atan(tan(turn) x sen(p)). O andar de costas / de frente pisa para o fundo e o de lado pisa para o lado, então costas / frente só servem quando o passo sobe mais de 45 graus na tela, isto é, tan(turn) x sen(p) > 1. A diagonal do hex (turn 60) cruza essa linha em sen(p) = 1 / tan(60): p = 35,26 graus. Abaixo disso ('views') as quatro diagonais andam de lado e só o passo reto mostra costas ou frente; daí para cima ('viewsSteep', e a vista Tática) as diagonais mostram costas e frente, o lado esquerdo sendo o espelho.",
+ "steepFromDegrees": 35.26,
  "views": [
   {"turn": 0,   "walk": "right", "mirror": false, "side": 1},
   {"turn": 30,  "walk": "right", "mirror": false, "side": 1},
   {"turn": 60,  "walk": "right", "mirror": false, "side": 1},
   {"turn": 90,  "walk": "up",    "mirror": false, "side": 0},
   {"turn": 120, "walk": "left",  "mirror": false, "side": -1},
+  {"turn": 150, "walk": "left",  "mirror": false, "side": -1},
+  {"turn": 180, "walk": "left",  "mirror": false, "side": -1},
+  {"turn": 210, "walk": "left",  "mirror": false, "side": -1},
+  {"turn": 240, "walk": "left",  "mirror": false, "side": -1},
+  {"turn": 270, "walk": "down",  "mirror": false, "side": 0},
+  {"turn": 300, "walk": "right", "mirror": false, "side": 1},
+  {"turn": 330, "walk": "right", "mirror": false, "side": 1}
+ ],
+ "viewsSteep": [
+  {"turn": 0,   "walk": "right", "mirror": false, "side": 1},
+  {"turn": 30,  "walk": "right", "mirror": false, "side": 1},
+  {"turn": 60,  "walk": "up",    "mirror": false, "side": 1},
+  {"turn": 90,  "walk": "up",    "mirror": false, "side": 0},
+  {"turn": 120, "walk": "up",    "mirror": true,  "side": -1},
   {"turn": 150, "walk": "left",  "mirror": false, "side": -1},
   {"turn": 180, "walk": "left",  "mirror": false, "side": -1},
   {"turn": 210, "walk": "left",  "mirror": false, "side": -1},
