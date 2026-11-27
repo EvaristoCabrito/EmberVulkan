@@ -2,6 +2,7 @@
   "limits": {
     "minDistance": 3.0,
     "fitDistanceMultiplier": 1.15,
+    "maxZoomOut": 50.0,
     "marginHexes": 2.0,
     "maxLookUpAngleDegrees": 60.0
   },

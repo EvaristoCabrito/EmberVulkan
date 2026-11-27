@@ -300,6 +300,7 @@ struct HeroOutcome {
 struct CameraConfig {
   float minDistance = 3.0f;
   float fitDistanceMultiplier = 1.15f;
+  float maxZoomOut = 50.0f;       // the wheel's farthest zoom, world units (a 2.7-unit hero stands a tenth of the screen's height there)
   float marginHexes = 2.0f;
   float maxLookUpAngleDegrees = 60.0f;
 
@@ -325,6 +326,7 @@ struct CameraConfig {
       const auto& lim = j["limits"];
       cfg.minDistance = lim.value("minDistance", cfg.minDistance);
       cfg.fitDistanceMultiplier = lim.value("fitDistanceMultiplier", cfg.fitDistanceMultiplier);
+      cfg.maxZoomOut = lim.value("maxZoomOut", cfg.maxZoomOut);
       cfg.marginHexes = lim.value("marginHexes", cfg.marginHexes);
       cfg.maxLookUpAngleDegrees = lim.value("maxLookUpAngleDegrees", cfg.maxLookUpAngleDegrees);
     }
@@ -1739,7 +1741,6 @@ class MapStage final : public Stage {
         if (!spellMode_.empty() || attackMode_ || offHandMode_ || examineMode_ || pendingFoe_ >= 0)
           cancelAction();
       }
-      else if (rightDown_ && !flat_) yaw_ = yawStop(yaw_, 0);  // a turn by hand comes to rest on the nearest stop
       rightDown_.reset();
     }
     if (e.type == SDL_EVENT_MOUSE_MOTION && panning_ && (e.motion.state & SDL_BUTTON_LMASK)) {
@@ -1765,7 +1766,7 @@ class MapStage final : public Stage {
       if (a && b) target_ += glm::vec3{a->x - b->x, 0.0f, a->z - b->z}, cam_.target += glm::vec3{a->x - b->x, 0.0f, a->z - b->z};
     }
     if (e.type == SDL_EVENT_MOUSE_WHEEL && e.wheel.y != 0.0f) {
-      const float next = std::clamp(distance_ * std::pow(kZoomStep, e.wheel.y), cameraConfig_.minDistance, maxDistance_);
+      const float next = std::clamp(distance_ * std::pow(kZoomStep, e.wheel.y), cameraConfig_.minDistance, std::max(distance_, playerMaxDistance()));
       // Toward the cursor: the pivot moves to the cursor's ground point by the share of the distance zoomed.
       if (const std::optional<glm::vec3> p = groundUnder(e.wheel.windowID, e.wheel.mouse_x, e.wheel.mouse_y)) {
         const float share = 1.0f - next / distance_;
@@ -1806,14 +1807,6 @@ class MapStage final : public Stage {
   // the pivot (the user, 2026-10-19: "não pode deixar sair tanto assim do tabuleiro": with the edge allowed to reach the screen's
   // centre, a corner left three quarters of the screen off the board); the farther the zoom, the nearer the middle (never past
   // it). Tilt and zoom stay in range.
-  // The camera's turn by its buttons and by hand rests on stops 30 degrees apart.
-  // dir +1 / -1: the next stop that way; 0: the nearest.
-  static float yawStop(float yaw, int dir) {
-    const float step = std::numbers::pi_v<float> / 6.0f;
-    const float k = yaw / step;
-    const float n = dir > 0 ? std::floor(k + 1e-3f) + 1.0f : dir < 0 ? std::ceil(k - 1e-3f) - 1.0f : std::round(k);
-    return n * step;
-  }
   void clampGoal() {
     pitch_ = std::clamp(pitch_, minPitch(), kMaxPitch);
     distance_ = std::clamp(distance_, cameraConfig_.minDistance, maxDistance_);
@@ -2026,9 +2019,9 @@ class MapStage final : public Stage {
     ImGui::SameLine();
     if (plate("##up", {kPlate, kPlate}, barIcon("chevron-up"))) pitch_ = std::clamp(pitch_ + kTiltStep, minPitch(), kMaxPitch);
     ImGui::SameLine();
-    if (plate("##left", {kPlate, kPlate}, barIcon("chevron-left"))) yaw_ = yawStop(yaw_, 1);
+    if (plate("##left", {kPlate, kPlate}, barIcon("chevron-left"))) yaw_ += kTurnStep;
     ImGui::SameLine();
-    if (plate("##right", {kPlate, kPlate}, barIcon("chevron-right"))) yaw_ = yawStop(yaw_, -1);
+    if (plate("##right", {kPlate, kPlate}, barIcon("chevron-right"))) yaw_ -= kTurnStep;
     ImGui::SameLine();
     if (plate("##reset", {kPlate, kPlate}, barIcon("rotate-ccw"))) {
       if (flat_) setFlat(false);
@@ -16451,6 +16444,11 @@ class MapStage final : public Stage {
   static constexpr float kTurnPerPixel = 0.005f, kZoomStep = 0.85f, kPanPerSecond = 0.9f;
   static constexpr float kMinDistance = 3.0f, kEyeClearance = 0.8f;
   static constexpr float kMaxDistance = 112.42f;  // sqrt(3) x 29.5 (aldeia's board width) x 2.2
+  // The farthest the wheel zooms out, the same on every map (the user, 2026-11-26, a picture of Wisp Forest at the old limit, 96
+  // units, the heroes a twentieth of the screen: "eu preciso de alguns limites de zoom out mais sensatos ... ela fica tão longe
+  // que você se perde do tabuleiro"): how small the units get depends on the distance alone, so a big board must not push it out.
+  // The number is content/camera.json "maxZoomOut", his to change. The fit-the-board framings (combat opening, shots) keep maxDistance_.
+  float playerMaxDistance() const { return std::min(maxDistance_, cameraConfig_.maxZoomOut); }
   static constexpr float kStartDistance = 25.0f;  // the user's chosen opening zoom (aldeia's old framing 56.3 x 0.85^5)
   static constexpr float kGroupRadius = 8.0f;     // party members within this of each other count as one group
 
