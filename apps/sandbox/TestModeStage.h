@@ -28,6 +28,7 @@
 #include <functional>
 #include <numbers>
 #include <optional>
+#include <random>
 #include <string>
 #include <vector>
 
@@ -273,18 +274,30 @@ class TestModeStage : public Stage {
       if (clicked && choices[i].go) choices[i].go();
       y += heights[i] + 12;
     }
-    // Atalho (the user, 2026-11-26: "faz um shortcut na tela de debug para abrir um mapa de teste com monstro imediatamente, não
-    // aguento mais ficar carregando tela"; "um único mapa com monstro, um único botão"): one button, Monster Testing 1's battle at
-    // once, with no world map and no briefing in between (the same testMission and play as the briefing's "Entrar").
-    const char* kQuick = "monster-testing-a";
+    // Atalho (the user, 2026-11-26: "faz um shortcut na tela de debug para abrir um mapa de teste com monstro imediatamente";
+    // "make the mapa de mostro teste load a random test map, they are all named similarly there is two series of maps"):
+    // loads a random test map among the two monster test series: monster-testing-* and monstros-novos*.
+    static const char* const kMonsterTestMaps[] = {
+        "monster-testing-a",
+        "monster-testing-b",
+        "monster-testing-c",
+        "monster-testing-d",
+        "monster-testing-e",  // Monster Testing 5 · Familiares (the user, 2026-11-26: "esse mapa novo precisa entrar no random")
+        "monstros-novos",
+        "monstros-novos-b",
+        "monstros-novos-c",
+    };
     const std::string labelText = tr("Mapa de monstro", "Monster map");
     const char* label = labelText.c_str();
     const float bw = sans()->CalcTextSizeA(16.0f, FLT_MAX, 0.0f, label).x + 32;
     const bool quick = cardButton("##quick", {x, y + 4}, {bw, 40}, IM_COL32(17, 17, 17, 102), kBorder);
     dl->AddText(sans(), 16.0f, {x + 16, y + 15}, kFg, label);
     if (quick && callbacks_.play) {
+      static std::mt19937 rng{std::random_device{}()};
+      std::uniform_int_distribution<size_t> dist(0, std::size(kMonsterTestMaps) - 1);
+      const char* pick = kMonsterTestMaps[dist(rng)];
       std::string error;
-      if (std::optional<MissionEntry> e = testMission(campaign_, paths_, kQuick, error)) callbacks_.play(*e);
+      if (std::optional<MissionEntry> e = testMission(campaign_, paths_, pick, error)) callbacks_.play(*e);
       else notice_ = error;
     }
   }
