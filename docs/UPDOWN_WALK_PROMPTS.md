@@ -26,19 +26,13 @@ Audio: only its own sound effects (heavy hooves on the floor, snorts). No music,
 ```
 
 ## Corrosive Slime
+O usuário, 2026-11-27: o prompt do modelo único deu "the worst slime results so far"; o dele "worked wonders" (Move Sideways e Attack,
+fundo branco, a criatura descrita, a física do líquido). Para o slime vale o estilo dele: este sai do Move Sideways dele, palavra por
+palavra, só o movimento trocado (de costas 5 s, de frente 5 s, no lugar).
 Referência: `Attachments/Monsters/CorrosiveSlimeStance-ref.png`
 ```
-LOOP Corrosive Slime Walk Up and Down — 10 seconds: for the first five seconds it creeps in place AWAY from the camera, seen from behind, as if on a treadmill: its body stays in the center of the picture while it flows and ripples forward in a steady, natural creeping rhythm at a constant pace; then, for the last five seconds, it creeps in place TOWARD the camera, seen from the front, with the same steady rhythm, its body staying in the center of the picture. In each half it is already creeping at the first moment and keeps creeping to the last moment, never slowing down and never stopping, and the last ripple of each half is the same moment of the creep as its first, so each half loops seamlessly. One single walk up and down, with no additional movements. LOOP
-
-Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
-
-CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. It occupies no more than 45% of the frame height (a fall: 30–35% standing, with enough floor on both sides for the whole body lying down), centered, with generous empty space on all four sides. Its whole body and everything it carries, every weapon tip included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
-
-LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
-
-Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, with clean photorealistic detail. The background keeps exactly the same brightness and color throughout.
-
-Audio: only its own sound effects (wet squelching, slow bubbling). No music, soundtrack, narration, or dialogue.
+Move Up and Down Animation
+A highly detailed, photorealistic Corrosive Slime creature known as Voss, isolated on a pure clean white background with no environment, no floor, and no shadows cast onto the background. The creature is a large amorphous gelatinous mass of translucent toxic green and yellow acid slime with realistic viscous, glossy, and refractive material properties. Multiple glowing yellow eyes float inside the ooze at different depths. The animation is 10 seconds long. For the first 5 seconds the slime moves away from the camera, seen from behind, in a continuous sliming motion in place: the main body undulates and flows forward, the mass shifting weight as it slides and oozes, pseudopods and tendrils extending ahead to pull and stabilize, then retracting as the body catches up. For the last 5 seconds it moves toward the camera, seen from the front, in the same continuous sliming motion in place, the glowing yellow eyes drifting inside the translucent mass and staying oriented toward the direction of travel. The surface ripples with heavy viscous waves and subtle stretching. Small bubbles form and pop on the surface. Each half loops seamlessly with smooth, heavy fluid dynamics and realistic surface tension, the creature remaining fully connected at all times with no pieces breaking off. Highly detailed photorealistic style matching the original reference, not cartoonish, not stylized. Cinematic lighting, high detail, 4K. Keep the entire creature, all tendrils, and eyes completely visible inside the frame at all times, with clear space around every edge so nothing is ever cropped or leaves the frame. Neutral background. Remove any environmental smoke and similar FX. Audio: wet sliding squelch, soft bubbling, occasional heavy slime shift, quiet surface ripples.
 ```
 
 ## Ember Mushroom
