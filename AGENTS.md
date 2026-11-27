@@ -1,17 +1,27 @@
 # EmberEngineB project safeguards
 
-## REGRA MÁXIMA: o vídeo inteiro em toda animação, o maior laço possível em tudo
+## REGRA MÁXIMA: o maior laço possível em tudo, o movimento inteiro em toda animação
 Acima de todas as outras. O usuário, 2026-11-25: "vai usar o caralho inteiro do video em todas as animações sem exceção, salvar como
-regra máxima"; "você fazia o menor loop possível, agora vai fazer o maior loop possível para tudo". Vale para todo agente e toda
-unidade (herói, monstro, animal, invocação), em Alta, 64, 36 e Cinemática.
+regra máxima"; "você fazia o menor loop possível, agora vai fazer o maior loop possível para tudo". E, 2026-11-27, corrigindo quem
+leu "inteiro" como "o vídeo inteiro no laço": **"não é inteiro é o maior loop possível"**; "é usar o máximo que presta e jogar fora
+todo o lixo bugado"; "deixar o máximo de seamless possível nas transições". Vale para todo agente e toda unidade (herói, monstro,
+animal, invocação), em Alta, 64, 36 e Cinemática.
 
-- Toda animação usa o vídeo inteiro dela, cada quadro, do primeiro ao último (num vídeo com duas animações, cada uma o trecho inteiro
-  dela). Nunca um pedaço.
-- Todo laço (andar, parada, pairar, qualquer pose em `loop`) é o **maior possível: o trecho inteiro**. No spec, a pose em `loop` não
-  leva `loopMin` nem `loopMax`: sem eles o `video_sprite.py` toca todos os quadros de `first` a `last` como o laço. O corte não escolhe
-  um pedaço "de emenda mais limpa": toca tudo.
-- Proibido: `loopMin`/`loopMax` em qualquer spec, laço curto, sugerir laço menor, encurtar o trecho para a emenda ficar melhor.
-- Laço curto encontrado no jogo: recortar com o maior laço e avisar o usuário.
+- **Animação (golpe, magia, dano, queda, emote, abrir/fechar):** o movimento inteiro como está no vídeo, do repouso ao repouso, cada
+  quadro bom. Nunca um pedaço do movimento (num vídeo com duas animações, cada uma o trecho inteiro dela).
+- **Laço (andar, parada, pairar, qualquer pose em `loop`): o MAIOR LAÇO POSSÍVEL, que NÃO é o vídeo inteiro.** É o trecho mais longo da
+  tomada que (1) só tem quadros bons: o que está bugado ou indesejado fica de fora (a parada da Neera usa 0-150 de 190: em 151-189 a
+  flecha está na corda); e (2) emenda sem pulo: o último quadro leva ao primeiro como mais um passo. A tomada inteira só entra quando
+  ela mesma emenda sem pulo (medido); quase nunca emenda (Vanguarda, 2026-11-27: a esquerda inteira dá um pulo de 6 passos na volta,
+  o maior laço sem pulo tem 91 de 144 quadros).
+- **Como achar o maior laço:** medido, nunca a olho e nunca "a tomada toda sem medir": `build/video-cut/seamless-loops.py` (as pernas
+  de cada quadro comparadas; a emenda vale no máximo 1,5 passo, o laço tem 24 quadros ou mais; vence o trecho mais longo, e entre os
+  de mesmo tamanho a emenda mais limpa). O resultado vai em `first`/`last` do clipe. A parada pode ir em `pingpong` com o trecho bom
+  inteiro (ida e volta não tem emenda).
+- **As transições entre poses** o mais sem pulo possível: a cabeça no lugar da parada (`bodyAt`), a mesma escala e o mesmo chão.
+- Proibido: `loopMin`/`loopMax` em qualquer spec; laço mais curto que o maior que emenda; pôr a tomada inteira como laço sem medir a
+  emenda; sugerir laço menor.
+- Laço curto encontrado no jogo: medir o maior laço, recortar com ele e avisar o usuário.
 - **Trava na ferramenta (2026-11-25, o usuário: "salve esse padrão, nunca mais regredir"):** `tools/scripts/sprites/video_sprite.py`
   recusa qualquer spec que ainda tenha `loopMin`/`loopMax` nos clipes a cortar, antes de gravar um quadro. Ninguém tira essa trava.
 

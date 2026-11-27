@@ -382,13 +382,15 @@ def main():
     except ValueError:
         result = {"clips": {}}
 
-    # REGRA MÁXIMA (AGENTS.md, the user, 2026-11-25: "quero que salve esse padrão, nunca mais regredir"): every loop plays its whole
-    # stretch, first..last. A loop range (loopMin / loopMax) let the cut pick a short piece of the video; any spec that still has one is
-    # refused here, before a single frame is written, whoever wrote it. Take the keys out of the spec: the whole stretch is the loop.
+    # REGRA MÁXIMA (AGENTS.md, the user, 2026-11-25: "quero que salve esse padrão, nunca mais regredir"; 2026-11-27: "não é inteiro é o
+    # maior loop possível"): every loop plays first..last, and first..last is the biggest loop possible (the longest stretch of good
+    # frames that joins without a jump, measured by build/video-cut/seamless-loops.py), not the whole video. A loop range (loopMin /
+    # loopMax) let the cut pick a short piece; any spec that still has one is refused here, before a single frame is written.
     short = [c["clip"] for c in spec["clips"] if (not only or c["clip"] in only) and ("loopMin" in c or "loopMax" in c)]
     if short:
         raise SystemExit(f"{os.path.basename(spec_path)}: loopMin / loopMax in {', '.join(short)}: proibido (REGRA MÁXIMA, AGENTS.md). "
-                 "Todo laço é o trecho inteiro do vídeo: tire loopMin e loopMax do spec e corte de novo.")
+                 "Todo laço é o maior laço possível (o maior trecho bom que emenda sem pulo, medido com build/video-cut/"
+                 "seamless-loops.py) em first/last, não o vídeo inteiro: tire loopMin e loopMax do spec e corte de novo.")
 
     for c in spec["clips"]:
         if only and c["clip"] not in only:

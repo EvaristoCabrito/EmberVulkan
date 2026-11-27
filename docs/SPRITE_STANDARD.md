@@ -16,8 +16,8 @@ todo conjunto novo ou refeito segue este arquivo, campo por campo. As ferramenta
 | `edgeKey` | `true` (a borda lida entre a cor da figura e a da parede: sem franja cinza) |
 | `bodyAt` | em **toda** pose em pé: a posição da cabeça na parada (lida da parada, como o −0.1902 do Kael); a parada também. Sem isso ele pula de lado ao trocar de pose |
 | (trava) | o `video_sprite.py` recusa `loopMin`/`loopMax` em qualquer clipe a cortar (2026-11-25): o spec com laço curto nem corta |
-| parada (`base`) | o vídeo de parada inteiro em `pingpong`, ou em `loop` com o trecho inteiro como laço (sem `loopMin`/`loopMax`) |
-| andar (`walk`, `walkLeft`, `walkUp`, `walkDown`) | `kind: walk`, `mode: loop`, o vídeo inteiro daquela vista e o **maior laço possível, o trecho inteiro** (sem `loopMin`/`loopMax`: o corte toca todos os quadros de `first` a `last`); esquerda e direita / cima e baixo do mesmo vídeo combinado |
+| parada (`base`) | o trecho bom inteiro da parada em `pingpong` (ida e volta: sem emenda), ou em `loop` com o **maior laço possível** (abaixo) em `first`/`last` |
+| andar (`walk`, `walkLeft`, `walkUp`, `walkDown`) | `kind: walk`, `mode: loop`, o **maior laço possível** daquela tomada em `first`/`last` (NÃO o vídeo inteiro: o maior trecho de quadros bons que emenda sem pulo, medido com `build/video-cut/seamless-loops.py`; sem `loopMin`/`loopMax`); esquerda e direita / cima e baixo do mesmo vídeo combinado |
 | figura de vidro / que brilha (`solidBody`) | o corpo translúcido sai sólido, com a cor do próprio vídeo, e as bolhas, orbes e faíscas que o matte deixa fracas ficam pela luz delas (o usuário, 2026-11-26, o Familiar Radiante: "se eu ver mais uma bolha sumir, mais uma transparência", "tudo faded"): `"solidBody": {"lo": 0.04, "hi": 0.30, "brightLow": 14, "brightHigh": 50, "blob": 31, "near": 250}` no spec; no lugar do `edgeKey` |
 | ataques e especiais | `impactFrame` no quadro do golpe; efeito de luz que o matte apaga (arma dentro do brilho): `wallKey` na região do efeito, só nos quadros dele |
 | queda | `standUntil` no último quadro em pé; o último quadro fica |
@@ -27,9 +27,14 @@ todo conjunto novo ou refeito segue este arquivo, campo por campo. As ferramenta
 Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que precise de algo que não está aqui faz a regra entrar
 **aqui primeiro**, em termos gerais, e só então é aplicada. Nunca um método só daquela unidade no script dela.
 - **Movimento inteiro**: cada clipe é o movimento todo como está no vídeo, do repouso ao repouso (o idle inteiro, o golpe até voltar à
-  postura, a conjuração até assentar, o dano até se recompor). Andar: o trecho inteiro daquela vista (a tomada toda) é `first`/`last`, e
-  o laço é o trecho inteiro (REGRA MÁXIMA do `AGENTS.md`, o usuário 2026-11-25): sem `loopMin`/`loopMax`. Nunca
-  um pedaço, nunca a "emenda mais limpa" num trecho menor.
+  postura, a conjuração até assentar, o dano até se recompor).
+- **O maior laço possível** (REGRA MÁXIMA do `AGENTS.md`; o usuário, 2026-11-27: "não é inteiro é o maior loop possível", "é usar o
+  máximo que presta e jogar fora todo o lixo bugado", "deixar o máximo de seamless possível nas transições"): todo laço (andar, parada
+  em `loop`, pairar) é o trecho mais longo da tomada com só quadros bons (o bugado ou indesejado fica de fora) que **emenda sem pulo**:
+  o último quadro leva ao primeiro como mais um passo. NÃO é o vídeo inteiro: a tomada inteira quase nunca emenda (Vanguarda: a esquerda
+  inteira pula 6 passos na volta; o maior laço sem pulo tem 91 de 144 quadros). Medido com `build/video-cut/seamless-loops.py` (a emenda
+  de no máximo 1,5 passo, 24 quadros ou mais, o mais longo; entre iguais, a emenda mais limpa) e posto em `first`/`last`; nunca
+  `loopMin`/`loopMax`, nunca a tomada inteira sem medir, nunca um laço mais curto que o maior que emenda.
 - **Tamanho igual em toda pose**: uma escala por tomada de câmera (um vídeo sem corte = uma tomada; um vídeo montado tem uma por tomada),
   medida numa parte do corpo que não muda de forma entre as poses (o tronco, o casco, a bola do corpo), nunca a altura de uma pose
   (pernas dobradas, cabeça baixa, membros recolhidos mudam a altura sem mudar o tamanho). Toda pose sai com essa parte do mesmo tamanho
