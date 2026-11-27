@@ -94,6 +94,7 @@
    "set": "isolde-veo",
    "version": "v01",
    "hero": "isolde",
+   "idleFromZero": true,
    "newHero": {"name": "Isolde", "group": "hero", "sprite": "isolde-veo", "reversed": false, "classId": "conjurer"},
    "cut": "content/sprites/isolde-veo/cut.json",
    "why": "the user, 2026-10-24: Isolde, a new main character, from their videos (Attachments/Isolde) like Voss, in all three quality settings; a conjurer with the conjurer's spells until her own; her plain attack and her ranged counter play her cast (the ember bolt), the staff counter when the foe is beside her",

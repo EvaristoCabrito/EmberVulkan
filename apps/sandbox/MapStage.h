@@ -4743,8 +4743,18 @@ class MapStage final : public Stage {
           frame = loopFrame(p->pace, p->frames, clock * 240.0);
         }
       } else if (!u.pace.empty()) {
-        frame = loopFrame(u.pace, u.frames, time * 240.0);
+        // An idle marked fromZero (the set's "idleFromZero": Isolde and Neera, the user 2026-11-26) runs on the unit's own clock,
+        // set to zero as it comes back from anything else; every other idle runs on the map's clock.
+        const ember::HeroPose* idle = entry ? entry->find("idle") : nullptr;
+        float idleClock = time;
+        if (idle && idle->fromZero) {
+          if (unitIdleAt_.size() <= ui) unitIdleAt_.resize(ui + 1, 0.0f), unitWasIdle_.resize(ui + 1, 0);
+          if (!unitWasIdle_[ui]) unitIdleAt_[ui] = time;
+          idleClock = time - unitIdleAt_[ui];
+        }
+        frame = loopFrame(u.pace, u.frames, static_cast<double>(idleClock) * 240.0);
       }
+      if (ui < unitWasIdle_.size()) unitWasIdle_[ui] = (!p && !u.pace.empty()) ? 1 : 0;
       // A copy with fewer frames (Voss's 64 / 36-frame Média / Leve, the user 2026-10-22) plays on the full clip's timing: the
       // full clip's frame mapped to the copy's, so the pose keeps its length and its blow lands at the same moment. A copy cut
       // with an integer step (every Nth frame: Voss's Leve, the user 2026-10-27) shows frame f / N: one fixed time a frame.
@@ -16605,6 +16615,8 @@ class MapStage final : public Stage {
   std::vector<Walk> unitWalk_;
   std::vector<float> unitFoldAt_;     // per scene unit: when its walk ended, if its sheet has a "fold" pose (-1 = not folding)
   std::vector<char> unitWasWalking_;  // per scene unit: walking on the previous draw
+  std::vector<float> unitIdleAt_;     // per scene unit with a fromZero idle: when it last came back to its idle
+  std::vector<char> unitWasIdle_;     // per scene unit with a fromZero idle: showing its idle on the previous draw
   // On-map cutscene in play (playCutscene / updateCutscene).
   struct Cutscene {
     ember::CutsceneScript script;

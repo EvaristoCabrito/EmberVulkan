@@ -120,6 +120,9 @@ struct HeroPose {
   // A cutscene-only pose (an emote; the user, 2026-11-12: "This emote will not load during combat, only during cutscenes"): cooked
   // in the "cutscene" pack, never pinned with a fight's characters, streamed in by a cutscene whose "pose" steps play it.
   bool cutscene = false;
+  // The idle restarts from its first frame each time the unit comes back to it from anything else (the user, 2026-11-26: the
+  // "return to frame 0 rule for Isolde and Neera only"); set on the idle pose by the set's "idleFromZero". False = the map's clock.
+  bool fromZero = false;
   // Played once, whole, each time this pose ends as a one-shot, before the idle comes back (the roster's "then": a skill that ends
   // with the limbs open is followed by the unit's "fold"; docs/SPRITE_STANDARD.md "Abrir / fechar"). Empty = none.
   std::string then;

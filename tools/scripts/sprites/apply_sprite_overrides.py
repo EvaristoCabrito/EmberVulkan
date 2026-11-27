@@ -254,6 +254,12 @@ def main():
                 fields["cutscene"] = True
             else:
                 p.pop("cutscene", None)
+            # the set's "idleFromZero" (the user, 2026-11-26: the return to frame 0 for Isolde and Neera only): its idle restarts from
+            # the first frame each time the unit comes back to it
+            if pose == "idle" and st.get("idleFromZero"):
+                fields["fromZero"] = True
+            else:
+                p.pop("fromZero", None)
             p.update(fields)
         # "drop": poses the hero had that the new set does not replace and must not keep (Aldric's attackLeft / castLeft in the old art:
         # the new attack and cast are drawn facing right and the game mirrors them for the left, as Kael's)
