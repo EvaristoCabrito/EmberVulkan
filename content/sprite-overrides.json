@@ -334,9 +334,9 @@
    "newHero": {"name": "Besouro Gigante", "group": "monster", "sprite": "giant-beetle", "reversed": false},
    "cut": "content/sprites/giant-beetle/cut.json",
    "why": "the user, 2026-10-28: the Giant Beetle from their videos (Attachments/GiantBeetle), body type 1, first cut 64 / 36 only (\"formatos 64 frames e 36 como os últimos\"); the user, 2026-11-12: \"why would you leave high out ? its the games selling point\", \"as all veo generated units should be\": the all-frames Alta is the unit's own art now, the 64 and 36 copies (v02) its Média and Leve",
-   "poses": {"idle": "base", "walk": "move", "attack": "atk", "death": "death"},
-   "labels": {"idle": "Parado", "walk": "Andar", "attack": "Atacar", "death": "Morte"},
-   "packs": {"base": "field", "move": "field"},
+   "poses": {"idle": "base", "walk": "move", "attack": "atk", "death": "death", "walkUp": "move-up", "walkDown": "move-down"},
+   "labels": {"idle": "Parado", "walk": "Andar", "attack": "Atacar", "death": "Morte", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)"},
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"},
    "strides": {"move": 2.0}
   },
   {
@@ -345,9 +345,9 @@
    "cut": "content/sprites/giant-beetle/cut-64-media.json",
    "why": "the Beetle's Personagens Média: 64 frames from the same mattes",
    "mediumOf": {"hero": "giantBeetle", "set": "giant-beetle"},
-   "packs": {"base": "field", "move": "field"}
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}
   },
-  {"set": "giant-beetle-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "giantBeetle", "set": "giant-beetle"}, "cut": "content/sprites/giant-beetle/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field"}},
+  {"set": "giant-beetle-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "giantBeetle", "set": "giant-beetle"}, "cut": "content/sprites/giant-beetle/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}},
   {
    "set": "giant-beetle-36-media",
    "version": "media36-v02",
@@ -357,10 +357,7 @@
     "hero": "giantBeetle",
     "set": "giant-beetle"
    },
-   "packs": {
-    "base": "field",
-    "move": "field"
-   }
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}
   },
   {
    "set": "chain-bound-penitent",
@@ -474,9 +471,9 @@
    "cut": "content/sprites/ashes-crawler/cut.json",
    "why": "the user, 2026-11-06: the Ashes Crawler from their videos (Attachments/SandCrawler), Alta + 64 + 36 like the Hipóstase, 2 hexes; hit and death from AshcrawlerHitandFall (2026-11-12)",
    "whySteady": "the user, 2026-11-11: \"a weird off set motion going up and down as he idles\": the idle video's camera sank ~30 px for a second; base-v02 (and its 64 / 36 copies) are base-v01 held still on the shell and rear legs (tools/scripts/sprites/steady_clip.py), v01 kept on disk",
-   "poses": {"idle": "base", "walk": "move", "attack": "atk", "hit": "hit", "death": "death"},
-   "labels": {"idle": "Parado", "walk": "Andar", "attack": "Atacar", "hit": "Dano", "death": "Morte"},
-   "packs": {"base": "field", "move": "field"},
+   "poses": {"idle": "base", "walk": "move", "attack": "atk", "hit": "hit", "death": "death", "walkUp": "move-up", "walkDown": "move-down"},
+   "labels": {"idle": "Parado", "walk": "Andar", "attack": "Atacar", "hit": "Dano", "death": "Morte", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)"},
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"},
    "strides": {"move": 1.5}
   },
   {
@@ -485,16 +482,16 @@
    "cut": "content/sprites/ashes-crawler/cut-64-media.json",
    "why": "the Ashes Crawler's Personagens Média (the user, 2026-11-06): 64 frames from the same mattes",
    "mediumOf": {"hero": "ashesCrawler", "set": "ashes-crawler"},
-   "packs": {"base": "field", "move": "field"}
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}
   },
-  {"set": "ashes-crawler-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "ashesCrawler", "set": "ashes-crawler"}, "cut": "content/sprites/ashes-crawler/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field"}},
+  {"set": "ashes-crawler-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "ashesCrawler", "set": "ashes-crawler"}, "cut": "content/sprites/ashes-crawler/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}},
   {
    "set": "ashes-crawler-36-media",
    "version": "media36-v01",
    "cut": "content/sprites/ashes-crawler/cut-36-media.json",
    "why": "the Ashes Crawler's Personagens Leve (the same order): 36 frames from the same mattes",
    "lightOf": {"hero": "ashesCrawler", "set": "ashes-crawler"},
-   "packs": {"base": "field", "move": "field"}
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}
   },
   {
    "set": "stagwolf-v2",
@@ -802,9 +799,9 @@
    "newHero": {"name": "Omnieye", "group": "monster", "sprite": "omnieye", "reversed": false},
    "cut": "content/sprites/omnieye/cut.json",
    "why": "the user, 2026-11-13: Omnieye, a new unit from their videos (Attachments/Classic Animals); Alta + 64 + 36; its cast is its blow (no attack clip); a rank D enemy on Todas as Unidades",
-   "poses": {"idle": "base", "cast": "cast", "walk": "move", "walkLeft": "move-left", "hit": "hit", "death": "death"},
-   "labels": {"idle": "Parado", "cast": "Conjurar", "walk": "Andar", "walkLeft": "Andar (esquerda)", "hit": "Dano", "death": "Morte"},
-   "packs": {"base": "field", "move": "field", "move-left": "field"},
+   "poses": {"idle": "base", "cast": "cast", "walk": "move", "walkLeft": "move-left", "hit": "hit", "death": "death", "walkUp": "move-up", "walkDown": "move-down"},
+   "labels": {"idle": "Parado", "cast": "Conjurar", "walk": "Andar", "walkLeft": "Andar (esquerda)", "hit": "Dano", "death": "Morte", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)"},
+   "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"},
    "strides": {"move": 1.0, "move-left": 1.0}
   },
   {
@@ -813,16 +810,16 @@
    "cut": "content/sprites/omnieye/cut-64-media.json",
    "why": "the Omnieye's Personagens Média: 64 frames at ~610 px",
    "mediumOf": {"hero": "omnieye", "set": "omnieye"},
-   "packs": {"base": "field", "move": "field", "move-left": "field"}
+   "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}
   },
-  {"set": "omnieye-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "omnieye", "set": "omnieye"}, "cut": "content/sprites/omnieye/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-left": "field"}},
+  {"set": "omnieye-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "omnieye", "set": "omnieye"}, "cut": "content/sprites/omnieye/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
   {
    "set": "omnieye-36-media",
    "version": "media36-v01",
    "cut": "content/sprites/omnieye/cut-36-media.json",
    "why": "the Omnieye's Personagens Leve: 36 frames at ~610 px",
    "lightOf": {"hero": "omnieye", "set": "omnieye"},
-   "packs": {"base": "field", "move": "field", "move-left": "field"}
+   "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}
   },
   {
    "set": "deepground-beetle",
@@ -889,9 +886,9 @@
    "newHero": {"name": "Horse", "group": "monster", "sprite": "horse", "reversed": true},
    "cut": "content/sprites/horse/cut.json",
    "why": "the user, 2026-11-14: the Horse, a new unit from their videos (Attachments/Monsters/Horse); Alta + 64 + 36; a rank F enemy on Todas as Unidades (the user: \"Horse is a Rank F bandid is D+\")",
-   "poses": {"idle": "base", "attack": "atk", "walk": "move", "hit": "hit", "death": "death"},
-   "labels": {"idle": "Parado", "attack": "Atacar", "walk": "Andar", "hit": "Dano", "death": "Morte"},
-   "packs": {"base": "field", "move": "field"},
+   "poses": {"idle": "base", "attack": "atk", "walk": "move", "hit": "hit", "death": "death", "walkUp": "move-up", "walkDown": "move-down"},
+   "labels": {"idle": "Parado", "attack": "Atacar", "walk": "Andar", "hit": "Dano", "death": "Morte", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)"},
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"},
    "strides": {"move": 1.0}
   },
   {
@@ -900,16 +897,16 @@
    "cut": "content/sprites/horse/cut-64-media.json",
    "why": "the Horse's Personagens Média: 64 frames at ~610 px",
    "mediumOf": {"hero": "horse", "set": "horse"},
-   "packs": {"base": "field", "move": "field"}
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}
   },
-  {"set": "horse-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "horse", "set": "horse"}, "cut": "content/sprites/horse/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field"}},
+  {"set": "horse-cine-media", "version": "cine-v01", "cinemaOf": {"hero": "horse", "set": "horse"}, "cut": "content/sprites/horse/cut-cine-media.json", "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}},
   {
    "set": "horse-36-media",
    "version": "media36-v01",
    "cut": "content/sprites/horse/cut-36-media.json",
    "why": "the Horse's Personagens Leve: 36 frames at ~610 px",
    "lightOf": {"hero": "horse", "set": "horse"},
-   "packs": {"base": "field", "move": "field"}
+   "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field"}
   },
   {
    "set": "bandit-horseman",
@@ -1257,7 +1254,15 @@
    "why": "Vespera's Personagens Leve: 36 frames at ~610 px",
    "lightOf": {"hero": "vespera", "set": "vespera"},
    "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}
-  }
+  },
+  {"set": "armored-lancer", "version": "r01", "hero": "armoredLancer", "newHero": {"name": "Armored Lancer", "group": "monster", "sprite": "armored-lancer", "reversed": false}, "cut": "content/sprites/armored-lancer/cut.json", "why": "the user, 2026-11-27: a new enemy (Attachments/Monsters/Armored Lancer): idle, polearm attack, special, walks left / right and up / down, hit (Attachments/ArmoredLancerReact.mp4) and fall (ArmoredLancerFall 120-196); Alta + 64 + 36 + Cinemática; plan build/video-cut/armored-lancer-plan.md", "poses": {"idle": "base", "attack": "atk", "specialAttack": "special", "walk": "move", "walkLeft": "move-left", "walkUp": "move-up", "walkDown": "move-down", "hit": "hit", "death": "death"}, "labels": {"idle": "Parado", "attack": "Atacar", "specialAttack": "Ataque especial", "walk": "Andar", "walkLeft": "Andar (esquerda)", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)", "hit": "Dano", "death": "Morte"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "armored-lancer-64-media", "version": "media64-r01", "cut": "content/sprites/armored-lancer/cut-64-media.json", "why": "the Armored Lancer's Personagens Média: 64 frames at ~610 px", "mediumOf": {"hero": "armoredLancer", "set": "armored-lancer"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "armored-lancer-cine-media", "version": "cine-r01", "cinemaOf": {"hero": "armoredLancer", "set": "armored-lancer"}, "cut": "content/sprites/armored-lancer/cut-cine-media.json", "why": "Cinemática Média / Leve: every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "armored-lancer-36-media", "version": "media36-r01", "cut": "content/sprites/armored-lancer/cut-36-media.json", "why": "the Armored Lancer's Personagens Leve: 36 frames at ~610 px", "lightOf": {"hero": "armoredLancer", "set": "armored-lancer"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "skeleton-warrior", "version": "r01", "hero": "skeletonWarrior", "newHero": {"name": "Skeleton Warrior", "group": "monster", "sprite": "skeleton-warrior", "reversed": false}, "cut": "content/sprites/skeleton-warrior/cut.json", "why": "the user, 2026-11-25: a new unit (Attachments/Monsters/Skeleton Warrior): melee and spell, hit react and fall, walks left / right and up / down; Alta + 64 + 36 + Cinemática; plan build/video-cut/skeleton-warrior-plan.md", "poses": {"idle": "base", "attack": "atk", "cast": "cast", "walk": "move", "walkLeft": "move-left", "walkUp": "move-up", "walkDown": "move-down", "hit": "hit", "death": "death"}, "labels": {"idle": "Parado", "attack": "Atacar", "cast": "Conjurar", "walk": "Andar", "walkLeft": "Andar (esquerda)", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)", "hit": "Dano", "death": "Morte"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "skeleton-warrior-64-media", "version": "media64-r01", "cut": "content/sprites/skeleton-warrior/cut-64-media.json", "why": "the Skeleton Warrior's Personagens Média: 64 frames at ~610 px", "mediumOf": {"hero": "skeletonWarrior", "set": "skeleton-warrior"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "skeleton-warrior-cine-media", "version": "cine-r01", "cinemaOf": {"hero": "skeletonWarrior", "set": "skeleton-warrior"}, "cut": "content/sprites/skeleton-warrior/cut-cine-media.json", "why": "Cinemática Média / Leve: every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}},
+  {"set": "skeleton-warrior-36-media", "version": "media36-r01", "cut": "content/sprites/skeleton-warrior/cut-36-media.json", "why": "the Skeleton Warrior's Personagens Leve: 36 frames at ~610 px", "lightOf": {"hero": "skeletonWarrior", "set": "skeleton-warrior"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field"}}
  ],
  "clips": [
   {

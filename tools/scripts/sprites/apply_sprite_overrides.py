@@ -166,7 +166,13 @@ def main():
             print(f"{st['set']}: not cut yet, skipped")
             continue
         cut_spec = load(os.path.join(ROOT, st["cut"]))
-        cut = load(os.path.join(cut_dir, cut_spec.get("result", "cut-result.json")))["clips"]
+        result_path = os.path.join(cut_dir, cut_spec.get("result", "cut-result.json"))
+        if not os.path.exists(result_path):
+            # a unit whose data is written before its art (the user, 2026-11-27: "montar todos os dados de todas as unidades que já estão
+            # em fila, deixar tudo no codigo só esperando o desenho"): skipped until its first cut writes the result
+            print(f"{st['set']}: not cut yet, skipped (waiting for its art)")
+            continue
+        cut = load(result_path)["clips"]
         spec = {c["clip"]: c for c in cut_spec["clips"]}
         clips = []
         if SKIP_INCOMPLETE and any(not os.path.exists(os.path.join(ROOT, r["pattern"]).replace("{}", str(i)))
@@ -222,6 +228,10 @@ def main():
         if hero is None:
             raise SystemExit(f"{st['hero']}: not in {roster_path}")
         for pose, name in st["poses"].items():
+            if name not in cut:
+                # a pose written before its clip is cut (waiting for its art): the hero keeps the art it has for that pose
+                print(f"{st['set']}: {pose} ({name}) not cut yet, skipped (waiting for its art)")
+                continue
             r = cut[name]
             per = r["frameMs"] * 240 / 1000  # ticks a frame (10 at 24 fps)
             pace = [min(r["frames"] - 1, math.floor(t / per)) for t in range(round(r["frames"] * per))]
