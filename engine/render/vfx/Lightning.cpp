@@ -245,7 +245,7 @@ void Lightning::buildStrike(size_t index, float age, const Camera& camera, VfxFr
     // ---- Relampago 04 ----
     const float side = (hash01(seed, 1, 1) - 0.5f) * 3.0f;
     const glm::vec3 lean = glm::normalize(glm::vec3(hash01(seed, 2, 1) - 0.5f, 0.0f, hash01(seed, 3, 1) - 0.5f) + glm::vec3(1e-3f)) * side;
-    const glm::vec3 top = feet + kUp * ((7.0f + 2.0f * hash01(seed, 4, 1)) * k + height) + lean;
+    const glm::vec3 top = fromHand_ ? hand_ : feet + kUp * ((7.0f + 2.0f * hash01(seed, 4, 1)) * k + height) + lean;
     if (age < 0.0f) {
       // the pre-beam: a thin faint line from the sky onto the body, flickering, a moment before the strike
       const float on = (static_cast<uint32_t>((age + 1.0f) / 0.03f) % 2u) ? 1.0f : 0.55f;
@@ -351,7 +351,7 @@ void Lightning::buildStrike(size_t index, float age, const Camera& camera, VfxFr
     // The bolt: from a point high in the sky, leaning to one side, to the head of the body.
     const float side = (hash01(seed, 1, 1) - 0.5f) * 3.0f;
     const glm::vec3 lean = glm::normalize(glm::vec3(hash01(seed, 2, 1) - 0.5f, 0.0f, hash01(seed, 3, 1) - 0.5f) + glm::vec3(1e-3f)) * side;
-    const glm::vec3 top = feet + kUp * ((7.0f + 2.0f * hash01(seed, 4, 1)) * k + height) + lean;
+    const glm::vec3 top = fromHand_ ? hand_ : feet + kUp * ((7.0f + 2.0f * hash01(seed, 4, 1)) * k + height) + lean;
     const three::CatmullRom bolt = jagged(top, head, 19, 0.28f * k, 0.5f * k, seed, variant, eye);
     const std::vector<VfxVertex> core = vfxgeo::tube(bolt, 57, 0.028f * k, 6), glow = vfxgeo::tube(bolt, 57, 0.1f * k, 8);
     draw(frame.addVertices(glow), glow.size(), glm::mat4(1.0f), kLightning, 1.7f, 0.55f * opacity, kEnergy, glm::vec4(kCore, lit), body);

@@ -80,6 +80,7 @@ class SpellEffects {
     glm::vec3 feet{0.0f};
     glm::vec3 body{0.0f};
     float cardHeight = 0.0f;  // the unit's card as drawn (0 = a hex, or not known)
+    bool fromBody = false;    // a caster's: its spell leaves from `body` itself (the mouth, cast-hands.json "beam"), not the sky
   };
   // A light an effect gives off this frame, in Ember's terms (the stage turns it into a LocalLight).
   struct Light {

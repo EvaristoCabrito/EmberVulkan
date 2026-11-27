@@ -10256,6 +10256,7 @@ class MapStage final : public Stage {
       const std::string fxKind = s.kind == "witchStitchRupture" ? "witchStitch" : s.kind;
       float spellStart = fxStart;  // when the effect starts: as the pose ends, or so it lets go on the art's own release frame
       float projectileArrive = -1.0f;  // a ball of fire thrown from the palm (cast-hands.json "projectile"): when it lands
+      float beamRelease = -1.0f;       // a spell thrown from the mouth (cast-hands.json "beam"): it strikes on this moment
       const std::string releasePose = turnToCast || (isMissile && missileAimedAway && missileIndex > 0) ? std::string("castBack") : pose;
       if (magic && fromHands)
         if (const float share = castHandsShare(strikerKey, releasePose); share > 0.0f && casterSpot.cardHeight > 0.0f)
@@ -10298,6 +10299,7 @@ class MapStage final : public Stage {
       if (s.kind == "abyssalSwap" && s.att < battle_->units().size())
         look = battle_->units()[s.att].level >= 20 ? 3 : battle_->units()[s.att].level >= 12 ? 2 : 1;
       if (projectileArrive >= 0.0f) spellStart = std::max(now_, projectileArrive - spellFx_.leadIn(fxKind, look, casterSpot, spots));
+      if (beamRelease >= 0.0f) spellStart = std::max(now_, beamRelease - spellFx_.leadIn(fxKind, look, casterSpot, spots));
       if (magic) {  // the effect starts as the pose ends and runs its own lead to the hit
         x.impact = spellStart + spellFx_.leadIn(fxKind, look, casterSpot, spots);
         x.end = std::max(x.end, x.impact + 0.8f + kExchangeGap / actionRate());
@@ -10862,6 +10864,8 @@ class MapStage final : public Stage {
     int releaseFrame = 0;
     std::vector<std::string> spells;
     float projectile = 0.0f;
+    // "beam": the spell leaves from this point itself and strikes on the release frame (the Birolhos' lightning from the mouth)
+    bool beam = false;
     bool covers(const std::string& kind, bool fromHands) const {
       return spells.empty() ? fromHands : std::find(spells.begin(), spells.end(), kind) != spells.end();
     }
@@ -10893,6 +10897,7 @@ class MapStage final : public Stage {
               if (s.contains("spells") && s["spells"].is_array())
                 for (const auto& sp : s["spells"]) if (sp.is_string()) h.spells.push_back(sp.get<std::string>());
               h.projectile = s.value("projectile", 0.0f);
+              h.beam = s.value("beam", false);
               out[k + "/" + p] = h;
             }
       return out;

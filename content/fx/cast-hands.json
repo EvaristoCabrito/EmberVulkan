@@ -9,7 +9,11 @@
   "witch": {"cast": {"at": [0.47, 0.35], "releaseFrame": 60, "spells": ["ignite"], "projectile": 0.17,
                      "why": "the user, 2026-11-26: \"a fire ball for the witch ... to match the size of the fire effect on her casting, it would be a projetile for her ignite only\". Her right hand throws the fireball on frame 60 of 99 (u 0.47, v 0.35, measured on the cut frames 56-61); the art's fireball head is 76-87 px of 654 = 0.17 units of radius"},
             "attack": {"at": [0.89, 0.36], "releaseFrame": 39, "projectile": 0.09,
-                       "why": "the user, 2026-11-26: \"also a smaller version for her ranged ATT\". The small fire in her right hand leaves it on frame 39 of 97 (u 0.89, v 0.36, measured on the cut frames 33-43); about half her cast's ball"}}
+                       "why": "the user, 2026-11-26: \"also a smaller version for her ranged ATT\". The small fire in her right hand leaves it on frame 39 of 97 (u 0.89, v 0.36, measured on the cut frames 33-43); about half her cast's ball"}},
+  "birolhoLegs2": {"cast": {"at": [0.456, 0.545], "releaseFrame": 22, "spells": ["lightning", "shock"], "beam": true,
+                            "why": "the user, 2026-11-26: \"ajustar o raio do Birolho para sair exatamente da boca dele no momento em que ele esta dando casting\". Birolho1: the green lightning in his mouth peaks on frame 22 of 48 (u 0.456, v 0.545: the white-green core's centre over frames 16-27, measured on the cut frames); the bolt leaves from there to the body, not from the sky"}},
+  "birolhoLegs": {"cast": {"at": [0.426, 0.533], "releaseFrame": 64, "spells": ["lightning", "shock"], "beam": true,
+                           "why": "the same for BirolhoLegs: the lightning in his mouth peaks on frame 64 of 160 (u 0.426, v 0.533 over frames 54-72)"}}
  },
  "palmNote": "A pose may be {\"at\": [u, v], \"aims\": \"left\", \"releaseFrame\": n} (MapStage castHandFor): the palm as a point of the art (u from the left as drawn facing right, v from the top), the side of the art it throws to, the frame the art lets go on (1-based)."
 }

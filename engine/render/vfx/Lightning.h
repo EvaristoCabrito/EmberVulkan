@@ -43,6 +43,9 @@ class Lightning {
   float end() const { return impact_ + kStagger * static_cast<float>(targets_.size()) + 0.9f; }
   bool done(float now) const { return now >= end(); }
   void build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
+  // Thrown from a point of the caster (the Birolhos' mouth, the user 2026-11-26: "ajustar o raio do Birolho para sair exatamente da boca
+  // dele no momento em que ele esta dando casting"): its flare sits there and every bolt leaves from there to the body, not from the sky.
+  void fromHand(glm::vec3 at) { hand_ = at, fromHand_ = true; }
 
   static constexpr float kStagger = 0.05f;
 
@@ -55,6 +58,7 @@ class Lightning {
   std::vector<Target> targets_;
   uint32_t seed_ = 0;
   bool refined_ = false;  // Relampago 04
+  bool fromHand_ = false;  // fromHand: the bolts leave from hand_
 };
 
 }  // namespace ember

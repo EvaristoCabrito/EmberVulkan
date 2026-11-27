@@ -772,6 +772,7 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
     for (const Spot& s : targets) struck.push_back({s.feet, heightOf(s)});
     lightnings_.emplace_back(caster.feet, heightOf(caster), std::move(struck), start, impact,
                              (kind == "shock" ? 0.75f : 1.0f) * (look == 3 ? kTinyFx : 1.0f), 0x11417u, look == 4);
+    if (caster.fromBody) lightnings_.back().fromHand(caster.body);  // the Birolhos': from the mouth, not the sky
   } else if (isBolt(kind, look)) {
     // Ours, in 3D (vfx/SpellBolts): one look, the same on every cast (fixed seeds).
     if (kind == "divineBolt") {
