@@ -774,6 +774,8 @@ class OptionsDialog {
       s.rows.push_back(toggle("##cinematiccam", tr("Câmera cinematográfica", "Cinematic camera"), prefs.cinematicCamera, false, &prefsChanged));
       // Giro em paradas (GamePrefs::cameraTurnStops): for the user to try the 30 degree stops against the free turn.
       s.rows.push_back(toggle("##camturnstops", tr("Giro da câmera em paradas de 30°", "Camera turn in 30° stops"), prefs.cameraTurnStops, false, &prefsChanged));
+      // Câmera de profundidade no andar (GamePrefs::walkDepthCamera).
+      s.rows.push_back(toggle("##camwalkdepth", tr("Câmera de profundidade no andar", "Depth camera on walks"), prefs.walkDepthCamera, false, &prefsChanged));
       // Tela cheia: ember-btn ember-btn-ghost ember-btn-sm w-full py-1.5 mt-1
       s.rows.push_back(Row{36.0f, [&](ImVec2 at, float rw) {
                              ImGui::SetCursorScreenPos(at);

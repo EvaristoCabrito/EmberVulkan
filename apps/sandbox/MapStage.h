@@ -12514,6 +12514,8 @@ class MapStage final : public Stage {
     float holdUntil = 0.0f;     // the shot stays this long after the action (a death)
     int follow = -1;            // a scene unit the pivot follows while it walks (an enemy's turn)
     bool keep = false;          // the followed walk is the player's own: the view is not given back when it ends
+    bool anchored = false;      // walkDepthCamera: `anchor` is set
+    glm::vec3 anchor{0.0f};     // walkDepthCamera: the pivot as the follow began (the depth is measured from it)
     // The view the player had (restored when the shot ends), and the goal as the shot left it last frame (a goal that differs
     // at the next frame was moved by the player: the shot is dropped).
     glm::vec3 playerTarget{0.0f}, wroteTarget{0.0f};
@@ -12550,7 +12552,7 @@ class MapStage final : public Stage {
       s.playerTarget = target_, s.playerYaw = yaw_, s.playerPitch = pitch_, s.playerDistance = distance_;
       shot_ = s;
     }
-    shot_->keys.clear(), shot_->key = 0, shot_->follow = -1, shot_->keep = false, shot_->holdUntil = 0.0f;
+    shot_->keys.clear(), shot_->key = 0, shot_->follow = -1, shot_->keep = false, shot_->anchored = false, shot_->holdUntil = 0.0f;
     return *shot_;
   }
   static float wrapAngle(float a) { return std::remainder(a, 2.0f * std::numbers::pi_v<float>); }
@@ -12754,8 +12756,26 @@ class MapStage final : public Stage {
         if (enemyTurn_ && enemyTurn_->target >= 0 && static_cast<size_t>(enemyTurn_->target) < unitPos_.size()) {
           pos = (pos + unitWorld(static_cast<size_t>(enemyTurn_->target))) * 0.5f;
         }
+        // Opções > Câmera de profundidade no andar (GamePrefs::walkDepthCamera; the user, 2026-11-26): a pivot held on the unit keeps
+        // it the same size all the way, so a walk into the board never reads as going away: the world slides and the figure stays.
+        // The pivot follows the unit across the screen in full but leaves the depth alone while the unit is within half the way
+        // from the pivot to the screen's top or bottom edge (on the ground: distance x tan(half the lens) / sin(tilt)); past that
+        // band it follows by the excess, so the unit never leaves the picture. It lands on the unit when the walk ends.
+        if (gamePrefs().walkDepthCamera) {
+          if (!s->anchored) s->anchor = target_, s->anchored = true;
+          const glm::vec2 right{std::cos(yaw_), -std::sin(yaw_)}, into{-std::sin(yaw_), -std::cos(yaw_)};
+          const glm::vec2 rel{pos.x - s->anchor.x, pos.z - s->anchor.z};
+          const float across = glm::dot(rel, right), depth = glm::dot(rel, into);
+          const float band = 0.5f * distance_ * std::tan(glm::radians(kFov * 0.5f)) / std::max(std::sin(std::max(pitch_, kMinEyePitch)), 0.2f);
+          const float follow = depth > band ? depth - band : depth < -band ? depth + band : 0.0f;
+          const glm::vec2 at = glm::vec2(s->anchor.x, s->anchor.z) + right * across + into * follow;
+          pos.x = at.x, pos.z = at.y;
+        }
         target_ = pos, shotLiftGoal_ = 0.0f;
-      } else if (!exchange_ && !enemyTurn_) return endShot(!s->keep);  // its turn ended with no blow; the player's own walk: the view stays
+      } else if (!exchange_ && !enemyTurn_) {
+        if (s->keep && fu < unitPos_.size()) target_ = unitWorld(fu);  // the player's own walk is over: the view glides onto the unit
+        return endShot(!s->keep);
+      }  // its turn ended with no blow
     } else {
       while (s->key < s->keys.size() && now_ >= s->keys[s->key].at) {
         const ShotKey& k = s->keys[s->key++];
