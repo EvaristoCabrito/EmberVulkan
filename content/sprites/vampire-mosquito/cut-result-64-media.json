@@ -4,10 +4,10 @@
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoIdleMoveATT.mp4",
    "first": 0,
    "last": 121,
-   "bootRow": 642,
+   "bootRow": 742,
    "bootRows": [
-    642,
-    642
+    742,
+    742
    ],
    "frameCountFrom": 122,
    "figurePx": 439.5,
@@ -15,7 +15,7 @@
    "frameMs": 79.42708333333333,
    "nat": [
     784,
-    629
+    702
    ],
    "crop": [
     5,
@@ -25,8 +25,8 @@
    ],
    "box": {
     "w": 2.49738,
-    "h": 2.00364,
-    "foot": 0.01274
+    "h": 2.23618,
+    "foot": -0.07327
    },
    "pattern": "content/sprites/vampire-mosquito/base-media64-r01/base-{}.png"
   },
@@ -34,17 +34,17 @@
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoIdleMoveATT.mp4",
    "first": 122,
    "last": 162,
-   "bootRow": 642,
+   "bootRow": 742,
    "bootRows": [
-    642,
-    642
+    742,
+    742
    ],
    "figurePx": 439.5,
    "frames": 41,
    "frameMs": 41.666666666666664,
    "nat": [
     1029,
-    634
+    707
    ],
    "crop": [
     0,
@@ -54,8 +54,8 @@
    ],
    "box": {
     "w": 3.27782,
-    "h": 2.01957,
-    "foot": 0.01274
+    "h": 2.2521,
+    "foot": -0.07327
    },
    "pattern": "content/sprites/vampire-mosquito/atk-media64-r01/atk-{}.png",
    "impact": 0.3415
@@ -65,10 +65,10 @@
    "first": 44,
    "last": 106,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
-   "bootRow": 822,
+   "bootRow": 976,
    "bootRows": [
-    822,
-    822
+    976,
+    976
    ],
    "figurePx": 674.0,
    "scaledTo": 610.3,
@@ -87,41 +87,41 @@
    "box": {
     "w": 2.09169,
     "h": 1.49702,
-    "foot": -0.21427
+    "foot": -0.53446
    },
    "pattern": "content/sprites/vampire-mosquito/cast-media64-r01/cast-{}.png",
    "impact": 0.5714
   },
   "move": {
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoIdleMoveATT.mp4",
-   "first": 0,
+   "first": 3,
    "last": 121,
-   "loopFirst": 0,
+   "loopFirst": 3,
    "loopLast": 121,
    "seamSteps": NaN,
-   "bootRow": 642,
+   "bootRow": 742,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 122,
+   "frameCountFrom": 119,
    "figurePx": 439.5,
    "frames": 64,
-   "frameMs": 79.42708333333333,
+   "frameMs": 77.47395833333333,
    "nat": [
     784,
-    629
+    702
    ],
    "crop": [
     5,
     5,
-    764,
+    773,
     559
    ],
    "box": {
     "w": 2.49738,
-    "h": 2.00364,
-    "foot": 0.01274
+    "h": 2.23618,
+    "foot": -0.07327
    },
    "pattern": "content/sprites/vampire-mosquito/move-media64-r01/move-{}.png"
   },
@@ -130,10 +130,10 @@
    "first": 34,
    "last": 100,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
-   "bootRow": 642,
+   "bootRow": 752,
    "bootRows": [
-    642,
-    642
+    752,
+    752
    ],
    "frameCountFrom": 67,
    "figurePx": 482.0,
@@ -141,7 +141,7 @@
    "frameMs": 43.619791666666664,
    "nat": [
     893,
-    647
+    720
    ],
    "crop": [
     4,
@@ -151,8 +151,8 @@
    ],
    "box": {
     "w": 2.59378,
-    "h": 1.87925,
-    "foot": 0.01162
+    "h": 2.09129,
+    "foot": -0.09585
    },
    "pattern": "content/sprites/vampire-mosquito/hit-media64-r01/hit-{}.png"
   },
@@ -189,68 +189,68 @@
   "move-down": {
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoUpandDOwn.mp4",
    "first": 0,
-   "last": 119,
+   "last": 83,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
    "loopFirst": 0,
-   "loopLast": 119,
+   "loopLast": 83,
    "seamSteps": NaN,
-   "bootRow": 751,
+   "bootRow": 872,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 84,
    "figurePx": 533.0,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 54.6875,
    "nat": [
-    1238,
+    1229,
     720
    ],
    "crop": [
     5,
     4,
-    1228,
+    1220,
     665
    ],
    "box": {
-    "w": 3.25178,
+    "w": 3.22814,
     "h": 1.89118,
-    "foot": -0.08405
+    "foot": -0.40188
    },
    "pattern": "content/sprites/vampire-mosquito/move-down-media64-r01/move-down-{}.png"
   },
   "move-up": {
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoUpandDOwn.mp4",
-   "first": 120,
-   "last": 239,
+   "first": 148,
+   "last": 234,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
-   "loopFirst": 120,
-   "loopLast": 239,
+   "loopFirst": 148,
+   "loopLast": 234,
    "seamSteps": NaN,
-   "bootRow": 777,
+   "bootRow": 906,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 87,
    "figurePx": 564.5,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 56.640625,
    "nat": [
-    1266,
+    1265,
     720
    ],
    "crop": [
-    4,
-    4,
-    1257,
-    694
+    6,
+    2,
+    1251,
+    692
    ],
    "box": {
-    "w": 3.13977,
+    "w": 3.13729,
     "h": 1.78565,
-    "foot": -0.14384
+    "foot": -0.46377
    },
    "pattern": "content/sprites/vampire-mosquito/move-up-media64-r01/move-up-{}.png"
   }

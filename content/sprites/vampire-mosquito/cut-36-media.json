@@ -16,11 +16,12 @@
    "first": 0,
    "last": 121,
    "mode": "loop",
-   "floorRow": 642,
+   "floorRow": 742,
    "figurePx": 439.5,
    "scaleTo": 610,
    "version": "media36-r01",
-   "maxLoop": "REGRA M\u00c1XIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "flyLiftFrom": 642
   },
   {
    "clip": "atk",
@@ -32,10 +33,11 @@
    "last": 162,
    "impactFrame": 136,
    "mode": "once",
-   "floorRow": 642,
+   "floorRow": 742,
    "figurePx": 439.5,
    "scaleTo": 610,
-   "version": "media36-r01"
+   "version": "media36-r01",
+   "flyLiftFrom": 642
   },
   {
    "clip": "cast",
@@ -47,7 +49,7 @@
    "last": 106,
    "impactFrame": 80,
    "mode": "once",
-   "floorRow": 822,
+   "floorRow": 976,
    "figurePx": 674.0,
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
@@ -436,7 +438,8 @@
     ]
    },
    "scaleTo": 610,
-   "version": "media36-r01"
+   "version": "media36-r01",
+   "flyLiftFrom": 822
   },
   {
    "clip": "move",
@@ -444,15 +447,16 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/vampire-mosquito__ima",
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoIdleMoveATT.mp4",
-   "first": 0,
+   "first": 3,
    "last": 121,
    "inPlace": true,
    "mode": "loop",
-   "floorRow": 642,
+   "floorRow": 742,
    "figurePx": 439.5,
    "scaleTo": 610,
    "version": "media36-r01",
-   "maxLoop": "REGRA M\u00c1XIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
+   "flyLiftFrom": 642
   },
   {
    "clip": "hit",
@@ -463,7 +467,7 @@
    "first": 34,
    "last": 100,
    "mode": "once",
-   "floorRow": 642,
+   "floorRow": 752,
    "figurePx": 482.0,
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
@@ -852,7 +856,8 @@
     ]
    },
    "scaleTo": 610,
-   "version": "media36-r01"
+   "version": "media36-r01",
+   "flyLiftFrom": 642
   },
   {
    "clip": "death",
@@ -1262,10 +1267,10 @@
    "src": "build/video-cut/redo-sonnet/vampire-mosquito__ud",
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoUpandDOwn.mp4",
    "first": 0,
-   "last": 119,
+   "last": 83,
    "inPlace": true,
    "mode": "loop",
-   "floorRow": 751,
+   "floorRow": 872,
    "figurePx": 533.0,
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
@@ -1659,7 +1664,8 @@
    },
    "scaleTo": 610,
    "version": "media36-r01",
-   "maxLoop": "REGRA M\u00c1XIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
+   "flyLiftFrom": 751
   },
   {
    "clip": "move-up",
@@ -1667,11 +1673,11 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/vampire-mosquito__ud",
    "video": "Attachments/Monsters/VampireMosquito/VampireMosquitoUpandDOwn.mp4",
-   "first": 120,
-   "last": 239,
+   "first": 148,
+   "last": 234,
    "inPlace": true,
    "mode": "loop",
-   "floorRow": 777,
+   "floorRow": 906,
    "figurePx": 564.5,
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/vampire-mosquito/ima 0:71",
@@ -2065,7 +2071,8 @@
    },
    "scaleTo": 610,
    "version": "media36-r01",
-   "maxLoop": "REGRA M\u00c1XIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
+   "flyLiftFrom": 777
   }
  ],
  "result": "cut-result-36-media.json",
