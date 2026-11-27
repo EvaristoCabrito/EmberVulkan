@@ -6364,10 +6364,18 @@ class MapStage final : public Stage {
     if (glm::length(d) < 1e-3f) d = b - a;  // there and back: this step alone
     const float dist = glm::length(d);
     if (dist < 1e-4f) return;
-    const float yaw = flat_ ? 0.0f : cam_.yaw;
+    // the turn the camera is going to (its goal), not where its glide is this frame: a camera on its way behind a walker
+    // ("travelling") shows the view it is arriving at
+    const float yaw = flat_ ? 0.0f : yaw_;
     const float across = d.x * std::cos(yaw) - d.y * std::sin(yaw);    // + right on screen
     const float away = -(d.x * std::sin(yaw) + d.y * std::cos(yaw));   // + into the screen
-    const float climb = std::abs(away) * (flat_ ? 1.0f : std::sin(std::clamp(cam_.pitch, 0.0873f, 1.5708f)));
+    // ... and never squeezed past 0.4663 (tan 25 degrees), whatever the tilt: the squeeze alone left the back / front walk only to
+    // headings within sin(tilt) of straight into the screen, 19 degrees with the camera at 20 and 5 with it lying low, and the
+    // user's low camera never showed them at all (2026-11-27: "será que em algum momento essa bosta vai mostrar o up and down ...
+    // tentei no máximo todos os ângulos NUNCA VI"). So: a heading within 25 degrees of straight into / out of the screen is the
+    // back / front walk at any tilt (held to 28 once on show); a hex diagonal with the board's rows level sits at 30 and stays the
+    // side walk ("deveriam aparecer de lado") until the camera is tilted past 35, where the squeeze widens the cone to take it.
+    const float climb = std::abs(away) * (flat_ ? 1.0f : std::max(std::sin(std::clamp(cam_.pitch, 0.0873f, 1.5708f)), 0.4663f));
     const bool wasVertical = w.steps > 1 && (w.dir == ember::SpriteFacing4::Up || w.dir == ember::SpriteFacing4::Down);
     const float hold = w.steps <= 1 ? 1.0f : wasVertical ? 1.0f / 1.15f : 1.15f;
     const bool leans = std::abs(across) > dist * 0.2588f;  // over 15 degrees off straight into / out of the screen
@@ -12787,7 +12795,9 @@ class MapStage final : public Stage {
         if (cameraType == "travelling") {
           if (!s->aimed) {
             const glm::vec2 end = mv.pointAhead(1e6f);
-            s->aimYaw = shotYaw(unitWorld(fu), {end.x, pos.y, end.y}, cameraConfig_.shoulderAngle), s->aimed = true;
+            // straight behind it (no shoulder offset): the back walk is filmed from straight behind, and 35 degrees off the line
+            // the unit showed its side all the way
+            s->aimYaw = shotYaw(unitWorld(fu), {end.x, pos.y, end.y}, 0.0f), s->aimed = true;
           }
           yaw_ = s->aimYaw, pitch_ = cameraConfig_.rangedPitch;
         }
