@@ -4688,9 +4688,7 @@ class MapStage final : public Stage {
         // the clip at its video's own speed: the ground covered over the speed the unit moves at is the seconds walked
         // ... 25 % faster than the video (the user, 2026-11-26 4:12 AM: "fazer os movimentos 25% mais rápidos")
         if (walking && !shot)
-          // the frame whose ground in the video is the ground walked (walkClockAt: walk-ground.json frame by frame, else the
-          // clip's one speed), so the planted foot stays where it was put down
-          walkClock = walkClockAt(*p, entry ? entry->key : u.key, entry && entry->group == "npc", unitWalk_[ui].travelled);
+          walkClock = static_cast<float>(unitWalk_[ui].travelled / walkSpeed(*p, entry ? entry->key : u.key, entry && entry->group == "npc"));  // the video's own speed
         // Every tier on the video's own clock (the user, 2026-11-27, choosing between the two: "a"): a pose lasts what it lasts in
         // its video in Alta, Média and Leve alike; the copies with fewer frames show fewer pictures over the same time (mapped
         // below). The rule of one pace a tier (24 / 14 / 8 pictures a second, dc70da02) made every Média / Leve pose last its
@@ -6516,7 +6514,7 @@ class MapStage final : public Stage {
       }
       if (now_ - w.start < w.hold) continue;
       // its own feet's speed on a walk of its own (speedScale 1); a dash or a charge keeps the pace its caller timed
-      const float feet = w.speedScale == 1.0f ? feetSpeed(i, w.dir, w.towardCamera, w.travelled) : 0.0f;
+      const float feet = w.speedScale == 1.0f ? feetSpeed(i, w.dir) : 0.0f;
       const bool stepChanged = w.mover.update(dt, feet > 0.0f ? feet : baseSpeed * w.speedScale);
       if (stepChanged) syncUnitFacing(i, w);
       const glm::vec2 at = walkPoint(w);
@@ -6532,130 +6530,19 @@ class MapStage final : public Stage {
     if (hero_ >= 0 && path_.size() <= 1) heroAt_ = unitWorld(static_cast<size_t>(hero_));  // the test lights follow it
   }
 
-  // The walk pose a unit shows going `dir` (walkPose, and its own diagonal down to the left when that side step comes toward the
-  // camera, as drawn: Neera's walkDownLeft); null when the pose has no loop to read.
-  const ember::HeroPose* walkingPose(size_t ui, ember::SpriteFacing4 dir, bool towardCamera, const ember::Hero*& entry) {
-    entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
-    if (!entry || !battle_ || ui >= unitBattle_.size() || unitBattle_[ui] < 0) return nullptr;
+  // How fast a unit crosses the ground: as fast as the feet in its own walk clip go, the clip played at its own speed (the user,
+  // 2026-11-25, AGENTS.md: every animation whole, at its own speed, never sped up; "qual parte de máximo você não entende"): the walk
+  // drawn here is timed by the ground covered (strides x kWalkStride a loop), so moving at strides x kWalkStride per the loop's own
+  // seconds plays the video's frames at the video's pace. By the pose's data, every unit alike; 0 when the pose has no loop to read.
+  float feetSpeed(size_t ui, ember::SpriteFacing4 dir) {
+    const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    if (!entry || !battle_ || ui >= unitBattle_.size() || unitBattle_[ui] < 0) return 0.0f;
     const size_t b = static_cast<size_t>(unitBattle_[ui]);
-    if (b >= battle_->units().size()) return nullptr;
+    if (b >= battle_->units().size()) return 0.0f;
     std::string shown;
     const ember::HeroPose* p = walkPose(*entry, dir, ui < unitFacing_.size() ? unitFacing_[ui] : 1, battle_->units()[b].sprite, shown);
-    if (towardCamera && dir == ember::SpriteFacing4::Left)
-      if (const ember::HeroPose* dl = entry->find("walkDownLeft"); dl && !dl->pace.empty()) p = dl;
-    if (!p || p->doneAt >= 0 || p->pace.empty()) return nullptr;
-    return p;
-  }
-  // How fast a unit crosses the ground `ground` into its walk: as fast as the planted foot slides in its own walk video at that
-  // moment of the clip (walkSpeedAt), the clip played at its own speed (the user, 2026-11-25, AGENTS.md: every animation whole, at
-  // its own speed, never sped up). By the pose's data, every unit alike; 0 when the pose has no loop to read.
-  float feetSpeed(size_t ui, ember::SpriteFacing4 dir, bool towardCamera, float ground) {
-    const ember::Hero* entry = nullptr;
-    const ember::HeroPose* p = walkingPose(ui, dir, towardCamera, entry);
-    return p ? walkSpeedAt(*p, entry->key, entry->group == "npc", ground) : 0.0f;
-  }
-  // A walk clip's ground frame by frame (the user, 2026-11-27: "eu quero os personagens andando no mesmo ritmo natural dos videos,
-  // não importa como, não importa o método"): content/data/walk-ground.json, walk_speed.py: the ground the body has covered at the
-  // start of each frame of the full clip (world units at the unit's size 1; one more at the end, a whole loop), read off how far the
-  // planted foot slides back under the body in the video, frame by frame. The video's own changes of pace come with it (Voss starts
-  // dragging his feet, Isolde slows down over her walk), so the foot stays where it was put down all through the loop, not only on
-  // average. Null for a clip with no table (its frame count changed since it was read: the constant speed until walk_speed.py runs).
-  const std::vector<float>* walkGround(const ember::HeroPose& p) const {
-    static const std::map<std::string, std::vector<float>> tables = [] {
-      std::map<std::string, std::vector<float>> out;
-      std::ifstream in("content/data/walk-ground.json", std::ios::binary);
-      const nlohmann::json j = in ? nlohmann::json::parse(in, nullptr, false) : nlohmann::json();
-      if (j.is_object())
-        for (const auto& [k, v] : j.items()) {
-          if (!v.is_array() || v.size() < 3) continue;
-          std::vector<float> at;
-          at.reserve(v.size());
-          for (const auto& x : v) at.push_back(x.is_number() ? x.get<float>() : 0.0f);
-          out[k] = std::move(at);
-        }
-      return out;
-    }();
-    const auto it = tables.find(p.set + "/" + p.clip);
-    if (it == tables.end() || it->second.size() != static_cast<size_t>(p.frames) + 1 || it->second.back() <= 0.0f || p.pace.empty())
-      return nullptr;
-    return &it->second;
-  }
-  // A walk table laid on the clip's own playback: its pace says which frame shows at each 1/240 s, looped as loopFrame loops it (a
-  // 36-frame walk held 10 ticks a frame and repeated four times in its 6 s sample is a 1.5 s loop, not 6 s; a clip at an uneven
-  // pace, or bouncing back and forth, the same). Each frame's ground is reached in the middle of its hold and the body goes on
-  // evenly between, so the planted foot is never more than half a frame's slide off the ground. `ground` (size 1) at `tick`, one
-  // loop of the playback; the last point is the first one's tick plus the loop, with the whole loop's ground.
-  struct WalkTicks {
-    std::vector<double> tick;
-    std::vector<float> ground;
-    double period = 0.0;
-  };
-  const WalkTicks* walkTicks(const ember::HeroPose& p) {
-    const std::vector<float>* at = walkGround(p);
-    if (!at) return nullptr;
-    if (const auto it = walkTicks_.find(&p.pace); it != walkTicks_.end()) return it->second.ground.empty() ? nullptr : &it->second;
-    const int frames = p.frames;
-    const std::vector<float>& g = *at;
-    // the ground from one frame's hold to the next shown: a frame on, the clip's next frame (round the seam); a frame back (a
-    // bounce), the same ground (the walk goes on, it does not turn round); a jump, the frames between, forward round the clip
-    auto step = [&](int a, int b) -> float {
-      if (b == (a + 1) % frames) return g[a + 1] - g[a];
-      if ((b + 1) % frames == a) return g[b + 1] - g[b];
-      return b > a ? g[b] - g[a] : g[frames] - g[a] + g[b];
-    };
-    const PaceLoop& loop = paceLoop(p.pace, frames);
-    std::vector<std::pair<double, int>> holds;  // where each frame's hold starts, which frame
-    for (int t = 0, ticks = static_cast<int>(std::ceil(loop.period)); t < ticks; ++t) {
-      const int f = static_cast<int>(loopFrame(p.pace, frames, t));
-      if (holds.empty() || holds.back().second != f) holds.push_back({static_cast<double>(t), f});
-    }
-    WalkTicks w;
-    w.period = loop.period;
-    if (holds.size() >= 2 && loop.period > 0.0) {
-      float covered = 0.0f;
-      for (size_t k = 0; k < holds.size(); ++k) {
-        const double end = k + 1 < holds.size() ? holds[k + 1].first : loop.period;
-        if (k > 0) covered += step(holds[k - 1].second, holds[k].second);
-        w.tick.push_back((holds[k].first + end) * 0.5);
-        w.ground.push_back(covered);
-      }
-      const int last = holds.back().second, first = holds.front().second;
-      w.tick.push_back(w.tick.front() + loop.period);
-      w.ground.push_back(covered + (last == first ? g[frames] : step(last, first)));
-    }
-    auto& kept = walkTicks_[&p.pace] = std::move(w);
-    return kept.ground.empty() || kept.ground.back() <= 0.0f ? nullptr : &kept;
-  }
-  // Which stretch of a walk's playback `ground` (size 1, within one loop) falls in, and how far along it.
-  static size_t walkStretch(const WalkTicks& w, float rest, double& into) {
-    const size_t k = std::min(w.ground.size() - 2, static_cast<size_t>(std::max<std::ptrdiff_t>(
-                                                       0, std::upper_bound(w.ground.begin(), w.ground.end(), rest) - w.ground.begin() - 1)));
-    const float span = w.ground[k + 1] - w.ground[k];
-    into = span > 1e-7f ? std::clamp(static_cast<double>((rest - w.ground[k]) / span), 0.0, 1.0) : 0.0;
-    return k;
-  }
-  // The clip's clock (seconds of its playback) once `ground` world units are walked: where the video's ground is that far.
-  float walkClockAt(const ember::HeroPose& p, const std::string& key, bool npc, float ground) {
-    if (const WalkTicks* w = walkTicks(p)) {
-      const float g = std::max(0.0f, ground / std::max(unitSize(key, npc), 1e-4f)), loop = w->ground.back();
-      const double loops = std::floor(g / loop);
-      double into = 0.0;
-      const size_t k = walkStretch(*w, g - static_cast<float>(loops) * loop, into);
-      return static_cast<float>((loops * w->period + w->tick[k] + into * (w->tick[k + 1] - w->tick[k])) / 240.0);
-    }
-    return ground / walkSpeed(p, key, npc);
-  }
-  // The body's speed `ground` world units into the walk: the planted foot's slide at that moment of the video, at the unit's size.
-  float walkSpeedAt(const ember::HeroPose& p, const std::string& key, bool npc, float ground) {
-    if (const WalkTicks* w = walkTicks(p)) {
-      const float size = std::max(unitSize(key, npc), 1e-4f);
-      const float g = std::max(0.0f, ground / size), loop = w->ground.back();
-      double into = 0.0;
-      const size_t k = walkStretch(*w, g - std::floor(g / loop) * loop, into);
-      const double seconds = (w->tick[k + 1] - w->tick[k]) / 240.0;
-      return std::max(w->ground[k + 1] - w->ground[k], 1e-5f) / static_cast<float>(std::max(seconds, 1e-4)) * size;
-    }
-    return walkSpeed(p, key, npc);
+    if (!p || p->doneAt >= 0 || p->pace.empty()) return 0.0f;
+    return walkSpeed(*p, entry->key, entry->group == "npc");
   }
   // The ground a walk pose covers a second: its video's feet (walk-speeds.json, at the unit's own size), every unit by its data
   // (the user, 2026-11-26: "they must move like in the videos period"); a clip with no feet to read (fliers) at the game's step.
@@ -6687,18 +6574,11 @@ class MapStage final : public Stage {
   // The seconds a unit's walk along a route takes at its own feet's speed (each hex in the direction it is walked), the old fixed
   // step where a pose has no loop to read: when its effects, the foes' reactions and the next step come.
   float routeSeconds(size_t ui, const std::vector<ember::BattleHex>& route) {
-    float s = 0.0f, ground = 0.0f;  // the walk's clock hex by hex, from its first frame (a walk starts at the clip's frame 0)
-    const float hex = std::sqrt(3.0f);
-    for (size_t k = 1; k < route.size(); ++k, ground += hex) {
+    float s = 0.0f;
+    for (size_t k = 1; k < route.size(); ++k) {
       const auto dir = ember::hexStepToFacing4(route[k - 1].x, route[k - 1].y, route[k].x, route[k].y);
-      const ember::Hero* entry = nullptr;
-      const ember::HeroPose* p = dir ? walkingPose(ui, *dir, false, entry) : nullptr;
-      if (!p) {
-        s += stepSeconds();
-        continue;
-      }
-      const bool npc = entry->group == "npc";
-      s += walkClockAt(*p, entry->key, npc, ground + hex) - walkClockAt(*p, entry->key, npc, ground);
+      const float feet = dir ? feetSpeed(ui, *dir) : 0.0f;
+      s += feet > 0.0f ? std::sqrt(3.0f) / feet : stepSeconds();
     }
     return s;
   }
@@ -16598,7 +16478,6 @@ class MapStage final : public Stage {
   std::vector<ModelFire> modelFires_;  // the 3D pieces' flames (placeModels), drawn as volumes of fire
   std::vector<ModelFire> cardFires_;   // the flames over the 2D cards' painted ones (buildLights, each frame: the cards lean to the camera)
   std::unordered_map<const std::vector<int>*, PaceLoop> loops_;
-  std::unordered_map<const std::vector<int>*, WalkTicks> walkTicks_;  // walkTicks: a walk table on its clip's playback, by its pace
   std::vector<SpriteInstance> drawList_;
   std::vector<SpriteInstance> frontCards_;  // casters drawn again over their own spell (Renderer::setFrontCards)
   std::vector<LocalLight> lights_;
