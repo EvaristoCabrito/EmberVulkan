@@ -39,7 +39,7 @@ static const uint kMaterialBasic = 0, kMaterialMissileCore = 1, kMaterialMissile
                   kMaterialStandard = 4, kMaterialFlame = 5, kMaterialImpactParticle = 6, kMaterialImpactFlash = 7,
                   kMaterialBlessWave = 8, kMaterialSpriteSheet = 9, kMaterialVenomSmoke = 10, kMaterialPfTendril = 11, kMaterialPfCore = 12,
                   kMaterialPfShell = 13, kMaterialWebThread = 14, kMaterialFlipbookParticle = 15, kMaterialHoly = 16,
-                  kMaterialCombat = 17, kMaterialIceStorm = 18, kMaterialTextured = 19, kMaterialFireVolume = 21, kMaterialGasVolume = 22, kMaterialArcane = 23, kMaterialArcaneSurface = 24;
+                  kMaterialCombat = 17, kMaterialIceStorm = 18, kMaterialTextured = 19, kMaterialFireVolume = 21, kMaterialGasVolume = 22, kMaterialArcane = 23, kMaterialArcaneSurface = 24, kMaterialDarkness = 25;
 
 struct Push {
   uint64_t vertices;   // VfxVertex[]
@@ -1373,6 +1373,61 @@ float4 PSMain(VSOut i) : SV_Target0 {
     }
     const float seen = i.sight * volumeTransmittance(f, i.world);
     return float4(light * d.params0.y * push.brightness * seen, (1.0 - through) * 0.55 * i.sight);
+  } else if (d.material == kMaterialDarkness) {
+    // Darkness (the user's brief of 2026-11-27), on real meshes only. It is never added to the scene: it covers it (black over
+    // what is behind, whatever the draw's blend says), so it reads on dark ground by its thin glowing rim, the core staying black.
+    // params0 = time, mode, the rim's light, opacity; params1 = the noise's repeats (x along / over the body, y round a tube), how
+    // fast it creeps (inward, toward a tendril's root), seed; color = the rim's colour (deep violet or sick red), a = eaten away
+    // (0 whole .. 1 gone).
+    //   0 a body (a closed mesh): black, eaten through by a noise that creeps over it, lit only at its rim and at the eaten edges
+    //   1 a tendril (a tube: u from its root to its tip, v round it): black smoke, thinner and more eaten toward the tip; `eaten`
+    //     draws it back (it reaches out and retracts)
+    //   2 fragments (instanced facetted meshes; c = alpha, seed): black shards with a thin rim, drifting in and out of existence
+    //   3 light theft (a shell round the effect): no light of its own; the scene behind it darker, greyer and pulled inward
+    const MeshFrame f = loadFrame(push.frame);
+    const float t = d.params0.x, mode = d.params0.y, creep = d.params1.z, seed = d.params1.w;
+    const float3 n = normalize(i.normal);
+    const float facing = abs(dot(n, normalize(f.cameraPosition - i.world)));
+    if (mode > 2.5) {
+      const float hold = pow(facing, 1.6) * saturate(d.params0.w) * i.sight;  // nothing at the shell's outline: it has no edge
+      if (hold < 0.004) discard;
+      const float3 right = float3(f.view[0].x, f.view[1].x, f.view[2].x), up = float3(f.view[0].y, f.view[1].y, f.view[2].y);
+      const float2 outward = float2(dot(n, right), -dot(n, up));  // on screen, away from the shell's middle
+      const float wobble = 0.7 + 0.6 * noise3(i.local * d.params1.x * 2.0 + float3(0.0, t * creep, seed));
+      const float2 bent = i.position.xy + outward * 34.0 * hold * wobble;  // what is farther out shows here: space drawn in
+      float3 behind = gTextures[NonUniformResourceIndex(push.backdrop & 0xFFFFu)].Load(int3(clamp(bent, 0.0, f.screenSize - 1.0), 0)).rgb;
+      behind = lerp(behind, dot(behind, float3(0.299, 0.587, 0.114)), 0.8 * hold) * (1.0 - 0.82 * hold);
+      return float4(behind * hold, hold);
+    }
+    float cover = 1.0, edge = 0.0, rim = 0.0;
+    if (mode < 0.5) {
+      const float3 q = i.local * d.params1.x + seed * float3(0.37, 0.61, 0.83);
+      const float keep = noise3(q * 2.3 - n * (t * creep)) * 0.6 + noise3(q * 5.1 + float3(0.0, -t * creep * 1.7, 3.1)) * 0.4;
+      const float gone = d.color.a * 1.25;
+      if (gone > 0.001) {
+        cover = smoothstep(gone - 0.12, gone, keep);
+        edge = cover * (1.0 - smoothstep(gone, gone + 0.14, keep));
+      }
+      rim = pow(1.0 - facing, 3.0) * (0.8 + 0.2 * sin(t * 2.3 + seed * 6.0));
+    } else if (mode < 1.5) {
+      const float along = saturate(i.uv.x), turn = i.uv.y * 6.2831853;
+      // round the tube without a seam; the smoke runs back toward the root
+      const float3 q = float3(cos(turn) * d.params1.y, sin(turn) * d.params1.y, along * d.params1.x + t * creep) + seed * float3(0.37, 0.61, 0.83);
+      const float keep = noise3(q * 1.6) * 0.6 + noise3(q * 3.7 + 5.3) * 0.4;
+      const float gone = saturate(0.14 + d.color.a * 1.25 + along * along * 0.5);
+      cover = smoothstep(gone - 0.12, gone, keep) * smoothstep(0.0, 0.06, along);
+      edge = cover * (1.0 - smoothstep(gone, gone + 0.14, keep));
+      rim = pow(1.0 - facing, 2.5);
+    } else {
+      const float sd = i.particleC.y + seed;
+      const float here = smoothstep(0.38, 0.52, noise2(float2(t * 1.3 + sd * 17.0, sd * 5.0)));  // in and out of existence
+      cover = here * saturate(i.particleC.x);
+      rim = pow(1.0 - facing, 2.0);
+    }
+    a = cover * saturate(d.params0.w) * i.sight;
+    if (a < 0.004) discard;
+    c = d.color.rgb * (rim + edge * 1.4) * d.params0.z * push.brightness * volumeTransmittance(f, i.world);
+    return float4(c * a, a);
   } else if (d.material == 20u) {
     // Analytic optical footprints: clean subpixel edges, no textures or noisy screen overlay.
     const float2 q = i.uv * 2.0 - 1.0;

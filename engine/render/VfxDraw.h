@@ -65,6 +65,12 @@ enum class VfxMaterial : uint32_t {
                          // energy, 1 a band of runes: u round it, 2 a trail: u along it), intensity, opacity; params1 = the uv's
                          // repeats (x, y), the scroll, seed; color = distortion, rim light, eaten away (0..1), 1 = the trail fades
                          // at both ends. The renderer gives the draw the kit's texture.
+  Darkness = 25,         // ours: darkness on real meshes (the user's brief of 2026-11-27). It covers the scene, never adds to it,
+                         // whatever the draw's blend: black, read by its thin glowing rim. params0 = time, mode (0 a body, a closed
+                         // mesh; 1 a tendril, a tube: u root to tip, v round it; 2 fragments, instanced facetted meshes: c = alpha,
+                         // seed; 3 light theft, a shell: the scene behind it darker, greyer, pulled inward), the rim's light, opacity;
+                         // params1 = the noise's repeats (x, y), how fast it creeps inward, seed; color = the rim's colour, a = eaten
+                         // away (0 whole .. 1 gone: a tendril drawn back)
   Textured = 19,          // ours: a cooked mesh's own material (MeshScene::addEffect), lit by the scene like resolve.hlsl: texture =
                           // base colour, params1.xyz = normal, ORM, emissive (bindless indices as floats' bits, kNoTextureIndex =
                           // none), params1.w = emissive strength (display-relative, as Standard's); color = base factor + opacity;
