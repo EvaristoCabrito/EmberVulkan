@@ -22,6 +22,10 @@ ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
 - **Uma mensagem nova não anula a anterior.** Toda instrução dele continua valendo até ele dizer o contrário; a nova vale junto com as
   antigas. Confira cada mensagem nova contra as instruções em vigor e contra a tarefa em andamento. Se duas parecem brigar, faça o que
   satisfaz as duas, ou pergunte uma coisa curta; nunca largue uma em silêncio.
+- **Nunca parar o que está fazendo enquanto ele escreve.** O usuário, 2026-11-27: "qual a parte de seguir a fila sem nunca parar você já
+  esqueceu?", "quando é que isso vai ser o padrão de todos os chats em todos os momentos". Cada mensagem dele entra na fila, na ordem em
+  que chegou; responder em uma linha e seguir com o que estava rodando. Mensagem não interrompe trabalho, não cancela trabalho, não vira
+  pergunta de volta. Só ele manda parar, com todas as letras.
 - **Uma tarefa de cada vez, até o fim.** Termine a tarefa em andamento (feita, conferida, commitada) antes de seguir para outra. Mensagem,
   foto ou detalhe novo é informação para a tarefa em andamento ou tarefa para depois, nunca motivo de trocar. Só mexa no que foi pedido: um
   personagem que ele disse para deixar parado fica parado; número, tabela ou arquivo de outro personagem não se muda "de passagem".
