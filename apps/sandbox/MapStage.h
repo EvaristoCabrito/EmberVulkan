@@ -8131,7 +8131,7 @@ class MapStage final : public Stage {
       t.steps = cast->steps;
       t.walked = cast->path.size() > 1;
       t.path = cast->path;
-      t.announceAt = now_ + 1.75f / actionRate();
+      t.announceAt = now_;  // no frozen wait before it acts (the user, 2026-11-27: "eu não quero ficar vários segundos esperando cada inimigo agir")
       enemyTurn_ = t;
       return;
     }
@@ -8141,7 +8141,7 @@ class MapStage final : public Stage {
     t.target = plan.target >= 0 ? sceneUnitOf(plan.target) : -1;
     t.walked = plan.path.size() > 1;
     t.path = plan.path;
-    t.announceAt = now_ + 1.75f / actionRate();
+    t.announceAt = now_;  // no frozen wait before it acts (the user, 2026-11-27: "eu não quero ficar vários segundos esperando cada inimigo agir")
     enemyTurn_ = t;
   }
 
