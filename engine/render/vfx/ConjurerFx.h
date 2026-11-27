@@ -52,7 +52,8 @@ class ConjurerFx {
   void twinResonanceUpdate(int id, Target a, Target b, int percent, float now);
   void twinResonanceEnd(int id, float now);
   void lance(glm::vec3 from, float fromHeight, const std::vector<glm::vec3>& hexes, std::vector<Target> bodies, float release, float impact);
-  void mirrorBurst(const Target& ally, float impact);
+  // `look`: 1 the first version; 2 the arcane kit's textures on meshes (the heroes'). The copies that stand up next are of the same.
+  void mirrorBurst(const Target& ally, float impact, int look = 1);
   // The standing illusions beside a unit: `copies` of them from `now`; mirrorUpdate follows the unit and shatters the copies that
   // vanished; mirrorEnd fades them from `now`. Returns the effect's id.
   int mirrorStart(glm::vec3 feet, float height, int copies, float now);
@@ -81,6 +82,7 @@ class ConjurerFx {
     // Mirror: the copies standing, when they end (-1 = standing), the shatters (time, slot)
     int copies = 0;
     int tier = 1;
+    int look = 1;  // Mirror, MirrorBurst: the version
     bool resisted = false;
     std::string buff;
     float endAt = -1.0f;
@@ -95,6 +97,8 @@ class ConjurerFx {
   void buildLance(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildMirrorBurst(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildMirror(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
+  void buildMirrorBurst2(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
+  void buildMirror2(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildDetonate(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildBond(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
   void buildNightmare(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights);
@@ -104,6 +108,8 @@ class ConjurerFx {
 
   std::vector<Effect> effects_;
   uint32_t serial_ = 0;
+  int mirrorLook_ = 1;  // the last Imagem Espelhada cast's version
+  uint32_t bandFirst_ = 0, ringTubeFirst_ = 0, crystalFirst_ = 0, bandCount_ = 0, ringTubeCount_ = 0, crystalCount_ = 0;
   uint32_t quadFirst_ = 0, sphereFirst_ = 0, discFirst_ = 0, columnFirst_ = 0, haloFirst_ = 0, lanceFirst_ = 0, phantomFirst_ = 0, halfHaloFirst_ = 0;
   uint32_t quadCount_ = 0, sphereCount_ = 0, discCount_ = 0, columnCount_ = 0, haloCount_ = 0, lanceCount_ = 0, phantomCount_ = 0, halfHaloCount_ = 0;
   std::vector<VfxInstance> streaks_, puffs_, motes_, shards_;

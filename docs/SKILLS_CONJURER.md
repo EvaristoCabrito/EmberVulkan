@@ -88,6 +88,13 @@ field spells only).
   it for as long as the rules keep them (`syncMirrors`): hooded shapes of hollow violet energy with a brighter heart, facing the eye,
   flanking the unit across the view (left, right, then behind on each side), swaying and breathing, a turning halo at the feet, motes
   drifting off; a struck copy shatters into motes with a flash.
+  **Imagem Espelhada 02** (2026-11-27, the heroes'; 01 stays the enemies'): the same spell out of the arcane texture kit (grey
+  textures in `content/fx/arcane-kit`, made by `tools/scripts/fx/arcane_textures.py`, read through the purple ramp by the
+  `ArcaneSurface` material of `shaders/vfx.hlsl`), on meshes only. The cast: two bands of runes close in round the ally turning
+  against each other while a wall of energy burns in round it; on the beat the wall is eaten away outward, the bands fly apart, a
+  ring of energy races over the ground and shards are flung off. Each copy: a body of energy (smoke rising over it, the cells'
+  cracks lit in it, a bright rim), a heart inside, a band of runes at its feet and a tilted one at its chest, three shards in
+  orbit; it burns in and is eaten away; a struck copy swells, burns away and throws a ring and its shards.
 - **Detonar Invocação:** violet energy is drawn into the summon while its shell swells and brightens (0.6 s); the blast: a flash, a
   pressure shell out to the edge, two rings and 20 rays across the ground, ash lifting, violet embers thrown up and out, a strong light;
   a flash and a ring on every body in it.

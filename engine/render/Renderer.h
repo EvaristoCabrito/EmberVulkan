@@ -617,6 +617,9 @@ class Renderer {
   Buffer bankNoiseStaging_[static_cast<size_t>(FogNoise::Count)];
   uint32_t bankNoiseIndex_[static_cast<size_t>(FogNoise::Count)] = {kNoIndex, kNoIndex, kNoIndex};
   bool bankNoiseUploaded_[static_cast<size_t>(FogNoise::Count)] = {};
+  // The arcane spells' kit of grey textures (content/fx/arcane-kit/arcane-kit.png), given to every ArcaneSurface draw.
+  Image arcaneKit_;
+  uint32_t arcaneKitIndex_ = kNoIndex;
   uint32_t bankMarchStorage_ = kNoIndex, bankMarchSampled_ = kNoIndex;
   // Bloom: half-resolution mip pyramid (RGBA16F), one storage view per level, one sampled view of the whole chain.
   Image bloomImage_;

@@ -39,7 +39,7 @@ static const uint kMaterialBasic = 0, kMaterialMissileCore = 1, kMaterialMissile
                   kMaterialStandard = 4, kMaterialFlame = 5, kMaterialImpactParticle = 6, kMaterialImpactFlash = 7,
                   kMaterialBlessWave = 8, kMaterialSpriteSheet = 9, kMaterialVenomSmoke = 10, kMaterialPfTendril = 11, kMaterialPfCore = 12,
                   kMaterialPfShell = 13, kMaterialWebThread = 14, kMaterialFlipbookParticle = 15, kMaterialHoly = 16,
-                  kMaterialCombat = 17, kMaterialIceStorm = 18, kMaterialTextured = 19, kMaterialFireVolume = 21, kMaterialGasVolume = 22, kMaterialArcane = 23;
+                  kMaterialCombat = 17, kMaterialIceStorm = 18, kMaterialTextured = 19, kMaterialFireVolume = 21, kMaterialGasVolume = 22, kMaterialArcane = 23, kMaterialArcaneSurface = 24;
 
 struct Push {
   uint64_t vertices;   // VfxVertex[]
@@ -1217,6 +1217,57 @@ float4 PSMain(VSOut i) : SV_Target0 {
       if (a < 0.004) discard;
       c = arcaneRamp(0.35 + 0.65 * v) * (1.0 + 1.5 * v * v) * d.params0.z;
     }
+  } else if (d.material == kMaterialArcaneSurface) {
+    // Arcane energy on a real mesh's surface, from the kit of grey textures (content/fx/arcane-kit/arcane-kit.png, made by
+    // tools/scripts/fx/arcane_textures.py: R the twisted smoke, G the cells' cracks, B the band of runes, A the trail). The greys
+    // are read through arcaneRamp, the gradient map: black is nothing, dark is deep purple, white the pink-white core.
+    // params0 = time, mode, intensity, opacity; params1 = the uv's repeats (x, y), the scroll (repeats a second), seed;
+    // color = how far the smoke pushes the reads, the rim's light, how much is eaten away (0 whole .. 1 gone), 1 = a trail
+    // fading at both ends of u.
+    if (d.texture == 0xFFFFFFFFu) discard;
+    const MeshFrame f = loadFrame(push.frame);
+    Texture2D kit = gTextures[NonUniformResourceIndex(d.texture)];
+    SamplerState smp = gSamplers[f.materialSampler];
+    const float t = d.params0.x, mode = d.params0.y, scroll = d.params1.z, seed = d.params1.w;
+    const float2 uv = i.uv * d.params1.xy + seed * float2(0.37, 0.61);
+    // the instability: the smoke read twice, drifting slowly, pushes every other read
+    const float2 warp = (float2(kit.Sample(smp, uv * 0.6 + float2(t * 0.05, -t * 0.07)).r, kit.Sample(smp, uv * 0.6 + float2(0.43 - t * 0.06, 0.71 + t * 0.04)).r) - 0.3) * d.color.x;
+    float v = 0.0, cover = 0.0;
+    if (mode < 0.5) {
+      // 0, a body of energy: the smoke rising over it at two sizes, the cells' cracks lit where the smoke is, a bright rim
+      // where the surface turns away from the eye
+      const float3 n = normalize(i.normal);
+      const float rim = pow(1.0 - abs(dot(n, normalize(f.cameraPosition - i.world))), 2.5);
+      const float2 q = uv + warp;
+      const float smoke = kit.Sample(smp, q + float2(0.0, t * scroll)).r;
+      const float fine = kit.Sample(smp, q * 1.7 + float2(0.21, t * scroll * 1.6)).r;
+      const float crack = kit.Sample(smp, q * 0.8 + float2(0.0, t * scroll * 0.4)).g;
+      v = saturate(0.1 + smoke * 0.7 + fine * 0.3 + crack * 0.6 * (0.3 + 0.7 * smoke) + rim * d.color.y);
+      cover = smoothstep(0.05, 0.4, v);
+    } else if (mode < 1.5) {
+      // 1, a band of runes (u round it, v across it): the runes turn with the scroll and flicker with the smoke under them
+      const float rune = kit.Sample(smp, float2(uv.x + t * scroll, i.uv.y)).b;
+      const float under = kit.Sample(smp, float2(uv.x * 0.5 - t * scroll * 0.6, i.uv.y * 0.5 + seed)).r;
+      v = saturate(rune * (0.8 + 0.6 * under));
+      cover = smoothstep(0.06, 0.4, rune);
+      v = 0.42 + 0.58 * v;
+    } else {
+      // 2, a trail (u along it, v across it): streaks running down it, bent by the smoke
+      const float streak = kit.Sample(smp, float2(uv.x - t * scroll + warp.x, i.uv.y + warp.y * 0.35)).a;
+      v = saturate(streak * 1.15);
+      cover = smoothstep(0.04, 0.35, v);
+      if (d.color.w > 0.5) cover *= sin(saturate(i.uv.x) * 3.14159);
+    }
+    // eaten away: a noise decides where it goes first, and the edge of what is left burns bright
+    const float gone = d.color.z * 1.25;
+    if (gone > 0.001) {
+      const float keep = noise2(i.uv * d.params1.xy * 5.0 + seed * 7.0) * 0.7 + kit.Sample(smp, uv * 0.7 + 0.19).r * 0.5;
+      cover *= smoothstep(gone - 0.12, gone, keep);
+      v = saturate(v + (1.0 - smoothstep(gone, gone + 0.1, keep)) * 0.6);
+    }
+    a = cover * d.params0.w;
+    if (a < 0.004) discard;
+    c = arcaneRamp(v) * (1.0 + 2.2 * pow(v, 4.0)) * d.params0.z;
   } else if (d.material == kMaterialGasVolume) {
     // Poison gas, a real volume (the study of 2026-11-13: lit smoke, heavy, slow, a sickly body and a faint glow inside). The eye's
     // ray is walked through the gas up to whatever the scene has there (its depth), so the ground, the walls and the bodies cut it

@@ -64,6 +64,7 @@ int SpellEffects::looks(const std::string& kind) {
   if (kind == "witchStitch") return 1;
   if (kind == "burialWeight") return 1;
   if (kind == "abyssalSwap") return 1;
+  if (kind == "mirrorImage") return 2;  // 01 vfx/ConjurerFx's first (the enemies'), 02 the arcane kit's textures through the purple ramp, on meshes
   // Our 3D light (HolyLight, 2026-10-17): Cura Menor 02 after its flipbook cards; the first version of the other cures,
   // the meal and the potion.
   // ... and the holy light of 2026-11-13 after them (vfx/HolyFx): Cura Menor 03, the other cures 02, Raio Divino 02.
@@ -165,6 +166,7 @@ int SpellEffects::classicLook(const std::string& kind) {
   if (kind == "creepingPlague" || kind == "blackPestilence") return 2;
   if (kind == "phantasmalForce") return 2;                           // the arcane energy (01 = PhantasmalForceVFX, the enemies')
   if (kind == "phantasmalForce2") return 1;                          // Força Fantasmagórica 02's effect
+  if (kind == "mirrorImage") return 2;                               // the arcane kit's textures on meshes (01 = the first, the enemies')
   if (kind == "waterJet" || kind == "tidalWave") return 1;          // the water (vfx/WaterFx)
   if (kind == "webOfDreams") return 2;                               // ours in 3D (DreamWeb: shot, floor, net; 01 = WebOfDreamsVFX)
   if (kind == "burningHands") return 2;                              // BurningHandsV2VFX, its cone opening outward (02)
@@ -637,7 +639,7 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
       for (const Spot& s : targets) hexes.push_back(s.feet);
       conjurer_.lance(caster.feet, caster.cardHeight, hexes, std::move(bodies), std::max(start, impact - ConjurerFx::lanceSeconds(hexes.size())), impact);
     } else if (kind == "mirrorImage") {
-      conjurer_.mirrorBurst({targets.front().feet, heightOf(targets.front())}, impact);
+      conjurer_.mirrorBurst({targets.front().feet, heightOf(targets.front())}, impact, look);
     } else if (kind == "detonateSummon") {
       const Spot& centre = areaCentre(targets);
       float radius = 0.0f;

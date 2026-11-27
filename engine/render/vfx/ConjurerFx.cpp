@@ -160,6 +160,69 @@ const std::vector<VfxVertex>& phantomGeometry() {
   return g;
 }
 
+// A band round the y axis (radius 1, from y -0.5 to 0.5), open at both ends: u round it, v from its top (0) to its foot (1). A ring
+// of runes round a body, or a wall of energy.
+const std::vector<VfxVertex>& bandGeometry() {
+  static const std::vector<VfxVertex> g = [] {
+    constexpr int around = 48, up = 4;
+    auto v = [](int i, int j) {
+      const float a = static_cast<float>(i) / around * kTau, y = static_cast<float>(j) / up;
+      return VfxVertex{{std::cos(a), 0.5f - y, std::sin(a)}, static_cast<float>(i) / around, {std::cos(a), 0.0f, std::sin(a)}, y};
+    };
+    std::vector<VfxVertex> out;
+    for (int i = 0; i < around; ++i)
+      for (int j = 0; j < up; ++j) out.insert(out.end(), {v(i, j), v(i + 1, j), v(i, j + 1), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1)});
+    return out;
+  }();
+  return g;
+}
+// A round tube bent into a ring of radius 1 lying flat: u round the ring, v round the tube (0.5 on its outer edge).
+const std::vector<VfxVertex>& ringTubeGeometry() {
+  static const std::vector<VfxVertex> g = [] {
+    constexpr int around = 64, tube = 10;
+    constexpr float r = 0.07f;
+    auto v = [](int i, int j) {
+      const float a = static_cast<float>(i) / around * kTau, b = static_cast<float>(j) / tube * kTau;
+      const float radial = -std::cos(b);
+      return VfxVertex{{(1.0f + r * radial) * std::cos(a), r * std::sin(b), (1.0f + r * radial) * std::sin(a)}, static_cast<float>(i) / around,
+                       {radial * std::cos(a), std::sin(b), radial * std::sin(a)}, static_cast<float>(j) / tube};
+    };
+    std::vector<VfxVertex> out;
+    for (int i = 0; i < around; ++i)
+      for (int j = 0; j < tube; ++j) out.insert(out.end(), {v(i, j), v(i + 1, j), v(i, j + 1), v(i + 1, j), v(i + 1, j + 1), v(i, j + 1)});
+    return out;
+  }();
+  return g;
+}
+// A faceted crystal (radius 1): a shard of a broken image.
+const std::vector<VfxVertex>& crystalGeometry() {
+  static const std::vector<VfxVertex> g = vfxgeo::octahedron(1.0f, 0);
+  return g;
+}
+
+// Arcane energy on a mesh's surface, out of the kit of grey textures (VfxMaterial::ArcaneSurface).
+constexpr float kSurfaceBody = 0.0f, kSurfaceRunes = 1.0f, kSurfaceTrail = 2.0f;
+struct SurfaceDraw {
+  VfxFrame& frame;
+  void operator()(uint32_t first, uint32_t count, const glm::mat4& model, float mode, float time, float intensity, float opacity, glm::vec2 repeats, float scroll,
+                  float seed, float distortion, float rim, float gone, glm::vec3 sight) const {
+    if (opacity <= 0.003f || gone >= 0.999f) return;
+    VfxDraw d;
+    d.gpu.model = model;
+    d.gpu.params0 = {time, mode, intensity, opacity};
+    d.gpu.params1 = {repeats.x, repeats.y, scroll, seed};
+    d.gpu.color = {distortion, rim, std::clamp(gone, 0.0f, 1.0f), 0.0f};
+    d.gpu.firstVertex = first;
+    d.gpu.vertexCount = count;
+    d.gpu.firstInstance = 0xFFFFFFFFu;
+    d.gpu.material = static_cast<uint32_t>(VfxMaterial::ArcaneSurface);
+    d.gpu.sightAt = sight;
+    d.instances = 1;
+    d.blend = VfxBlend::Additive;
+    d.depthTest = true;
+    frame.draws.push_back(d);
+  }
+};
 struct CombatDraw {
   VfxFrame& frame;
   void operator()(uint32_t first, uint32_t count, const glm::mat4& model, float mode, float time, float intensity, float opacity, glm::vec3 color, float colorA,
@@ -305,15 +368,17 @@ void ConjurerFx::lance(glm::vec3 from, float fromHeight, const std::vector<glm::
   if (!hexes.empty()) e.centre = hexes.back();
   effects_.push_back(std::move(e));
 }
-void ConjurerFx::mirrorBurst(const Target& ally, float impact) {
+void ConjurerFx::mirrorBurst(const Target& ally, float impact, int look) {
   Effect e;
   e.kind = Kind::MirrorBurst, e.centre = ally.feet, e.height = bodyHeight(ally.height), e.impact = impact, e.seed = 0x3113u + 7919u * ++serial_;
+  e.look = mirrorLook_ = look;  // the copies that stand up after it are of the same version
   effects_.push_back(std::move(e));
 }
 int ConjurerFx::mirrorStart(glm::vec3 feet, float height, int copies, float now) {
   Effect e;
   e.kind = Kind::Mirror, e.centre = feet, e.height = bodyHeight(height), e.copies = copies, e.start = now, e.impact = now, e.id = static_cast<int>(++serial_);
   e.seed = 0x3114u + 7919u * serial_;
+  e.look = mirrorLook_;
   effects_.push_back(std::move(e));
   return effects_.back().id;
 }
@@ -403,6 +468,11 @@ void ConjurerFx::build(float now, const Camera& camera, VfxFrame& frame, std::ve
   halfHaloFirst_ = frame.addVertices(halfHaloGeometry()), halfHaloCount_ = static_cast<uint32_t>(halfHaloGeometry().size());
   lanceFirst_ = frame.addVertices(lanceGeometry()), lanceCount_ = static_cast<uint32_t>(lanceGeometry().size());
   phantomFirst_ = frame.addVertices(phantomGeometry()), phantomCount_ = static_cast<uint32_t>(phantomGeometry().size());
+  if (std::any_of(effects_.begin(), effects_.end(), [](const Effect& e) { return e.look >= 2; })) {
+    bandFirst_ = frame.addVertices(bandGeometry()), bandCount_ = static_cast<uint32_t>(bandGeometry().size());
+    ringTubeFirst_ = frame.addVertices(ringTubeGeometry()), ringTubeCount_ = static_cast<uint32_t>(ringTubeGeometry().size());
+    crystalFirst_ = frame.addVertices(crystalGeometry()), crystalCount_ = static_cast<uint32_t>(crystalGeometry().size());
+  }
   streaks_.clear(), puffs_.clear(), motes_.clear(), shards_.clear();
   for (const Effect& e : effects_) {
     switch (e.kind) {
@@ -661,6 +731,7 @@ void ConjurerFx::buildLance(const Effect& e, float now, const Camera& camera, Vf
 // --- Imagem Espelhada --------------------------------------------------------------------------------------------------
 
 void ConjurerFx::buildMirrorBurst(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  if (e.look >= 2) return buildMirrorBurst2(e, now, camera, frame, lights);
   const CombatDraw combat{frame};
   const HolyDraw holy{frame};
   const glm::vec3 eye = camera.position;
@@ -690,6 +761,7 @@ void ConjurerFx::buildMirrorBurst(const Effect& e, float now, const Camera& came
 }
 
 void ConjurerFx::buildMirror(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  if (e.look >= 2) return buildMirror2(e, now, camera, frame, lights);
   const CombatDraw combat{frame};
   const HolyDraw holy{frame};
   const glm::vec3 eye = camera.position;
@@ -735,6 +807,135 @@ void ConjurerFx::buildMirror(const Effect& e, float now, const Camera& camera, V
     lights.push_back({body, {0.62f, 0.45f, 1.0f}, 8.0f * (1.0f - ease(0.0f, 0.5f, age)), 2.5f});
   }
   if (e.copies > 0 && env > 0.0f) lights.push_back({e.centre + kUp * (h * 0.6f), {0.5f, 0.35f, 0.9f}, 2.2f * env, 3.0f * k});
+}
+
+// Imagem Espelhada 02 (2026-11-27, the user: "comece usando esses novos shaders para uma nova versão de mirror image"): the same
+// spell out of the arcane kit's grey textures read through the purple ramp (VfxMaterial::ArcaneSurface), on real meshes only.
+// The cast: two bands of runes close in round the ally, turning against each other, while a wall of energy burns in round it; on
+// the beat the wall is eaten away outward, the bands fly apart, a ring of energy races out over the ground and shards of the
+// broken image are flung off.
+void ConjurerFx::buildMirrorBurst2(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  const SurfaceDraw surface{frame};
+  const glm::vec3 eye = camera.position;
+  const float h = e.height, k = std::clamp(h / 2.0f, 0.7f, 1.4f);
+  const glm::vec3 chest = e.centre + kUp * (h * 0.5f);
+  const float begin = e.impact - kMirrorLead, age = now - e.impact, t = now - begin;
+  const float gather = ease(begin, e.impact, now), after = std::max(age, 0.0f);
+  const float seed = hash01(e.seed, 0, 9) * 10.0f;
+  const glm::vec3 base = pulled(e.centre, eye, kPull);
+  // the wall of energy round the ally: it burns in while the spell gathers, swells and is eaten away after the beat
+  {
+    const float r = 0.58f * k * (1.0f + 0.9f * easeOut(0.0f, 0.5f, after)), tall = h * 1.08f;
+    const float gone = age < 0.0f ? 1.0f - gather : ease(0.0f, 0.55f, age);
+    surface(bandFirst_, bandCount_, scaled(base + kUp * (tall * 0.5f), {r, tall, r}), kSurfaceBody, t, 1.1f, 0.75f, {3.0f, 2.0f}, -0.45f, seed, 0.14f, 0.0f, gone, e.centre);
+  }
+  // the two bands of runes: they close in turning against each other, then fly apart, one up and one down
+  for (int band = 0; band < 2; ++band) {
+    const float side = band == 0 ? 1.0f : -1.0f;
+    const float r = glm::mix(1.55f, 0.66f, gather) * k * (1.0f + 1.6f * easeOut(0.0f, 0.6f, after));
+    const float y = h * (band == 0 ? 0.78f : 0.2f) + side * h * 0.35f * easeOut(0.0f, 0.6f, after);
+    const float gone = age < 0.0f ? 1.0f - ease(begin, begin + kMirrorLead * 0.6f, now) : ease(0.1f, 0.7f, age);
+    const glm::mat4 m = at(base + kUp * y) * glm::rotate(glm::mat4(1.0f), side * 0.12f, glm::vec3(1.0f, 0.0f, 0.0f)) * glm::scale(glm::mat4(1.0f), {r, 0.3f * k, r});
+    surface(bandFirst_, bandCount_, m, kSurfaceRunes, t, 1.5f, 0.95f, {2.0f, 1.0f}, side * 0.55f, seed + static_cast<float>(band), 0.0f, 0.0f, gone, e.centre);
+  }
+  if (age >= 0.0f) {
+    // the ring of energy racing out over the ground, and a second, slower, at the chest
+    for (int ring = 0; ring < 2; ++ring) {
+      const float a = age - 0.08f * static_cast<float>(ring);
+      if (a < 0.0f || a > 0.9f) continue;
+      const float r = (0.35f + (ring == 0 ? 2.1f : 1.3f) * easeOut(0.0f, 0.7f, a)) * k;
+      const glm::vec3 centre = ring == 0 ? pulled(e.centre + kUp * 0.12f, eye, kGroundPull) : pulled(chest, eye, kPull);
+      surface(ringTubeFirst_, ringTubeCount_, scaled(centre, {r, 1.6f * k, r}), kSurfaceTrail, t, 1.6f, 1.0f - ease(0.25f, 0.9f, a), {4.0f, 1.0f}, 1.4f,
+              seed + 3.0f * static_cast<float>(ring), 0.06f, 0.0f, ease(0.3f, 0.9f, a) * 0.8f, e.centre);
+    }
+    // shards of the broken image flung off, turning, burning away as they go
+    for (int i = 0; i < 14 && age < 1.0f; ++i) {
+      const uint32_t n = static_cast<uint32_t>(i) + 40u;
+      const float a = (static_cast<float>(i) + hash01(e.seed, n, 1)) / 14.0f * kTau, speed = (1.4f + 1.6f * hash01(e.seed, n, 2)) * k;
+      const float lift = (hash01(e.seed, n, 3) - 0.35f) * h * 1.2f, travel = easeOut(0.0f, 0.9f, age);
+      const glm::vec3 p = chest + glm::vec3(std::cos(a) * speed * travel, lift * travel - 0.9f * age * age, std::sin(a) * speed * travel);
+      const float size = (0.07f + 0.07f * hash01(e.seed, n, 4)) * k;
+      const glm::vec3 axis = glm::normalize(glm::vec3(hash01(e.seed, n, 5) - 0.5f, 1.0f, hash01(e.seed, n, 6) - 0.5f));
+      const glm::mat4 m = at(pulled(p, eye, kPull)) * glm::rotate(glm::mat4(1.0f), a + age * (5.0f + 6.0f * hash01(e.seed, n, 7)), axis) *
+                          glm::scale(glm::mat4(1.0f), {size * 0.55f, size * 1.5f, size * 0.55f});
+      surface(crystalFirst_, crystalCount_, m, kSurfaceBody, t, 1.5f, 1.0f, {1.5f, 1.5f}, -0.3f, seed + static_cast<float>(i), 0.1f, 1.0f, ease(0.45f, 1.0f, age), e.centre);
+    }
+  }
+  const float intensity = age >= 0.0f ? 14.0f * (1.0f - ease(0.0f, 0.5f, age)) + 3.0f * (1.0f - ease(0.5f, 1.2f, age)) : 2.0f + 5.0f * gather;
+  if (intensity > 0.01f) lights.push_back({chest, {0.66f, 0.3f, 1.0f}, intensity, 3.0f * k});
+}
+
+// The copies standing: each a body of energy (the smoke rising over it, the cells' cracks lit in it, a bright rim), a slower
+// heart inside it, a band of runes turning at its feet and a tilted one at its chest, shards in orbit. It burns in when it
+// appears and is eaten away when it ends; a copy that takes a hit breaks: its body swells and burns away, a ring of energy and
+// its shards fly off.
+void ConjurerFx::buildMirror2(const Effect& e, float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) {
+  const SurfaceDraw surface{frame};
+  const glm::vec3 eye = camera.position;
+  const float h = e.height, k = std::clamp(h / 2.0f, 0.7f, 1.4f);
+  const float t = now - e.start;
+  const float appear = ease(e.start, e.start + 0.6f, now), leave = e.endAt < 0.0f ? 0.0f : ease(e.endAt, e.endAt + 0.6f, now);
+  const float gone = std::max(1.0f - appear, leave), env = appear * (1.0f - leave);
+  const glm::vec3 toward = flatDir(camera.position - e.centre, glm::vec3(0.0f, 0.0f, 1.0f));
+  const float yaw = std::atan2(toward.x, toward.z), seed0 = hash01(e.seed, 0, 9) * 10.0f;
+  auto body = [&](glm::vec3 feet, float slotSeed, float tt, float swell, float eaten, float light) {
+    const glm::vec3 base = pulled(feet, eye, kGroundPull);
+    const glm::mat4 turn = glm::rotate(glm::mat4(1.0f), yaw, kUp);
+    const glm::mat4 m = at(base) * turn * glm::scale(glm::mat4(1.0f), {0.42f * k * swell, h * 0.95f, 0.42f * k * swell});
+    surface(phantomFirst_, phantomCount_, m, kSurfaceBody, tt, 1.0f * light, 0.85f, {2.0f, 2.4f}, -0.2f, slotSeed, 0.13f, 0.6f, eaten, e.centre);
+    const glm::mat4 inner = at(base + kUp * 0.1f) * turn * glm::scale(glm::mat4(1.0f), {0.25f * k * swell, h * 0.8f, 0.25f * k * swell});
+    surface(phantomFirst_, phantomCount_, inner, kSurfaceBody, tt * 0.7f + 3.0f, 0.75f * light, 0.5f, {1.0f, 1.4f}, -0.32f, slotSeed + 4.0f, 0.2f, 0.0f, eaten, e.centre);
+  };
+  for (int slot = 0; slot < e.copies && gone < 0.999f; ++slot) {
+    const float fs = static_cast<float>(slot), slotSeed = seed0 + fs * 1.7f;
+    const glm::vec3 feet = copyFeet(e.centre, slot, e.copies, camera, t);
+    const float sway = 1.0f + 0.03f * std::sin(t * 2.2f + fs), hover = 0.06f + 0.04f * std::sin(t * 1.7f + fs * 1.3f);
+    body(feet + kUp * hover, slotSeed, t, sway, gone, 1.0f);
+    // the runes: a band turning at its feet, a tilted one at its chest turning the other way
+    const glm::vec3 base = pulled(feet, eye, kGroundPull);
+    surface(bandFirst_, bandCount_, scaled(base + kUp * 0.16f, {0.52f * k, 0.2f * k, 0.52f * k}), kSurfaceRunes, t, 1.3f, 0.9f, {2.0f, 1.0f}, 0.16f, slotSeed, 0.0f, 0.0f, gone,
+            e.centre);
+    const glm::mat4 tilted = at(base + kUp * (h * 0.62f + hover)) * glm::rotate(glm::mat4(1.0f), 0.3f, glm::vec3(std::cos(fs * 2.0f), 0.0f, std::sin(fs * 2.0f))) *
+                             glm::scale(glm::mat4(1.0f), {0.46f * k, 0.13f * k, 0.46f * k});
+    surface(bandFirst_, bandCount_, tilted, kSurfaceRunes, t, 1.1f, 0.7f, {2.0f, 1.0f}, -0.22f, slotSeed + 2.0f, 0.0f, 0.0f, gone, e.centre);
+    // three shards in orbit
+    for (int i = 0; i < 3; ++i) {
+      const float fi = static_cast<float>(i), ang = t * (0.9f + 0.15f * fi) + fi * kTau / 3.0f + fs;
+      const glm::vec3 p = feet + glm::vec3(std::cos(ang) * 0.5f * k, h * (0.35f + 0.22f * fi) + 0.08f * std::sin(t * 1.3f + fi * 2.0f), std::sin(ang) * 0.5f * k);
+      const float size = 0.075f * k;
+      const glm::mat4 m = at(pulled(p, eye, kGroundPull)) * glm::rotate(glm::mat4(1.0f), t * 1.6f + fi, glm::normalize(glm::vec3(0.3f, 1.0f, 0.2f))) *
+                          glm::scale(glm::mat4(1.0f), {size * 0.55f, size * 1.5f, size * 0.55f});
+      surface(crystalFirst_, crystalCount_, m, kSurfaceBody, t, 1.4f, 0.95f, {1.5f, 1.5f}, -0.3f, slotSeed + fi, 0.1f, 1.0f, gone, e.centre);
+    }
+  }
+  // a copy breaking
+  for (const auto& [when, slot] : e.shatters) {
+    const float age = now - when;
+    if (age < 0.0f || age > 0.9f) continue;
+    const float fs = static_cast<float>(slot), slotSeed = seed0 + fs * 1.7f;
+    const glm::vec3 feet = copyFeet(e.centre, slot, std::max(e.copies, slot + 1), camera, t);
+    const glm::vec3 mid = feet + kUp * (h * 0.5f);
+    body(feet + kUp * 0.06f, slotSeed, t, 1.0f + 0.5f * easeOut(0.0f, 0.5f, age), ease(0.0f, 0.5f, age), 1.0f + 1.5f * (1.0f - ease(0.0f, 0.3f, age)));
+    {
+      const float r = (0.3f + 1.4f * easeOut(0.0f, 0.6f, age)) * k;
+      const glm::mat4 m = at(pulled(mid, eye, kPull)) * glm::rotate(glm::mat4(1.0f), 0.5f * (hash01(e.seed, static_cast<uint32_t>(slot), 8) - 0.5f), glm::vec3(1.0f, 0.0f, 0.0f)) *
+                          glm::scale(glm::mat4(1.0f), {r, 1.5f * k, r});
+      surface(ringTubeFirst_, ringTubeCount_, m, kSurfaceTrail, t, 1.6f, 1.0f - ease(0.2f, 0.8f, age), {4.0f, 1.0f}, 1.4f, slotSeed, 0.06f, 0.0f, ease(0.3f, 0.85f, age) * 0.8f,
+              e.centre);
+    }
+    for (int i = 0; i < 16; ++i) {
+      const uint32_t n = static_cast<uint32_t>(i) + 500u + static_cast<uint32_t>(slot) * 100u;
+      const float a = hash01(e.seed, n, 1) * kTau, lift = (hash01(e.seed, n, 2) - 0.3f) * h, speed = 0.9f + 1.3f * hash01(e.seed, n, 3);
+      const glm::vec3 p = mid + glm::vec3(std::cos(a) * speed * age, lift * age * 2.0f - 1.5f * age * age, std::sin(a) * speed * age);
+      const float size = (0.06f + 0.06f * hash01(e.seed, n, 4)) * k;
+      const glm::vec3 axis = glm::normalize(glm::vec3(hash01(e.seed, n, 5) - 0.5f, 1.0f, hash01(e.seed, n, 6) - 0.5f));
+      const glm::mat4 m = at(pulled(p, eye, kPull)) * glm::rotate(glm::mat4(1.0f), a + age * (6.0f + 6.0f * hash01(e.seed, n, 7)), axis) *
+                          glm::scale(glm::mat4(1.0f), {size * 0.55f, size * 1.5f, size * 0.55f});
+      surface(crystalFirst_, crystalCount_, m, kSurfaceBody, t, 1.5f, 1.0f, {1.5f, 1.5f}, -0.3f, slotSeed + static_cast<float>(i), 0.1f, 1.0f, ease(0.4f, 0.9f, age), e.centre);
+    }
+    lights.push_back({mid, {0.66f, 0.3f, 1.0f}, 8.0f * (1.0f - ease(0.0f, 0.5f, age)), 2.5f});
+  }
+  if (e.copies > 0 && env > 0.0f) lights.push_back({e.centre + kUp * (h * 0.6f), {0.55f, 0.25f, 0.9f}, 2.2f * env, 3.0f * k});
 }
 
 // --- Detonar Invocação -----------------------------------------------------------------------------------------------------

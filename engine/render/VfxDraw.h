@@ -60,6 +60,11 @@ enum class VfxMaterial : uint32_t {
                          // model[1] = the gas's colour, model[2] = its glow's. Never among the cards (it samples the depth).
   Arcane = 23,           // ours: arcane energy (vfx/ArcaneFx): params0 = time, mode (0 the energy, 1 a thread, 2 a wisp), intensity,
                          // opacity; params1.x = seed. The energy reads the scene's colour behind it (it bends the world).
+  ArcaneSurface = 24,    // ours: arcane energy on a real mesh's surface, out of the kit of grey textures (content/fx/arcane-kit,
+                         // tools/scripts/fx/arcane_textures.py) read through the purple ramp: params0 = time, mode (0 a body of
+                         // energy, 1 a band of runes: u round it, 2 a trail: u along it), intensity, opacity; params1 = the uv's
+                         // repeats (x, y), the scroll, seed; color = distortion, rim light, eaten away (0..1), 1 = the trail fades
+                         // at both ends. The renderer gives the draw the kit's texture.
   Textured = 19,          // ours: a cooked mesh's own material (MeshScene::addEffect), lit by the scene like resolve.hlsl: texture =
                           // base colour, params1.xyz = normal, ORM, emissive (bindless indices as floats' bits, kNoTextureIndex =
                           // none), params1.w = emissive strength (display-relative, as Standard's); color = base factor + opacity;

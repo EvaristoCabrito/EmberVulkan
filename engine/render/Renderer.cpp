@@ -10,6 +10,7 @@
 #include <glm/gtc/matrix_transform.hpp>
 #include <glm/gtc/packing.hpp>
 
+#include <stb_image.h>
 #include <stb_image_write.h>
 
 #include <chrono>
@@ -466,6 +467,57 @@ Renderer::Renderer(VulkanContext& context, Swapchain* swapchain, VkExtent2D size
                                           .usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, .depth = kFogNoiseSize});
     bankNoiseIndex_[k] = bindless_.addSampledImage(bankNoise_[k].view);
   }
+  // The arcane spells' kit of grey textures (vfx.hlsl ArcaneSurface; tools/scripts/fx/arcane_textures.py): one image, R the
+  // smoke, G the cells, B the band of runes, A the trail. Its smaller copies are made here (each the mean of four texels).
+  {
+    static const char* kFile = "content/fx/arcane-kit/arcane-kit.png";
+    int w = 0, h = 0, n = 0;
+    stbi_uc* pixels = stbi_load(kFile, &w, &h, &n, 4);
+    if (!pixels || w <= 0 || h <= 0) {
+      logError("renderer: {} not read: the textured arcane spells draw nothing", kFile);
+    } else {
+      std::vector<uint8_t> texels(pixels, pixels + static_cast<size_t>(w) * static_cast<size_t>(h) * 4);
+      std::vector<VkBufferImageCopy> regions;
+      uint32_t mw = static_cast<uint32_t>(w), mh = static_cast<uint32_t>(h);
+      size_t level = 0;
+      for (uint32_t mip = 0;; ++mip) {
+        VkBufferImageCopy region{};
+        region.bufferOffset = level;
+        region.imageSubresource = {VK_IMAGE_ASPECT_COLOR_BIT, mip, 0, 1};
+        region.imageExtent = {mw, mh, 1};
+        regions.push_back(region);
+        if (mw == 1 && mh == 1) break;
+        const uint32_t nw = std::max(mw / 2, 1u), nh = std::max(mh / 2, 1u);
+        const size_t next = texels.size();
+        texels.resize(next + static_cast<size_t>(nw) * nh * 4);
+        for (uint32_t y = 0; y < nh; ++y)
+          for (uint32_t x = 0; x < nw; ++x)
+            for (uint32_t c = 0; c < 4; ++c) {
+              const uint32_t x0 = std::min(x * 2, mw - 1), x1 = std::min(x * 2 + 1, mw - 1), y0 = std::min(y * 2, mh - 1), y1 = std::min(y * 2 + 1, mh - 1);
+              auto at = [&](uint32_t px, uint32_t py) { return static_cast<uint32_t>(texels[level + (static_cast<size_t>(py) * mw + px) * 4 + c]); };
+              texels[next + (static_cast<size_t>(y) * nw + x) * 4 + c] = static_cast<uint8_t>((at(x0, y0) + at(x1, y0) + at(x0, y1) + at(x1, y1) + 2) / 4);
+            }
+        level = next, mw = nw, mh = nh;
+      }
+      arcaneKit_ = createImage(context, {.format = VK_FORMAT_R8G8B8A8_UNORM, .extent = {static_cast<uint32_t>(w), static_cast<uint32_t>(h)},
+                                         .usage = VK_IMAGE_USAGE_SAMPLED_BIT | VK_IMAGE_USAGE_TRANSFER_DST_BIT, .mipLevels = static_cast<uint32_t>(regions.size())});
+      Buffer staging = createHostBuffer(context, texels.size(), VK_BUFFER_USAGE_TRANSFER_SRC_BIT);
+      std::memcpy(staging.mapped, texels.data(), texels.size());
+      context.immediateSubmit([&](VkCommandBuffer cmd) {
+        transition(cmd, arcaneKit_.image, VK_IMAGE_ASPECT_COLOR_BIT,
+                   {VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_PIPELINE_STAGE_2_NONE, VK_ACCESS_2_NONE, VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT,
+                    VK_ACCESS_2_TRANSFER_WRITE_BIT});
+        vkCmdCopyBufferToImage(cmd, staging.buffer, arcaneKit_.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, static_cast<uint32_t>(regions.size()), regions.data());
+        transition(cmd, arcaneKit_.image, VK_IMAGE_ASPECT_COLOR_BIT,
+                   {VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_SHADER_READ_ONLY_OPTIMAL, VK_PIPELINE_STAGE_2_ALL_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT,
+                    VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, VK_ACCESS_2_SHADER_SAMPLED_READ_BIT});
+      });
+      destroyBuffer(context, staging);
+      arcaneKitIndex_ = bindless_.addSampledImage(arcaneKit_.view);
+      logInfo("startup: arcane texture kit {}x{} on the GPU, {} sizes", w, h, regions.size());
+    }
+    if (pixels) stbi_image_free(pixels);
+  }
   // Volumetric fog: froxel volumes, kept in GENERAL layout (written as storage, read as textures).
   for (int i = 0; i < 2; ++i) {
     volumes_[i] = createImage(context, {.format = VK_FORMAT_R16G16B16A16_SFLOAT, .extent = {kFroxelX, kFroxelY}, .usage = VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_SAMPLED_BIT, .depth = kFroxelZ});
@@ -860,6 +912,10 @@ Renderer::~Renderer() {
   for (size_t k = 0; k < static_cast<size_t>(FogNoise::Count); ++k) {
     destroyImage(context_, bankNoise_[k]);
     destroyBuffer(context_, bankNoiseStaging_[k]);
+  }
+  if (arcaneKitIndex_ != kNoIndex) {
+    bindless_.removeSampledImage(arcaneKitIndex_);
+    destroyImage(context_, arcaneKit_);
   }
   vkDestroyPipeline(context_.device, volumeInjectPipeline_, nullptr);
   vkDestroyPipeline(context_.device, volumeIntegratePipeline_, nullptr);
@@ -1817,6 +1873,7 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
     auto* draws = static_cast<VfxDrawGpu*>(frame.vfxDraws.mapped);
     for (size_t i = 0; i < vfxDraws_.size(); ++i) {
       draws[i] = vfxDraws_[i].gpu;
+      if (draws[i].material == static_cast<uint32_t>(VfxMaterial::ArcaneSurface)) draws[i].texture = arcaneKitIndex_;  // the kit of grey textures
       draws[i].flags = (draws[i].flags & ~1u) | (vfxDraws_[i].blend == VfxBlend::Additive ? 1u : 0u);
     }
   }
