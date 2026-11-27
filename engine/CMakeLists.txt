@@ -63,6 +63,7 @@ add_library(EmberEngine STATIC
   render/vfx/SeleneFx.cpp
   render/vfx/HandBoltFx.cpp
   render/vfx/ConjurerFx.cpp
+  render/vfx/ArcaneKitFx.cpp
   render/vfx/StatusFx.cpp
   render/vfx/DaggerFx.cpp
   render/vfx/MageFx.cpp

@@ -124,6 +124,31 @@ at the nearest foe every 3 s), `--tatica` (2D view), `--spells-menu-open` (the M
 
 All the other spells: OFF only (no version yet).
 
+## The arcane texture kit (2026-11-27)
+
+The arcane spells' newest versions (the heroes'; the older ones stay, the enemies') are drawn out of one kit of grey textures read
+through the purple ramp, on real meshes only, each at its tier's size (`ArcaneKitFx::tierScale`: 0.8 at tier 0 up to 1.22 at tier 6).
+
+| What | Where |
+|---|---|
+| The textures (greys) | `content/fx/arcane-kit/`: smoke, cells, trail, rune band, rune circle, loose runes, flare, ring, radial; `arcane-kit.png` is what the game loads (R smoke, G cells, B rune band, A trail); `preview.png` shows them through the ramp |
+| How they are made | `python -I tools/scripts/fx/arcane_textures.py` |
+| The material | `ArcaneSurface` in `shaders/vfx.hlsl` (0 a body of energy, 1 a band of runes, 2 a trail), colours by `arcaneRamp` |
+| The recipes | `engine/render/vfx/ArcaneKitFx.cpp`; which version of a spell is the kit's: `SpellEffects::arcaneKitLook` |
+
+| Spell | Version | Recipe |
+|---|---|---|
+| Imagem Espelhada | 02 | its own (`vfx/ConjurerFx.cpp`, buildMirrorBurst2 / buildMirror2) |
+| Míssil Mágico, Míssil Mágico V2 | 06 | Bolt: runes at the hand, a knot of energy, its flight with a trail, a ring and shards on the body |
+| Força Fantasmagórica / II, Força Fantasma, Costura da Bruxa | 03 / 02 / 02 / 02 | Seize: runes under and over the foe, a wall of energy that tightens and folds in |
+| Reflexo Arcano, Globo de Invulnerabilidade (the cast), Nuvem de Adagas (what comes before the daggers) | 02 | Ward: a shell of energy and runes round the caster |
+| Elo de Sacrifício | 02 | Bond: the Ward and a trail of energy to every summon |
+| Detonar Invocação, Pesadelo, Dissipar Magia | 02 | Blast: runes closing over the area, a shell running out to its edge, rings, shards |
+| Troca de Lugar | 02 | Swap: walls of energy round both bodies, a trail joining them |
+| Portal | 02 | Gate: a ring of energy, runes round it, a lens of energy inside |
+
+Never touched: Feixe de Luz, Luz Ancorada, Halo Luminoso (the user, 2026-11-27); the Nuvem de Adagas' daggers.
+
 ## Engine2's own spell effects (not ported yet)
 
 Engine2's spell effects are not just its images: most are code (three.js meshes, shaders, curves, instanced

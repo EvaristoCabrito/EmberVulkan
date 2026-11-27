@@ -49,6 +49,7 @@
 #include "render/vfx/PhantasmalForce.h"
 #include "render/vfx/Sweeps.h"
 #include "render/vfx/TurnUndead.h"
+#include "render/vfx/ArcaneKitFx.h"
 #include "render/vfx/ConjurerFx.h"
 #include "render/vfx/HandBoltFx.h"
 #include "render/vfx/HealerFx.h"
@@ -204,7 +205,7 @@ class SpellEffects {
   void arcaneAimFrom(int unit, glm::vec3 hand, float now) {
     for (ArcaneSpell& a : arcanes_) a.aimFrom(unit, hand, now);
   }
-  void clear() { arcanes_.clear(), holySpells_.clear(), poisons_.clear(), ices_.clear(), waters_.clear(), fireBolts_.clear(), combat_.clear(), elements_.clear(), missiles_.clear(), fireballs_.clear(), ignites_.clear(), blesses_.clear(), venoms_.clear(), phantasms_.clear(), webs_.clear(), dreamWebs_.clear(), burns_.clear(), cleaves_.clear(), sweeps_.clear(), holies_.clear(), storms_.clear(), bolts_.clear(), lightnings_.clear(), stormBolts_.clear(), chainBolts_.clear(), frosts_.clear(), warrior_.clear(), vanguard_.clear(), arms_.clear(), ranger_.clear(), lancer_.clear(), turnUndead_.clear(), healer_.clear(), conjurer_.clear(), status_.clear(), daggers_.clear(), mage_.clear(), lightingCasts_.clear(), crusader_.clear(), selene_.clear(), handBolts_.clear(), witchStitch_.clear(), burialWeight_.clear(), moonwarden_.clear(); }
+  void clear() { arcaneKit_.clear(), arcanes_.clear(), holySpells_.clear(), poisons_.clear(), ices_.clear(), waters_.clear(), fireBolts_.clear(), combat_.clear(), elements_.clear(), missiles_.clear(), fireballs_.clear(), ignites_.clear(), blesses_.clear(), venoms_.clear(), phantasms_.clear(), webs_.clear(), dreamWebs_.clear(), burns_.clear(), cleaves_.clear(), sweeps_.clear(), holies_.clear(), storms_.clear(), bolts_.clear(), lightnings_.clear(), stormBolts_.clear(), chainBolts_.clear(), frosts_.clear(), warrior_.clear(), vanguard_.clear(), arms_.clear(), ranger_.clear(), lancer_.clear(), turnUndead_.clear(), healer_.clear(), conjurer_.clear(), status_.clear(), daggers_.clear(), mage_.clear(), lightingCasts_.clear(), crusader_.clear(), selene_.clear(), handBolts_.clear(), witchStitch_.clear(), burialWeight_.clear(), moonwarden_.clear(); }
   // The Mago Negro's Nuvem de Adagas standing round its caster (vfx/DaggerFx, ours, 3D): the stage keeps one cloud per unit (MapStage
   // syncDaggers); cast() plays the conjuring, the thrown dagger ("daggerStrike") and, through intercept(), the shot knocked down.
   DaggerFx& daggers() { return daggers_; }
@@ -364,6 +365,18 @@ class SpellEffects {
     return (look == 5 && (kind == "magicMissile" || kind == "magicMissileV2")) || (look == 2 && kind == "phantasmalForce") ||
            (look == 1 && kind == "phantasmalForce2");  // (Força Fantasmagórica II: the Necromante's T6, 02's effect)
   }
+  // The arcane texture kit (vfx/ArcaneKitFx, 2026-11-27: every arcane spell out of the kit's grey textures through the purple ramp,
+  // its size by its tier): the version of each spell that is the kit's, its newest, the heroes'; 0 = the spell has none.
+  static int arcaneKitLook(const std::string& kind) {
+    if (kind == "magicMissile" || kind == "magicMissileV2") return 6;
+    if (kind == "phantasmalForce") return 3;
+    if (kind == "phantasmalForce2" || kind == "fantomForce" || kind == "witchStitch" || kind == "arcaneReflection" || kind == "globeOfInvulnerability" ||
+        kind == "cloudOfDaggers" || kind == "sacrificeBond" || kind == "detonateSummon" || kind == "nightmare" || kind == "dispelMagic" || kind == "placeSwap" ||
+        kind == "warp")
+      return 2;
+    return 0;
+  }
+  static bool isArcaneKit(const std::string& kind, int look) { return look > 0 && look == arcaneKitLook(kind); }
   // The holy light (vfx/HolyFx): the heroes'; the enemies keep each spell's first version.
   static bool isHolyLight(const std::string& kind, int look) {
     return (look == 3 && kind == "cureMinor") || (look == 2 && (kind == "cureWounds" || kind == "cureLight" || kind == "cureDisease" || kind == "divineBolt"));
@@ -418,6 +431,7 @@ class SpellEffects {
   BurialWeightFx burialWeight_;
   static bool isSelene(const std::string& kind) { return kind == "arcaneBlade" || kind == "arcaneMarkBurst"; }
   ConjurerFx conjurer_;    // the Conjurador's seven (ours, 3D)
+  ArcaneKitFx arcaneKit_;  // the arcane spells out of the arcane texture kit (ours, 3D)
   StatusFx status_;        // poison / disease on the units (ours, 3D)
   DaggerFx daggers_;       // the Mago Negro's Nuvem de Adagas (ours, 3D)
   MageFx mage_;            // ... and his Dissipar Magia / Globo de Invulnerabilidade (ours, 3D)

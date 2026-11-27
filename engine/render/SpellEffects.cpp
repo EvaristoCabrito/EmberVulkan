@@ -59,6 +59,7 @@ glm::vec3 SpellEffects::position(const Element& e, float now) const {
 }
 
 int SpellEffects::looks(const std::string& kind) {
+  if (const int kit = arcaneKitLook(kind); kit > 0) return kit;  // the arcane texture kit's version is the newest (vfx/ArcaneKitFx)
   if (kind == "arcaneBeam" || kind == "anchoredLight" || kind == "luminousHalo") return 2;  // 01: 3D clássico; 02: 3D luz real persistente
   if (kind == "tendrilSwipe" || kind == "secondWind") return 1;
   if (kind == "witchStitch") return 1;
@@ -146,6 +147,7 @@ int SpellEffects::looks(const std::string& kind) {
 }
 
 int SpellEffects::classicLook(const std::string& kind) {
+  if (const int kit = arcaneKitLook(kind); kit > 0) return kit;  // the arcane texture kit (vfx/ArcaneKitFx); the older versions stay, the enemies'
   if (kind == "arcaneBeam" || kind == "anchoredLight" || kind == "luminousHalo") return 2;
   // The holy light (vfx/HolyFx) is the heroes'; the enemies keep each spell's first version.
   if (kind == "cureMinor") return 3;
@@ -225,6 +227,10 @@ float SpellEffects::impactDelay(const std::string& kind, int look, const Spot& c
       if (glm::length(glm::vec2(s.feet.x - caster.feet.x, s.feet.z - caster.feet.z)) < glm::length(glm::vec2(first->x - caster.feet.x, first->z - caster.feet.z))) first = &s.feet;
     return WaterSpell::lead(kind == "waterJet" ? WaterSpell::Style::Jet : WaterSpell::Style::Wave, caster.feet, caster.body, *first);
   }
+  // the kit's Míssil Mágico and Força Fantasmagórica keep the arcane energy's own beats (the gathering, the flight)
+  if (isArcaneKit(kind, look) && !targets.empty() && (kind == "magicMissile" || kind == "magicMissileV2" || kind == "phantasmalForce" || kind == "phantasmalForce2"))
+    return ArcaneSpell::lead(kind == "phantasmalForce" || kind == "phantasmalForce2" ? ArcaneSpell::Style::Phantasmal : ArcaneSpell::Style::Missile, caster.feet,
+                             targets.front().feet);
   if (isArcane(kind, look) && !targets.empty())
     return ArcaneSpell::lead(kind == "phantasmalForce" || kind == "phantasmalForce2" ? ArcaneSpell::Style::Phantasmal : ArcaneSpell::Style::Missile, caster.feet,
                              targets.front().feet);
@@ -313,6 +319,7 @@ bool SpellEffects::cast(const std::string& kind, int look, const Spot& caster, c
     if (VanguardFx::handles(kind)) end = std::max(end, vanguard_.latestEnd());
     if (isSelene(kind)) end = std::max(end, selene_.latestEnd());
     if (isConjurer(kind)) end = std::max(end, conjurer_.latestEnd());
+    if (isArcaneKit(kind, look)) end = std::max(end, arcaneKit_.latestEnd());
     if (isDagger(kind)) end = std::max(end, daggers_.latestEnd());
     if (isMage(kind)) end = std::max(end, mage_.latestEnd());
     if (kind == "arcaneBeam" || kind == "anchoredLight" || kind == "luminousHalo")
@@ -352,6 +359,35 @@ bool SpellEffects::castEffect(const std::string& kind, int look, const Spot& cas
   if (targets.empty() && kind != "piercingThrust" && kind != "doubleStrike" && kind != "steelWhirlwind" && kind != "warCry" && kind != "sentinelVigil" &&
       kind != "provoke" && kind != "luminousHalo" && kind != "warp")
     return false;
+  // The arcane spells out of the arcane texture kit (vfx/ArcaneKitFx): each one's newest version, its size by its tier.
+  if (isArcaneKit(kind, look)) {
+    auto target = [](const Spot& s) { return ArcaneKitFx::Target{s.feet, heightOf(s)}; };
+    const ArcaneKitFx::Target from = target(caster);
+    std::vector<ArcaneKitFx::Target> reached, bodies;
+    float radius = 0.0f, release = start;
+    if (kind == "sacrificeBond") {  // the summons
+      for (const Spot& s : targets)
+        if (s.cardHeight > 0.0f && glm::length(s.feet - caster.feet) >= 0.3f) reached.push_back(target(s));
+    } else if (kind == "detonateSummon" || kind == "nightmare" || kind == "dispelMagic") {  // the area: its middle, its reach, who stands in it
+      const Spot& centre = areaCentre(targets);
+      for (const Spot& s : targets) {
+        radius = std::max(radius, glm::length(glm::vec2(s.feet.x - centre.feet.x, s.feet.z - centre.feet.z)));
+        if (s.cardHeight > 0.0f && (kind != "detonateSummon" || glm::length(s.feet - centre.feet) >= 0.3f)) bodies.push_back(target(s));
+      }
+      radius += 1.0f;  // out to the far hexes' own edge
+      reached.push_back(target(centre));
+    } else if (kind == "placeSwap") {  // the two bodies changing places
+      if (targets.size() >= 2) reached = {target(targets[1]), target(targets[0])};
+      else reached = {from, target(targets.front())};
+    } else if (kind == "warp") {  // the hexes the gates open on (none: on the caster)
+      for (const Spot& s : targets) reached.push_back(target(s));
+    } else if (kind != "arcaneReflection" && kind != "globeOfInvulnerability" && kind != "cloudOfDaggers") {  // the foe
+      reached.push_back(target(targets.front()));
+      release = std::max(start, impact - glm::length(targets.front().feet - caster.feet) / ArcaneSpell::kMissileSpeed);
+    }
+    arcaneKit_.cast(kind, from, reached, bodies, radius, start, release, impact);
+    return true;
+  }
   if (kind == "arcaneBeam" || kind == "anchoredLight" || kind == "luminousHalo") {
     lightingSpellCast(kind, look, caster, targets, start, impact);
     return true;
@@ -1246,7 +1282,7 @@ void SpellEffects::disarmed(const Spot& foe, const Spot& from, float at) { lance
 
 bool SpellEffects::active(float now) const {
   if (combat_.active(now) || warrior_.active(now) || vanguard_.active(now) || arms_.active(now) || ranger_.active(now) || lancer_.active(now) || turnUndead_.active(now) || healer_.active(now) ||
-      conjurer_.active(now) || daggers_.active(now) || mage_.active(now) || lightingCasts_.active(now) || crusader_.active(now) || selene_.active(now) || handBolts_.active(now) || witchStitch_.active(now) || burialWeight_.active(now) ||
+      conjurer_.active(now) || arcaneKit_.active(now) || daggers_.active(now) || mage_.active(now) || lightingCasts_.active(now) || crusader_.active(now) || selene_.active(now) || handBolts_.active(now) || witchStitch_.active(now) || burialWeight_.active(now) ||
       moonwarden_.active(now))
     return true;
   if (std::any_of(missiles_.begin(), missiles_.end(), [&](const MagicMissileV2& m) { return !m.done(now); })) return true;
@@ -1369,6 +1405,7 @@ void SpellEffects::build(float now, const Camera& camera, bool flat, float flatT
   witchStitch_.build(now, vfx_, vfxLights);
   burialWeight_.build(now, vfx_, vfxLights);
   conjurer_.build(now, camera, vfx_, vfxLights);
+  arcaneKit_.build(now, camera, vfx_, vfxLights);
   status_.build(now, camera, vfx_, vfxLights);
   daggers_.build(now, camera, vfx_, vfxLights);
   mage_.build(now, camera, vfx_, vfxLights);
