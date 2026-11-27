@@ -4704,13 +4704,6 @@ class MapStage final : public Stage {
         if (ui < shownLast_.size() && shownLast_[ui] != 2) logWarn("unit {} not drawn: no sprite clip for pose '{}'", u.name, shown), shownLast_[ui] = 2;
         continue;
       }
-      // The idle always starts from its first frame (the user, 2026-11-26: "eu quero o loop inteiro se iniciando sempre do ponto
-      // parado inicial ... qualquer ação ou reação ela vai voltar no frame 0, após relaxar o braço"): each unit's idle runs on its
-      // own clock, set to zero as it comes back from anything else (a blow, a skill, a hit, a walk, a pose's "then"), never on
-      // the map's clock, which brought it back wherever the loop happened to be.
-      if (unitIdleAt_.size() <= ui) unitIdleAt_.resize(ui + 1, 0.0f), unitWasIdle_.resize(ui + 1, 0);
-      if (!p && !unitWasIdle_[ui]) unitIdleAt_[ui] = time;
-      unitWasIdle_[ui] = p ? 0 : 1;
       uint32_t frame = 0;
       if (p && unfoldClock >= 0.0f) {
         frame = static_cast<uint32_t>(p->pace[std::min(static_cast<size_t>(unfoldClock * 240.0f), p->pace.size() - 1)]);
@@ -4740,7 +4733,7 @@ class MapStage final : public Stage {
           frame = loopFrame(p->pace, p->frames, clock * 240.0);
         }
       } else if (!u.pace.empty()) {
-        frame = loopFrame(u.pace, u.frames, static_cast<double>(time - unitIdleAt_[ui]) * 240.0);
+        frame = loopFrame(u.pace, u.frames, time * 240.0);
       }
       // A copy with fewer frames (Voss's 64 / 36-frame Média / Leve, the user 2026-10-22) plays on the full clip's timing: the
       // full clip's frame mapped to the copy's, so the pose keeps its length and its blow lands at the same moment. A copy cut
@@ -16546,8 +16539,6 @@ class MapStage final : public Stage {
   std::vector<Walk> unitWalk_;
   std::vector<float> unitFoldAt_;     // per scene unit: when its walk ended, if its sheet has a "fold" pose (-1 = not folding)
   std::vector<char> unitWasWalking_;  // per scene unit: walking on the previous draw
-  std::vector<float> unitIdleAt_;     // per scene unit: when it last came back to its idle (the idle's own clock starts there)
-  std::vector<char> unitWasIdle_;     // per scene unit: showing its idle on the previous draw
   // On-map cutscene in play (playCutscene / updateCutscene).
   struct Cutscene {
     ember::CutsceneScript script;

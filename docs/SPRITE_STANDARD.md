@@ -36,10 +36,10 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
   que na parada.
 - **Um chão**: os clipes de uma mesma tomada usam a mesma linha de chão. Quem flutua: o chão é o que se mede onde ele pousa (o corpo na
   mesma altura em toda pose flutuando).
-- **Volta ao ponto zero** (o usuário, 2026-11-26: "todos personagens precisam voltar ao ponto zero depois de uma ação ou reação"): o
-  idle de toda unidade começa no quadro 0, ela parada na posição inicial, e toca de ida e volta a partir dele; depois de qualquer ação ou
-  reação (ataque, habilidade, dano, andar, a pose que segue uma habilidade) o idle recomeça do quadro 0, nunca de onde um relógio estiver.
-  Quando o ponto zero fica no meio do vídeo (a pose da imagem de referência; Neera, quadro 30), o clipe da parada leva `zeroFrame` com
+- **Idle sem recomeçar** (o usuário, 2026-11-26 8:20 PM: "remove the rule that makes the idle sprites reset every time, did not work
+  as intented"): o idle segue o relógio do mapa; depois de uma ação ou reação ele NÃO recomeça do quadro 0. Ninguém volta a pôr esse
+  recomeço sem o usuário pedir.
+  O idle começa no ponto parado inicial: quando esse ponto fica no meio do vídeo (a pose da imagem de referência; Neera, quadro 30), o clipe da parada leva `zeroFrame` com
   esse quadro do vídeo e `mode: loop`: o `video_sprite.py` monta o trecho inteiro de ida e volta como um laço que começa nele
   (zero → último → primeiro → zero), e o laço nunca perde a parte antes do zero.
 - **Passada medida**: o número de passadas de cada laço de andar sai de `tools/scripts/sprites/walk_stride.py` sobre o laço cortado; nunca
