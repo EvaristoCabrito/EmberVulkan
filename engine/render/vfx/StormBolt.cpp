@@ -217,12 +217,20 @@ Flash flashAt(float age) {
 constexpr float kFlashEnd = 0.25f;
 // Ira dos Céus: every bolt struck a second time down the same channel, kSecond after the first; the channel a faint thread between.
 constexpr float kSecond = 0.4f;
+// Fúria dos Céus, not brief (the user, 2026-11-27: "2 segundos nem da para ver nada e some", "eu so quero que nao seja breve como
+// era"): the same bolts and the same two strokes as before, then each bolt stays as its last flash left it until kWrathBurn, its
+// cloud, arcs and light with it; nothing added.
+constexpr float kWrathBurn = 3.0f;
 Flash flashTwice(float age) {
   if (age < kFlashEnd) return flashAt(age);
   if (age < kSecond) return {0.05f, 0.0f, 0.8f};
-  Flash f = flashAt(age - kSecond);
-  f.trunk *= 0.8f, f.forks *= 0.6f;
-  return f;
+  if (age < kSecond + kFlashEnd) {
+    Flash f = flashAt(age - kSecond);
+    f.trunk *= 0.8f, f.forks *= 0.6f;
+    return f;
+  }
+  if (age >= kWrathBurn) return {};
+  return {0.75f * 0.8f, 0.0f, 0.9f};  // the second stroke's last re-flash, held
 }
 // Cadeia de Raios: a jump's own burning, shorter (the stroke, two re-flashes).
 constexpr float kJumpEnd = 0.175f;
@@ -464,7 +472,7 @@ StormBolt::StormBolt(Style style, glm::vec3 casterFeet, float casterHeight, cons
       seed_(seed) {
   const float k = scale_;
   const bool cloud = style_ == Style::Storm || style_ == Style::Wrath;
-  tail_ = style_ == Style::Wrath ? 1.0f + kSecond : 1.0f;
+  tail_ = style_ == Style::Wrath ? kWrathBurn + 1.0f : 1.0f;  // Fúria dos Céus: its bolts burn until kWrathBurn, then the ground and cloud linger
   // The cloud: over the middle of what is struck, wide enough to cover it.
   if (cloud && !targets.empty()) {
     glm::vec3 middle{0.0f};
@@ -518,7 +526,8 @@ void StormBolt::build(float now, const Camera& camera, VfxFrame& frame, std::vec
 // when the last bolt is spent.
 void StormBolt::buildCloud(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
   const Pen pen = penFor(now, camera, frame, lights);
-  const float gathered = ease(start_, std::max(impact_ - 0.15f, start_ + 0.1f), now), leaving = ease(last_ + tail_ - 0.6f, last_ + tail_, now);
+  const float out = style_ == Style::Wrath ? 1.6f : 0.6f;  // Fúria dos Céus: the cloud thins out slowly
+  const float gathered = ease(start_, std::max(impact_ - 0.15f, start_ + 0.1f), now), leaving = ease(last_ + tail_ - out, last_ + tail_, now);
   float burning = 0.0f;
   for (const Strike& s : strikes_) {
     const Flash f = style_ == Style::Wrath ? flashTwice(now - s.at) : flashAt(now - s.at);
@@ -534,7 +543,7 @@ void StormBolt::buildCloud(float now, const Camera& camera, VfxFrame& frame, std
           0.1f + 0.7f * std::min(burning, 1.0f));
   }
   // lightning inside it: from one bolt's root to another's, or out to the cloud's edge; a new shape every 0.05 s, on and off
-  if (now >= impact_ - 0.7f && now < last_ + 0.3f && !strikes_.empty()) {
+  if (now >= impact_ - 0.7f && now < last_ + (style_ == Style::Wrath ? kWrathBurn : 0.3f) && !strikes_.empty()) {
     const uint32_t shape = static_cast<uint32_t>((now - start_) / kShapeSeconds);
     std::vector<VfxVertex> v;
     glm::vec3 lit{0.0f};
@@ -597,7 +606,7 @@ void StormBolt::buildStrike(const Strike& s, float age, float time, const Camera
   // ---- the stroke ----
   const bool twice = style_ == Style::Wrath;
   const Flash flash = twice ? flashTwice(age) : flashAt(age);
-  const float burnEnd = twice ? kSecond + kFlashEnd : kFlashEnd;
+  const float burnEnd = twice ? kWrathBurn : kFlashEnd;
   drawBurning(pen, s.limbs, k, flash, s.body, streaks);
   if (age >= burnEnd && age < burnEnd + 0.35f) drawTrace(pen, s.limbs, k, ease(burnEnd, burnEnd + 0.35f, age), s.body);
   drawStruck(pen, s.feet, s.body, s.height, s.stands, k, s.seed, shape, age, flash, burnEnd, tail_, 40u, streaks);

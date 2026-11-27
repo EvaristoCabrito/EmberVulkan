@@ -21,7 +21,9 @@
 //
 //   Tempestade Elétrica   a dark cloud gathers over the area, lit from inside by lightning running through it; its bolts fall out of
 //                         it one after another, in no order, on everyone standing there and on a few empty hexes.
-//   Ira dos Céus          the cloud, larger; every bolt at once, larger, and every one struck a second time down the same channel.
+//   Ira dos Céus          the cloud, larger; every bolt at once, larger, and every one struck a second time down the same channel;
+//                         then every bolt stays lit as its last flash left it, for seconds, the cloud over it (the user,
+//                         2026-11-27: "eu so quero que nao seja breve como era").
 //   The echo              the bolt alone, small, with no cast: the leader and the stroke.
 //   Cadeia de Raios       the bolt leaves the hand and jumps from body to body, each jump its own tree, thinner than the last; when
 //                         it has reached the last body the whole chain lights at once, one more time.
