@@ -4860,6 +4860,32 @@
       "section": "Fogo 3D",
       "blocks": false,
       "triangles": 3264
+    },
+    {
+      "id": "ember-ashen-road-gate",
+      "name": "Cancela de salteadores 3D",
+      "kit": "ashen",
+      "model": "ember-ashen-road-gate",
+      "file": "/game/ember/ashen/road-gate-v01.glb",
+      "height": 1.692,
+      "width": 1.799,
+      "footprint": "one",
+      "section": "Madeira Morta",
+      "blocks": true,
+      "triangles": 836
+    },
+    {
+      "id": "ember-ashen-lookout",
+      "name": "Posto de vigia de salteadores 3D",
+      "kit": "ashen",
+      "model": "ember-ashen-lookout",
+      "file": "/game/ember/ashen/lookout-v01.glb",
+      "height": 2.853,
+      "width": 2.037,
+      "footprint": "one",
+      "section": "Madeira Morta",
+      "blocks": true,
+      "triangles": 1946
     }
   ]
 }
