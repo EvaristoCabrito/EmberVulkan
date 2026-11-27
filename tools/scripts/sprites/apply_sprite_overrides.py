@@ -260,6 +260,13 @@ def main():
                 fields["fromZero"] = True
             else:
                 p.pop("fromZero", None)
+            # the set's "headShift" (docs/SPRITE_STANDARD.md, "Cabeça onde o parado tem"): {clip: [first, last]}, world units the card is
+            # moved toward the art's right so the head sits where the idle has it, from the first frame to the last (in between, a
+            # straight line); written as the pose's per-frame bodyShift (the game moves the card by -bodyShift x its width)
+            hs = st.get("headShift", {}).get(name)
+            if hs:
+                n = r["frames"]
+                fields["bodyShift"] = [round(-(hs[0] + (hs[1] - hs[0]) * i / max(1, n - 1)) / r["box"]["w"], 5) for i in range(n)]
             p.update(fields)
         # "drop": poses the hero had that the new set does not replace and must not keep (Aldric's attackLeft / castLeft in the old art:
         # the new attack and cast are drawn facing right and the game mirrors them for the left, as Kael's)

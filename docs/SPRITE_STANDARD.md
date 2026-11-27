@@ -36,6 +36,13 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
   que na parada.
 - **Um chão**: os clipes de uma mesma tomada usam a mesma linha de chão. Quem flutua: o chão é o que se mede onde ele pousa (o corpo na
   mesma altura em toda pose flutuando).
+- **Cabeça onde o parado tem, sem recortar** (o usuário, 2026-11-26, o Aldric "off set", "the most glitchy of all MCs"; "só farei mais
+  cortes quando forem de fato necessários"): uma arma comprida em pé ao lado da cabeça (lança, cajado) entra na leitura da cabeça do
+  `bodyAt` e cada pose fica num lugar. Num conjunto já cortado, a correção é por dado: `tools/scripts/sprites/head_shift.py` lê a
+  cabeça de cada pose em pé (a parte larga sob o topo, a arma fina fora) no primeiro e no último quadro contra a do parado, e o
+  `"headShift": {clipe: [primeiro, último]}` na entrada do conjunto em `content/sprite-overrides.json` move a figura até lá (entre os
+  dois, em linha reta); o apply grava isso como o `bodyShift` da pose. A queda segura o valor do começo; a pose parada de costas segue o
+  fim do virar.
 - **Idle sem recomeçar** (o usuário, 2026-11-26 8:20 PM: "remove the rule that makes the idle sprites reset every time, did not work
   as intented"): o idle segue o relógio do mapa; depois de uma ação ou reação ele NÃO recomeça do quadro 0. Ninguém volta a pôr esse
   recomeço sem o usuário pedir.

@@ -4721,6 +4721,7 @@ class MapStage final : public Stage {
       // with an integer step (every Nth frame: Voss's Leve, the user 2026-10-27) shows frame f / N: one fixed time a frame.
       // The size this frame is drawn at (the pose's frameScale, by the full clip's frame, so Alta, Média, Leve and Cinemática alike).
       const float frameScale = p && frame < p->frameScale.size() ? p->frameScale[frame] : 1.0f;
+      const uint32_t fullFrame = frame;  // the full clip's frame: per-frame data (bodyShift) is read by it in every tier
       if (const uint32_t n = sprites_.header(clip).frames, full = static_cast<uint32_t>(p ? p->frames : u.frames); n > 0 && full > n) {
         const uint32_t step = lightStepOf(p ? p : scenePose(u, entry), artTier(u, entry));
         frame = std::min(n - 1, step > 0 ? frame / step : static_cast<uint32_t>(static_cast<uint64_t>(frame) * n / full));
@@ -4777,7 +4778,8 @@ class MapStage final : public Stage {
       if (movingUnit) flags |= kSpriteMoving;
       const size_t cardsBefore = drawList_.size();
       // Ember centerBody: a sheet that drifts sideways mid-swing (Neera's off-hand dagger) is held on its hex.
-      const float drift = p && frame < p->bodyShift.size() ? p->bodyShift[frame] * boxW : 0.0f;
+      // The set's "headShift" (apply_sprite_overrides.py) writes the same field: a pose's head moved to where the idle has it.
+      const float drift = p && fullFrame < p->bodyShift.size() ? p->bodyShift[fullFrame] * boxW : 0.0f;
       // Ember UNIT_GLOW: art painted as glowing lights itself (the Cobalt Blue Deer's crystal antlers: colour, level 0.85, its
       // own mask in sprites.hlsl, flagged by a negative emitAt.z).
       // The familiars glow the same way (the user, 2026-10-18, Ember's screenshot: the familiar bright, lit, among dark stone).
