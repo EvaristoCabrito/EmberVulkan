@@ -17,7 +17,7 @@ int moonFormOf(const std::string& phase) {
 
 bool wardKind(const std::string& k) {
   return k == "steadyStrike" || k == "digIn" || k == "flankStep" || k == "closeRanks" || k == "breakStride" || k == "watchTheGap" ||
-         k == "followThrough" || k == "pullClear" || k == "takeTheWeight" || k == "reckoning";
+         k == "followThrough" || k == "pullClear" || k == "takeTheWeight" || k == "reckoning" || k == "shiftForm";
 }
 
 // --- The board ---------------------------------------------------------------------------------------------------------------------------
@@ -44,7 +44,7 @@ int wardTargetCount(const Battle&, size_t, const std::string& k) {
   return k == "flankStep" || k == "closeRanks" || k == "followThrough" || k == "pullClear" ? 2 : 1;
 }
 int wardReach(const Battle&, const std::string& k) {
-  if (k == "digIn") return 0;
+  if (k == "digIn" || k == "shiftForm") return 0;
   if (k == "flankStep" || k == "closeRanks") return 2;
   return 1;
 }
@@ -56,7 +56,7 @@ bool wardAimValid(const Battle& b, size_t caster, const std::string& k, BattleHe
     return false;
   };
   const bool stepHex = hexDist(from, cell) == 1 && techniqueStandable(b, cell);
-  if (k == "digIn") return cell == from ? true : fail("Esta técnica é em si mesmo.");
+  if (k == "digIn" || k == "shiftForm") return cell == from ? true : fail("Esta técnica é em si mesmo.");
   if (k == "flankStep")
     return stepHex || techniqueFoe(b, from, cell, 2) >= 0 ? true : fail("Escolha um hex livre ao lado, depois um inimigo ao lado dele.");
   if (k == "closeRanks")
@@ -118,6 +118,13 @@ std::optional<std::vector<BattleStep>> castWarden(Battle& b, size_t caster, cons
     first.noCounter = second.noCounter = true;
     steps.push_back(first);
     steps.push_back(second);
+    return steps;
+  }
+  if (kind == "shiftForm") {  // his forms (world/HeroForms.h): to the other form he may choose; the moon's form is never left
+    if (!(cell == from)) return fail("Esta técnica é em si mesmo.");
+    if (!heroFormCanShift(u)) return fail("A lua não deixa: ele não se controla.");
+    commit();
+    steps.push_back(techniqueEffectStep(caster, kind, from, 0));
     return steps;
   }
   if (kind == "digIn") {
@@ -184,7 +191,13 @@ bool wardEffect(Battle& b, const BattleStep& step, std::vector<BattleEffect>& ou
   const int me = static_cast<int>(step.att);
   const size_t ally = step.ids.empty() ? step.att : step.ids.front();
   BattleUnit::Conditions::Martial& a = b.units()[ally].cond.martial;
-  if (step.kind == "digIn") {
+  if (step.kind == "shiftForm") {  // the form changes: its stats over the class's, the HP kept in share (world/HeroForms.h)
+    const std::string to = nextHeroForm(g);
+    if (!to.empty()) {
+      applyHeroForm(g, to);
+      if (const HeroForm* f = heroForm(g.name, to)) out.push_back(statusEffect(step.att, pick(f->name.c_str(), f->nameEn.c_str())));
+    }
+  } else if (step.kind == "digIn") {
     m.bracePct = step.bonus, m.braceHits = step.braceHits, m.bracePush = step.bracePush;
     out.push_back(statusEffect(step.att, std::format("{} -{}%", pick("Firmar o Pé", "Dig In"), step.bonus)));
   } else if (step.kind == "closeRanks" && ally != step.att) {
@@ -307,6 +320,7 @@ void wardConditions(const BattleUnit& u, const std::function<void(const std::str
 std::string wardTooltipText(const std::string& k, const TechNumbers& n, int) {
   const auto pct = [](int v) { return std::format("{}%", v); };
   if (k == "steadyStrike") return std::format("inimigo ao lado · {} · +{} de acerto", pct(n.dmg), n.pct);
+  if (k == "shiftForm") return "troca entre humano e lobisomem · a vida fica na mesma proporção · na lua cheia e na de sangue ele não se controla";
   if (k == "digIn")
     return std::format("até o seu próximo turno: o primeiro golpe físico em você -{}; o primeiro empurrão, puxão ou arrasto contra você anda 1 hex a menos (cada um a sua carga)",
                        pct(n.pct));

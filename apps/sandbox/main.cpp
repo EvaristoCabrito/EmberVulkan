@@ -653,6 +653,13 @@ struct BootStage final : Stage {
 };
 
 MapStageOptions mapOptions(const Options& o);
+// The form each hero chose on the Party screen (save.heroForms, world/HeroForms.h: Garam's): the fight opens in it unless the moon
+// forces another. The campaign and Modo teste alike.
+void applySaveForms(MapStageOptions& options, const ember::Json& save) {
+  if (const ember::Json forms = save.value("heroForms", ember::Json::object()); forms.is_object())
+    for (const auto& [name, form] : forms.items())
+      if (form.is_string()) options.heroForm[name] = form.get<std::string>();
+}
 // Modo teste: the session's heroes at its level (30) and the class path each chose on the Party screen; every hero knows every
 // spell of its class at that level (the user, 2026-10-23: "todas as magias para todos os personagens no debug").
 void applyTestHeroes(MapStageOptions& options, const ember::Json& tsave) {
@@ -671,6 +678,7 @@ void applyTestHeroes(MapStageOptions& options, const ember::Json& tsave) {
         options.heroClass[name] = s;
       }
   if (!options.heroClass.contains("Kael")) options.heroClass["Kael"] = "vanguard";
+  applySaveForms(options, tsave);
 }
 
 std::unique_ptr<Stage> makeStage(const Options& o, VulkanContext& context, Renderer& renderer, AssetManager& assets, JobSystem& jobs) {
@@ -784,6 +792,7 @@ void applySaveHeroes(MapStageOptions& options, const ember::Json& save) {
         options.heroClass[name] = s;
       }
   if (!options.heroClass.contains("Kael")) options.heroClass["Kael"] = "vanguard";
+  applySaveForms(options, save);
   options.heroState = heroStatesFromSave(save);
   options.campaignMinute = ember::campaignMinute(save);
   options.campaignSubMinuteMs = save.value("gameSubMinuteMs", std::int64_t(0));

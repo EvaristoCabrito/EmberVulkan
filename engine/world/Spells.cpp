@@ -17,6 +17,7 @@
 #include "core/Log.h"
 #include "world/ActionPoints.h"
 #include "world/BattleExport.h"
+#include "world/HeroForms.h"
 #include "world/Progression.h"
 #include "world/LightingSpells.h"
 
@@ -185,6 +186,10 @@ constexpr EmberSpell kEmberSpells[] = {
     {{"pullClear", "Puxar para Longe", 8, "", true}, "moonwarden", 18},
     {{"takeTheWeight", "Assumir o Peso", 9, "", true}, "moonwarden", 21},
     {{"reckoning", "Acerto de Contas", 10, "", true}, "moonwarden", 23},
+    // ... and his forms (world/HeroForms.h; the user, 2026-11-28: "can we make him switch mid battle ... the transformation sequence could
+    // be the loading sequence too"): Transformar, from the form he is in to the other one he may choose; no tier use (tierRemaining),
+    // locked when the moon forced his form
+    {{"shiftForm", "Transformar", 1, "", true}, "moonwarden", 1, "Garam"},
     // Arqueiro (docs/SKILLS_ARCHER.md, 2026-10-18): bow skills (the bow's own roll + bonus dice), the second of T1 / T3, two of T4 / T5
     {{"venomArrow", "MILF's Magic Arrow", 1, "", true}, "archer", 2},  // the user's name (2026-10-21, a gag), both languages
     {{"arrowRain", "Chuva de Flechas", 3, "", true}, "archer", 7},
@@ -1155,10 +1160,12 @@ int tierRemaining(const BattleUnit& u, const std::string& kind) {
   if (kind == "ignite" && u.igniteCharges) return *u.igniteCharges;            // its own casts, never its tier-2 uses
   if (kind == "poisonBreath" && u.level < 3) return 0;  // POISON_BREATH.unlockLevel
   if (kind == "burningHands" && u.level < 5) return 0;
+  if (kind == "shiftForm") return heroFormCanShift(u) ? 1 : 0;  // Garam's Transformar: no tier use, only a form he may leave
   const int tier = unitTierOf(u, kind);
   return tier ? u.spells[tier - 1] : 0;
 }
 void spendTier(BattleUnit& u, const std::string& kind) {
+  if (kind == "shiftForm") return;  // Garam's Transformar spends no tier use (its AP only)
   if (isLightingSpell(kind)) {
     u.mana = std::max(0, u.mana - lightingSpellManaCost(kind));
     return;

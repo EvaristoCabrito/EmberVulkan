@@ -100,6 +100,7 @@ add_library(EmberEngine STATIC
   world/Campaign.cpp
   world/Locais.cpp
   world/Overworld.cpp
+  world/HeroForms.cpp
   world/Atmos2.cpp
   world/Atmos2Service.cpp
   world/Underworld.cpp

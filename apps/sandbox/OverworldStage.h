@@ -5,6 +5,7 @@
 #include "world/Sky.h"
 #include "world/TempoSave.h"
 #include "world/TimeOfDay.h"
+#include "world/HeroForms.h"
 
 // The campaign's world map, copied from Ember (src/game/OverworldMapScreen.tsx, GameApp's overworld handlers and
 // src/ember-ui/styles.css; user, 2026-10-15: "importar todos os menus corretamente"). Its rules are the C++ port in
@@ -2022,6 +2023,60 @@ class OverworldStage : public Stage {
     ImGui::SetCursorScreenPos({a.x, a.y + 24 + rowH * static_cast<float>(rows.size())});
   }
 
+  // A hero's form (world/HeroForms.h; the user, 2026-11-28: "o botão de escolha de formas deve ser no party menu por enquanto",
+  // "no worldmap"): the player's pick (save.heroForms) for the next fights, each form its own play; the full moon and the blood moon
+  // take the pick away ("durante bloodmoon e lua cheia ele não se controla e fica em forma de lobo obrigatório"), the red wolf only
+  // under the blood moon. A fight opens by the same rule (MapStage formOf) and keeps its form to the end.
+  void drawForms(const std::vector<std::string>& heroes, float inner) {
+    std::vector<const ember::HeroForms*> rows;
+    for (const std::string& hero : heroes)
+      if (const ember::HeroForms* f = ember::heroForms(hero)) rows.push_back(f);
+    if (rows.empty()) return;
+    ImDrawList* dl = ImGui::GetWindowDrawList();
+    ImFont* ui = uiFont(UiFont::Ui);
+    const ember::sky::State sky = skyNow();
+    const std::string moon = ember::sky::bloodMoon(sky) ? "blood" : ember::kMoonPhases[ember::sky::phaseIndex(sky)];
+    kicker(tr("Forma", "Form"), 15.0f);
+    const ImVec2 a = ImGui::GetCursorScreenPos();
+    const float rowH = 64.0f;
+    slot(a, {a.x + inner, a.y + 16 + rowH * static_cast<float>(rows.size())});
+    float y = a.y + 10;
+    for (const ember::HeroForms* f : rows) {
+      const std::string& hero = f->hero;
+      const ember::Json& picks = save_.contains("heroForms") && save_["heroForms"].is_object() ? save_["heroForms"] : ember::Json();
+      const std::string chosen = picks.is_object() && picks.contains(hero) && picks[hero].is_string() ? picks[hero].get<std::string>() : std::string();
+      const std::string now = ember::heroFormTonight(hero, chosen, moon), forced = ember::forcedHeroForm(hero, moon);
+      const ember::HeroForm* m = ember::heroForm(hero, now);
+      if (!m) continue;
+      portrait(dl, hero, {a.x + 12, y}, {a.x + 52, y + 48});
+      const std::string head = std::format("{} · {}", hero, tr(m->name, m->nameEn));
+      dl->AddText(ui, 14.0f, {a.x + 62, y + 2}, kFg, head.c_str());
+      const std::string line = forced.empty() ? tr(m->about, m->aboutEn)
+                               : moon == "blood"
+                                   ? std::format("{} {}.", tr("Lua de sangue: ele não se controla e luta como", "Blood moon: he loses control and fights as"), tr(m->name, m->nameEn))
+                                   : std::format("{} {}.", tr("Lua cheia: ele não se controla e luta como", "Full moon: he loses control and fights as"), tr(m->name, m->nameEn));
+      dl->AddText(ui, 12.0f, {a.x + 62, y + 24}, kMuted, line.c_str());
+      if (forced.empty()) {
+        ImGui::PushID(hero.c_str());
+        float x = a.x + inner - 150.0f * static_cast<float>(f->choices.size());
+        for (const std::string& c : f->choices) {
+          const ember::HeroForm* option = ember::heroForm(hero, c);
+          if (!option) continue;
+          ImGui::PushID(c.c_str());
+          if (emberBigButton("##form", upperUtf8(tr(option->name, option->nameEn)).c_str(), {x, y + 8}, {140, 30}, now == c, 12.0f) && now != c) {
+            save_["heroForms"][hero] = c;
+            write();
+          }
+          ImGui::PopID();
+          x += 150.0f;
+        }
+        ImGui::PopID();
+      }
+      y += rowH;
+    }
+    ImGui::SetCursorScreenPos({a.x, a.y + 24 + rowH * static_cast<float>(rows.size())});
+  }
+
   // Conversas de companheiros (Ember CompanionConversations.tsx): the leader, a companion, and that pair's topics (one per
   // affinity tier); a topic opens the conversation, whose first reply changes the affinity for good.
   void drawConversationsTab(const std::vector<std::string>& heroes, float inner) {
@@ -2583,6 +2638,7 @@ class OverworldStage : public Stage {
       ImGui::SetCursorScreenPos({a.x, a.y + 128});
     }
     drawPromotions(heroes, inner);
+    drawForms(heroes, inner);  // Garam's form (world/HeroForms.h)
     // Formação inicial: the radius-2 board (rows 3-4-5-4-3), two clicks swap two cells.
     kicker("Formação inicial", 15.0f);
     {

@@ -35,7 +35,7 @@ inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Ves
 // Modo teste's party is the player's, as the campaign save's is (the user, 2026-11-13: "the party size is 6 only 6 why each map keeps
 // changing and ignoring the party setup"): what the Party screen chose (the six, the formation, the leader, the class paths) is kept in
 // %LOCALAPPDATA%\Ember\test-party.json each time the test save is written, and every fresh test session starts from it.
-inline constexpr const char* kTestPartyKeys[] = {"partyActive", "partyFormation", "partyLeader", "promotions"};
+inline constexpr const char* kTestPartyKeys[] = {"partyActive", "partyFormation", "partyLeader", "promotions", "heroForms"};
 inline std::filesystem::path testPartyPath() { return GamePrefs::path().parent_path() / "test-party.json"; }
 inline void keepTestParty(const Json& save) {
   Json kept = Json::object();
@@ -69,6 +69,9 @@ inline void restoreTestParty(Json& save, const std::vector<std::string>& heroes)
         if (hero == "Kael" && (cls == "swordsman" || cls == "paladin" || cls == "heavyKnight")) continue;
         save["promotions"][hero] = cls;
       }
+  if (kept.contains("heroForms") && kept["heroForms"].is_object())  // Garam's form (world/HeroForms.h)
+    for (const auto& [hero, form] : kept["heroForms"].items())
+      if (form.is_string()) save["heroForms"][hero] = form;
 }
 
 // What a screen knows how to start: a map with its imported scene and (when exported) its battle.

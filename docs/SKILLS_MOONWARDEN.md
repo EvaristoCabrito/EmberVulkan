@@ -64,7 +64,21 @@ game. His loop: guard an ally, take part of the hit, punish the foe responsible.
   Flanco, zFOt6 Cerrar Fileiras, sNZUZ Quebrar o Passo, Cg1KH Vigiar a Brecha, LSx9Q Golpe Seguido, U6vCA Puxar para Longe, Y9dBy
   Assumir o Peso, sz9Xs Acerto de Contas).
 
+## Forms (the user, 2026-11-28)
+
+"prefiro que o jogador possa escolher a forma e cada forma teria um gameplay distinto, com a forma do lobo vermelho sim só aparecendo
+nas bloodmoons"; "durante as luas ele vai ser sempre obrigado a usar o lobo completo ... ele só tem controle dessa intermediária".
+
+- Data: `content/data/hero-forms.json` (each form's VIT / ATK / DEF % and movement over the class's, its guards' share, its art). Rules:
+  `engine/world/HeroForms.{h,cpp}` (the stats go into his growth rows, so a level-up and the gear keep them; the HP keeps its share).
+- The player picks human or werewolf (the intermediate form) on the world map's Party screen (save `heroForms`). The full moon forces
+  the Lobo Completo, the blood moon the Lobo Vermelho: no choice, and Transformar is locked. A fight opens in the moon's form or the
+  chosen one (MapStage `formOf`, the world's moon at that moment).
+- Transformar (`shiftForm`, 4 PA, no tier use): human <-> werewolf in the fight. His current art plays its `transform` pose while the
+  other form's art is asked for; the step waits for both (MapStage `beginFormSwap` / `finishFormSwap`, 12 s at most).
+- Art: the werewolf, the full wolf and the red wolf draw `garamWerewolf` (set `garam-werewolf`) until the wolves have their own.
+
 ## Not done
 
-- The other forms (intermediate, werewolf, full wolf) and transforming; the werewolf sheets are in
-  `content/sprites/moonwarden-v01/werewolf`, unused. Sounds of his own. An enemy never uses them (no AI).
+- The `transform` poses (human: `Garam_transformation_sequencw.mp4`; werewolf: `wolftoman.mp4`) are not cut yet; Transformar's icon.
+  Sounds of his own. An enemy never uses them (no AI).

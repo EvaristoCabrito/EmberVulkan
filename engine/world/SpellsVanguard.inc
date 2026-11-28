@@ -69,6 +69,7 @@ constexpr TechniqueDef kTechniques[] = {
     {"pullClear", "Pull Clear", 2, TechAim::Foe},
     {"takeTheWeight", "Take the Weight", 3, TechAim::Foe},
     {"reckoning", "Reckoning", 3, TechAim::Foe},
+    {"shiftForm", "Shift Form", 0, TechAim::Self},  // his forms (world/HeroForms.h)
 };
 const TechniqueDef* techniqueDef(const std::string& kind) {
   for (const TechniqueDef& t : kTechniques)
@@ -143,7 +144,12 @@ TechNumbers techniqueNumbersAt(const std::string& k, int s) {
   else if (k == "reckoning") n.dmg = v(125, 155), n.pct = v(35, 50);         // pct: points more on a foe he protected an ally from (205 % at most)
   return n;
 }
-TechNumbers techniqueNumbers(const std::string& kind, const BattleUnit& u) { return techniqueNumbersAt(kind, techniqueStep(u, kind)); }
+TechNumbers techniqueNumbers(const std::string& kind, const BattleUnit& u) {
+  TechNumbers n = techniqueNumbersAt(kind, techniqueStep(u, kind));
+  // Garam's form (world/HeroForms.h): his guards' share in it (the wolves' weaker), on the cast and the tooltip alike
+  if (kind == "digIn" || kind == "closeRanks" || kind == "takeTheWeight") n.pct = n.pct * heroFormGuardPct(u) / 100;
+  return n;
+}
 
 // --- Cooldowns: used in round R, cooldown N -> usable again from round R + N + 1 (he acts once a round) ---------------------------
 // The turns of his still blocked: the next ones after the turn it was used in, this one included on a later turn.

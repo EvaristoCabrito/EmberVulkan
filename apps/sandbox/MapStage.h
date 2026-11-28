@@ -77,6 +77,7 @@
 #include "BattleStatus.h"
 #include "QuestLog.h"
 #include "world/ActionPoints.h"
+#include "world/HeroForms.h"
 #include "InventoryScreen.h"
 #include "EmberMenus.h"
 #include "GameMusic.h"
@@ -245,6 +246,9 @@ struct MapStageOptions {
   // ... and each hero's promotion (save.ts promotions: "warlock" / "elementalist"), by name: its class, class name and
   // spell list in the fight (ember::setPromotion). Also --promote Name=class for tests.
   std::map<std::string, std::string> heroClass;
+  // ... and the form each chose on the Party screen (save.heroForms, world/HeroForms.h: Garam's human / werewolf), by name; the fight
+  // opens in it unless tonight's moon forces another (the full moon the full wolf, the blood moon the red wolf).
+  std::map<std::string, std::string> heroForm;
   // Modo teste's Debug: heroes who know every spell of their class at their level (the class table's row; a hero raised from 1
   // by heroProgress otherwise keeps the level-1 list), by name.
   std::set<std::string> fullSpells;
@@ -5134,6 +5138,72 @@ class MapStage final : public Stage {
     const int phase = moonPhaseIndex();
     return phase < 0 ? "full" : ember::kMoonPhases[phase];
   }
+  // The world's moon now, as the sky has it (skyLighting's; the world map's moon plate reads the same sky): what decides a hero's
+  // form when the fight opens (world/HeroForms.h), before the first frame lights anything.
+  const char* worldMoonNow() const {
+    const int forced = forcedMoonPhase();
+    const ember::sky::State k = ember::sky::at(skyMillisecondsNow(), skyPlace());
+    if (forced == 8 || (forced < 0 && ember::sky::bloodMoon(k))) return "blood";
+    return ember::kMoonPhases[ember::sky::phaseIndex(k)];
+  }
+  // A hero's form in this fight (world/HeroForms.h): tonight's moon's, else the Party screen's choice; decided once a map opens
+  // (setUpPoses clears it) and kept for the whole fight. "" = a hero without forms.
+  const std::string& formOf(const std::string& hero) {
+    if (const auto it = heroFormNow_.find(hero); it != heroFormNow_.end()) return it->second;
+    const auto chosen = options_.heroForm.find(hero);
+    const std::string form = ember::heroFormTonight(hero, chosen == options_.heroForm.end() ? std::string() : chosen->second, worldMoonNow());
+    if (!form.empty()) logInfo("{}: form {} (chosen {}, the moon {})", hero, form, chosen == options_.heroForm.end() ? "-" : chosen->second, worldMoonNow());
+    return heroFormNow_.emplace(hero, form).first->second;
+  }
+  // Transformar (world/HeroForms.h): the art of the form he goes to (its own, else the hero's own human art), pinned and its idle asked
+  // for now, while his transformation plays; finishFormSwap puts it on him.
+  void beginFormSwap(size_t su, size_t bu) {
+    formSwap_.reset();
+    if (!battle_ || bu >= battle_->units().size() || su >= scene_->units.size()) return;
+    const ember::BattleUnit& u = battle_->units()[bu];
+    const std::string to = ember::nextHeroForm(u);
+    const ember::HeroForm* f = to.empty() ? nullptr : ember::heroForm(u.name, to);
+    if (!f) return;
+    std::string key = f->art;
+    if (key.empty())
+      if (const auto own = heroOwnKey_.find(u.name); own != heroOwnKey_.end()) key = own->second;
+    const ember::Hero* entry = nullptr;
+    for (const ember::Hero& h : catalog_)
+      if (h.key == key) entry = &h;
+    if (!entry) {
+      if (!key.empty()) logWarn("{}: Transformar: the art {} is not in the catalog yet; drawn as before", u.name, key);
+      return;
+    }
+    if (su < unitCatalog_.size() && unitCatalog_[su] == entry) return;
+    pinArt(scene_->units[su], entry);
+    if (const ember::HeroPose* idle = entry->find(kIdle))
+      if (const SpriteClipId clip = sprites_.find(artSet(*idle, artTier(scene_->units[su], entry)), idle->clip); clip != kNoSpriteClip)
+        sprites_.request(clip, SpriteSystem::kOnScreen);
+    formSwap_ = FormSwap{su, entry, now_, now_};
+    logInfo("{}: Transformar into {}: loading {} while the transformation plays", u.name, to, key);
+  }
+  // The new form's art on him once its idle is in (kFormLoadSeconds at most); false while it still loads.
+  bool finishFormSwap() {
+    const FormSwap f = *formSwap_;
+    if (f.unit >= scene_->units.size() || f.unit >= unitCatalog_.size()) return formSwap_.reset(), true;
+    ember::SceneUnit& su = scene_->units[f.unit];
+    const ember::HeroPose* idle = f.entry->find(kIdle);
+    if (idle && now_ - f.since < kFormLoadSeconds)
+      if (const SpriteClipId clip = sprites_.find(artSet(*idle, artTier(su, f.entry)), idle->clip); clip != kNoSpriteClip && !sprites_.texture(clip).full)
+        return false;
+    unitCatalog_[f.unit] = f.entry;
+    su.key = f.entry->key;
+    if (idle && !idle->pace.empty()) {
+      su.set = idle->set, su.clip = idle->clip, su.boxW = idle->boxW, su.boxH = idle->boxH, su.foot = idle->foot;
+      su.frames = idle->frames, su.pace = idle->pace, su.natW = su.natH = 0;
+    }
+    su.mirror = (su.facing == -1) != f.entry->reversed;
+    if (f.unit < unitReversed_.size()) unitReversed_[f.unit] = f.entry->reversed ? 1 : 0;
+    registerArrowArt(f.unit);
+    logInfo("{}: Transformar: now drawn as {} ({:.1f} s after it began)", su.name, f.entry->key, now_ - f.since);
+    formSwap_.reset();
+    return true;
+  }
   Renderer::Lighting mapLighting(float time) const {
     using ember::TimeOfDayLight;
     Renderer::Lighting l;
@@ -5612,6 +5682,17 @@ class MapStage final : public Stage {
     std::unordered_map<std::string, const ember::Hero*> byKey;
     for (const ember::Hero& h : catalog_)
       if (!h.key.empty()) byKey.emplace(h.key, &h);
+    // A hero's form (world/HeroForms.h, decided again on each map): drawn with that form's art (Garam's werewolf: garamWerewolf);
+    // a form whose art is not in the catalog yet keeps the hero's own.
+    heroFormNow_.clear();
+    for (ember::SceneUnit& su : scene_->units) {
+      if (su.side != "player") continue;
+      if (ember::heroForms(su.name)) heroOwnKey_.emplace(su.name, su.key);  // the hero's own art, for Transformar back to it
+      const ember::HeroForm* f = ember::heroForm(su.name, formOf(su.name));
+      if (!f || f->art.empty()) continue;
+      if (byKey.contains(f->art)) su.key = f->art;
+      else logWarn("{}: form {}: its art {} is not in the catalog yet; drawn as before", su.name, f->id, f->art);
+    }
     unitCatalog_.assign(scene_->units.size(), nullptr);
     std::vector<std::string> unknown;
     for (size_t i = 0; i < scene_->units.size(); ++i) {
@@ -6051,6 +6132,9 @@ class MapStage final : public Stage {
         logInfo("{} (level {}, {}): every spell of the class: {}", u.name, u.level, u.classId, list);
       }
     }
+    // A hero's form (world/HeroForms.h: Garam's): its stats over the class's for the whole fight, the moon's or the Party screen's
+    for (ember::BattleUnit& u : battle_->units())
+      if (u.side == "player" && !u.summoned) ember::applyHeroForm(u, formOf(u.name));
     battle_->setAffinityScores(options_.affinityScores);  // the save's party affinities (none: no bonus yet)
     // The save's condition of each hero (Ember spawnUnit: hunger and disease off its stats, HP capped, its bag).
     for (ember::BattleUnit& u : battle_->units()) {
@@ -9886,6 +9970,14 @@ class MapStage final : public Stage {
       else if (hasPose(su, "attack2")) pose = "attack2";
       else if (hasPose(su, "cast")) pose = "cast";
     }
+    // Transformar (world/HeroForms.h; the user, 2026-11-28: "the transformation sequence could be the loading sequence too give is extra
+    // seconds waiting around if needed"): the form he is in plays its transformation (the human's "transform", the werewolf's its own
+    // back to the man) while the other form's art is asked for; the step ends when both are over (finishFormSwap)
+    if (striker >= 0 && !x.counter && s.kind == "shiftForm") {
+      const size_t su = static_cast<size_t>(striker);
+      pose = hasPose(su, "transform") ? "transform" : "";
+      beginFormSwap(su, s.att);
+    }
     // Kael's long run of slashes ("specialAttackHigh") is for the higher tiers (the user, 2026-11-19: the lightning one plays on the regular
     // special attacks, the many slashes stay for the higher tier spells): from tier 6 up (the Mestre da Espada's and the Arauto da Guerra's)
     if (striker >= 0 && pose == "specialAttack" && !x.counter && !s.kind.empty() && ember::spellTierNumber(s.kind) >= 6 &&
@@ -9982,6 +10074,7 @@ class MapStage final : public Stage {
     // anything else happens (the user, 2026-11-25: "he can take all the time in the world doing his moves ... everything runs
     // fast or gets cut short").
     if (striker >= 0 && !pose.empty()) x.end += poseThenSeconds(static_cast<size_t>(striker), pose) / poseRate;
+    if (formSwap_ && s.kind == "shiftForm" && !x.counter) formSwap_->at = now_ + length + turnLead;  // the new art from the clip's end
     if (comboStep) {
       const size_t su = static_cast<size_t>(striker);
       if (comboIndex == 0 || x.comboStart < 0.0f) x.comboStart = now_, x.comboLength = poseSeconds(su, "doubleStrike") / kClipRate;
@@ -12472,7 +12565,7 @@ class MapStage final : public Stage {
       const int striker = sceneUnitOf(static_cast<int>(x.counter ? s.def : s.att));
       // Garam's techniques (the Guardião da Lua): their own moonlight, once a step (MoonwardenFx): his blows on the struck foe (the swing
       // alone on a miss), his guards on whoever they mark
-      if (!x.counter && striker >= 0 && wardenTechnique(s.kind)) {
+      if (!x.counter && striker >= 0 && wardenTechnique(s.kind) && s.kind != "shiftForm") {  // Transformar: its clip alone
         const SpellEffects::Spot me = unitSpot(static_cast<size_t>(striker));
         const MoonwardenFx::Target self{me.feet, cardHeightOf(me)};
         if (s.type == ember::BattleStep::Type::Combat) {
@@ -12550,6 +12643,8 @@ class MapStage final : public Stage {
       }
     }
     if (queueChangedLevels()) return;  // a level-up takes over before the next strike, counter or step
+    // Transformar: from the end of its clip, the new art as soon as it is in; the step waits for it
+    if (formSwap_ && now_ >= formSwap_->at && !finishFormSwap()) x.end = std::max(x.end, now_ + kExchangeGap / actionRate());
     if (now_ < x.end) return;
     if (s.type == ember::BattleStep::Type::Combat && !x.counter && ember::strikesBack(*battle_, s)) {
       x.counter = true;
@@ -14208,7 +14303,10 @@ class MapStage final : public Stage {
         if (u.bag[k] > 0) potions.push_back(std::string("potion:") + ember::kPotionIds[k]);
     const size_t first = bar.size() - std::min(potions.size(), bar.size());
     for (size_t i = 0; i < potions.size() && first + i < bar.size(); ++i) bar[first + i] = potions[i];
-    const std::vector<std::string> spells = hotbarSpells(b);
+    std::vector<std::string> spells = hotbarSpells(b);
+    // Garam's Transformar on F1 (the user, 2026-11-28: "ele tomar o primeiro slot do hotbar de garam por padrão e não ser que o jogador
+    // mude"): a hero's form action first; the player's own layout (Atalhos) keeps wherever he puts it
+    if (const auto it = std::find(spells.begin(), spells.end(), "shiftForm"); it != spells.end()) std::rotate(spells.begin(), it, it + 1);
     for (size_t i = 0; i < first && i < spells.size(); ++i) bar[i] = spells[i];
     return bar;
   }
@@ -16274,6 +16372,17 @@ class MapStage final : public Stage {
   std::optional<ember::SceneData> scene_;
   inline static const std::string kIdle = "idle";
   std::vector<ember::Hero> catalog_;                  // every unit's poses (setUpPoses)
+  std::map<std::string, std::string> heroFormNow_;    // each hero's form in this fight (formOf)
+  std::map<std::string, std::string> heroOwnKey_;     // a hero with forms: its own catalog key (its human art)
+  // Transformar in play (world/HeroForms.h): the scene unit, the art it turns into (its clips asked for as the transformation starts),
+  // when the transformation's clip is over, and when it began; the step waits for the new art (kFormLoadSeconds at most).
+  struct FormSwap {
+    size_t unit = 0;
+    const ember::Hero* entry = nullptr;
+    float at = 0.0f, since = 0.0f;
+  };
+  std::optional<FormSwap> formSwap_;
+  static constexpr float kFormLoadSeconds = 12.0f;
   std::vector<const ember::Hero*> unitCatalog_;       // per scene unit: its catalog entry (null = idle only)
   std::vector<std::pair<std::string, std::string>> poseChoices_;  // the panel's "Animação": pose id, label
   int poseChoice_ = 0;
