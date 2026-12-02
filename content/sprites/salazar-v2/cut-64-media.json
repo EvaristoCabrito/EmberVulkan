@@ -2349,8 +2349,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/hit-fall",
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
-   "first": 0,
-   "last": 95,
+   "first": 11,
+   "last": 86,
    "mode": "once",
    "floorRow": 975,
    "figurePx": 888.0,
@@ -2670,7 +2670,9 @@
     ]
    },
    "scaleTo": 610,
-   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+   "version": "media64-r03",
+   "rangeWhy": "the user, 2026-12-02: \"his pain react is a bit off, i dont know if its extra or missing frames\": SalazarHitandFall 0-10 is him standing still (Alta played that half second frozen) and from ~87 the fall has begun (the copies ended in the drop, then jumped back to the idle); the reaction is 11 (first move) to 86 (back up, the stillest frame, the nearest to the idle's frame 0)"
   },
   {
    "clip": "death",

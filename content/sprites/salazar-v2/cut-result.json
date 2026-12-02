@@ -191,8 +191,8 @@
   },
   "hit": {
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
-   "first": 0,
-   "last": 95,
+   "first": 11,
+   "last": 86,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
    "bootRows": [
@@ -201,29 +201,29 @@
    ],
    "figurePx": 888.0,
    "bodyAt": -0.1548,
-   "frames": 96,
+   "frames": 76,
    "frameMs": 41.666666666666664,
    "nat": [
-    480,
-    915
+    486,
+    914
    ],
    "crop": [
-    12,
+    18,
     4,
     463,
     906
    ],
    "box": {
-    "w": 1.40216,
-    "h": 2.67287,
-    "foot": 0.01461
+    "w": 1.41969,
+    "h": 2.66995,
+    "foot": 0.01168
    },
-   "pattern": "content/sprites/salazar-v2/hit-r02/hit-{}.png"
+   "pattern": "content/sprites/salazar-v2/hit-r03/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
    "first": 96,
-   "last": 189,
+   "last": 239,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
    "bootRows": [
@@ -232,7 +232,7 @@
    ],
    "figurePx": 888.0,
    "bodyAt": -0.1548,
-   "frames": 94,
+   "frames": 144,
    "frameMs": 41.666666666666664,
    "nat": [
     1454,

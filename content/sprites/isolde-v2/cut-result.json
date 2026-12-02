@@ -33,7 +33,7 @@
   },
   "cast": {
    "video": "Attachments/Isolde/V2/IsoldeV2Casting.mp4",
-   "first": 8,
+   "first": 0,
    "last": 93,
    "colorMatch": "build/video-cut/isolde-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1058,
@@ -43,10 +43,10 @@
    ],
    "figurePx": 1012.0,
    "bodyAt": -0.3036,
-   "frames": 86,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
-    676,
+    675,
     1051
    ],
    "crop": [
@@ -56,12 +56,12 @@
     1041
    ],
    "box": {
-    "w": 1.77684,
+    "w": 1.77421,
     "h": 2.76251,
     "foot": 0.01051
    },
    "pattern": "content/sprites/isolde-v2/cast-r01/cast-{}.png",
-   "impact": 0.3488
+   "impact": 0.4043
   },
   "move": {
    "video": "Attachments/TurnAround/IsoldeWalk2.mp4",
