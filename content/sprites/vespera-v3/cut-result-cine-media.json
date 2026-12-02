@@ -67,7 +67,7 @@
   },
   "hit": {
    "video": "Attachments/Vespera/VesperaPainReact.mp4",
-   "first": 7,
+   "first": 0,
    "last": 93,
    "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1079,
@@ -78,7 +78,7 @@
    "figurePx": 1049.0,
    "bodyAt": 0.1483,
    "scaledTo": 610.0,
-   "frames": 87,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
     644,
@@ -91,16 +91,16 @@
     614
    ],
    "box": {
-    "w": 2.80707,
-    "h": 2.68939,
+    "w": 2.80961,
+    "h": 2.69181,
     "foot": -0.00091
    },
    "pattern": "content/sprites/vespera-v3/hit-cine-r01/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Vespera/VesperaFall.mp4",
-   "first": 17,
-   "last": 99,
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1079,
    "bootRows": [
@@ -110,29 +110,29 @@
    "figurePx": 1051.0,
    "bodyAt": 0.1481,
    "scaledTo": 610.0,
-   "frames": 83,
+   "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    805,
+    806,
     617
    ],
    "crop": [
     117,
     5,
-    685,
+    686,
     612
    ],
    "box": {
-    "w": 3.51039,
-    "h": 2.69057,
+    "w": 3.51292,
+    "h": 2.68917,
     "foot": -0.00091
    },
    "pattern": "content/sprites/vespera-v3/death-cine-r01/death-{}.png"
   },
   "turn-back": {
    "video": "Attachments/Vespera/VesperaTurnAroundWalkUpandDown.mp4",
-   "first": 15,
-   "last": 36,
+   "first": 0,
+   "last": 38,
    "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1079,
    "bootRows": [
@@ -142,21 +142,21 @@
    "figurePx": 1051.0,
    "bodyAt": 0.1481,
    "scaledTo": 610.5,
-   "frames": 22,
+   "frames": 39,
    "frameMs": 41.666666666666664,
    "nat": [
-    532,
+    476,
     625
    ],
    "crop": [
-    148,
+    79,
     3,
-    380,
+    393,
     622
    ],
    "box": {
-    "w": 2.32086,
-    "h": 2.72657,
+    "w": 2.07536,
+    "h": 2.725,
     "foot": -0.00091
    },
    "pattern": "content/sprites/vespera-v3/turn-back-cine-r01/turn-back-{}.png"
@@ -263,7 +263,7 @@
   },
   "special": {
    "video": "Attachments/Vespera/VesperaHolyStrike.mp4",
-   "first": 11,
+   "first": 0,
    "last": 132,
    "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1079,
@@ -274,25 +274,25 @@
    "figurePx": 1050.0,
    "bodyAt": 0.1482,
    "scaledTo": 609.6,
-   "frames": 122,
+   "frames": 133,
    "frameMs": 41.666666666666664,
    "nat": [
-    1208,
+    1207,
     627
    ],
    "crop": [
-    92,
+    91,
     0,
     1116,
     627
    ],
    "box": {
-    "w": 5.2668,
-    "h": 2.73368,
+    "w": 5.26173,
+    "h": 2.73331,
     "foot": -0.00091
    },
    "pattern": "content/sprites/vespera-v3/special-cine-r01/special-{}.png",
-   "impact": 0.0492
+   "impact": 0.1278
   },
   "move-down-left": {
    "video": "Attachments/Vespera/Vespera34V2.mp4",
@@ -330,8 +330,8 @@
   },
   "block": {
    "video": "Attachments/Vespera/VesperaShieldDEF.mp4",
-   "first": 11,
-   "last": 72,
+   "first": 0,
+   "last": 93,
    "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1079,
    "bootRows": [
@@ -340,29 +340,29 @@
    ],
    "figurePx": 1050.0,
    "bodyAt": 0.1482,
-   "scaledTo": 610.3,
-   "frames": 62,
+   "scaledTo": 610.0,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
-    479,
-    615
+    488,
+    617
    ],
    "crop": [
-    22,
-    3,
-    455,
-    608
+    31,
+    5,
+    454,
+    612
    ],
    "box": {
-    "w": 2.08747,
-    "h": 2.68015,
+    "w": 2.128,
+    "h": 2.69052,
     "foot": -0.00091
    },
    "pattern": "content/sprites/vespera-v3/block-cine-r01/block-{}.png"
   },
   "shield-bash": {
    "video": "Attachments/Vespera/VesperaShiledBash.mp4",
-   "first": 7,
+   "first": 0,
    "last": 93,
    "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1079,
@@ -373,21 +373,21 @@
    "figurePx": 1050.0,
    "bodyAt": 0.1482,
    "scaledTo": 610.1,
-   "frames": 87,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
-    560,
+    558,
     620
    ],
    "crop": [
-    41,
+    40,
     4,
-    516,
+    515,
     616
    ],
    "box": {
-    "w": 2.44213,
-    "h": 2.70379,
+    "w": 2.43453,
+    "h": 2.70504,
     "foot": -0.00091
    },
    "pattern": "content/sprites/vespera-v3/shield-bash-cine-r01/shield-bash-{}.png"
