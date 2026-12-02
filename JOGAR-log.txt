@@ -1570,3 +1570,77 @@
 [info] camera trace: t 191.124 dt 0.0199 goal (4.74, 22.70) pivot (4.76, 0.00, 22.83) pitch 50.9 (goal 50.9) distance 15.1 eye y 11.74 drop 0.0
 [info] camera trace: t 191.165 dt 0.0204 goal (4.71, 22.56) pivot (4.75, 0.00, 22.76) pitch 50.9 (goal 50.9) distance 14.0 eye y 10.84 drop 0.0
 [info] camera trace: t 191.245 dt 0.0193 goal (4.69, 22.45) pivot (4.73, 0.00, 22.63) pitch 50.9 (goal 50.9) distance 12.0 eye y 9.28 drop 0.0
+[info] camera trace: t 204.216 dt 0.0216 goal (4.68, 22.21) pivot (4.69, 0.00, 22.40) pitch 50.9 (goal 50.9) distance 9.7 eye y 7.56 drop 0.0
+[info] camera trace: t 204.257 dt 0.0207 goal (4.67, 21.93) pivot (4.69, 0.00, 22.28) pitch 50.9 (goal 50.9) distance 10.5 eye y 8.14 drop 0.0
+[info] camera trace: t 204.277 dt 0.0199 goal (4.66, 21.60) pivot (4.68, 0.00, 22.16) pitch 50.9 (goal 50.9) distance 11.2 eye y 8.72 drop 0.0
+[info] camera trace: t 204.548 dt 0.0229 goal (4.64, 21.25) pivot (4.65, 0.00, 21.57) pitch 50.9 (goal 50.9) distance 15.5 eye y 12.07 drop 0.0
+[info] camera trace: t 204.590 dt 0.0223 goal (4.61, 20.83) pivot (4.64, 0.00, 21.37) pitch 50.9 (goal 50.9) distance 16.9 eye y 13.12 drop 0.0
+[info] camera trace: t 204.826 dt 0.0218 goal (4.59, 20.37) pivot (4.61, 0.00, 20.79) pitch 50.9 (goal 50.9) distance 21.5 eye y 16.67 drop 0.0
+[info] camera trace: t 204.871 dt 0.0237 goal (4.56, 19.83) pivot (4.60, 0.00, 20.53) pitch 50.9 (goal 50.9) distance 23.5 eye y 18.23 drop 0.0
+[info] camera trace: t 204.892 dt 0.0209 goal (4.52, 19.20) pivot (4.58, 0.00, 20.28) pitch 50.9 (goal 50.9) distance 25.3 eye y 19.61 drop 0.0
+[info] camera trace: t 207.612 dt 0.0265 goal (3.34, 17.24) pivot (4.25, 0.00, 18.75) pitch 50.9 (goal 50.9) distance 37.3 eye y 28.98 drop 0.0
+[info] camera trace: t 208.423 dt 0.0321 goal (3.34, 18.63) pivot (3.34, 0.00, 17.62) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.18 drop 0.0
+[info] camera trace: t 208.453 dt 0.0300 goal (3.34, 19.92) pivot (3.34, 0.00, 18.22) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.484 dt 0.0314 goal (3.34, 21.28) pivot (3.34, 0.00, 19.04) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.515 dt 0.0311 goal (3.34, 22.62) pivot (3.34, 0.00, 20.00) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.548 dt 0.0327 goal (3.34, 24.03) pivot (3.34, 0.00, 21.12) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.579 dt 0.0307 goal (3.34, 25.35) pivot (3.34, 0.00, 22.24) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.611 dt 0.0322 goal (3.34, 26.74) pivot (3.34, 0.00, 23.48) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.640 dt 0.0295 goal (3.34, 28.01) pivot (3.34, 0.00, 24.64) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.673 dt 0.0323 goal (3.34, 29.41) pivot (3.34, 0.00, 25.96) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.702 dt 0.0297 goal (3.34, 30.69) pivot (3.34, 0.00, 27.17) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.731 dt 0.0284 goal (3.34, 31.91) pivot (3.34, 0.00, 28.34) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.759 dt 0.0282 goal (3.34, 33.12) pivot (3.34, 0.00, 29.52) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.785 dt 0.0263 goal (3.34, 34.26) pivot (3.34, 0.00, 30.61) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.811 dt 0.0261 goal (3.34, 35.38) pivot (3.34, 0.00, 31.71) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.834 dt 0.0229 goal (3.34, 36.37) pivot (3.34, 0.00, 32.67) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.858 dt 0.0235 goal (3.34, 37.39) pivot (3.34, 0.00, 33.65) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.881 dt 0.0235 goal (3.34, 37.81) pivot (3.34, 0.00, 34.53) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.905 dt 0.0236 goal (3.34, 37.81) pivot (3.34, 0.00, 35.22) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] camera trace: t 208.927 dt 0.0218 goal (3.34, 37.81) pivot (3.34, 0.00, 35.72) pitch 50.9 (goal 50.9) distance 47.9 eye y 37.19 drop 0.0
+[info] battle turn: round 1 Isolde V1 (player)
+[info] battle turn: round 1 Mordavian Puppy (enemy)
+[info] battle turn: round 1 Omnieye (enemy)
+[info] battle turn: round 1 Vanguarda de Brasa (enemy)
+[info] battle turn: round 1 Mordavian Wolf (enemy)
+[info] battle turn: round 1 Nekomata (enemy)
+[info] battle turn: round 1 Sahagin (enemy)
+[info] battle turn: round 1 Stag (enemy)
+[info] battle turn: round 1 StagWolf (enemy)
+[info] camera trace: t 227.400 dt 0.0221 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 12.2 (goal 12.9) distance 5.4 eye y 1.14 drop 0.0
+[info] camera trace: t 227.424 dt 0.0244 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 12.6 (goal 14.0) distance 5.4 eye y 1.18 drop 0.0
+[info] camera trace: t 227.446 dt 0.0217 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 13.2 (goal 16.0) distance 5.4 eye y 1.24 drop 0.0
+[info] camera trace: t 227.467 dt 0.0210 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 14.2 (goal 18.3) distance 5.4 eye y 1.33 drop 0.0
+[info] camera trace: t 227.491 dt 0.0236 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 15.7 (goal 21.2) distance 5.4 eye y 1.47 drop 0.0
+[info] camera trace: t 227.511 dt 0.0208 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 17.0 (goal 22.6) distance 5.4 eye y 1.58 drop 0.0
+[info] camera trace: t 227.535 dt 0.0234 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 18.4 (goal 24.0) distance 5.4 eye y 1.72 drop 0.0
+[info] camera trace: t 227.559 dt 0.0244 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 20.0 (goal 25.5) distance 5.4 eye y 1.85 drop 0.0
+[info] camera trace: t 227.582 dt 0.0231 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 21.3 (goal 26.6) distance 5.4 eye y 1.97 drop 0.0
+[info] camera trace: t 227.603 dt 0.0208 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 22.4 (goal 27.2) distance 5.4 eye y 2.07 drop 0.0
+[info] camera trace: t 227.623 dt 0.0199 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 23.3 (goal 27.5) distance 5.4 eye y 2.15 drop 0.0
+[info] camera trace: t 227.644 dt 0.0210 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 24.2 (goal 28.0) distance 5.4 eye y 2.23 drop 0.0
+[info] camera trace: t 227.663 dt 0.0195 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 24.9 (goal 28.0) distance 5.4 eye y 2.29 drop 0.0
+[info] camera trace: t 227.683 dt 0.0197 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 25.5 (goal 28.3) distance 5.4 eye y 2.34 drop 0.0
+[info] camera trace: t 227.704 dt 0.0206 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 26.1 (goal 28.9) distance 5.4 eye y 2.39 drop 0.0
+[info] camera trace: t 227.722 dt 0.0188 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 26.7 (goal 29.2) distance 5.4 eye y 2.44 drop 0.0
+[info] camera trace: t 227.742 dt 0.0196 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 27.1 (goal 29.2) distance 5.4 eye y 2.47 drop 0.0
+[info] camera trace: t 227.841 dt 0.0191 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 28.5 (goal 29.8) distance 5.4 eye y 2.59 drop 0.0
+[info] camera trace: t 227.862 dt 0.0206 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 29.0 (goal 31.2) distance 5.4 eye y 2.63 drop 0.0
+[info] camera trace: t 227.882 dt 0.0198 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 29.5 (goal 31.5) distance 5.4 eye y 2.67 drop 0.0
+[info] camera trace: t 227.902 dt 0.0201 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 29.9 (goal 31.8) distance 5.4 eye y 2.70 drop 0.0
+[info] camera trace: t 228.080 dt 0.0201 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 31.4 (goal 31.5) distance 5.4 eye y 2.83 drop 0.0
+[info] camera trace: t 228.099 dt 0.0195 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 31.3 (goal 30.6) distance 5.4 eye y 2.82 drop 0.0
+[info] camera trace: t 228.119 dt 0.0193 goal (4.76, 32.25) pivot (4.76, 0.00, 32.25) pitch 31.0 (goal 30.0) distance 5.4 eye y 2.80 drop 0.0
+[info] camera trace: t 228.629 dt 0.0236 goal (4.77, 32.24) pivot (4.76, 0.00, 32.25) pitch 30.1 (goal 30.0) distance 5.6 eye y 2.81 drop 0.0
+[info] camera trace: t 228.701 dt 0.0260 goal (4.76, 32.20) pivot (4.76, 0.00, 32.23) pitch 30.1 (goal 30.0) distance 6.2 eye y 3.12 drop 0.0
+[info] battle turn: round 1 Garam (player)
+[info] camera trace: t 235.095 dt 0.0212 goal (4.77, 32.23) pivot (4.76, 0.00, 32.25) pitch 30.0 (goal 30.0) distance 7.8 eye y 3.88 drop 0.0
+[info] camera trace: t 235.155 dt 0.0195 goal (4.78, 32.20) pivot (4.77, 0.00, 32.23) pitch 30.0 (goal 30.0) distance 8.5 eye y 4.24 drop 0.0
+[info] camera trace: t 235.546 dt 0.0195 goal (4.79, 32.17) pivot (4.78, 0.00, 32.20) pitch 30.0 (goal 30.0) distance 10.7 eye y 5.34 drop 0.0
+[info] camera trace: t 235.642 dt 0.0189 goal (4.80, 32.14) pivot (4.79, 0.00, 32.18) pitch 30.0 (goal 30.0) distance 11.9 eye y 5.98 drop 0.0
+[info] camera trace: t 239.045 dt 0.0190 goal (10.83, 31.89) pivot (10.83, 0.00, 32.09) pitch 30.0 (goal 30.0) distance 14.4 eye y 7.21 drop 0.0
+[info] camera trace: t 239.064 dt 0.0189 goal (10.83, 31.64) pivot (10.83, 0.00, 32.02) pitch 30.0 (goal 30.0) distance 14.4 eye y 7.21 drop 0.0
+[info] camera trace: t 239.083 dt 0.0189 goal (10.83, 31.40) pivot (10.83, 0.00, 31.91) pitch 30.0 (goal 30.0) distance 14.4 eye y 7.21 drop 0.0
+[info] camera trace: t 239.102 dt 0.0190 goal (10.83, 31.15) pivot (10.83, 0.00, 31.78) pitch 30.0 (goal 30.0) distance 14.4 eye y 7.21 drop 0.0
+[warn] slow ui record: 35.2 ms = imgui render 0.0, refine images 0.0, textures + draw 35.2 (82 textures changed, largest 4096x4096)
+[info] pipeline cache: 19043304 bytes saved
