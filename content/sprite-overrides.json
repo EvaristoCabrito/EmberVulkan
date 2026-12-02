@@ -304,10 +304,10 @@
    "centerIdle": true,
    "set": "isolde-veo",
    "version": "v01",
-   "hero": "isolde",
+   "hero": "isoldeV1",
    "idleFromZero": true,
    "newHero": {
-    "name": "Isolde",
+    "name": "Isolde V1",
     "group": "hero",
     "sprite": "isolde-veo",
     "reversed": false,
@@ -366,7 +366,7 @@
    "set": "isolde-veo-64-media",
    "version": "media64-v01",
    "mediumOf": {
-    "hero": "isolde",
+    "hero": "isoldeV1",
     "set": "isolde-veo"
    },
    "cut": "content/sprites/isolde-veo/cut-64-media.json",
@@ -386,7 +386,7 @@
    "set": "isolde-veo-cine-media",
    "version": "cine-v01",
    "cinemaOf": {
-    "hero": "isolde",
+    "hero": "isoldeV1",
     "set": "isolde-veo"
    },
    "cut": "content/sprites/isolde-veo/cut-cine-media.json",
@@ -406,7 +406,7 @@
    "set": "isolde-veo-36-media",
    "version": "media36-v01",
    "lightOf": {
-    "hero": "isolde",
+    "hero": "isoldeV1",
     "set": "isolde-veo"
    },
    "cut": "content/sprites/isolde-veo/cut-36-media.json",
