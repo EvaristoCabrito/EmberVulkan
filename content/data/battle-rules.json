@@ -19450,10 +19450,6 @@
       "footprintH": null,
       "footprintOffsets": [
         {
-          "dx": -1,
-          "dy": 0
-        },
-        {
           "dx": 0,
           "dy": 0
         },
@@ -31169,7 +31165,7 @@
       "name": "Boi Morto-vivo",
       "role": "Morto-vivo",
       "sprite": "undeadOx",
-      "size": 4,
+      "size": 2,
       "footprintW": null,
       "footprintH": null,
       "footprintOffsets": [
@@ -31180,14 +31176,6 @@
         {
           "dx": 1,
           "dy": 0
-        },
-        {
-          "dx": 0,
-          "dy": -1
-        },
-        {
-          "dx": 1,
-          "dy": -1
         }
       ],
       "resistances": {},

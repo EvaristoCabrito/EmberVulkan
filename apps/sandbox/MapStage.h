@@ -812,12 +812,11 @@ class MapStage final : public Stage {
     const float flatDistance = cam_.distance * std::tan(glm::radians(kFov * 0.5f)) / std::tan(glm::radians(kFlatFov * 0.5f));
     const OrbitView shown = shakenView();  // a scene's "shake" pushes the drawn view about; the camera itself stays put
     glm::vec3 eye = eyeOf(eyeView(shown)) + glm::vec3(0.0f, shotLift_, 0.0f);
-    float groundClr = clearanceAt(eye.x, eye.z);
-    for (const PieceBox& b : pieceBoxes_) {
-      if (std::abs(eye.x - b.x) <= b.radius && std::abs(eye.z - b.z) <= b.radius) {
-        groundClr = std::max(groundClr, b.top);
-      }
-    }
+    // The eye stays over the ground, and over nothing else: it was also lifted over every 3D piece it came upon (a tree's top), so
+    // the camera climbed and stopped at the trees, and no tree was ever hidden, since updateOccluders hides one only while the eye
+    // is inside it and under its top (the user, 2026-12-01: "you removed the occlusion of trees and made them block the camera
+    // movement"; 2026-10-25: "A CAMERA NAO DESVIA DE NADA"). The camera goes through a tree and the tree it is in is hidden.
+    const float groundClr = clearanceAt(eye.x, eye.z);
     eye.y = std::max(eye.y, groundClr + kEyeClearance);
     if (backdropFit_.ceilingHeight > 0.0f) {
       eye.y = std::min(eye.y, backdropFit_.ceilingHeight - kEyeClearance);
@@ -4707,7 +4706,7 @@ class MapStage final : public Stage {
         const bool over = shot->until >= 0.0f ? time > shot->until : time - shot->start > poseSeconds(ui, shot->pose) / shot->rate;
         if (!shot->hold && over) {
           OneShot& s = unitShot_[ui];
-          if (!s.next.empty()) s = {s.next, time, false, s.next == "turnBack" ? kTurnRate : s.rate, -1.0f, s.then, s.thenUntil};  // the turn, whole, then the back still
+          if (!s.next.empty()) s = {s.next, time, false, s.next == "turnBack" ? turnRateOf(ui) : s.rate, -1.0f, s.then, s.thenUntil};  // the turn, whole, then the back still
           else if (!s.then.empty() && time < s.thenUntil) s = {s.then, time, false, s.rate, s.thenUntil};  // drawn from the next frame
           // the pose's own follow-up in the roster ("then": the fold after a skill that ends with the limbs open), played whole
           else if (const ember::HeroPose* next = p && !p->then.empty() && p->then != shot->pose ? entry->find(p->then) : nullptr;
@@ -4782,7 +4781,13 @@ class MapStage final : public Stage {
           if (!unitWasIdle_[ui]) unitIdleAt_[ui] = time;
           idleClock = time - unitIdleAt_[ui];
         }
-        frame = loopFrame(u.pace, u.frames, static_cast<double>(idleClock) * 240.0);
+        double idleTick = static_cast<double>(idleClock) * 240.0;
+        // Its own frame zero (Kael's 128, the user 2026-12-01): the clock starts where the pace first shows that frame.
+        if (idle && idle->fromZero && idle->zeroFrame > 0) {
+          const auto at = std::find(u.pace.begin(), u.pace.end(), idle->zeroFrame);
+          if (at != u.pace.end()) idleTick += static_cast<double>(at - u.pace.begin());
+        }
+        frame = loopFrame(u.pace, u.frames, idleTick);
       }
       if (ui < unitWasIdle_.size()) unitWasIdle_[ui] = (!p && !u.pace.empty()) ? 1 : 0;
       // A copy with fewer frames (Voss's 64 / 36-frame Média / Leve, the user 2026-10-22) plays on the full clip's timing: the
@@ -10327,7 +10332,7 @@ class MapStage final : public Stage {
       }
     }
     // the whole turn after the whole cast pose: the spell, the step's end and the camera wait for it
-    const float turnLead = turnToCast ? poseSeconds(static_cast<size_t>(striker), "turnBack") / kTurnRate : 0.0f;
+    const float turnLead = turnToCast ? poseSeconds(static_cast<size_t>(striker), "turnBack") / turnRateOf(static_cast<size_t>(striker)) : 0.0f;
     const float length = (isMissile && missileAimedAway && missileIndex > 0)
                              ? (0.12f / actionRate())
                              : ((striker >= 0 && !pose.empty() ? poseSeconds(static_cast<size_t>(striker), pose) : 0.6f) / poseRate);
@@ -14011,241 +14016,6 @@ class MapStage final : public Stage {
     ImGui::PopStyleVar();
   }
 
-  // Displays rich information (occupant, active ground zones/hazards, terrain properties, AP costs)
-  // for any hex currently hovered by the mouse cursor on the battlefield.
-  void drawTileTooltip() {
-    if (!battle_ || !hover_ || ImGui::GetIO().WantCaptureMouse) return;
-    if (!battle_->inBounds(hover_->x, hover_->y)) return;
-    if (fog_ && !noFog_ && fogReady_ && board_) {
-      const int idx = ember::indexOf(board_->layout(), hover_->x, hover_->y);
-      if (idx >= 0 && static_cast<size_t>(idx) < fogStates_.size() && fogStates_[static_cast<size_t>(idx)] == ember::kFogUnseen) return;
-    }
-
-    const ember::BattleHex h = *hover_;
-    const ember::BattleCell& cell = battle_->cell(h.x, h.y);
-
-    struct ZoneItem {
-      std::string name;
-      std::string duration;
-      std::string effect;
-      ImVec4 color;
-    };
-    std::vector<ZoneItem> zones;
-
-    for (const ember::Battle::Zone& z : battle_->zones()) {
-      if (z.covers(h)) {
-        if (z.kind == "burning") {
-          const bool isEmber = z.element == "ember";
-          zones.push_back({
-            isEmber ? tr("Chão em Brasa", "Ember Ground") : tr("Chão em Chamas", "Burning Ground"),
-            tr(std::format("{} rodada{} restante{}", z.rounds, z.rounds > 1 ? "s" : "", z.rounds > 1 ? "s" : ""),
-               std::format("{} round{} left", z.rounds, z.rounds > 1 ? "s" : "")),
-            tr(std::format("{}D{} de dano de {} ao iniciar turno aqui · Custo de movimento +1",
-                           z.hazardDice, z.hazardFaces, ember::elementLabelPt(z.element)),
-               std::format("{}D{} {} damage on turn start · +1 move cost",
-                           z.hazardDice, z.hazardFaces, z.element)),
-            isEmber ? ImVec4(1.0f, 0.62f, 0.28f, 1.0f) : ImVec4(1.0f, 0.42f, 0.18f, 1.0f)
-          });
-        } else if (z.kind == "shroudOfShadows") {
-          zones.push_back({
-            tr("Mortalha de Sombras", "Shroud of Shadows"),
-            tr(std::format("{} rodada{} restante{}", z.rounds, z.rounds > 1 ? "s" : "", z.rounds > 1 ? "s" : ""),
-               std::format("{} round{} left", z.rounds, z.rounds > 1 ? "s" : "")),
-            tr(std::format("-{}% de atributos · {}D{} de dano de sombra", z.statPct, z.dice, z.faces),
-               std::format("-{}% stats · {}D{} shadow damage", z.statPct, z.dice, z.faces)),
-            ImVec4(0.72f, 0.42f, 0.95f, 1.0f)
-          });
-        } else if (z.kind == "meteor") {
-          zones.push_back({
-            tr("Impacto de Meteoro", "Meteor Impact"),
-            tr("Imediato", "Imminent"),
-            tr("Meteoro atingirá a área no turno do conjurador", "Meteor will strike this area on caster's turn"),
-            ImVec4(1.0f, 0.35f, 0.22f, 1.0f)
-          });
-        } else if (z.kind == "acidCloud") {
-          zones.push_back({
-            tr("Nuvem Ácida", "Acid Cloud"),
-            "",
-            tr("Nuvem de gás corrosivo", "Corrosive gas cloud"),
-            ImVec4(0.55f, 0.95f, 0.35f, 1.0f)
-          });
-        }
-      }
-    }
-
-    for (const ember::Battle::WebZone& wz : battle_->webZones()) {
-      if (std::any_of(wz.cells.begin(), wz.cells.end(), [&](const ember::BattleHex& c) { return c.x == h.x && c.y == h.y; })) {
-        zones.push_back({
-          tr("Teia dos Sonhos", "Web of Dreams"),
-          tr(std::format("{} rodada{} restante{}", wz.roundsLeft, wz.roundsLeft > 1 ? "s" : "", wz.roundsLeft > 1 ? "s" : ""),
-             std::format("{} round{} left", wz.roundsLeft, wz.roundsLeft > 1 ? "s" : "")),
-          tr("Teia mágica: retém passos e imobiliza", "Magic web: slows movement and binds"),
-          ImVec4(0.85f, 0.75f, 1.0f, 1.0f)
-        });
-      }
-    }
-
-    for (const ember::Battle::IceZone& iz : battle_->iceZones()) {
-      if (std::any_of(iz.cells.begin(), iz.cells.end(), [&](const ember::BattleHex& c) { return c.x == h.x && c.y == h.y; })) {
-        zones.push_back({
-          tr("Zona de Gelo", "Ice Zone"),
-          tr(std::format("{} rodada{} restante{}", iz.roundsLeft, iz.roundsLeft > 1 ? "s" : "", iz.roundsLeft > 1 ? "s" : ""),
-             std::format("{} round{} left", iz.roundsLeft, iz.roundsLeft > 1 ? "s" : "")),
-          tr("+50% de dano sofrido de magias de gelo", "+50% ice damage taken"),
-          ImVec4(0.6f, 0.88f, 1.0f, 1.0f)
-        });
-      }
-    }
-
-    for (const ember::Battle::Globe& g : battle_->globes()) {
-      if (std::any_of(g.cells.begin(), g.cells.end(), [&](const ember::BattleHex& c) { return c.x == h.x && c.y == h.y; })) {
-        zones.push_back({
-          tr("Globo de Invulnerabilidade", "Globe of Invulnerability"),
-          tr(std::format("{} rodada{} restante{}", g.rounds, g.rounds > 1 ? "s" : "", g.rounds > 1 ? "s" : ""),
-             std::format("{} round{} left", g.rounds, g.rounds > 1 ? "s" : "")),
-          tr("Imunidade a magias e zonas de tier até 3", "Immunity to spells and zones up to tier 3"),
-          ImVec4(1.0f, 0.92f, 0.5f, 1.0f)
-        });
-      }
-    }
-
-    const int uidx = battle_->unitAt(h.x, h.y);
-    const ember::BattleUnit* occupant = (uidx >= 0 && static_cast<size_t>(uidx) < battle_->units().size()) ? &battle_->units()[static_cast<size_t>(uidx)] : nullptr;
-
-    const ImGuiIO& io = ImGui::GetIO();
-    // Anchor cleanly in the bottom-right corner just above the HUD bar (132px height)
-    // so it never covers characters, monsters or battlefield sprites in the center.
-    const float hudHeight = 132.0f;
-    const float margin = 16.0f;
-    ImGui::SetNextWindowPos({io.DisplaySize.x - margin, io.DisplaySize.y - hudHeight - margin}, ImGuiCond_Always, {1.0f, 1.0f});
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, {12.0f, 10.0f});
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, {4.0f, 4.0f});
-    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 1.0f);
-    ImGui::PushStyleColor(ImGuiCol_WindowBg, IM_COL32(14, 14, 14, 244));
-    ImGui::PushStyleColor(ImGuiCol_Border, !zones.empty() ? IM_COL32(230, 140, 60, 200) : IM_COL32(170, 140, 100, 140));
-
-    ImGui::Begin("##tiletooltip", nullptr,
-                 ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_AlwaysAutoResize |
-                 ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoSavedSettings);
-    ImGui::PushFont(uiFont(UiFont::Ui), 14.0f);
-
-    // Spell context/feedback header if aiming a spell
-    if (!spellMode_.empty() && selected_ >= 0) {
-      const size_t sb = static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)]);
-      const int stage = spellArmed_ ? -1 : static_cast<int>(spellCells_.size());
-      std::string detail = spellHoverFeedback(*battle_, sb, spellMode_, h, uiEnglish(), spellCells_);
-      if (detail.empty()) detail = ember::spellContextInstruction(*battle_, sb, spellMode_, stage, uiEnglish());
-      if (!detail.empty()) {
-        const bool isGood = detail.rfind(uiEnglish() ? "Valid" : "Alvo válido", 0) == 0 || detail.rfind(uiEnglish() ? "Click" : "Clique", 0) == 0;
-        ImGui::TextColored(isGood ? ImVec4(0.55f, 1.0f, 0.65f, 1.0f) : ImVec4(1.0f, 0.85f, 0.5f, 1.0f), "%s", detail.c_str());
-        ImGui::Separator();
-      }
-    }
-
-    // 1. Occupant (Unit)
-    if (occupant) {
-      const bool isAlly = occupant->side == "party" || occupant->side == "ally";
-      const bool isFem = occupant->isFemale();
-      ImGui::TextColored(isAlly ? ImVec4(0.6f, 0.9f, 0.6f, 1.0f) : ImVec4(0.95f, 0.5f, 0.45f, 1.0f),
-                         "%s (%s)", tr(occupant->name).c_str(),
-                         isAlly ? (isFem ? tr("Aliada", "Ally").c_str() : tr("Aliado", "Ally").c_str())
-                                : (isFem ? tr("Inimiga", "Enemy").c_str() : tr("Inimigo", "Enemy").c_str()));
-      ImGui::Text("%s %d / %d  ·  %d %s", tr("Vida", "HP").c_str(), occupant->hp, occupant->maxHp, occupant->ap, tr("PA", "AP").c_str());
-      const std::string cond = ember::conditionsText(*occupant);
-      if (!cond.empty()) {
-        ImGui::TextColored(ImVec4(0.77f, 0.59f, 0.91f, 1.0f), "%s", cond.c_str());
-      }
-      if (selected_ >= 0 && !targets_.empty() && !isAlly) {
-        const int foe = sceneUnitOf(uidx);
-        const auto target = std::find_if(targets_.begin(), targets_.end(), [&](const auto& t) { return t.first == foe; });
-        if (foe >= 0 && target != targets_.end()) {
-          const size_t ab = static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)]);
-          const ember::Forecast f = forecastFor(ab, static_cast<size_t>(uidx), target->second);
-          ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.4f, 1.0f), "%s: %d %s · %.0f%%%s",
-                             tr("Previsão de ataque", "Attack forecast").c_str(), f.dmgOut, tr("dano", "dmg").c_str(), f.hitOut, f.kill ? tr(" · Fatal", " · Kill").c_str() : "");
-          if (f.canCounter) {
-            ImGui::TextColored(ImVec4(0.9f, 0.5f, 0.5f, 1.0f), "%s: %d %s · %.0f%%",
-                               tr("Contra-ataque", "Counter").c_str(), f.dmgBack, tr("dano", "dmg").c_str(), f.hitBack);
-          } else {
-            ImGui::TextDisabled("%s", tr("Sem contra-ataque", "No counter").c_str());
-          }
-        }
-      }
-      ImGui::Separator();
-    }
-
-    // 2. Active Zones / Ground Effects
-    if (!zones.empty()) {
-      for (const auto& z : zones) {
-        ImGui::TextColored(z.color, "%s", z.name.c_str());
-        if (!z.duration.empty()) {
-          ImGui::SameLine();
-          ImGui::TextColored(ImVec4(0.75f, 0.75f, 0.75f, 1.0f), "(%s)", z.duration.c_str());
-        }
-        if (!z.effect.empty()) {
-          ImGui::TextColored(ImVec4(0.9f, 0.85f, 0.75f, 1.0f), "%s", z.effect.c_str());
-        }
-      }
-      ImGui::Separator();
-    }
-
-    // 3. Terrain & Cell info
-    auto terrainLabel = [&](const std::string& id) -> std::string {
-      if (id == "plains" || id == "grass") return tr("Planície", "Plains");
-      if (id == "water") return tr("Água", "Water");
-      if (id == "deepWater") return tr("Água Profunda", "Deep Water");
-      if (id == "forest" || id == "woods") return tr("Floresta", "Forest");
-      if (id == "rock" || id == "stone") return tr("Rocha", "Rock");
-      if (id == "swamp") return tr("Pântano", "Swamp");
-      if (id == "road") return tr("Estrada", "Road");
-      if (id == "bridge") return tr("Ponte", "Bridge");
-      if (id == "barricade") return tr("Barricada", "Barricade");
-      if (id == "chasm" || id == "void") return tr("Abismo", "Void");
-      if (id == "flame") return tr("Chamas", "Flames");
-      if (id == "ember") return tr("Brasas", "Embers");
-      return id.empty() ? tr("Terreno", "Terrain") : tr(id);
-    };
-
-    std::string tName = terrainLabel(cell.terrain);
-    if (!cell.passable || cell.blocked) {
-      ImGui::TextColored(ImVec4(0.9f, 0.4f, 0.4f, 1.0f), "%s  ·  %s", tName.c_str(), tr("Intransponível", "Impassable").c_str());
-    } else {
-      ImGui::TextColored(ImVec4(0.75f, 0.8f, 0.85f, 1.0f), "%s", tName.c_str());
-    }
-
-    if (cell.moveCost > 1) {
-      ImGui::TextColored(ImVec4(0.85f, 0.7f, 0.5f, 1.0f), "%s: %d %s", tr("Custo de movimento", "Move cost").c_str(), cell.moveCost, tr("PA", "AP").c_str());
-    }
-    if (cell.cover > 0 || cell.def != 0) {
-      std::string bonuses;
-      if (cell.def != 0) bonuses += std::format("{} {:+d}%", tr("DEF", "DEF"), cell.def);
-      if (cell.cover > 0) bonuses += (bonuses.empty() ? "" : " · ") + std::format("{} +{}%", tr("Cobertura", "Cover"), cell.cover);
-      ImGui::TextColored(ImVec4(0.6f, 0.85f, 0.7f, 1.0f), "%s", bonuses.c_str());
-    }
-    if (cell.hazardDice > 0) {
-      ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.3f, 1.0f), "%s: %dD%d", tr("Dano de terreno", "Hazard damage").c_str(), cell.hazardDice, cell.hazardFaces);
-    }
-
-    // 4. Movement path AP cost
-    if (selected_ >= 0 && myTurn() && !battle_->roaming() && !(h.x == battle_->units()[static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)])].x && h.y == battle_->units()[static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)])].y)) {
-      for (const ember::ReachCell& rc : reach_) {
-        if (rc.x == h.x && rc.y == h.y) {
-          const auto& u = battle_->units()[static_cast<size_t>(unitBattle_[static_cast<size_t>(selected_)])];
-          ImGui::Separator();
-          ImGui::TextColored(ImVec4(0.55f, 0.85f, 1.0f, 1.0f), "%s −%d %s (%s %d/%d)",
-                             tr("Mover até aqui:", "Move here:").c_str(), rc.ap, tr("PA", "AP").c_str(),
-                             tr("restam", "left").c_str(), std::max(0, u.ap - rc.ap), ember::apMax(*battle_, u));
-          break;
-        }
-      }
-    }
-
-    ImGui::PopFont();
-    ImGui::End();
-    ImGui::PopStyleColor(2);
-    ImGui::PopStyleVar(3);
-  }
-
   // --- Ember's battle HUD (GameApp.tsx footer .ember-hud-bar, battleHud3d.ts health bars, the turn order) -----------
 
   // Ember ThreeAtmosphereV2: the map's rising wisps (wispIntensity x 2000, wispSpeed, wispColor) and the dust
@@ -15180,7 +14950,6 @@ class MapStage final : public Stage {
     drawStatusSheet();
     drawBattleInventory();
     drawQuestLog();
-    drawTileTooltip();
   }
 
   // GameApp's footer: portrait, name · level · XP, class, HP bar, the sheet line or the forecast; then the actions.
@@ -16068,8 +15837,7 @@ class MapStage final : public Stage {
     dl->AddRectFilled({0, 0}, size, IM_COL32(17, 17, 17, static_cast<int>(255 * k)));
     if (const std::filesystem::path art = briefArtFile(board_->draft().id, options_.artRoot); !art.empty())
       if (const UiImage* image = uiImage(art)) {
-        imageCover(dl, *image, {0, 0}, size, 0.5f, 0.5f, IM_COL32(255, 255, 255, static_cast<int>(255 * k)));
-        verticalGradient(dl, {0, 0}, size, {{0.0f, IM_COL32(17, 17, 17, 51)}, {0.5f, IM_COL32(17, 17, 17, 102)}, {1.0f, IM_COL32(17, 17, 17, 230)}});
+        imageCover(dl, *image, {0, 0}, size, 0.5f, 0.5f, IM_COL32(255, 255, 255, static_cast<int>(255 * k)));  // not darkened (the user, 2026-12-01)
       }
     const float x = rem, z = 0.75f;  // the screen's own zoom: 0.75
     float y = 2.0f * rem;
@@ -18036,6 +17804,15 @@ class MapStage final : public Stage {
   // move; at twice its video's speed (the user, 2026-11-26: "faz o turn around mais rapido ele esta em camera lenta", "esta mais lento
   // que todos os outros movimentos", "faz esse bosta rapido"). Every frame of it still plays.
   static constexpr float kTurnRate = 2.0f;
+  // Every unit's turn lasts about the same (the user, 2026-12-01: Neera's and Salazar's 6 s turn videos played slower than Kael's and
+  // Isolde's, then "quero 1,8 mais ou menos para todos"): the turn plays at whatever speed makes its whole video last kTurnSeconds.
+  static constexpr float kTurnSeconds = 1.8f;
+  float turnRateOf(size_t ui) const {
+    const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    const ember::HeroPose* t = entry ? entry->find("turnBack") : nullptr;
+    if (!t || t->pace.empty()) return kTurnRate;
+    return static_cast<float>(t->pace.size()) / 240.0f / kTurnSeconds;
+  }
   static constexpr float kCorpseSeconds = 1.5f;  // the fallen lie this long after their death pose
   static constexpr float kDeathHoldSeconds = 4.0f;  // a death pose's last frame held this long before the fade (the user, 2026-11-27)
   static constexpr float kEnterSeconds = 0.8f;   // a cutscene's "enter": the card's fade-in
