@@ -31,14 +31,27 @@ namespace ember {
 
 class WaterSpell {
  public:
-  enum class Style { Jet, Wave };
+  // The six of 2026-11-27 (the user: "faz mais 6 magias de agua de tiers variados, 1 delas exclusiva dos inimigos"), on the same meshes:
+  //   Geyser    (Gêiser, the Mago Negro's T2, one hex; Gêiseres de Salmoura, the enemies' T5, every hex of the area, ring by ring): the
+  //             ground bubbles under the hex, ripples running out; at the hit a column of water shoots up out of it, a crown round its
+  //             foot, foam on its head, drops thrown high; it falls back in spray.
+  //   Bubble    (Prisão d'Água, T4): drops stream from the hands to the foe and a ball of water grows round it; at the hit it has closed
+  //             over the body, shudders, and half a second later bursts: the water thrown open, drops flung all round, a crown at its feet.
+  //   Deluge    (Dilúvio, T7): a slab of water gathers high over the area, dripping; it lets go and a mass of water falls on every hex,
+  //             crashing there (a tall crown, spray, ripples; on a body, the water bursting over it).
+  //   Whirlpool (Turbilhão, T8): the water turns on the ground of the whole area, rings closing on its middle, drops riding the spiral
+  //             inward and upward; at the hit the middle spouts (a column, a great crown), every body in it struck, the drops flung out.
+  //   Wave with `scale` 1.6 is the Tsunami (T10): the Maremoto's wall, taller.
+  enum class Style { Jet, Wave, Geyser, Bubble, Deluge, Whirlpool };
   struct Target {
     glm::vec3 feet{0.0f};
     float height = 0.0f;  // a card's height, or 0 for an empty hex
   };
   // `hand`: where it leaves the caster (the cast pose's hands); the hexes it covers (a unit's card height on the ones a body stands on);
   // the cast gathers from `start`, the hit lands at `impact`.
-  WaterSpell(Style style, glm::vec3 casterFeet, float casterHeight, glm::vec3 hand, std::vector<Target> hexes, float start, float impact, uint32_t seed);
+  // `scale`: the wave's height (1 = the Maremoto's).
+  WaterSpell(Style style, glm::vec3 casterFeet, float casterHeight, glm::vec3 hand, std::vector<Target> hexes, float start, float impact, uint32_t seed,
+             float scale = 1.0f);
 
   float end() const { return end_; }
   bool done(float now) const { return now >= end_; }
@@ -54,6 +67,7 @@ class WaterSpell {
  private:
   void buildJet(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
   void buildWave(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;
+  void buildArea(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;  // Geyser, Bubble, Deluge, Whirlpool
 
   Style style_;
   glm::vec3 feet_{0.0f}, hand_{0.0f}, direction_{0.0f, 0.0f, 1.0f};

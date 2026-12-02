@@ -204,6 +204,7 @@ std::optional<std::vector<Hero>> loadHeroes(const std::filesystem::path& heroesJ
       if (p.contains("cinema") && p["cinema"].is_string()) q.cinema = p["cinema"].get<std::string>();
       q.cutscene = flag(p, "cutscene");
       q.fromZero = flag(p, "fromZero");
+      q.centerIdle = flag(p, "centerIdle");
       if (p.contains("then") && p["then"].is_string()) q.then = p["then"].get<std::string>();
       if (strides.is_object()) {
         const auto it = strides.find(q.set + "/" + q.clip);

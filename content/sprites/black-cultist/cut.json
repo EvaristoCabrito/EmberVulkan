@@ -31,26 +31,140 @@
    "clip": "move",
    "pose": "walk",
    "kind": "walk",
-   "sheet": "Attachments/BlackCultist/WalkLeft2/sprite-max-px-frames-36-rows-6-cols-6.png",
-   "first": 10,
-   "last": 35,
+   "sheet": "Attachments/BlackCultist/walkleftandright/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
    "mode": "loop",
-   "mirror": true,
    "bodyAt": 0.0,
-   "why": "the user, 2026-11-12: WalkLeft2 for a better loop (the old walk looped the whole sheet, front-facing turn included); only the side-on steps, cut at the best seam; mirrored (the sheet walks left)",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "why": "his walk in profile, walking right (Hydra, 2026-11-27): the whole sheet, 0-63 (the user: a Hydra sheet loops as made, \"porque tirou do cultista, não é nem Veo\"); the game mirrors it for the left"
   },
   {
-   "clip": "move-left",
-   "pose": "walkLeft",
-   "kind": "walk",
+   "clip": "hit",
+   "pose": "hit",
+   "kind": "stand",
+   "sheet": "Attachments/BlackCultist/hitfall/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 17,
+   "mode": "once",
+   "bodyAt": 0.0,
+   "why": "the hit react of the hit-and-fall sheet: struck, he staggers and comes back nearest his stance at 17"
+  },
+  {
+   "clip": "death",
+   "pose": "death",
+   "kind": "stand",
+   "sheet": "Attachments/BlackCultist/hitfall/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 58,
+   "standUntil": 3,
+   "mode": "once",
+   "bodyAt": 0.0,
+   "why": "the whole hit and fall to his last moving frame (58); 59-63 only lie still, left out"
+  },
+  {
+   "clip": "turn",
+   "pose": "turnBack",
+   "kind": "stand",
    "sheet": "Attachments/BlackCultist/WalkLeft2/sprite-max-px-frames-36-rows-6-cols-6.png",
-   "first": 10,
-   "last": 35,
+   "first": 0,
+   "last": 9,
+   "mode": "once",
+   "bodyAt": 0.0,
+   "why": "the user, 2026-11-27: his old walk only as his turn: 0-9, from the camera to his side"
+  },
+  {
+   "clip": "move-up",
+   "pose": "walkUp",
+   "kind": "walk",
+   "inPlace": true,
+   "sheet": "Attachments/BlackCultist/walkup/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
    "mode": "loop",
    "bodyAt": 0.0,
-   "why": "the user, 2026-11-12: WalkLeft2, side-on steps only, cut at the best seam; the sheet as drawn walks left",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "cameraZoom": [
+    [
+     0,
+     1.1322
+    ],
+    [
+     4,
+     1.1308
+    ],
+    [
+     8,
+     1.1281
+    ],
+    [
+     12,
+     1.1281
+    ],
+    [
+     16,
+     1.124
+    ],
+    [
+     20,
+     1.1117
+    ],
+    [
+     24,
+     1.1063
+    ],
+    [
+     28,
+     1.1035
+    ],
+    [
+     32,
+     1.0954
+    ],
+    [
+     36,
+     1.0845
+    ],
+    [
+     40,
+     1.064
+    ],
+    [
+     44,
+     1.0518
+    ],
+    [
+     48,
+     1.0504
+    ],
+    [
+     52,
+     1.0409
+    ],
+    [
+     56,
+     1.0232
+    ],
+    [
+     60,
+     1.0041
+    ],
+    [
+     63,
+     1.0014
+    ]
+   ],
+   "why": "walking away from the camera (Hydra, 2026-11-27), the whole sheet; he shrinks 12% as he goes: every frame brought to one size"
+  },
+  {
+   "clip": "move-down",
+   "pose": "walkDown",
+   "kind": "walk",
+   "inPlace": true,
+   "sheet": "Attachments/BlackCultist/walkdown/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "mode": "loop",
+   "bodyAt": 0.0,
+   "why": "walking toward the camera (Hydra, 2026-11-27), the whole sheet"
   }
  ]
 }

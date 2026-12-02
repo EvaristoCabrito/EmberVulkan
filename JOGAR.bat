@@ -12,7 +12,12 @@ if not exist "%EXE%" (
   goto :fim
 )
 
-set "GROUND=%ART%\ground\ground-v82-farol-chao-v02.pak"
+set "GROUND=%ART%\ground\ground-v87-watchtower-floors-v01.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v86-wisp18-watchtower-ceilings.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v85-planta-carnivora-panorama-v01.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v84-elysyanground.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v83-elysiana-testmap.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v82-farol-chao-v02.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v81-torre-madeira-v01.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v80-farol-panorama-alpha-v01.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v77-random-encounters-v01.pak"

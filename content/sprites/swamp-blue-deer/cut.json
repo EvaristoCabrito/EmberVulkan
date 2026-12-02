@@ -1,81 +1,83 @@
 {
-  "about": "Swamp Blue Deer from the user's videos (Attachments/SwampBlueDeer, 2026-10-26): idle + attack, walking, casting, fall; 24 fps, 1280 x 720. The user, 2026-10-27: \"use the Tek for 64 and 36 frames, no need to max out this one\": only the 64- and 36-frame copies were cut. The user, 2026-11-12: \"why would you leave high out ? its the games selling point\": this spec is now cut too (the all-frames Alta), the 64 and 36 copies from it (tools/scripts/sprites/quality_copies.py v02).",
-  "set": "swamp-blue-deer",
-  "version": "v01",
-  "figureUnits": 2.95,
-  "figureNote": "antler tips to hooves as tall as the old Cobalt Blue Deer's card (2.95 units); a first value, the user judges",
-  "clips": [
-    {
-      "clip": "base",
-      "pose": "idle",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/idleatk",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
-      "first": 0,
-      "last": 95,
-      "mode": "pingpong",
-      "why": "the user, 2026-11-12: \"Idle animation is too short\", \"its the first 3 seconds before he does a light att move\", \"he is looking around\", \"pingpong his ass\", \"all versions\": video frames 0..72 played back and forth (was a 40-frame loop, 44..83, that jumped 4.8 x a step at its seam)",
-      "maxLoop": "REGRA MÁXIMA (2026-11-26): the whole idle stretch of the video, measured on the video's contact sheet (max-loops-idle.py)"
-    },
-    {
-      "clip": "atk",
-      "pose": "attack",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/idleatk",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
-      "first": 96,
-      "last": 166,
-      "impactFrame": 142,
-      "mode": "once",
-      "why": "rears 104-136, the front hooves come down at 142, standing again by 166"
-    },
-    {
-      "clip": "move",
-      "pose": "walk",
-      "kind": "walk",
-      "src": "build/video-cut/swamp-blue-deer/move",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerWalking.mp4",
-      "first": 2,
-      "last": 191,
-      "mode": "loop",
-      "why": "walking to the right from ~12 to the end",
-      "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
-    },
-    {
-      "clip": "cast",
-      "pose": "cast",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/cast",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerCasting.mp4",
-      "first": 16,
-      "last": 112,
-      "impactFrame": 68,
-      "mode": "once",
-      "why": "rears 28-80, the antlers blaze 60-76, settled by ~100"
-    },
-    {
-      "clip": "hit",
-      "pose": "hit",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/hit",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerHitReact1.mp4",
-      "first": 28,
-      "last": 95,
-      "pingPongFromLast": true,
-      "mode": "once",
-      "why": "the user, 2026-10-27: the projectile left out (it crosses frames 9-27 with its smoke), \"ping pong starting from the last frame\": 95 back to 28, the most flinched clean frame, and on to 95 again"
-    },
-    {
-      "clip": "death",
-      "pose": "death",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/death",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDearFall.mp4",
-      "first": 15,
-      "last": 95,
-      "standUntil": 30,
-      "mode": "once",
-      "why": "starts to fold at ~33, down by ~54, lies to the end"
-    }
-  ]
+ "about": "Swamp Blue Deer from the user's videos (Attachments/SwampBlueDeer, 2026-10-26): idle + attack, walking, casting, fall; 24 fps, 1280 x 720. The user, 2026-10-27: \"use the Tek for 64 and 36 frames, no need to max out this one\": only the 64- and 36-frame copies were cut. The user, 2026-11-12: \"why would you leave high out ? its the games selling point\": this spec is now cut too (the all-frames Alta), the 64 and 36 copies from it (tools/scripts/sprites/quality_copies.py v02).",
+ "set": "swamp-blue-deer",
+ "version": "v01",
+ "figureUnits": 2.95,
+ "figureNote": "antler tips to hooves as tall as the old Cobalt Blue Deer's card (2.95 units); a first value, the user judges",
+ "clips": [
+  {
+   "clip": "base",
+   "pose": "idle",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/idleatk",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
+   "first": 0,
+   "last": 95,
+   "mode": "pingpong",
+   "why": "the user, 2026-11-12: \"Idle animation is too short\", \"its the first 3 seconds before he does a light att move\", \"he is looking around\", \"pingpong his ass\", \"all versions\": video frames 0..72 played back and forth (was a 40-frame loop, 44..83, that jumped 4.8 x a step at its seam)",
+   "maxLoop": "REGRA MÁXIMA (2026-11-26): the whole idle stretch of the video, measured on the video's contact sheet (max-loops-idle.py)"
+  },
+  {
+   "clip": "atk",
+   "pose": "attack",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/idleatk",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
+   "first": 87,
+   "last": 160,
+   "impactFrame": 142,
+   "mode": "once",
+   "why": "turns and rears from 87, lands ~142-144 with the antlers lit, standing again by 160",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
+  },
+  {
+   "clip": "move",
+   "pose": "walk",
+   "kind": "walk",
+   "src": "build/video-cut/swamp-blue-deer/move",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerWalking.mp4",
+   "first": 18,
+   "last": 164,
+   "mode": "loop",
+   "why": "walking to the right from ~12 to the end",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
+  },
+  {
+   "clip": "cast",
+   "pose": "cast",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/cast",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerCasting.mp4",
+   "first": 19,
+   "last": 117,
+   "impactFrame": 68,
+   "mode": "once",
+   "why": "the head lifts from 19, rears with the antlers lit 60-76, lands ~80, standing again by 117",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
+  },
+  {
+   "clip": "hit",
+   "pose": "hit",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/hit",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerHitReact1.mp4",
+   "first": 28,
+   "last": 95,
+   "pingPongFromLast": true,
+   "mode": "once",
+   "why": "the user, 2026-10-27: the projectile left out (it crosses frames 9-27 with its smoke), \"ping pong starting from the last frame\": 95 back to 28, the most flinched clean frame, and on to 95 again"
+  },
+  {
+   "clip": "death",
+   "pose": "death",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/death",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDearFall.mp4",
+   "first": 15,
+   "last": 95,
+   "standUntil": 30,
+   "mode": "once",
+   "why": "starts to fold at ~33, down by ~54, lies to the end"
+  }
+ ]
 }

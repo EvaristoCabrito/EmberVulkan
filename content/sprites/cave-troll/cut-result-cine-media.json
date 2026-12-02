@@ -1,265 +1,270 @@
 {
  "clips": {
   "base": {
-   "video": "Attachments/Monsters/Cave_troll_standing_breathing_24073d90_1080p.mp4",
+   "video": "Attachments/Monsters/CaveTroll/Cave_troll_predatory_combat_idle_fd8fd755_1080p.mp4",
    "first": 0,
    "last": 142,
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1073,
    "bootRows": [
-    1055,
-    1079
+    1045,
+    1074
    ],
-   "figurePx": 1002.0,
-   "scaledTo": 609.9,
+   "figurePx": 999.0,
+   "bodyAt": 0.1076,
+   "scaledTo": 609.6,
    "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    642,
-    630
+    583,
+    620
    ],
    "crop": [
     3,
     3,
-    636,
-    627
+    574,
+    617
    ],
    "box": {
-    "w": 5.25948,
-    "h": 5.16117,
-    "foot": 0.02832
+    "w": 4.77477,
+    "h": 5.07781,
+    "foot": 0.02839
    },
-   "pattern": "content/sprites/cave-troll/base-cine-r01/base-{}.png"
+   "pattern": "content/sprites/cave-troll/base-cine-r02/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Monsters/Cave_troll_animation_set_9bb2b8b8_720p.mp4",
    "first": 178,
    "last": 238,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 715,
    "bootRows": [
     715,
     715
    ],
-   "figurePx": 677.0,
-   "scaledTo": 610.0,
+   "figurePx": 676.0,
+   "bodyAt": -0.1072,
+   "scaledTo": 610.1,
    "frames": 61,
    "frameMs": 41.666666666666664,
    "nat": [
-    747,
-    610
+    817,
+    611
    ],
    "crop": [
-    5,
+    73,
     4,
-    737,
-    605
+    739,
+    606
    ],
    "box": {
-    "w": 6.1226,
-    "h": 4.99971,
-    "foot": 0.02913
+    "w": 6.69379,
+    "h": 5.006,
+    "foot": 0.02918
    },
-   "pattern": "content/sprites/cave-troll/atk-cine-r01/atk-{}.png",
+   "pattern": "content/sprites/cave-troll/atk-cine-r02/atk-{}.png",
    "impact": 0.3607
   },
   "move": {
    "video": "Attachments/Monsters/Cave_troll_animation_set_9bb2b8b8_720p.mp4",
-   "first": 106,
+   "first": 112,
    "last": 176,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
-   "loopFirst": 110,
-   "loopLast": 173,
-   "seamSteps": 1.88,
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 112,
+   "loopLast": 176,
+   "seamSteps": NaN,
    "bootRow": 716,
    "bodyDrift": [
     0,
     0
    ],
-   "figurePx": 677.0,
-   "scaledTo": 610.2,
-   "frames": 64,
+   "figurePx": 676.0,
+   "scaledTo": 610.3,
+   "frames": 65,
    "frameMs": 41.666666666666664,
    "nat": [
-    481,
-    621
+    485,
+    622
    ],
    "crop": [
     4,
     4,
-    473,
-    617
+    477,
+    618
    ],
    "box": {
-    "w": 3.94387,
-    "h": 5.09177,
-    "foot": 0.02177
+    "w": 3.97189,
+    "h": 5.09385,
+    "foot": 0.02178
    },
-   "pattern": "content/sprites/cave-troll/move-cine-r01/move-{}.png"
+   "pattern": "content/sprites/cave-troll/move-cine-r02/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/Monsters/Cave_troll_animation_set_9bb2b8b8_720p.mp4",
-   "first": 106,
+   "first": 112,
    "last": 176,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
-   "loopFirst": 110,
-   "loopLast": 173,
-   "seamSteps": 1.88,
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 112,
+   "loopLast": 176,
+   "seamSteps": NaN,
    "bootRow": 716,
    "bodyDrift": [
     0,
     0
    ],
-   "figurePx": 677.0,
-   "scaledTo": 610.2,
-   "frames": 64,
+   "figurePx": 676.0,
+   "scaledTo": 610.3,
+   "frames": 65,
    "frameMs": 41.666666666666664,
    "nat": [
-    481,
-    621
+    485,
+    622
    ],
    "crop": [
     4,
     4,
-    473,
-    617
+    477,
+    618
    ],
    "box": {
-    "w": 3.94387,
-    "h": 5.09177,
-    "foot": 0.02177
+    "w": 3.97189,
+    "h": 5.09385,
+    "foot": 0.02178
    },
-   "pattern": "content/sprites/cave-troll/move-left-cine-r01/move-left-{}.png"
+   "pattern": "content/sprites/cave-troll/move-left-cine-r02/move-left-{}.png"
   },
   "move-down": {
    "video": "Attachments/Monsters/Cave_troll_animation_set_9bb2b8b8_720p.mp4",
    "first": 72,
    "last": 104,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
-   "loopFirst": 86,
-   "loopLast": 101,
-   "seamSteps": 5.26,
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 72,
+   "loopLast": 104,
+   "seamSteps": NaN,
    "bootRow": 708,
    "bodyDrift": [
     0,
     0
    ],
-   "figurePx": 677.0,
-   "scaledTo": 609.8,
-   "frames": 16,
+   "figurePx": 676.0,
+   "scaledTo": 610.5,
+   "frames": 33,
    "frameMs": 41.666666666666664,
    "nat": [
-    524,
-    608
+    549,
+    615
    ],
    "crop": [
     4,
-    3,
-    516,
-    601
+    4,
+    541,
+    607
    ],
    "box": {
-    "w": 4.29099,
-    "h": 4.97886,
-    "foot": 0.06598
+    "w": 4.49704,
+    "h": 5.03767,
+    "foot": 0.06618
    },
-   "pattern": "content/sprites/cave-troll/move-down-cine-r01/move-down-{}.png"
+   "pattern": "content/sprites/cave-troll/move-down-cine-r02/move-down-{}.png"
   },
   "move-up": {
    "video": "Attachments/Monsters/Cave_troll_animation_set_9bb2b8b8_720p.mp4",
    "first": 36,
    "last": 70,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
-   "loopFirst": 41,
-   "loopLast": 56,
-   "seamSteps": 4.67,
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 36,
+   "loopLast": 70,
+   "seamSteps": NaN,
    "bootRow": 712,
    "bodyDrift": [
     0,
     0
    ],
-   "figurePx": 677.0,
-   "scaledTo": 610.0,
-   "frames": 16,
+   "figurePx": 676.0,
+   "scaledTo": 610.2,
+   "frames": 35,
    "frameMs": 41.666666666666664,
    "nat": [
-    503,
-    601
+    520,
+    612
    ],
    "crop": [
     4,
     4,
-    495,
-    597
+    512,
+    608
    ],
    "box": {
-    "w": 4.12112,
-    "h": 4.92405,
-    "foot": 0.05127
+    "w": 4.26036,
+    "h": 5.01411,
+    "foot": 0.05137
    },
-   "pattern": "content/sprites/cave-troll/move-up-cine-r01/move-up-{}.png"
+   "pattern": "content/sprites/cave-troll/move-up-cine-r02/move-up-{}.png"
   },
   "hit": {
-   "video": "Attachments/Monsters/Cave_troll_falls_down_426a3a6c_1080p.mp4",
+   "video": "Attachments/Monsters/CaveTroll/Cave_troll_heavy_hit_reaction_81ef635a_1080p.mp4",
    "first": 21,
-   "last": 58,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
-   "bootRow": 1073,
+   "last": 76,
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1067,
    "bootRows": [
-    1053,
-    1074
+    1059,
+    1068
    ],
-   "figurePx": 1008.5,
-   "scaledTo": 610.1,
-   "frames": 38,
+   "figurePx": 995.0,
+   "bodyAt": 0.108,
+   "scaledTo": 610.4,
+   "frames": 56,
    "frameMs": 41.666666666666664,
    "nat": [
-    815,
-    640
+    642,
+    657
    ],
    "crop": [
     4,
     3,
-    808,
-    637
+    631,
+    650
    ],
    "box": {
-    "w": 6.68319,
-    "h": 5.24815,
-    "foot": 0.02814
+    "w": 5.26633,
+    "h": 5.38938,
+    "foot": 0.04874
    },
-   "pattern": "content/sprites/cave-troll/hit-cine-r01/hit-{}.png",
+   "pattern": "content/sprites/cave-troll/hit-cine-r02/hit-{}.png",
    "impact": 0.0
   },
   "death": {
    "video": "Attachments/Monsters/Cave_troll_falls_down_426a3a6c_1080p.mp4",
    "first": 78,
    "last": 142,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/cave-troll/idle 0:142",
+   "colorMatch": "build/video-cut/cave-troll-r/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1054,
    "bootRows": [
     1054,
     1054
    ],
    "figurePx": 1008.5,
+   "bodyAt": 0.1066,
    "scaledTo": 610.0,
    "frames": 65,
    "frameMs": 41.666666666666664,
    "nat": [
-    872,
+    1065,
     597
    ],
    "crop": [
     3,
     3,
-    866,
+    865,
     594
    ],
    "box": {
-    "w": 7.14427,
-    "h": 4.89121,
-    "foot": 0.12227
+    "w": 8.73079,
+    "h": 4.89416,
+    "foot": 0.12235
    },
-   "pattern": "content/sprites/cave-troll/death-cine-r01/death-{}.png"
+   "pattern": "content/sprites/cave-troll/death-cine-r02/death-{}.png"
   }
  }
 }

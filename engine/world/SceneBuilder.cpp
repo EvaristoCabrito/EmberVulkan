@@ -148,8 +148,12 @@ const SceneArt* EditorCatalog::measure(const std::string& image) const {
   return it == measures_.end() ? nullptr : &it->second;
 }
 const CatalogUnit* EditorCatalog::unit(const std::string& name, const std::string& classId, const std::string& side, bool classArt) const {
-  if (side == "player" && !name.empty() && !classArt)
-    if (const auto it = heroes_.find(name); it != heroes_.end()) return &it->second;
+  if (!name.empty() && !classArt) {
+    if (const auto it = heroes_.find(name); it != heroes_.end()) {
+      // Named heroes can also be map enemies (OldNeera on UNITZ 3): use their own art when the map keeps their class.
+      if (side == "player" || it->second.classId == classId) return &it->second;
+    }
+  }
   const auto it = classes_.find(classId);
   return it == classes_.end() ? nullptr : &it->second;
 }

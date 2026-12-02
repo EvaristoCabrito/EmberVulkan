@@ -20,6 +20,14 @@
   "framed": true
  },
  "sprites": {
+  "templar": {
+   "src": "/game/portraits/aldric-portrait-v04.jpg",
+   "framed": true
+  },
+  "sentinel": {
+   "src": "/game/portraits/aldric-portrait-v04.jpg",
+   "framed": true
+  },
   "Asherah": {
    "src": "/game/portraits/sprites/Asherah.png",
    "framed": true

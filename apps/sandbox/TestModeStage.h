@@ -74,6 +74,7 @@ inline TestSession freshTestSession(const ember::Campaign& campaign) {
   // The two Conjuradores start on a prestige class each (the user, 2026-11-11: "in test maps can we have Isolde default Sorcerer e
   // Malrec default Necromancer"): the class path the Party screen writes (save.promotions), read by every test fight (applyTestHeroes).
   s.save["promotions"]["Isolde"] = "sorcerer";
+  s.save["promotions"]["Isolde V1"] = "sorcerer";  // as Isolde, for the side-by-side (2026-12-01)
   s.save["promotions"]["Malrec"] = "necromancer";
   // The whole party, eight heroes (the user, 2026-10-30: "during test we'll have all 8 members back with Malrec and Selene on the
   // reserve", "teste continua com 6 no grupo e 2 na reserva"): every hero recruited, the active party every one but kTestReserve.
@@ -298,6 +299,54 @@ class TestModeStage : public Stage {
       const char* pick = kMonsterTestMaps[dist(rng)];
       std::string error;
       if (std::optional<MissionEntry> e = testMission(campaign_, paths_, pick, error)) callbacks_.play(*e);
+      else notice_ = error;
+    }
+    // Units (the user, 2026-11-28: "um shortcut do lado do mapa de monstros chamado UNITZ"): the UNITZ map, the first 20 units in
+    // alphabetical order (tools/scripts/maps/make_unitz.py)
+    const char* unitsLabel = "Unitz";  // with Z (the user, 2026-11-29: "arrumar o nome ... para os mapas Unitz com Z")
+    const float ux = x + bw + 12;
+    const float uw = sans()->CalcTextSizeA(16.0f, FLT_MAX, 0.0f, unitsLabel).x + 32;
+    const bool units = cardButton("##units", {ux, y + 4}, {uw, 40}, IM_COL32(17, 17, 17, 102), kBorder);
+    dl->AddText(sans(), 16.0f, {ux + 16, y + 15}, kFg, unitsLabel);
+    if (units && callbacks_.play) {
+      std::string error;
+      if (std::optional<MissionEntry> e = testMission(campaign_, paths_, "unitz", error)) callbacks_.play(*e);
+      else notice_ = error;
+    }
+    // Units 2 (the user, 2026-11-29: "um mapa Unitz 2, continuação do Unitz 1 com mais 20 unidades inéditas por ordem alfabética"):
+    // the next units in alphabetical order, none of UNITZ 1's (tools/scripts/maps/make_unitz.py 2)
+    const char* units2Label = "Unitz 2";
+    const float u2x = ux + uw + 12;
+    const float u2w = sans()->CalcTextSizeA(16.0f, FLT_MAX, 0.0f, units2Label).x + 32;
+    const bool units2 = cardButton("##units2", {u2x, y + 4}, {u2w, 40}, IM_COL32(17, 17, 17, 102), kBorder);
+    dl->AddText(sans(), 16.0f, {u2x + 16, y + 15}, kFg, units2Label);
+    if (units2 && callbacks_.play) {
+      std::string error;
+      if (std::optional<MissionEntry> e = testMission(campaign_, paths_, "unitz2", error)) callbacks_.play(*e);
+      else notice_ = error;
+    }
+    // Unitz 3 (the user, 2026-11-29: every summon and the monsters of 36 frames on the Unitz maps; make_unitz.py 3)
+    const char* units3Label = "Unitz 3";
+    const float u3x = u2x + u2w + 12;
+    const float u3w = sans()->CalcTextSizeA(16.0f, FLT_MAX, 0.0f, units3Label).x + 32;
+    const bool units3 = cardButton("##units3", {u3x, y + 4}, {u3w, 40}, IM_COL32(17, 17, 17, 102), kBorder);
+    dl->AddText(sans(), 16.0f, {u3x + 16, y + 15}, kFg, units3Label);
+    if (units3 && callbacks_.play) {
+      std::string error;
+      if (std::optional<MissionEntry> e = testMission(campaign_, paths_, "unitz3", error)) callbacks_.play(*e);
+      else notice_ = error;
+    }
+    // WolfMoon (the user, 2026-11-29: "a new test map icon called WolfMoon where I get all wolves in game in the same map, and both
+    // Garams Wolf and Red Wolf and his WereWolf are playable"; "it should go under Mapa de Monstros and leave room for more Unitz"):
+    // a row of its own under the monster map button (tools/scripts/maps/make_wolfmoon.py)
+    const char* wolfLabel = "WolfMoon";
+    const float wy = y + 4 + 40 + 12;
+    const float ww = sans()->CalcTextSizeA(16.0f, FLT_MAX, 0.0f, wolfLabel).x + 32;
+    const bool wolf = cardButton("##wolfmoon", {x, wy}, {ww, 40}, IM_COL32(17, 17, 17, 102), kBorder);
+    dl->AddText(sans(), 16.0f, {x + 16, wy + 11}, kFg, wolfLabel);
+    if (wolf && callbacks_.play) {
+      std::string error;
+      if (std::optional<MissionEntry> e = testMission(campaign_, paths_, "wolfmoon", error)) callbacks_.play(*e);
       else notice_ = error;
     }
   }

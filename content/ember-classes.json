@@ -18,6 +18,10 @@
     {
       "name": "Vespera",
       "classId": "swordsman"
+    },
+    {
+      "name": "Isolde V1",
+      "classId": "conjurer"
     }
   ],
   "classes": {
@@ -167,7 +171,8 @@
       },
       "resistances": {},
       "spells": {},
-      "spellList": []
+      "spellList": [],
+      "summon": true
     },
     "chainBoundPenitent": {
       "name": "Penitente Acorrentado",
@@ -225,7 +230,7 @@
         ],
         "walkLeft": [
           {
-            "file": "HeavySteps1-Balanced-Medium.mp3",
+            "file": "ChainBoundWalk.mp3",
             "volume": 0.45,
             "offset": 0,
             "delay": 0,
@@ -251,9 +256,15 @@
         "maxRange": 1
       },
       "resistances": {},
-      "spells": {},
-      "spellList": [],
-      "about": "A new unit from the user's videos (2026-11-19, Attachments/Monsters/EmbredVanguard: \"New Unit Type C+\"). Working numbers, the user's to set: 1 hex, mov 4, a 2D6 sword blow, the Chain-Bound Penitent's stats row, rank C+ (2.25 a level, between C and B), no spells, no resistances."
+      "spells": {
+        "tier3": 2,
+        "tier6": 1
+      },
+      "spellList": [
+        "emberSpit",
+        "emberBurst"
+      ],
+      "about": "A new unit from the user's videos (2026-11-19, Attachments/Monsters/EmbredVanguard: \"New Unit Type C+\"). Working numbers, the user's to set: 1 hex, mov 4, a 2D6 sword blow, the Chain-Bound Penitent's stats row, rank C+ (2.25 a level, between C and B), no resistances. Spells (the user, 2026-11-27: \"fagulha pode dar 2X por combate para o Embered Zombie e Vanguard, o vanguard tbm ganha 1x Estouro\"): Fagulha twice a fight (tier 3), Estouro de Brasa once (tier 6)."
     },
     "giantBeetle": {
       "name": "Besouro Gigante",
@@ -292,7 +303,7 @@
       },
       "resistances": {},
       "spells": {},
-      "spellList": [],
+      "spellList": ["blaze", "ignite"], "igniteCharges": 1, "blazeCharges": 2,
       "about": "A new unit from the user's videos (2026-11-14, Attachments/Monsters/Horse, DeepGround Beetle). Working numbers, the user's to set: the Giant Beetle's (1 hex, mov 4, a 1D8 blow, its stats row, rank D), no spells."
     },
     "ashesCrawler": {
@@ -336,15 +347,39 @@
       "resistances": {},
       "spells": {},
       "spellList": [],
-      "about": "The T10 summon (the user, 2026-11-06 / 2026-11-10). It had no class, so no battle could place it (the map Todas as Unidades, 2026-11-11). Working numbers, the user's to set: the Giant Spider's (3 hexes, mov 4, a 2D6 blow, its stats rows), no resistances, no spells."
+      "about": "The T10 summon (the user, 2026-11-06 / 2026-11-10). It had no class, so no battle could place it (the map Todas as Unidades, 2026-11-11). Working numbers, the user's to set: the Giant Spider's (3 hexes, mov 4, a 2D6 blow, its stats rows), no resistances, no spells.",
+      "summon": true
     },
     "telesm": {
-     "name": "Telesm", "nameEn": "Telesm", "role": "Invocação", "sprite": "telesm", "size": 2, "mov": 3, "strikesWith": "atk",
-     "weapon": {"dice": 1, "faces": 6, "bonus": 0, "minRange": 1, "maxRange": 1},
-     "resistances": {},
-     "spells": {},
-     "spellList": [],
-     "about": "The Conjuradores' shell defender, a summon (the user, 2026-11-20: on the map Sprites Fable as an ally). It had no class, so no battle could place it, as the Hypostasis. Working numbers, the user's to set: its summon's (2 hexes, mov 3), the Familiar Maior's stats rows, a 1D6 blow, no resistances, no spells."
+      "name": "Telesm",
+      "nameEn": "Telesm",
+      "role": "Invocação",
+      "sprite": "telesm",
+      "size": 2,
+      "footprintOffsets": [
+        {
+          "dx": 0,
+          "dy": 0
+        },
+        {
+          "dx": 1,
+          "dy": 0
+        }
+      ],
+      "mov": 3,
+      "strikesWith": "atk",
+      "weapon": {
+        "dice": 1,
+        "faces": 6,
+        "bonus": 0,
+        "minRange": 1,
+        "maxRange": 1
+      },
+      "resistances": {},
+      "spells": {},
+      "spellList": [],
+      "about": "The Conjuradores' shell defender, a summon (the user, 2026-11-20: on the map Sprites Fable as an ally). It had no class, so no battle could place it, as the Hypostasis. Working numbers, the user's to set: its summon's (2 hexes, mov 3), the Familiar Maior's stats rows, a 1D6 blow, no resistances, no spells.",
+      "summon": true
     },
     "mushroomMan": {
       "name": "MushroomMan",
@@ -480,9 +515,13 @@
         "maxRange": 1
       },
       "resistances": {},
-      "spells": {},
-      "spellList": [],
-      "about": "A new unit from the user's sheets (2026-11-12, Attachments/Monsters/Embered Zombie: \"add the whole new unit as a type D + enemy\"): idle, walk, a punch, the hit (the start of the fall, there and back) and the fall. Working numbers, the user's to set: 1 hex, mov 3, a 1D8 blow, the Zumbi's stats rows, rank D (the Zumbi is E), no spells."
+      "spells": {
+        "tier3": 2
+      },
+      "spellList": [
+        "emberSpit"
+      ],
+      "about": "A new unit from the user's sheets (2026-11-12, Attachments/Monsters/Embered Zombie: \"add the whole new unit as a type D + enemy\"): idle, walk, a punch, the hit (the start of the fall, there and back) and the fall. Working numbers, the user's to set: 1 hex, mov 3, a 1D8 blow, the Zumbi's stats rows, rank D (the Zumbi is E). Spells (the user, 2026-11-27: \"fagulha pode dar 2X por combate para o Embered Zombie e Vanguard\"): Fagulha twice a fight (tier 3)."
     },
     "sickRat": {
       "name": "Rato Doente",
@@ -503,6 +542,27 @@
       "spells": {},
       "spellList": [],
       "about": "A new unit from the user's videos (2026-11-14, Attachments/Monsters/Horse, Sick Rat). Working numbers, the user's to set: 1 hex, mov 5, a 1D6 bite, the Embered Zombie's stats row, rank F, no spells."
+    },
+    "skeletonWarrior": {
+      "name": "Guerreiro Esqueleto",
+      "nameEn": "Skeleton Warrior",
+      "role": "Morto-vivo",
+      "sprite": "skeleton-warrior",
+      "size": 1,
+      "mov": 3,
+      "strikesWith": "atk",
+      "weapon": {
+        "dice": 1,
+        "faces": 8,
+        "bonus": 0,
+        "minRange": 1,
+        "maxRange": 1
+      },
+      "resistances": {},
+      "spells": {},
+      "spellList": [],
+      "undead": true,
+      "about": "A new unit from the user's videos (Attachments/Monsters/Skeleton Warrior; the user, 2026-11-30: \"he should be in that map\"). Working numbers, the user's to set: the Embered Zombie's (undead, 1 hex, mov 3, a 1D8 blow, its stats row), no spells."
     },
     "stag": {
       "name": "Stag",
@@ -642,7 +702,7 @@
       "resistances": {},
       "spells": {},
       "spellList": [],
-      "about": "A new unit from the user's videos (2026-11-14, Attachments/Monsters/Horse, \"Bandit Horseman\"). Working numbers, the user's to set: 1 hex, mov 6, a 1D8 blow, the Embered Zombie's stats rows, rank D+ (the user, 2026-11-14), no spells."
+      "about": "A new unit from the user's videos (2026-11-14, Attachments/Monsters/Horse, \"Bandit Horseman\"). Working numbers, the user's to set: 1 hex, mov 6, strikes twice with a 1D8 blow (can cleave a second adjacent target), the Embered Zombie's stats rows, rank D+ (the user, 2026-11-14), no spells."
     }
   },
   "aboutHeroClasses": "EmberEngine's own hero classes (read by engine/world/BattleExport.cpp Rules, merged into content/data/battle-rules.json's classes with the same fields; their melee weapons of weaponTypes become usable by them). The Cruzado (the user, 2026-10-25; young Salazar's interlude class, docs/SKILLS_CRUSADER.md): level 10 at most (Spells.cpp classLevelCap), a hybrid a little under the Guerreiro and a little over the Curandeiro (each stat the two classes' mean at the level), the Arqueiro's tier table (T1 at 1, T2 at 4, T3 at 7, nothing above T3), Bênção from 1 and Cleave from 4 (his own spells come from Spells.cpp kEmberSpells); never a shield. Placeholder sprite: kaelEarly (an old warrior, on no map).",

@@ -31,7 +31,7 @@
    "pattern": "content/sprites/rocco/base-media36-r01/base-{}.png"
   },
   "atk": {
-   "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a\u2026_3cb2cd21_720p.mp4",
+   "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a…_3cb2cd21_720p.mp4",
    "first": 154,
    "last": 214,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/rocco/hover 0:71",
@@ -95,69 +95,69 @@
    "impact": 0.6434
   },
   "move": {
-   "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a\u2026_3cb2cd21_720p.mp4",
-   "first": 8,
-   "last": 122,
+   "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a…_3cb2cd21_720p.mp4",
+   "first": 28,
+   "last": 109,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/rocco/hover 0:71",
-   "loopFirst": 8,
-   "loopLast": 122,
+   "loopFirst": 28,
+   "loopLast": 109,
    "seamSteps": NaN,
    "bootRow": 679,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 115,
+   "frameCountFrom": 82,
    "figurePx": 566.5,
    "frames": 36,
-   "frameMs": 133.10185185185185,
+   "frameMs": 94.9074074074074,
    "nat": [
     967,
-    632
+    615
    ],
    "crop": [
     4,
     4,
     955,
-    620
+    607
    ],
    "box": {
     "w": 8.99575,
-    "h": 5.87933,
+    "h": 5.72118,
     "foot": 0.17675
    },
    "pattern": "content/sprites/rocco/move-media36-r01/move-{}.png"
   },
   "move-left": {
-   "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a\u2026_3cb2cd21_720p.mp4",
-   "first": 8,
-   "last": 122,
+   "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a…_3cb2cd21_720p.mp4",
+   "first": 28,
+   "last": 109,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/rocco/hover 0:71",
-   "loopFirst": 8,
-   "loopLast": 122,
+   "loopFirst": 28,
+   "loopLast": 109,
    "seamSteps": NaN,
    "bootRow": 679,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 115,
+   "frameCountFrom": 82,
    "figurePx": 566.5,
    "frames": 36,
-   "frameMs": 133.10185185185185,
+   "frameMs": 94.9074074074074,
    "nat": [
     967,
-    632
+    615
    ],
    "crop": [
     8,
     4,
     955,
-    620
+    607
    ],
    "box": {
     "w": 8.99575,
-    "h": 5.87933,
+    "h": 5.72118,
     "foot": 0.17675
    },
    "pattern": "content/sprites/rocco/move-left-media36-r01/move-left-{}.png"

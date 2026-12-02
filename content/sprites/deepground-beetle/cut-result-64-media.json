@@ -2,100 +2,108 @@
  "clips": {
   "base": {
    "video": "Attachments/Monsters/Beetle/DeepGroundBettleMonster_performing_combat_animat\u2026_f0886517_1080p.mp4",
-   "first": 108,
-   "last": 150,
-   "bootRow": 957,
+   "first": 0,
+   "last": 71,
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
+   "bootRow": 953,
    "bootRows": [
-    929,
-    973
+    930,
+    966
    ],
-   "figurePx": 775.0,
-   "scaledTo": 609.6,
-   "frames": 43,
-   "frameMs": 41.666666666666664,
+   "frameCountFrom": 72,
+   "figurePx": 768.0,
+   "bodyAt": 0.0762,
+   "scaledTo": 609.9,
+   "frames": 64,
+   "frameMs": 46.875,
    "nat": [
-    999,
-    645
+    998,
+    644
    ],
    "crop": [
-    3,
+    5,
     4,
-    992,
-    637
+    989,
+    635
    ],
    "box": {
-    "w": 2.45613,
-    "h": 1.58579,
-    "foot": 0.07129
+    "w": 2.45508,
+    "h": 1.58424,
+    "foot": 0.0603
    },
-   "pattern": "content/sprites/deepground-beetle/base-media64-v02/base-{}.png"
+   "pattern": "content/sprites/deepground-beetle/base-media64-r01/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Monsters/Beetle/DeepGroundBettleMonster_performing_combat_animat\u2026_f0886517_1080p.mp4",
    "first": 70,
    "last": 108,
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
    "bootRow": 953,
    "bootRows": [
     898,
-    974
+    976
    ],
-   "figurePx": 775.0,
-   "scaledTo": 609.6,
+   "figurePx": 768.0,
+   "bodyAt": 0.0762,
+   "scaledTo": 609.7,
    "frames": 39,
    "frameMs": 41.666666666666664,
    "nat": [
-    991,
-    741
+    1035,
+    747
    ],
    "crop": [
-    3,
+    4,
     5,
-    982,
-    731
+    991,
+    738
    ],
    "box": {
-    "w": 2.43677,
-    "h": 1.82205,
-    "foot": 0.08291
+    "w": 2.54492,
+    "h": 1.83677,
+    "foot": 0.08368
    },
-   "pattern": "content/sprites/deepground-beetle/atk-media64-v02/atk-{}.png",
+   "pattern": "content/sprites/deepground-beetle/atk-media64-r01/atk-{}.png",
    "impact": 0.6154
   },
   "cast": {
    "video": "Attachments/Monsters/Beetle/DeepGroundBettleMonster_performing_combat_animat\u2026_f0886517_1080p.mp4",
-   "first": 152,
-   "last": 196,
-   "bootRow": 936,
+   "first": 150,
+   "last": 200,
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
+   "bootRow": 956,
    "bootRows": [
-    908,
-    961
+    910,
+    958
    ],
-   "figurePx": 775.0,
-   "scaledTo": 610.0,
-   "frames": 45,
+   "figurePx": 768.0,
+   "bodyAt": 0.0762,
+   "scaledTo": 610.4,
+   "frames": 51,
    "frameMs": 41.666666666666664,
    "nat": [
-    994,
-    673
+    1070,
+    674
    ],
    "crop": [
-    4,
-    4,
-    985,
-    665
+    71,
+    3,
+    995,
+    667
    ],
    "box": {
-    "w": 2.44452,
-    "h": 1.65509,
-    "foot": 0.08685
+    "w": 2.63086,
+    "h": 1.6572,
+    "foot": 0.07792
    },
-   "pattern": "content/sprites/deepground-beetle/cast-media64-v02/cast-{}.png"
+   "pattern": "content/sprites/deepground-beetle/cast-media64-r01/cast-{}.png",
+   "impact": 0.4314
   },
   "move": {
    "video": "Attachments/Monsters/Beetle/DeepGroundBeetleQuadruped_walking_and_falling_an\u2026_6124444d_1080p.mp4",
    "first": 0,
    "last": 95,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/deepground-beetle-1080/combat 108:150",
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
    "loopFirst": 0,
    "loopLast": 95,
    "seamSteps": NaN,
@@ -105,95 +113,97 @@
     0
    ],
    "frameCountFrom": 96,
-   "figurePx": 789.0,
-   "scaledTo": 610.2,
+   "figurePx": 790.0,
+   "scaledTo": 610.1,
    "frames": 64,
    "frameMs": 62.5,
    "nat": [
-    1055,
-    638
+    1052,
+    634
    ],
    "crop": [
-    5,
     4,
-    1045,
-    630
+    4,
+    1043,
+    626
    ],
    "box": {
-    "w": 2.59316,
-    "h": 1.56818,
-    "foot": 0.04914
+    "w": 2.58797,
+    "h": 1.55967,
+    "foot": 0.05481
    },
-   "pattern": "content/sprites/deepground-beetle/move-media64-v02/move-{}.png"
+   "pattern": "content/sprites/deepground-beetle/move-media64-r01/move-{}.png"
   },
   "hit": {
    "video": "Attachments/Monsters/Beetle/DeepGroundBeetleQuadruped_walking_and_falling_an\u2026_6124444d_1080p.mp4",
    "first": 96,
    "last": 122,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/deepground-beetle-1080/combat 108:150",
-   "bootRow": 987,
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
+   "bootRow": 994,
    "bootRows": [
-    971,
-    990
+    970,
+    994
    ],
-   "figurePx": 789.0,
-   "scaledTo": 609.8,
+   "figurePx": 790.0,
+   "bodyAt": 0.0759,
+   "scaledTo": 609.6,
    "frames": 27,
    "frameMs": 41.666666666666664,
    "nat": [
-    1016,
-    633
+    1103,
+    632
    ],
    "crop": [
     4,
     4,
-    1008,
+    1006,
     625
    ],
    "box": {
-    "w": 2.4981,
-    "h": 1.55639,
-    "foot": 0.05293
+    "w": 2.71329,
+    "h": 1.55467,
+    "foot": 0.05287
    },
-   "pattern": "content/sprites/deepground-beetle/hit-media64-v02/hit-{}.png"
+   "pattern": "content/sprites/deepground-beetle/hit-media64-r01/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Monsters/Beetle/DeepGroundBeetleQuadruped_walking_and_falling_an\u2026_6124444d_1080p.mp4",
    "first": 148,
    "last": 239,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/deepground-beetle-1080/combat 108:150",
-   "bootRow": 990,
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
+   "bootRow": 991,
    "bootRows": [
-    990,
-    990
+    991,
+    991
    ],
    "frameCountFrom": 92,
-   "figurePx": 789.0,
-   "scaledTo": 609.7,
+   "figurePx": 790.0,
+   "bodyAt": 0.0759,
+   "scaledTo": 609.5,
    "frames": 64,
    "frameMs": 59.89583333333333,
    "nat": [
-    1133,
-    619
+    1252,
+    618
    ],
    "crop": [
-    4,
     3,
-    1124,
-    612
+    4,
+    1123,
+    610
    ],
    "box": {
-    "w": 2.78707,
-    "h": 1.52268,
-    "foot": 0.05675
+    "w": 3.07785,
+    "h": 1.51926,
+    "foot": 0.05283
    },
-   "pattern": "content/sprites/deepground-beetle/death-media64-v02/death-{}.png"
+   "pattern": "content/sprites/deepground-beetle/death-media64-r01/death-{}.png"
   },
   "move-up": {
    "video": "Attachments/Monsters/UpDown/DeepBeetleUpDown.mp4",
    "first": 0,
    "last": 119,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/deepground-beetle-1080/combat 108:150",
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
    "loopFirst": 0,
    "loopLast": 119,
    "seamSteps": NaN,
@@ -203,59 +213,59 @@
     0
    ],
    "frameCountFrom": 120,
-   "figurePx": 526.0,
+   "figurePx": 532.7,
    "frames": 64,
    "frameMs": 78.125,
    "nat": [
-    736,
-    568
+    735,
+    567
    ],
    "crop": [
     5,
     5,
-    727,
-    558
+    726,
+    557
    ],
    "box": {
-    "w": 2.09886,
-    "h": 1.61977,
-    "foot": 0.077
+    "w": 2.06965,
+    "h": 1.59658,
+    "foot": 0.07603
    },
-   "pattern": "content/sprites/deepground-beetle/move-up-media64-v02/move-up-{}.png"
+   "pattern": "content/sprites/deepground-beetle/move-up-media64-r01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Monsters/UpDown/DeepBeetleUpDown.mp4",
    "first": 120,
    "last": 239,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/deepground-beetle-1080/combat 108:150",
+   "colorMatch": "build/video-cut/deepground-beetle-r/combat 0:71 + the set's grade (match_set_light.py)",
    "loopFirst": 120,
    "loopLast": 239,
    "seamSteps": NaN,
-   "bootRow": 641,
+   "bootRow": 642,
    "bodyDrift": [
     0,
     0
    ],
    "frameCountFrom": 120,
-   "figurePx": 539.5,
+   "figurePx": 545.9,
    "frames": 64,
    "frameMs": 78.125,
    "nat": [
-    759,
-    570
+    757,
+    575
    ],
    "crop": [
-    6,
-    4,
+    5,
+    5,
     747,
-    561
+    565
    ],
    "box": {
-    "w": 2.11029,
-    "h": 1.5848,
-    "foot": 0.08897
+    "w": 2.08005,
+    "h": 1.57996,
+    "foot": 0.09892
    },
-   "pattern": "content/sprites/deepground-beetle/move-down-media64-v02/move-down-{}.png"
+   "pattern": "content/sprites/deepground-beetle/move-down-media64-r01/move-down-{}.png"
   }
  }
 }

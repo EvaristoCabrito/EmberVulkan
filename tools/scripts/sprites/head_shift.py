@@ -6,6 +6,12 @@ those rows over ~0.22 units. Prints the "headShift" to put in the set's entry in
 
     python -I tools/scripts/sprites/head_shift.py <set> <version> <idle clip> <clip> [<clip> ...]
     python -I tools/scripts/sprites/head_shift.py aldric-veo r01 base atk cast hit death turn-back cast-back
+    python -I tools/scripts/sprites/head_shift.py --center embered-vanguard - base atk move ...
+
+--center (the user, 2026-11-28, the Telesm and the Embered Vanguard standing between two hexes: "make sure he stays centered on the
+HEX never in middle like this"): every pose's head (a creature's: the widest part under its top, the Telesm's shell) moved to the
+card's centre, the idle too, so the body stands over the middle of its hex whatever a sword or a tentacle widens the frame by. The
+version "-": each clip's frames from its cut-result pattern.
 """
 import glob
 import json
@@ -36,11 +42,17 @@ def head_x(path, upp):
 
 
 def main():
-    key, version, idle, *clips = sys.argv[1:]
+    args = sys.argv[1:]
+    center = "--center" in args
+    args = [a for a in args if a != "--center"]
+    key, version, idle, *clips = args
     d = os.path.join(ROOT, "content", "sprites", key)
     res = json.load(open(os.path.join(d, "cut-result.json"), encoding="utf-8"))["clips"]
 
     def frames(clip):
+        if version == "-":
+            pat = res[clip]["pattern"]
+            return sorted(glob.glob(os.path.join(ROOT, pat.replace("{}", "*"))), key=lambda f: int(f.rsplit("-", 1)[1][:-4]))
         return sorted(glob.glob(os.path.join(d, f"{clip}-{version}", f"{clip}-*.png")), key=lambda f: int(f.rsplit("-", 1)[1][:-4]))
 
     def upp(clip, fs):
@@ -50,6 +62,9 @@ def main():
     at = float(np.median([head_x(f, upp(idle, fs)) for f in fs[:: max(1, len(fs) // 20)]]))
     print(f"{idle}: head {at:+.4f}")
     out = {}
+    if center:
+        out[idle] = [round(-at, 4), round(-at, 4)]
+        at = 0.0
     for c in clips:
         fs = frames(c)
         u = upp(c, fs)

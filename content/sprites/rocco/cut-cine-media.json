@@ -709,8 +709,8 @@
    "mirror": true,
    "src": "build/video-cut/redo-sonnet/rocco__walk",
    "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a…_3cb2cd21_720p.mp4",
-   "first": 8,
-   "last": 122,
+   "first": 28,
+   "last": 109,
    "mode": "loop",
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/rocco/hover 0:71",
@@ -1034,7 +1034,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610,
    "version": "cine-r01"
   },
@@ -1045,8 +1045,8 @@
    "inPlace": true,
    "src": "build/video-cut/redo-sonnet/rocco__walk",
    "video": "Attachments/Monsters/Rocco/Creature_walking_and_attacking_a…_3cb2cd21_720p.mp4",
-   "first": 8,
-   "last": 122,
+   "first": 28,
+   "last": 109,
    "mode": "loop",
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/rocco/hover 0:71",
@@ -1370,7 +1370,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610,
    "version": "cine-r01"
   },

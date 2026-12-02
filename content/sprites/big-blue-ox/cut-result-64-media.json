@@ -159,10 +159,10 @@
   },
   "move": {
    "video": "Attachments/Monsters/SwampBlueCalf/WalkATTV1.mp4",
-   "first": 0,
+   "first": 49,
    "last": 117,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/big-blue-ox/idle 72:136",
-   "loopFirst": 0,
+   "loopFirst": 49,
    "loopLast": 117,
    "seamSteps": NaN,
    "bootRow": 667,
@@ -170,33 +170,33 @@
     0,
     0
    ],
-   "frameCountFrom": 118,
+   "frameCountFrom": 69,
    "figurePx": 566.0,
    "frames": 64,
-   "frameMs": 76.82291666666666,
+   "frameMs": 44.921875,
    "nat": [
     953,
-    568
+    567
    ],
    "crop": [
-    7,
+    6,
     4,
-    941,
-    557
+    942,
+    558
    ],
    "box": {
     "w": 4.8997,
-    "h": 2.92028,
-    "foot": 0.0617
+    "h": 2.91514,
+    "foot": 0.05655
    },
    "pattern": "content/sprites/big-blue-ox/move-media64-r01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/Monsters/SwampBlueCalf/WalkATTV1.mp4",
-   "first": 0,
+   "first": 49,
    "last": 117,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/big-blue-ox/idle 72:136",
-   "loopFirst": 0,
+   "loopFirst": 49,
    "loopLast": 117,
    "seamSteps": NaN,
    "bootRow": 667,
@@ -204,24 +204,24 @@
     0,
     0
    ],
-   "frameCountFrom": 118,
+   "frameCountFrom": 69,
    "figurePx": 566.0,
    "frames": 64,
-   "frameMs": 76.82291666666666,
+   "frameMs": 44.921875,
    "nat": [
     953,
-    568
+    567
    ],
    "crop": [
     5,
     4,
-    941,
-    557
+    942,
+    558
    ],
    "box": {
     "w": 4.8997,
-    "h": 2.92028,
-    "foot": 0.0617
+    "h": 2.91514,
+    "foot": 0.05655
    },
    "pattern": "content/sprites/big-blue-ox/move-left-media64-r01/move-left-{}.png"
   }

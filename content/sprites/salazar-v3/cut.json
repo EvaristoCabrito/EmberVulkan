@@ -58,7 +58,8 @@
    "last": 48,
    "mode": "loop",
    "bodyAt": 0.0,
-   "scaleTo": 587
+   "scaleTo": 587,
+   "sheetWhole": "the user, 2026-11-27: a Hydra / Ludo sheet goes in whole, its JSON's frames and durations (SPRITE_STANDARD rule 0)"
   },
   {
    "clip": "move-left",
@@ -69,7 +70,8 @@
    "last": 35,
    "mode": "loop",
    "bodyAt": 0.0,
-   "scaleTo": 587
+   "scaleTo": 587,
+   "sheetWhole": "the user, 2026-11-27: a Hydra / Ludo sheet goes in whole, its JSON's frames and durations (SPRITE_STANDARD rule 0)"
   },
   {
    "clip": "cast-back",

@@ -35,8 +35,8 @@
    "kind": "walk",
    "src": "build/video-cut/classic-boar/walk-fall",
    "video": "Attachments/Classic Animals/Creature_walking_and_falling_down_c6c5f507 (1).mp4",
-   "first": 7,
-   "last": 88,
+   "first": 4,
+   "last": 96,
    "mode": "loop",
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/classic-boar/idle-cast 96:118",
@@ -392,7 +392,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
    "scaleTo": 610
   },
   {
@@ -1132,8 +1132,8 @@
    "kind": "walk",
    "src": "build/video-cut/updown/boar",
    "video": "Attachments/Monsters/UpDown/JavaliUpDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 6,
+   "last": 111,
    "inPlace": true,
    "mode": "loop",
    "colorMatch": {
@@ -1522,7 +1522,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -1532,7 +1532,7 @@
    "src": "build/video-cut/updown/boar",
    "video": "Attachments/Monsters/UpDown/JavaliUpDown.mp4",
    "first": 120,
-   "last": 239,
+   "last": 230,
    "inPlace": true,
    "mode": "loop",
    "colorMatch": {
@@ -1921,7 +1921,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   }
  ],

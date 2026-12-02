@@ -47,6 +47,7 @@ struct BattleStep {
   // Combat / heal
   size_t def = 0;
   bool noCounter = false;
+  bool counterPaid = false;
   int bonusDice = 0, bonusDiceCount = 1, bonusFlat = 0;  // an extra die on a landed strike (bonusDice = faces)
   // Ember's SpellAnim / CombatAnim fields for the rest of the skills
   std::optional<size_t> centerId;  // Bola de Fogo-style: the aimed unit rolls the centre dice, everyone else the splash
@@ -68,6 +69,7 @@ struct BattleStep {
   std::vector<size_t> echoIds;       // Tempestade Elétrica: struck again at once by echoDice (no MAG weight, lightning resistance)
   int echoDice = 0, echoFaces = 0, echoBonus = 0;
   int drainPct = 0;                  // Dreno de Vida: the caster heals this % of the damage dealt
+  int lifeCost = 0;                  // Brasa de Sangue: the HP the caster pays as it lands (never his last point)
   bool harvest = false;              // Colheita de Almas: every condition on the struck ticks once more, now
   int harvestHealPct = 0;            // ... and the caster heals this % of its max HP per enemy struck
   int execPct = 0;                   // Vazio Devorador: a target left under this % of its HP dies
@@ -359,6 +361,9 @@ void resolveStep(Battle& b, const BattleStep& step, Mulberry32& rng, std::vector
 void resolveStrike(Battle& b, const BattleStep& step, bool counter, Mulberry32& rng, std::vector<BattleEffect>& out);
 // Whether the defender strikes back after the step's strike (resolveCombat's condition).
 bool strikesBack(const Battle& b, const BattleStep& step);
+bool spellIsSummon(const std::string& kind);
+int summonRange(const std::string& kind);
+
 // A summoned unit of this class as it stands when a saved fight is resumed (its numbers are then overlaid from the snapshot).
 std::optional<BattleUnit> summonSkeleton(const std::string& id, const std::string& classId);
 // Ember applyTileHazard for a unit that just stepped onto a hex (a flame under its feet burns it).

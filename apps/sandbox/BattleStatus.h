@@ -536,7 +536,7 @@ class BattleStatusSheet {
       rows.push_back({kind, about, tier, tier >= 1 && tier <= 10 ? u.spells[tier - 1] : 0});
     }
     for (SpellRow& r : rows) {
-      r.title = tr(ember::spellName(r.kind));
+      r.title = ember::spellNameIn(r.kind, en);
       r.about = ember::spellExplain(r.kind, en);
       r.note = ember::spellTrackNote(r.kind, u.level, en);
       if (r.text.empty() || r.text == r.title) r.text.clear();

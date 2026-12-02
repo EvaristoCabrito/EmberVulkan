@@ -2,39 +2,8 @@
  "clips": {
   "base": {
    "video": "Attachments/Birolho/BiroLegs/Birolho2IdleATT.mp4",
-   "first": 0,
-   "last": 139,
-   "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
-   "bootRow": 1022,
-   "bootRows": [
-    1022,
-    1022
-   ],
-   "figurePx": 878.0,
-   "bodyAt": -0.1484,
-   "frames": 140,
-   "frameMs": 41.666666666666664,
-   "nat": [
-    1158,
-    949
-   ],
-   "crop": [
-    7,
-    5,
-    1146,
-    938
-   ],
-   "box": {
-    "w": 6.48638,
-    "h": 5.3157,
-    "foot": 0.05601
-   },
-   "pattern": "content/sprites/birolho-legs/base-r02/base-{}.png"
-  },
-  "atk": {
-   "video": "Attachments/Birolho/BiroLegs/Birolho2IdleATT.mp4",
-   "first": 140,
-   "last": 200,
+   "first": 2,
+   "last": 62,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
    "bootRow": 1022,
    "bootRows": [
@@ -46,27 +15,58 @@
    "frames": 61,
    "frameMs": 41.666666666666664,
    "nat": [
-    1471,
+    1088,
+    938
+   ],
+   "crop": [
+    19,
+    4,
+    1065,
+    892
+   ],
+   "box": {
+    "w": 6.09429,
+    "h": 5.25408,
+    "foot": 0.02241
+   },
+   "pattern": "content/sprites/birolho-legs/base-r02/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/Birolho/BiroLegs/Birolho2IdleATT.mp4",
+   "first": 128,
+   "last": 194,
+   "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
+   "bootRow": 1022,
+   "bootRows": [
+    1022,
+    1022
+   ],
+   "figurePx": 878.0,
+   "bodyAt": -0.1484,
+   "frames": 67,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1425,
     1002
    ],
    "crop": [
-    184,
-    5,
-    1281,
-    997
+    138,
+    4,
+    1283,
+    998
    ],
    "box": {
-    "w": 8.23961,
+    "w": 7.98195,
     "h": 5.61257,
     "foot": 0.31928
    },
    "pattern": "content/sprites/birolho-legs/atk-r02/atk-{}.png",
-   "impact": 0.5902
+   "impact": 0.7164
   },
   "atk2": {
    "video": "Attachments/Birolho/BiroLegs/Birolhoextending_limbs_and_posing_ef1650aa_1080p.mp4",
    "first": 1,
-   "last": 93,
+   "last": 89,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
    "bootRow": 969,
    "bootRows": [
@@ -75,30 +75,30 @@
    ],
    "figurePx": 858.6,
    "bodyAt": -0.1489,
-   "frames": 93,
+   "frames": 89,
    "frameMs": 41.666666666666664,
    "nat": [
-    1819,
-    985
+    1821,
+    1025
    ],
    "crop": [
     5,
     5,
-    1750,
-    975
+    1752,
+    1020
    ],
    "box": {
-    "w": 10.4191,
-    "h": 5.64201,
-    "foot": 0.40096
+    "w": 10.43056,
+    "h": 5.87113,
+    "foot": 0.63007
    },
    "pattern": "content/sprites/birolho-legs/atk2-r02/atk2-{}.png",
-   "impact": 0.914
+   "impact": 0.9551
   },
   "unfold": {
    "video": "Attachments/Birolho/BiroLegs/Birolhoextending_limbs_and_posing_ef1650aa_1080p.mp4",
    "first": 1,
-   "last": 32,
+   "last": 35,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
    "bootRow": 969,
    "bootRows": [
@@ -107,29 +107,29 @@
    ],
    "figurePx": 858.6,
    "bodyAt": -0.1489,
-   "frames": 32,
+   "frames": 35,
    "frameMs": 41.666666666666664,
    "nat": [
-    1109,
-    971
+    1125,
+    1025
    ],
    "crop": [
-    4,
+    12,
     5,
-    979,
-    961
+    1007,
+    1020
    ],
    "box": {
-    "w": 6.35227,
-    "h": 5.56182,
-    "foot": 0.32076
+    "w": 6.44392,
+    "h": 5.87113,
+    "foot": 0.63007
    },
    "pattern": "content/sprites/birolho-legs/unfold-r02/unfold-{}.png"
   },
   "cast": {
    "video": "Attachments/Birolho/BiroLegs/BiroCastReactFall.mp4",
    "first": 1,
-   "last": 160,
+   "last": 139,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
    "bootRow": 1051,
    "bootRows": [
@@ -138,10 +138,10 @@
    ],
    "figurePx": 966.6,
    "bodyAt": -0.1476,
-   "frames": 160,
+   "frames": 139,
    "frameMs": 41.666666666666664,
    "nat": [
-    1975,
+    1977,
     1080
    ],
    "crop": [
@@ -151,17 +151,17 @@
     1080
    ],
    "box": {
-    "w": 10.04868,
+    "w": 10.05885,
     "h": 5.49497,
     "foot": 0.14246
    },
    "pattern": "content/sprites/birolho-legs/cast-r02/cast-{}.png",
-   "impact": 0.3688
+   "impact": 0.4245
   },
   "hit": {
    "video": "Attachments/Birolho/BiroLegs/BirolhoHitReactV2.mp4",
    "first": 4,
-   "last": 60,
+   "last": 56,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
    "bootRow": 987,
    "bootRows": [
@@ -170,186 +170,186 @@
    ],
    "figurePx": 897.8,
    "bodyAt": -0.1479,
-   "frames": 57,
+   "frames": 53,
    "frameMs": 41.666666666666664,
    "nat": [
-    1265,
-    976
+    1283,
+    977
    ],
    "crop": [
-    69,
+    86,
     4,
-    1191,
-    967
+    1193,
+    969
    ],
    "box": {
-    "w": 6.92946,
-    "h": 5.34637,
-    "foot": 0.17529
+    "w": 7.02806,
+    "h": 5.35184,
+    "foot": 0.18077
    },
    "pattern": "content/sprites/birolho-legs/hit-r02/hit-{}.png",
-   "impact": 0.1404
+   "impact": 0.1509
   },
   "death": {
-   "video": "Attachments/Birolho/BiroLegs/BirolhoHitReactV2.mp4",
-   "first": 88,
-   "last": 142,
+   "video": "Attachments/Birolho/BiroLegs/BiroCastReactFall.mp4",
+   "first": 144,
+   "last": 195,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
-   "bootRow": 987,
+   "bootRow": 1051,
    "bootRows": [
-    987,
-    987
+    1051,
+    1051
    ],
-   "figurePx": 897.8,
-   "bodyAt": -0.1479,
-   "frames": 55,
+   "figurePx": 966.6,
+   "bodyAt": -0.1476,
+   "frames": 52,
    "frameMs": 41.666666666666664,
    "nat": [
-    1473,
-    1015
+    1666,
+    1032
    ],
    "crop": [
-    8,
     5,
-    1461,
-    1005
+    4,
+    1610,
+    1028
    ],
    "box": {
-    "w": 8.06885,
-    "h": 5.56,
-    "foot": 0.43823
+    "w": 8.4765,
+    "h": 5.25075,
+    "foot": 0.14246
    },
    "pattern": "content/sprites/birolho-legs/death-r02/death-{}.png"
   },
   "move-down": {
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
    "first": 36,
-   "last": 71,
+   "last": 69,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
    "loopFirst": 36,
-   "loopLast": 71,
+   "loopLast": 69,
    "seamSteps": NaN,
-   "bootRow": 949,
+   "bootRow": 952,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 630.1,
-   "frames": 36,
+   "frames": 34,
    "frameMs": 41.666666666666664,
    "nat": [
-    804,
-    768
+    800,
+    769
    ],
    "crop": [
     4,
     4,
-    795,
-    760
+    792,
+    761
    ],
    "box": {
-    "w": 6.27531,
-    "h": 5.99432,
-    "foot": 0.12488
+    "w": 6.24409,
+    "h": 6.00213,
+    "foot": 0.10927
    },
    "pattern": "content/sprites/birolho-legs/move-down-r02/move-down-{}.png"
   },
   "move-up": {
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
-   "first": 72,
+   "first": 73,
    "last": 106,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
-   "loopFirst": 72,
+   "loopFirst": 73,
    "loopLast": 106,
    "seamSteps": NaN,
-   "bootRow": 947,
+   "bootRow": 948,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 598.6,
-   "frames": 35,
+   "frames": 34,
    "frameMs": 41.666666666666664,
    "nat": [
-    747,
-    780
+    749,
+    773
    ],
    "crop": [
     4,
     4,
-    738,
-    770
+    740,
+    764
    ],
    "box": {
-    "w": 6.13723,
-    "h": 6.40835,
-    "foot": 0.1561
+    "w": 6.15366,
+    "h": 6.35084,
+    "foot": 0.08216
    },
    "pattern": "content/sprites/birolho-legs/move-up-r02/move-up-{}.png"
   },
   "move-left": {
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
-   "first": 107,
-   "last": 176,
+   "first": 108,
+   "last": 168,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
-   "loopFirst": 107,
-   "loopLast": 176,
+   "loopFirst": 108,
+   "loopLast": 168,
    "seamSteps": NaN,
-   "bootRow": 951,
+   "bootRow": 953,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 632.7,
-   "frames": 70,
+   "frames": 61,
    "frameMs": 41.666666666666664,
    "nat": [
-    549,
-    789
+    550,
+    786
    ],
    "crop": [
     5,
     4,
-    539,
-    780
+    541,
+    777
    ],
    "box": {
-    "w": 4.2674,
-    "h": 6.13293,
-    "foot": 0.21765
+    "w": 4.27517,
+    "h": 6.10961,
+    "foot": 0.17101
    },
    "pattern": "content/sprites/birolho-legs/move-left-r02/move-left-{}.png"
   },
   "move": {
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
-   "first": 107,
-   "last": 176,
+   "first": 108,
+   "last": 168,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
-   "loopFirst": 107,
-   "loopLast": 176,
+   "loopFirst": 108,
+   "loopLast": 168,
    "seamSteps": NaN,
-   "bootRow": 951,
+   "bootRow": 953,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 632.7,
-   "frames": 70,
+   "frames": 61,
    "frameMs": 41.666666666666664,
    "nat": [
-    549,
-    789
+    550,
+    786
    ],
    "crop": [
-    5,
     4,
-    539,
-    780
+    4,
+    541,
+    777
    ],
    "box": {
-    "w": 4.2674,
-    "h": 6.13293,
-    "foot": 0.21765
+    "w": 4.27517,
+    "h": 6.10961,
+    "foot": 0.17101
    },
    "pattern": "content/sprites/birolho-legs/move-r02/move-{}.png"
   }

@@ -35,6 +35,7 @@ add_library(EmberEngine STATIC
   render/vfx/IceFx.cpp
   render/vfx/PoisonFx.cpp
   render/vfx/DarknessFx.cpp
+  render/vfx/EmberFx.cpp
   render/vfx/HolyFx.cpp
   render/vfx/ArcaneFx.cpp
   render/vfx/IceStorm.cpp
@@ -71,7 +72,9 @@ add_library(EmberEngine STATIC
   render/vfx/TurnUndead.cpp
   render/vfx/LightingSpellFx.cpp
   render/vfx/WaterFx.cpp
+  render/vfx/Blaze.cpp
   render/vfx/FireBolt.cpp
+  render/vfx/CorrosiveOoze.cpp
   render/MeshScene.cpp
   render/MeshBuild.cpp
   render/BoardGround.cpp

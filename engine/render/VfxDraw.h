@@ -71,6 +71,11 @@ enum class VfxMaterial : uint32_t {
                          // seed; 3 light theft, a shell: the scene behind it darker, greyer, pulled inward), the rim's light, opacity;
                          // params1 = the noise's repeats (x, y), how fast it creeps inward, seed; color = the rim's colour, a = eaten
                          // away (0 whole .. 1 gone: a tendril drawn back)
+  Ember = 26,            // ours: the Ember element on real meshes (the user's spec of 2026-11-27; vfx/EmberFx): sparks, glowing threads
+                         // and soot, no flames; dark red -> red -> salmon -> pale pink, never orange. params0 = time, mode (0 sparks,
+                         // instanced ellipsoids: c = heat, alpha, seed; 1 a thread, a tube: u head to tail; 2 the swing's arc: u along
+                         // it), the glow, opacity; params1 = (1) the glowing part of its length, repeats, seed, heat / (2) its life,
+                         // repeats, seed, how far the blade has swept; color.a = a thread eaten away (0..1)
   Textured = 19,          // ours: a cooked mesh's own material (MeshScene::addEffect), lit by the scene like resolve.hlsl: texture =
                           // base colour, params1.xyz = normal, ORM, emissive (bindless indices as floats' bits, kNoTextureIndex =
                           // none), params1.w = emissive strength (display-relative, as Standard's); color = base factor + opacity;

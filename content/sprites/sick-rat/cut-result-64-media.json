@@ -3,48 +3,48 @@
   "base": {
    "video": "Attachments/Monsters/Horse/Rat_animation_movement_instructions_c85756ad_1080p.mp4",
    "first": 0,
-   "last": 96,
+   "last": 118,
    "bootRow": 967,
    "bootRows": [
-    967,
+    966,
     967
    ],
-   "frameCountFrom": 97,
+   "frameCountFrom": 119,
    "figurePx": 784.0,
-   "scaledTo": 610.0,
+   "scaledTo": 610.4,
    "frames": 64,
-   "frameMs": 63.151041666666664,
+   "frameMs": 77.47395833333333,
    "nat": [
     1194,
-    631
+    633
    ],
    "crop": [
     4,
     5,
-    1180,
-    623
+    1179,
+    624
    ],
    "box": {
-    "w": 2.1523,
-    "h": 1.13744,
-    "foot": 0.03486
+    "w": 2.1537,
+    "h": 1.14179,
+    "foot": 0.03772
    },
    "pattern": "content/sprites/sick-rat/base-media64-v01/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Monsters/Horse/Rat_animation_movement_instructions_c85756ad_1080p.mp4",
-   "first": 96,
+   "first": 119,
    "last": 239,
    "bootRow": 992,
    "bootRows": [
     964,
     999
    ],
-   "frameCountFrom": 144,
+   "frameCountFrom": 121,
    "figurePx": 784.0,
-   "scaledTo": 610.4,
+   "scaledTo": 609.7,
    "frames": 64,
-   "frameMs": 93.75,
+   "frameMs": 78.77604166666666,
    "nat": [
     1415,
     647
@@ -58,43 +58,42 @@
    "box": {
     "w": 2.55217,
     "h": 1.16696,
-    "foot": 0.04474
+    "foot": 0.04468
    },
    "pattern": "content/sprites/sick-rat/atk-media64-v01/atk-{}.png",
-   "impact": 0.25
+   "impact": 0.3554
   },
   "move": {
    "video": "Attachments/Monsters/Horse/Rat_walks,_recoils,_and_collapses_4bffe6bf_1080p.mp4",
-   "first": 1,
-   "last": 83,
+   "first": 16,
+   "last": 75,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/sick-rat/combat 0:96",
-   "loopFirst": 1,
-   "loopLast": 83,
+   "loopFirst": 16,
+   "loopLast": 75,
    "seamSteps": NaN,
    "bootRow": 914,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 83,
    "figurePx": 697.0,
-   "scaledTo": 610.3,
-   "frames": 64,
-   "frameMs": 54.03645833333333,
+   "scaledTo": 610.2,
+   "frames": 60,
+   "frameMs": 41.666666666666664,
    "nat": [
     1398,
-    662
+    654
    ],
    "crop": [
-    6,
-    8,
-    1387,
-    647
+    5,
+    7,
+    1389,
+    643
    ],
    "box": {
     "w": 2.52037,
-    "h": 1.19348,
-    "foot": 0.08514
+    "h": 1.17906,
+    "foot": 0.08512
    },
    "pattern": "content/sprites/sick-rat/move-media64-v01/move-{}.png"
   },
@@ -163,22 +162,22 @@
   },
   "move-up": {
    "video": "Attachments/Monsters/SickRatUpandDown.mp4",
-   "first": 0,
+   "first": 11,
    "last": 119,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/sick-rat/combat 0:96",
-   "loopFirst": 0,
+   "loopFirst": 11,
    "loopLast": 119,
    "seamSteps": NaN,
-   "bootRow": 975,
+   "bootRow": 973,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 109,
    "figurePx": 680.5,
    "scaledTo": 609.7,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 70.96354166666666,
    "nat": [
     585,
     689
@@ -198,30 +197,30 @@
   },
   "move-down": {
    "video": "Attachments/Monsters/SickRatUpandDown.mp4",
-   "first": 120,
+   "first": 132,
    "last": 239,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/sick-rat/combat 0:96",
-   "loopFirst": 120,
+   "loopFirst": 132,
    "loopLast": 239,
    "seamSteps": NaN,
-   "bootRow": 970,
+   "bootRow": 971,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 108,
    "figurePx": 710.5,
    "scaledTo": 609.5,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 70.3125,
    "nat": [
     493,
     640
    ],
    "crop": [
-    4,
+    7,
     6,
-    484,
+    481,
     629
    ],
    "box": {

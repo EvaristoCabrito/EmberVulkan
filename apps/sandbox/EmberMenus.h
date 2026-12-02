@@ -725,7 +725,7 @@ class OptionsDialog {
     };
 
     if (hasGame) {
-      Section s{tr("Jogo"), nullptr, {}};
+      Section s{tr("Jogo", "Game"), nullptr, {}};
       auto button = [&](const char* id, std::string text, std::function<void()> fn, Btn style) {
         return Row{40.0f, [=, this](ImVec2 at, float rw) {
                      ImGui::SetCursorScreenPos(at);
@@ -735,18 +735,18 @@ class OptionsDialog {
                      }
                    }};
       };
-      if (actions.save) s.rows.push_back(button("##optsave", tr("Salvar jogo"), actions.save, Btn::Plain));
-      if (actions.load) s.rows.push_back(button("##optload", tr("Carregar jogo"), actions.load, Btn::Plain));
-      if (actions.title) s.rows.push_back(button("##opttitle", tr("Voltar à tela inicial"), actions.title, Btn::Ghost));
+      if (actions.save) s.rows.push_back(button("##optsave", tr("Salvar jogo", "Save game"), actions.save, Btn::Plain));
+      if (actions.load) s.rows.push_back(button("##optload", tr("Carregar jogo", "Load game"), actions.load, Btn::Plain));
+      if (actions.title) s.rows.push_back(button("##opttitle", tr("Voltar à tela inicial", "Return to title"), actions.title, Btn::Ghost));
       sections.push_back(std::move(s));
     }
     {
-      Section s{tr("Gráficos"), &iconMonitor, {}};
+      Section s{tr("Gráficos", "Graphics"), &iconMonitor, {}};
       static DevGfx fallback;
       DevGfx& g = actions.gfx ? *actions.gfx : fallback;
-      s.rows.push_back(toggle("##gfxshadows", tr("Sombras"), g.realShadows, !actions.gfx, &gfxChanged));
-      s.rows.push_back(toggle("##gfxlights", tr("Luzes locais"), g.localLights, !actions.gfx, &gfxChanged));
-      s.rows.push_back(toggle("##gfxatmo", tr("FX atmosféricos"), g.atmosphericFx, !actions.gfx, &gfxChanged));
+      s.rows.push_back(toggle("##gfxshadows", tr("Sombras", "Shadows"), g.realShadows, !actions.gfx, &gfxChanged));
+      s.rows.push_back(toggle("##gfxlights", tr("Luzes locais", "Local lights"), g.localLights, !actions.gfx, &gfxChanged));
+      s.rows.push_back(toggle("##gfxatmo", tr("FX atmosféricos", "Atmospheric FX"), g.atmosphericFx, !actions.gfx, &gfxChanged));
       // Personagens / Invocações / Inimigos: GamePrefs::kArtChoices in this order (Cinemática Média / Leve, the user 2026-11-21: every
       // frame at ~610 px, Leve that at half).
       const auto artOptions = [&] {
@@ -770,6 +770,8 @@ class OptionsDialog {
                               [&](int v) { prefs.textures3d = v == 1 ? "media" : v == 2 ? "leve" : v == 3 ? "extra" : "alta", prefsChanged = true; }));
       // Luz do grupo (ours, the user 2026-10-28): the world map at night lit around the party; OFF by default.
       s.rows.push_back(toggle("##gfxpartylight", tr("Luz do grupo à noite", "Party light at night"), prefs.partyLight, false, &prefsChanged));
+      // Normal maps (GamePrefs::normalMaps; the user, 2026-11-30): sprites whose art has a normal map lit with it; ON by default.
+      s.rows.push_back(toggle("##gfxnormalmaps", tr("Normal maps", "Normal maps"), prefs.normalMaps, false, &prefsChanged));
       // Câmera: one drop-down with every type, none of them "off" (GamePrefs::cameraType, in kCameraTypes' order).
       s.rows.push_back(select("##camtype", tr("Câmera", "Camera"), GamePrefs::cameraTypeIndex(prefs.cameraType),
                               {{tr("Original", "Original"), true}, {tr("Segue quem anda", "Follows walks"), true},
@@ -780,37 +782,37 @@ class OptionsDialog {
       // Tela cheia: ember-btn ember-btn-ghost ember-btn-sm w-full py-1.5 mt-1
       s.rows.push_back(Row{36.0f, [&](ImVec2 at, float rw) {
                              ImGui::SetCursorScreenPos(at);
-                             if (emberButton("##optfull", tr("Tela cheia"), {rw, 36.0f}, Btn::Ghost, true, 16.0f * kOptScale, !actions.fullscreen)) actions.fullscreen();
+                             if (emberButton("##optfull", tr("Tela cheia", "Fullscreen"), {rw, 36.0f}, Btn::Ghost, true, 16.0f * kOptScale, !actions.fullscreen)) actions.fullscreen();
                            }});
       sections.push_back(std::move(s));
     }
     {
-      Section s{tr("Áudio"), &iconVolume, {}};
-      s.rows.push_back(toggle("##mute", tr("Silenciar"), prefs.muted, false, &prefsChanged));
-      s.rows.push_back(toggle("##cutsound", tr("Som das cutscenes"), prefs.cutsceneEnabled, false, &prefsChanged));
-      s.rows.push_back(range("##music", tr("Música"), prefs.music, false, &prefsChanged));
-      s.rows.push_back(range("##sfx", tr("Efeitos sonoros"), prefs.sfx, false, &prefsChanged));
-      s.rows.push_back(range("##cutvol", tr("Volume da cutscene"), prefs.cutscene, !prefs.cutsceneEnabled, &prefsChanged));
+      Section s{tr("Áudio", "Audio"), &iconVolume, {}};
+      s.rows.push_back(toggle("##mute", tr("Silenciar", "Mute"), prefs.muted, false, &prefsChanged));
+      s.rows.push_back(toggle("##cutsound", tr("Som das cutscenes", "Cutscene sound"), prefs.cutsceneEnabled, false, &prefsChanged));
+      s.rows.push_back(range("##music", tr("Música", "Music"), prefs.music, false, &prefsChanged));
+      s.rows.push_back(range("##sfx", tr("Efeitos sonoros", "Sound effects"), prefs.sfx, false, &prefsChanged));
+      s.rows.push_back(range("##cutvol", tr("Volume da cutscene", "Cutscene volume"), prefs.cutscene, !prefs.cutsceneEnabled, &prefsChanged));
       sections.push_back(std::move(s));
     }
     {
-      Section s{tr("Idiomas"), &iconLanguages, {}};
+      Section s{tr("Idiomas", "Languages"), &iconLanguages, {}};
       const std::vector<std::pair<std::string, bool>> languages = {{"Português", true}, {"English", true}};
-      s.rows.push_back(select("##uilang", tr("Interface e nomes"), prefs.uiLanguage == "en" ? 1 : 0, languages, [&](int v) {
+      s.rows.push_back(select("##uilang", tr("Interface e nomes", "UI and names"), prefs.uiLanguage == "en" ? 1 : 0, languages, [&](int v) {
         prefs.uiLanguage = v ? "en" : "pt", prefsChanged = true;
       }));
-      s.rows.push_back(select("##dlglang", tr("Diálogos"), prefs.dialogueLanguage == "en" ? 1 : 0, languages, [&](int v) {
+      s.rows.push_back(select("##dlglang", tr("Diálogos", "Dialogues"), prefs.dialogueLanguage == "en" ? 1 : 0, languages, [&](int v) {
         prefs.dialogueLanguage = v ? "en" : "pt", prefsChanged = true;
       }));
-      s.rows.push_back(select("##sublang", tr("Idioma das legendas"), prefs.subtitleLanguage == "en" ? 1 : 0, {{tr("Português (Brasil)"), true}, {"English", true}},
+      s.rows.push_back(select("##sublang", tr("Idioma das legendas", "Subtitle language"), prefs.subtitleLanguage == "en" ? 1 : 0, {{tr("Português (Brasil)", "Portuguese (Brazil)"), true}, {"English", true}},
                               [&](int v) { prefs.subtitleLanguage = v ? "en" : "pt", prefsChanged = true; }));
       sections.push_back(std::move(s));
     }
     {
-      Section s{tr("Acessibilidade"), nullptr, {}};
-      s.rows.push_back(toggle("##subs", tr("Exibir legendas"), prefs.subtitles, false, &prefsChanged));
+      Section s{tr("Acessibilidade", "Accessibility"), nullptr, {}};
+      s.rows.push_back(toggle("##subs", tr("Exibir legendas", "Show subtitles"), prefs.subtitles, false, &prefsChanged));
       const int size = prefs.dialogueScale > 1.25f ? 2 : prefs.dialogueScale > 1.05f ? 1 : 0;
-      s.rows.push_back(select("##dlgsize", tr("Tamanho do diálogo"), size, {{tr("Normal"), true}, {tr("Grande"), true}, {tr("Muito grande"), true}}, [&](int v) {
+      s.rows.push_back(select("##dlgsize", tr("Tamanho do diálogo", "Dialogue size"), size, {{tr("Normal", "Normal"), true}, {tr("Grande", "Large"), true}, {tr("Muito grande", "Extra large"), true}}, [&](int v) {
         prefs.dialogueScale = v == 2 ? 1.3f : v == 1 ? 1.15f : 1.0f, prefsChanged = true;
       }));
       sections.push_back(std::move(s));
@@ -853,8 +855,8 @@ class OptionsDialog {
     emberPanel(dl, a, {a.x + w, a.y + natural});
     float y = a.y + pad;
     // header: Opções (ember-title text-2xl) and Fechar (ember-btn-ghost ember-btn-sm px-4 py-2)
-    emberTitle(dl, {a.x + pad, y + 3.0f}, 24.0f * kOptScale, tr("Opções").c_str());
-    const std::string closeLabel = tr("Fechar");
+    emberTitle(dl, {a.x + pad, y + 3.0f}, 24.0f * kOptScale, tr("Opções", "Options").c_str());
+    const std::string closeLabel = tr("Fechar", "Close");
     const float closeW = spacedTextWidth(mark(), 16.0f, closeLabel.c_str(), 0.06f) + 32.0f;
     ImGui::SetCursorScreenPos({a.x + w - pad - closeW, y});
     if (emberButton("##optclose", closeLabel, {closeW, 40.0f}, Btn::Ghost, true, 16.0f * kOptScale)) open_ = false;
@@ -891,7 +893,7 @@ class OptionsDialog {
     // footer: ember-rule mt-3 pt-3, the check and "Alterações salvas automaticamente." centred, text-xs muted
     emberRule(dl, a.x + pad, a.x + w - pad, y);
     y += 12.0f;
-    const std::string saved = prefsOk_ && gfxOk_ ? tr("Alterações salvas automaticamente.") : tr("Não foi possível gravar as alterações.", "The changes could not be saved.");
+    const std::string saved = prefsOk_ && gfxOk_ ? tr("Alterações salvas automaticamente.", "Changes saved automatically.") : tr("Não foi possível gravar as alterações.", "The changes could not be saved.");
     const float footText = 12.0f * kOptScale;
     const float tw = textWidth(ui(), footText, saved), total = 14.0f + 8.0f + tw;
     const float fx = a.x + (w - total) * 0.5f;
@@ -961,7 +963,7 @@ class BattleMenu {
     dl->AddRect(a, b, kBorder, 12.0f);
 
     float y = a.y + pad;
-    emberTitle(dl, {a.x + pad, y + 4.0f}, 24.0f, tr("Opções").c_str());
+    emberTitle(dl, {a.x + pad, y + 4.0f}, 24.0f, tr("Opções", "Options").c_str());
     ImGui::SetCursorScreenPos({b.x - pad - 32.0f, y});
     if (iconClose("##battleclose")) act = Action::Resume;
     y += headH;
@@ -969,7 +971,7 @@ class BattleMenu {
     // Velocidade: text-xs ember-kicker mb-2; grid-cols-3 gap-1 of Button sm; mb-4
     emberKicker(dl, {a.x + pad, y}, 12.0f, upperUtf8(tr("Velocidade", "Speed")).c_str());
     y += 12.0f * 1.33f + 8.0f;
-    const std::string speeds[3] = {tr("Lenta", "Slow"), tr("Normal"), tr("Rápida", "Fast")};
+    const std::string speeds[3] = {tr("Lenta", "Slow"), tr("Normal", "Normal"), tr("Rápida", "Fast")};
     const float sw = (inner - 8.0f) / 3.0f;
     for (int i = 0; i < 3; ++i) {
       ImGui::SetCursorScreenPos({a.x + pad + i * (sw + 4.0f), y});
@@ -987,8 +989,8 @@ class BattleMenu {
     const bool hover = ImGui::IsItemHovered();
     emberSlot(dl, {a.x + pad, y}, {b.x - pad, y + 40.0f}, hover);
     iconSliders(dl, {a.x + pad + 12.0f + 8.0f, y + 20.0f}, 16.0f, kAccent);
-    dl->AddText(ui(), 14.0f, {a.x + pad + 12.0f + 16.0f + 8.0f, y + 12.0f}, kFg, tr("Áudio").c_str());
-    const std::string hint = audioOpen_ ? tr("Fechar") : tr("Volumes", "Volumes");
+    dl->AddText(ui(), 14.0f, {a.x + pad + 12.0f + 16.0f + 8.0f, y + 12.0f}, kFg, tr("Áudio", "Audio").c_str());
+    const std::string hint = audioOpen_ ? tr("Fechar", "Close") : tr("Volumes", "Volumes");
     dl->AddText(ui(), 12.0f, {b.x - pad - 12.0f - textWidth(ui(), 12.0f, hint), y + 14.0f}, kMuted, hint.c_str());
     if (toggled) audioOpen_ = !audioOpen_;
     y += 40.0f;
@@ -1005,7 +1007,7 @@ class BattleMenu {
         std::string name;
         float* value;
         bool disabled;
-      } vols[3] = {{"##bmusic", upperUtf8(tr("Música")), &p.music, false},
+      } vols[3] = {{"##bmusic", upperUtf8(tr("Música", "Music")), &p.music, false},
                      {"##bsfx", upperUtf8(tr("Efeitos", "Effects")), &p.sfx, false},
                      {"##bcut", upperUtf8(tr("Cutscenes", "Cutscenes")), &p.cutscene, false}};
       float vy = y + 12.0f;
@@ -1025,10 +1027,10 @@ class BattleMenu {
 
     // flex-col gap-2: Opções (ghost py-3), Continuar (primary), Desistir / Encerrar teste, Tela inicial
     ImGui::SetCursorScreenPos({a.x + pad, y});
-    if (emberButton("##bopts", tr("Opções"), {inner, 48.0f}, Btn::Ghost, false, 16.0f)) act = Action::Options;
+    if (emberButton("##bopts", tr("Opções", "Options"), {inner, 48.0f}, Btn::Ghost, false, 16.0f)) act = Action::Options;
     y += 48.0f + 8.0f;
     ImGui::SetCursorScreenPos({a.x + pad, y});
-    if (emberButton("##bresume", tr("Continuar"), {inner, 44.0f}, Btn::Primary, false, 14.0f)) act = Action::Resume;
+    if (emberButton("##bresume", tr("Continuar", "Continue"), {inner, 44.0f}, Btn::Primary, false, 14.0f)) act = Action::Resume;
     y += 44.0f + 8.0f;
     // GameApp's own labels for these two ("Save", "Load").
     if (canSave) {

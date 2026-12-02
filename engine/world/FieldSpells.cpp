@@ -412,6 +412,343 @@ Json FieldSpells::discardRune(const Json& save, const std::string& runeId) {
   return next;
 }
 
+// --- The six field spells of 2026-11-27 (ours): the Mago Negro's Olho Arcano and Véu Ilusório, the Conjurador's Familiar Coletor
+// and Elo Vital, the Curandeiro's Purificar and Erguer o Caído ---------------------------------------------------------------
+
+namespace {
+// One more use of `tier` spent by `hero`.
+void spendUse(Json& next, const std::string& hero, int tier) {
+  if (!next["spellUses"].is_object()) next["spellUses"] = Json::object();
+  if (!next["spellUses"][hero].is_object()) next["spellUses"][hero] = Json::object();
+  const std::string key = "tier" + std::to_string(tier);
+  next["spellUses"][hero][key] = number(num(next["spellUses"][hero], key).value_or(0) + 1);
+}
+}  // namespace
+
+std::vector<std::string> FieldSpells::casters(const Json& save, bool test, const std::string& cls, int level) const {
+  std::vector<std::string> out;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    if (fieldClass(classOf(save, h)) == cls && levelOf(save, h) >= level) out.push_back(h);
+  }
+  return out;
+}
+
+std::string FieldSpells::fieldClass(const std::string& classId) {
+  const std::string base = rulesClass(classId);
+  return base == "aldric" ? "lancer" : base;
+}
+
+// Olho Arcano: the hexes of the board within the radius of the party's that the save has not explored yet.
+int FieldSpells::eyeHidden(const Json& save, int level) const {
+  const Json& pos = child(save, "overworldPos");
+  const int col = static_cast<int>(num(pos, "col").value_or(0)), row = static_cast<int>(num(pos, "row").value_or(0)), radius = eyeRadius(level);
+  const Json& explored = child(save, "exploredHexes");
+  int count = 0;
+  for (int r = row - radius; r <= row + radius; ++r)
+    for (int c = col - radius; c <= col + radius; ++c)
+      if (world_.isCell(c, r) && Battle::distance({col, row}, {c, r}) <= radius && !has(explored, std::format("{},{}", c, r))) ++count;
+  return count;
+}
+
+std::optional<Json> FieldSpells::castEye(const Json& save, const std::string& hero, int* revealed) const {
+  if (rulesClass(classOf(save, hero)) != "mage" || levelOf(save, hero) < kEyeUnlockLevel || !canEye(save, hero)) return std::nullopt;
+  const Json& pos = child(save, "overworldPos");
+  const int col = static_cast<int>(num(pos, "col").value_or(0)), row = static_cast<int>(num(pos, "row").value_or(0)), radius = eyeRadius(levelOf(save, hero));
+  Json next = save;
+  if (!next["exploredHexes"].is_array()) next["exploredHexes"] = Json::array();
+  int count = 0;
+  for (int r = row - radius; r <= row + radius; ++r)
+    for (int c = col - radius; c <= col + radius; ++c) {
+      const std::string hex = std::format("{},{}", c, r);
+      if (!world_.isCell(c, r) || Battle::distance({col, row}, {c, r}) > radius || has(next["exploredHexes"], hex)) continue;
+      next["exploredHexes"].push_back(hex);
+      ++count;
+    }
+  spendUse(next, hero, kEyeTier);
+  if (revealed) *revealed = count;
+  return next;
+}
+
+int FieldSpells::alertDays(const Json& save) { return std::max(0, static_cast<int>(std::ceil(num(save, "alertStreak").value_or(0)))); }
+
+// Véu Ilusório: the alert (Overworld::step: a battle on the road twice as likely while save.alertStreak counts days) ends now.
+std::optional<Json> FieldSpells::castVeil(const Json& save, const std::string& hero) const {
+  if (rulesClass(classOf(save, hero)) != "mage" || levelOf(save, hero) < kVeilUnlockLevel || !canVeil(save, hero)) return std::nullopt;
+  Json next = save;
+  next["alertStreak"] = 0;
+  spendUse(next, hero, kVeilTier);
+  return next;
+}
+
+// Familiar Coletor: the familiar brings back ONE POTION (no other field spell gives one): a chest's weighted pick (Overworld::step's
+// lootBag roll over tables.potions) among the potions some hero of the party can still carry, into the bag of the first hero with room.
+namespace {
+// The heroes of the party (in the heroes' order) whose bag still has room for `potion`.
+std::vector<std::string> roomFor(const Overworld& world, const Json& save, bool test, const Json& potion) {
+  std::vector<std::string> out;
+  if (!potion.is_object() || !potion.contains("id") || !potion["id"].is_string()) return out;
+  const std::string kind = potion["id"].get<std::string>();
+  const double carryMax = num(potion, "carryMax").value_or(0);
+  for (const char* h : kHeroes)
+    if (world.inParty(h, save, test) && num(child(child(save, "bags"), h), kind).value_or(0.0) < carryMax) out.push_back(h);
+  return out;
+}
+}  // namespace
+
+bool FieldSpells::potionRoom(const Json& save, bool test) const {
+  const Json& potions = child(world_.tables(), "potions");
+  if (!potions.is_array()) return false;
+  for (const Json& p : potions)
+    if (!roomFor(world_, save, test, p).empty()) return true;
+  return false;
+}
+
+std::optional<Json> FieldSpells::castForage(const Json& save, const std::string& hero, bool test, const std::function<double()>& rng, std::string* potion,
+                                            std::string* receiver) const {
+  if (rulesClass(classOf(save, hero)) != "conjurer" || levelOf(save, hero) < kForageUnlockLevel || !canForage(save, hero, test)) return std::nullopt;
+  const Json& potions = child(world_.tables(), "potions");
+  std::vector<const Json*> pool;
+  double total = 0;
+  for (const Json& p : potions)
+    if (!roomFor(world_, save, test, p).empty()) pool.push_back(&p), total += num(p, "weight").value_or(1.0);
+  if (pool.empty()) return std::nullopt;
+  const Json* pick = pool.back();
+  double roll = rng() * total;
+  for (const Json* p : pool) {
+    roll -= num(*p, "weight").value_or(1.0);
+    if (roll <= 0) {
+      pick = p;
+      break;
+    }
+  }
+  const std::string kind = (*pick)["id"].get<std::string>(), to = roomFor(world_, save, test, *pick).front();
+  Json next = save;
+  if (!next["bags"].is_object()) next["bags"] = Json::object();
+  if (!next["bags"][to].is_object()) next["bags"][to] = child(world_.tables(), "emptyBag").is_object() ? child(world_.tables(), "emptyBag") : Json::object();
+  next["bags"][to][kind] = number(num(child(child(save, "bags"), to), kind).value_or(0.0) + 1);
+  spendUse(next, hero, kForageTier);
+  if (potion) *potion = pick->value("name", kind);
+  if (receiver) *receiver = to;
+  return next;
+}
+
+// Elo Vital: the standing heroes' HP put together and shared out by their maximums: every one ends at the same share of its own.
+bool FieldSpells::linkUneven(const Json& save, bool test) const {
+  const InnRules rules(inn_, world_);
+  int standing = 0, total = 0, totalMax = 0;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    ++standing, total += rules.statusHp(save, h), totalMax += rules.statusMaxHp(save, h);
+  }
+  if (standing < 2 || totalMax <= 0) return false;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    const int max = rules.statusMaxHp(save, h);
+    const int share = std::clamp(static_cast<int>(std::lround(static_cast<double>(max) * total / totalMax)), 1, max);
+    if (share != rules.statusHp(save, h)) return true;
+  }
+  return false;
+}
+
+std::optional<Json> FieldSpells::castLink(const Json& save, const std::string& hero, bool test, int* percent) const {
+  if (rulesClass(classOf(save, hero)) != "conjurer" || levelOf(save, hero) < kLinkUnlockLevel || !canLink(save, hero, test)) return std::nullopt;
+  const InnRules rules(inn_, world_);
+  int total = 0, totalMax = 0;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    total += rules.statusHp(save, h), totalMax += rules.statusMaxHp(save, h);
+  }
+  if (totalMax <= 0) return std::nullopt;
+  Json next = save;
+  if (!next["unitHp"].is_object()) next["unitHp"] = Json::object();
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    const int max = rules.statusMaxHp(save, h);
+    next["unitHp"][h] = std::clamp(static_cast<int>(std::lround(static_cast<double>(max) * total / totalMax)), 1, max);
+  }
+  spendUse(next, hero, kLinkTier);
+  if (percent) *percent = static_cast<int>(std::lround(100.0 * total / totalMax));
+  return next;
+}
+
+// Purificar: every hero of the party (standing or not) rid of its road disease and of its poison, as the inn's cure leaves them.
+int FieldSpells::afflicted(const Json& save, bool test) const {
+  const InnRules rules(inn_, world_);
+  int count = 0;
+  for (const char* h : kHeroes)
+    if (world_.inParty(h, save, test) && (rules.diseased(save, h) || rules.poisoned(save, h))) ++count;
+  return count;
+}
+
+std::optional<Json> FieldSpells::castPurify(const Json& save, const std::string& hero, bool test, int* cured) const {
+  if (rulesClass(classOf(save, hero)) != "healer" || levelOf(save, hero) < kPurifyUnlockLevel || !canPurify(save, hero, test)) return std::nullopt;
+  const InnRules rules(inn_, world_);
+  Json next = save;
+  int count = 0;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || !(rules.diseased(save, h) || rules.poisoned(save, h))) continue;
+    if (next["heroDiseases"].is_object()) next["heroDiseases"].erase(h);
+    if (next["heroPoisons"].is_object()) next["heroPoisons"].erase(h);
+    ++count;
+  }
+  spendUse(next, hero, kPurifyTier);
+  if (cured) *cured = count;
+  return next;
+}
+
+// Erguer o Caído: the first fallen hero of the party (in the heroes' order) stands again at a quarter of its HP.
+std::vector<std::string> FieldSpells::fallen(const Json& save, bool test) const {
+  std::vector<std::string> out;
+  for (const char* h : kHeroes)
+    if (world_.inParty(h, save, test) && num(child(save, "unitHp"), h).value_or(1) <= 0) out.push_back(h);
+  return out;
+}
+
+std::optional<Json> FieldSpells::castRaise(const Json& save, const std::string& hero, bool test, std::string* who) const {
+  if (rulesClass(classOf(save, hero)) != "healer" || levelOf(save, hero) < kRaiseUnlockLevel || !canRaise(save, hero, test)) return std::nullopt;
+  const std::vector<std::string> down = fallen(save, test);
+  if (down.empty()) return std::nullopt;
+  const InnRules rules(inn_, world_);
+  Json next = save;
+  if (!next["unitHp"].is_object()) next["unitHp"] = Json::object();
+  next["unitHp"][down.front()] = std::max(1, static_cast<int>(std::lround(rules.statusMaxHp(save, down.front()) * 0.25)));
+  spendUse(next, hero, kRaiseTier);
+  if (who) *who = down.front();
+  return next;
+}
+
+// --- The weapon classes' six field skills of 2026-11-27 (ours): the Vanguarda's Marcha Forçada and Treino de Campo, the Arqueiro's
+// Curtir Peles and Trilha Oculta, the Lanceiro's Curativos de Campo and Partilhar Provisões ------------------------------------
+
+int FieldSpells::marchLeft(const Json& save) { return std::max(0, static_cast<int>(num(save, kMarchKey).value_or(0))); }
+
+// Marcha Forçada: the save counts the hexes it still covers (Overworld::step halves a hex's hours and spends one). A new march starts
+// the count over at the caster's own reach (it never adds up).
+std::optional<Json> FieldSpells::castMarch(const Json& save, const std::string& hero) const {
+  if (fieldClass(classOf(save, hero)) != "vanguard" || levelOf(save, hero) < kMarchUnlockLevel || !canMarch(save, hero)) return std::nullopt;
+  Json next = save;
+  next[kMarchKey] = std::max(marchLeft(save), marchHexes(levelOf(save, hero)));
+  spendUse(next, hero, kMarchTier);
+  return next;
+}
+
+// Treino de Campo: the travel training each hero chose (save.travelTraining, Overworld::step's skills.ts advanceTravelTraining), three
+// of its steps at once, never past the skill cap.
+int FieldSpells::trainees(const Json& save, bool test) const {
+  const double cap = world_.tables().value("skillCap", 100.0);
+  int count = 0;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    const Json& id = child(child(save, "travelTraining"), h);
+    if (!id.is_string() || id.get<std::string>().empty()) continue;
+    if (num(child(child(save, "heroSkills"), h), id.get<std::string>()).value_or(0.0) < cap) ++count;
+  }
+  return count;
+}
+
+std::optional<Json> FieldSpells::castDrill(const Json& save, const std::string& hero, bool test, int* trained) const {
+  if (fieldClass(classOf(save, hero)) != "vanguard" || levelOf(save, hero) < kDrillUnlockLevel || !canDrill(save, hero, test)) return std::nullopt;
+  const double cap = world_.tables().value("skillCap", 100.0), gain = 3.0 * world_.tables().value("skillGain", 0.1);
+  Json next = save;
+  if (!next["heroSkills"].is_object()) next["heroSkills"] = Json::object();
+  int count = 0;
+  for (const char* h : kHeroes) {
+    if (!world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    const Json& id = child(child(save, "travelTraining"), h);
+    if (!id.is_string() || id.get<std::string>().empty()) continue;
+    const std::string skill = id.get<std::string>();
+    const double now = num(child(child(save, "heroSkills"), h), skill).value_or(0.0);
+    if (now >= cap) continue;
+    if (!next["heroSkills"][h].is_object()) next["heroSkills"][h] = Json::object();
+    next["heroSkills"][h][skill] = number(std::min(cap, std::round((now + gain) * 10.0) / 10.0));
+    ++count;
+  }
+  spendUse(next, hero, kDrillTier);
+  if (trained) *trained = count;
+  return next;
+}
+
+FoodPower FieldSpells::hidesPower(int level) {
+  if (level >= 22) return {4, 6, 0, 0};
+  if (level >= 12) return {3, 6, 0, 0};
+  return {2, 6, 0, 0};
+}
+
+// Curtir Peles: Gold (the save's "ember").
+std::optional<Json> FieldSpells::castHides(const Json& save, const std::string& hero, const std::function<double()>& rng, int* gold) const {
+  if (fieldClass(classOf(save, hero)) != "archer" || levelOf(save, hero) < kHidesUnlockLevel || !canHides(save, hero)) return std::nullopt;
+  const FoodPower power = hidesPower(levelOf(save, hero));
+  int gained = power.bonus;
+  for (int i = 0; i < power.dice; ++i) gained += 1 + static_cast<int>(std::floor(rng() * power.faces));  // rollDice
+  Json next = save;
+  next["ember"] = number(num(save, "ember").value_or(0) + gained);
+  spendUse(next, hero, kHidesTier);
+  if (gold) *gold = gained;
+  return next;
+}
+
+int FieldSpells::trailLeft(const Json& save) { return std::max(0, static_cast<int>(num(save, kTrailKey).value_or(0))); }
+
+// Trilha Oculta: the save counts the hexes it still covers (on them a road encounter takes nothing from the party and leaves no alert: Overworld::step, which spends one; it changes no battle, the Prece does that). A new trail
+// starts the count over at the caster's own reach (it never adds up).
+std::optional<Json> FieldSpells::castTrail(const Json& save, const std::string& hero) const {
+  if (fieldClass(classOf(save, hero)) != "archer" || levelOf(save, hero) < kTrailUnlockLevel || !canTrail(save, hero)) return std::nullopt;
+  Json next = save;
+  next[kTrailKey] = std::max(trailLeft(save), trailHexes(levelOf(save, hero)));
+  spendUse(next, hero, kTrailTier);
+  return next;
+}
+
+int FieldSpells::dressLeft(const Json& save) { return std::max(0, static_cast<int>(num(save, kDressKey).value_or(0))); }
+
+// Curativos de Campo: wounds cleaned and covered. It heals nobody (the Acampamento does that): while the save counts hexes under it
+// nobody catches a road disease, neither the days' own chance nor a rain's cold (Overworld::step, which spends one a hex). A new
+// dressing starts the count over at the caster's own reach (it never adds up).
+std::optional<Json> FieldSpells::castDress(const Json& save, const std::string& hero) const {
+  if (fieldClass(classOf(save, hero)) != "lancer" || levelOf(save, hero) < kDressUnlockLevel || !canDress(save, hero)) return std::nullopt;
+  Json next = save;
+  next[kDressKey] = std::max(dressLeft(save), dressHexes(levelOf(save, hero)));
+  spendUse(next, hero, kDressTier);
+  return next;
+}
+
+// Partilhar Provisões: a shared hot meal. It fills no hunger bar (Criar Comida e Água does that): every OTHER standing hero of the
+// party gets back one spent use of tier 1 (and one of tier 2 from the caster's level 15), the only field spell that gives uses back.
+int FieldSpells::weary(const Json& save, const std::string& hero, bool test) const {
+  const int tiers = shareTiers(levelOf(save, hero));
+  int count = 0;
+  for (const char* h : kHeroes) {
+    if (hero == h || !world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    bool spent = false;
+    for (int t = 1; t <= tiers; ++t) spent = spent || num(child(child(save, "spellUses"), h), "tier" + std::to_string(t)).value_or(0) > 0;
+    if (spent) ++count;
+  }
+  return count;
+}
+
+std::optional<Json> FieldSpells::castShare(const Json& save, const std::string& hero, bool test, int* rested) const {
+  if (fieldClass(classOf(save, hero)) != "lancer" || levelOf(save, hero) < kShareUnlockLevel || !canShare(save, hero, test)) return std::nullopt;
+  const int tiers = shareTiers(levelOf(save, hero));
+  Json next = save;
+  int count = 0;
+  for (const char* h : kHeroes) {
+    if (hero == h || !world_.inParty(h, save, test) || num(child(save, "unitHp"), h).value_or(1) <= 0) continue;
+    bool any = false;
+    for (int t = 1; t <= tiers; ++t) {
+      const std::string key = "tier" + std::to_string(t);
+      const double used = num(child(child(save, "spellUses"), h), key).value_or(0);
+      if (used <= 0) continue;
+      next["spellUses"][h][key] = number(used - 1);
+      any = true;
+    }
+    if (any) ++count;
+  }
+  spendUse(next, hero, kShareTier);
+  if (rested) *rested = count;
+  return next;
+}
+
 std::optional<Json> FieldSpells::castWarp(const Json& save, const std::string& hero, const std::string& cityId) const {
   if (rulesClass(classOf(save, hero)) != "mage" || levelOf(save, hero) < kWarpUnlockLevel) return std::nullopt;
   const MapLocation* city = nullptr;

@@ -12,21 +12,716 @@
    "src": "build/video-cut/voss-veo/idle",
    "video": "Attachments/VeoVoss/Idle/VossV2Idle.mp4",
    "first": 16,
-   "last": 120,
+   "last": 107,
    "mode": "pingpong",
-   "why": "the user, 2026-10-25: the idle jumped where its loop restarted (the video never comes back to its first pose): played back and forth (\"try 1\"), the whole stretch, no seam"
+   "why": "the user, 2026-10-25: the idle jumped where its loop restarted (the video never comes back to its first pose): played back and forth (\"try 1\"), the whole stretch, no seam",
+   "whyEnd": "the user, 2026-11-27: ends before the head starts turning again (108)"
   },
   {
    "clip": "move",
    "pose": "walk",
    "kind": "walk",
-   "src": "build/video-cut/voss-veo/walk-right",
-   "video": "Attachments/VeoVoss/WalkRight/Voss_walking_to_the_right_20261017230249.mp4",
-   "first": 20,
-   "last": 191,
+   "src": "build/video-cut/voss-walkright-v3",
+   "video": "Attachments/Voss/VossWalkRightV3.mp4",
+   "first": 14,
+   "last": 101,
    "mode": "loop",
-   "why": "the user, 2026-10-25: \"usar o máximo de tempo possível do video\": the whole walk (29..152, 124 frames), the seam trims at most 24; the user, 2026-10-25: \"usar o máximo de tempo possível do video\": the whole walk (29..152, 124 frames), the seam trims at most 36",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "why": "the user, 2026-11-30: \"Option without the glitch so its closer to the other side walk\": VossWalkRightV3 14-101 (88 frames, before the seam Veo left at 5 s, 119->120); its loop seam 2.1x a normal step; edge key on (the shredded robe)",
+   "version": "r03",
+   "edgeKey": true,
+   "colorMatch": {
+    "reference": "build/video-cut/voss-veo/idle 16:120",
+    "frames": "14:101",
+    "r": [
+     [
+      0.0,
+      0.001062
+     ],
+     [
+      0.000304,
+      0.001214
+     ],
+     [
+      0.000607,
+      0.001518
+     ],
+     [
+      0.000911,
+      0.001518
+     ],
+     [
+      0.001214,
+      0.001821
+     ],
+     [
+      0.001518,
+      0.001821
+     ],
+     [
+      0.002125,
+      0.002428
+     ],
+     [
+      0.003035,
+      0.002732
+     ],
+     [
+      0.003347,
+      0.003035
+     ],
+     [
+      0.004025,
+      0.003677
+     ],
+     [
+      0.005182,
+      0.004025
+     ],
+     [
+      0.006049,
+      0.005182
+     ],
+     [
+      0.006995,
+      0.006049
+     ],
+     [
+      0.008568,
+      0.006995
+     ],
+     [
+      0.009721,
+      0.008568
+     ],
+     [
+      0.01096,
+      0.009721
+     ],
+     [
+      0.012983,
+      0.01096
+     ],
+     [
+      0.014444,
+      0.013702
+     ],
+     [
+      0.015996,
+      0.015996
+     ],
+     [
+      0.0185,
+      0.019382
+     ],
+     [
+      0.020289,
+      0.022174
+     ],
+     [
+      0.025187,
+      0.028426
+     ],
+     [
+      0.030713,
+      0.040915
+     ],
+     [
+      0.036889,
+      0.05448
+     ],
+     [
+      0.043735,
+      0.07036
+     ],
+     [
+      0.052861,
+      0.099899
+     ],
+     [
+      0.06301,
+      0.130136
+     ],
+     [
+      0.095307,
+      0.208637
+     ],
+     [
+      0.147027,
+      0.318547
+     ],
+     [
+      0.304987,
+      0.533276
+     ]
+    ],
+    "g": [
+     [
+      0.0,
+      0.001062
+     ],
+     [
+      0.000304,
+      0.001214
+     ],
+     [
+      0.000607,
+      0.001518
+     ],
+     [
+      0.000911,
+      0.001518
+     ],
+     [
+      0.001214,
+      0.001821
+     ],
+     [
+      0.001518,
+      0.001821
+     ],
+     [
+      0.001821,
+      0.002428
+     ],
+     [
+      0.002732,
+      0.002732
+     ],
+     [
+      0.003347,
+      0.003035
+     ],
+     [
+      0.004025,
+      0.003677
+     ],
+     [
+      0.005182,
+      0.004025
+     ],
+     [
+      0.006049,
+      0.005182
+     ],
+     [
+      0.006995,
+      0.006049
+     ],
+     [
+      0.008568,
+      0.006995
+     ],
+     [
+      0.009721,
+      0.008568
+     ],
+     [
+      0.01096,
+      0.009721
+     ],
+     [
+      0.012983,
+      0.01096
+     ],
+     [
+      0.014444,
+      0.013702
+     ],
+     [
+      0.015996,
+      0.015209
+     ],
+     [
+      0.0185,
+      0.0185
+     ],
+     [
+      0.020289,
+      0.022174
+     ],
+     [
+      0.024158,
+      0.028426
+     ],
+     [
+      0.029557,
+      0.040915
+     ],
+     [
+      0.035601,
+      0.05448
+     ],
+     [
+      0.042311,
+      0.068478
+     ],
+     [
+      0.051269,
+      0.097587
+     ],
+     [
+      0.061246,
+      0.127438
+     ],
+     [
+      0.088656,
+      0.201556
+     ],
+     [
+      0.132868,
+      0.309469
+     ],
+     [
+      0.283149,
+      0.527115
+     ]
+    ],
+    "b": [
+     [
+      0.0,
+      0.001062
+     ],
+     [
+      0.000304,
+      0.001518
+     ],
+     [
+      0.000911,
+      0.001821
+     ],
+     [
+      0.001518,
+      0.001821
+     ],
+     [
+      0.001821,
+      0.002428
+     ],
+     [
+      0.002732,
+      0.002732
+     ],
+     [
+      0.003347,
+      0.003035
+     ],
+     [
+      0.004025,
+      0.003677
+     ],
+     [
+      0.004777,
+      0.004025
+     ],
+     [
+      0.005605,
+      0.005182
+     ],
+     [
+      0.006995,
+      0.006049
+     ],
+     [
+      0.008023,
+      0.006995
+     ],
+     [
+      0.009134,
+      0.008568
+     ],
+     [
+      0.01033,
+      0.009721
+     ],
+     [
+      0.012286,
+      0.01096
+     ],
+     [
+      0.013702,
+      0.012983
+     ],
+     [
+      0.015209,
+      0.015209
+     ],
+     [
+      0.017642,
+      0.0185
+     ],
+     [
+      0.020289,
+      0.022174
+     ],
+     [
+      0.024158,
+      0.028426
+     ],
+     [
+      0.028426,
+      0.039546
+     ],
+     [
+      0.03434,
+      0.052861
+     ],
+     [
+      0.039546,
+      0.068478
+     ],
+     [
+      0.048172,
+      0.097587
+     ],
+     [
+      0.057805,
+      0.124772
+     ],
+     [
+      0.078187,
+      0.194618
+     ],
+     [
+      0.116971,
+      0.300544
+     ],
+     [
+      0.262251,
+      0.514918
+     ]
+    ]
+   }
+  },
+  {
+   "clip": "move-left2",
+   "pose": "walkLeft",
+   "kind": "walk",
+   "src": "build/video-cut/voss-walkleft-v3",
+   "video": "Attachments/Voss/VossWalkLeftV3.mp4",
+   "first": 1,
+   "last": 138,
+   "mode": "loop",
+   "why": "the user, 2026-11-30, VossWalkLeftV3 (same first and last frame): \"he is going to stop and go every 6 seconds?\": frames 139-142 are the still landing on the end picture and are left out, frame 0 too; 1-138 (138 frames) closes at 0.82x a normal step, no stop; edge key on",
+   "version": "r02",
+   "edgeKey": true,
+   "colorMatch": {
+    "reference": "build/video-cut/voss-veo/idle 16:120",
+    "frames": "1:138",
+    "r": [
+     [
+      0.0,
+      0.001275
+     ],
+     [
+      0.000304,
+      0.001821
+     ],
+     [
+      0.000607,
+      0.002428
+     ],
+     [
+      0.001214,
+      0.002732
+     ],
+     [
+      0.001518,
+      0.003035
+     ],
+     [
+      0.002428,
+      0.003677
+     ],
+     [
+      0.003035,
+      0.004025
+     ],
+     [
+      0.003347,
+      0.005182
+     ],
+     [
+      0.004025,
+      0.006049
+     ],
+     [
+      0.005182,
+      0.006995
+     ],
+     [
+      0.005605,
+      0.008568
+     ],
+     [
+      0.006512,
+      0.009721
+     ],
+     [
+      0.008023,
+      0.01096
+     ],
+     [
+      0.009721,
+      0.013702
+     ],
+     [
+      0.01096,
+      0.015996
+     ],
+     [
+      0.013702,
+      0.019382
+     ],
+     [
+      0.017642,
+      0.022174
+     ],
+     [
+      0.021219,
+      0.028426
+     ],
+     [
+      0.029557,
+      0.040915
+     ],
+     [
+      0.036889,
+      0.05448
+     ],
+     [
+      0.046665,
+      0.07036
+     ],
+     [
+      0.064803,
+      0.099899
+     ],
+     [
+      0.082283,
+      0.130136
+     ],
+     [
+      0.127438,
+      0.208637
+     ],
+     [
+      0.198069,
+      0.318547
+     ],
+     [
+      0.450786,
+      0.533276
+     ]
+    ],
+    "g": [
+     [
+      0.0,
+      0.001275
+     ],
+     [
+      0.000304,
+      0.001821
+     ],
+     [
+      0.000607,
+      0.002428
+     ],
+     [
+      0.000911,
+      0.002732
+     ],
+     [
+      0.001518,
+      0.003035
+     ],
+     [
+      0.002428,
+      0.003677
+     ],
+     [
+      0.002732,
+      0.004025
+     ],
+     [
+      0.003347,
+      0.005182
+     ],
+     [
+      0.004025,
+      0.006049
+     ],
+     [
+      0.004777,
+      0.006995
+     ],
+     [
+      0.005605,
+      0.008568
+     ],
+     [
+      0.006512,
+      0.009721
+     ],
+     [
+      0.008023,
+      0.01096
+     ],
+     [
+      0.009134,
+      0.013702
+     ],
+     [
+      0.01096,
+      0.015209
+     ],
+     [
+      0.013702,
+      0.0185
+     ],
+     [
+      0.016807,
+      0.022174
+     ],
+     [
+      0.021219,
+      0.028426
+     ],
+     [
+      0.028426,
+      0.040915
+     ],
+     [
+      0.035601,
+      0.05448
+     ],
+     [
+      0.045186,
+      0.068478
+     ],
+     [
+      0.059511,
+      0.097587
+     ],
+     [
+      0.076185,
+      0.127438
+     ],
+     [
+      0.119538,
+      0.201556
+     ],
+     [
+      0.187821,
+      0.309469
+     ],
+     [
+      0.439657,
+      0.527115
+     ]
+    ],
+    "b": [
+     [
+      0.0,
+      0.001344
+     ],
+     [
+      0.000304,
+      0.002428
+     ],
+     [
+      0.000607,
+      0.002732
+     ],
+     [
+      0.000911,
+      0.003035
+     ],
+     [
+      0.001518,
+      0.003677
+     ],
+     [
+      0.002125,
+      0.004025
+     ],
+     [
+      0.002732,
+      0.005182
+     ],
+     [
+      0.003347,
+      0.006049
+     ],
+     [
+      0.004025,
+      0.006995
+     ],
+     [
+      0.004777,
+      0.008568
+     ],
+     [
+      0.005605,
+      0.009721
+     ],
+     [
+      0.006995,
+      0.01096
+     ],
+     [
+      0.008023,
+      0.012983
+     ],
+     [
+      0.009721,
+      0.015209
+     ],
+     [
+      0.012286,
+      0.0185
+     ],
+     [
+      0.015209,
+      0.022174
+     ],
+     [
+      0.019382,
+      0.028426
+     ],
+     [
+      0.026241,
+      0.039546
+     ],
+     [
+      0.033105,
+      0.052861
+     ],
+     [
+      0.040915,
+      0.068478
+     ],
+     [
+      0.05448,
+      0.097587
+     ],
+     [
+      0.07036,
+      0.124772
+     ],
+     [
+      0.109462,
+      0.194618
+     ],
+     [
+      0.174647,
+      0.300544
+     ],
+     [
+      0.423268,
+      0.514918
+     ]
+    ]
+   }
   },
   {
    "clip": "move-left",
@@ -34,11 +729,11 @@
    "kind": "walk",
    "src": "build/video-cut/voss-veo/walk-left",
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
-   "first": 0,
-   "last": 191,
+   "first": 39,
+   "last": 147,
    "mode": "loop",
    "why": "the user, 2026-10-25: \"usar o máximo de tempo possível do video\": the whole walk (0..148, 149 frames), the seam trims at most 24; the user, 2026-10-25: \"usar o máximo de tempo possível do video\": the whole walk (0..148, 149 frames), the seam trims at most 48",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "cast",
@@ -96,345 +791,285 @@
    "pose": "hit",
    "label": "Dano",
    "kind": "stand",
-   "src": "build/video-cut/redo-sonnet/voss-veo__hit-v2",
-   "video": "Attachments/KaelV3/VossCharacter_taking_impact_jolt_3f33452d_1080p.mp4",
-   "first": 2,
-   "last": 52,
+   "src": "build/video-cut/voss-recoil",
+   "video": "Attachments/Voss/VossRecoilSeamless.mp4",
+   "first": 0,
+   "last": 93,
    "mode": "once",
    "bodyAt": -0.242,
-   "why": "the user, 2026-11-17: the new hit react (VossCharacter_taking_impact_jolt...1080p), from his stance, the recoil, back to it; the old one is emote01",
-   "version": "r01",
+   "why": "the user, 2026-11-29: \"VossRecoilSeamless on Voss folder fixes the react\": his new recoil, from his idle stance and back to it, the whole video 0-93 (1080p, 94 frames, the figure inside the picture in every frame); the r01 hit (impact_jolt 2-52) stays on disk",
+   "version": "r02",
    "edgeKey": true,
    "colorMatch": {
-    "reference": "C:\\EmberEngineB\\build/video-cut/voss-veo/idle 16:120",
-    "frames": "44:56",
+    "reference": "build/video-cut/voss-veo/idle 16:120",
+    "frames": "0:8,85:93",
     "r": [
      [
       0.0,
-      0.001113
+      0.001556
      ],
      [
       0.000304,
-      0.001518
+      0.002884
      ],
      [
       0.000607,
-      0.001669
+      0.003851
      ],
      [
       0.000911,
-      0.002125
-     ],
-     [
-      0.001518,
-      0.002732
-     ],
-     [
-      0.001821,
-      0.003035
-     ],
-     [
-      0.002732,
-      0.003677
-     ],
-     [
-      0.003035,
-      0.004025
-     ],
-     [
-      0.003677,
       0.005182
      ],
      [
-      0.004777,
+      0.001518,
       0.006049
      ],
      [
-      0.005605,
+      0.002125,
       0.006995
      ],
      [
-      0.006995,
+      0.003035,
       0.008568
      ],
      [
-      0.008568,
+      0.003677,
       0.009721
      ],
      [
-      0.01033,
+      0.005182,
       0.01096
      ],
      [
-      0.012983,
+      0.006512,
       0.013702
      ],
      [
-      0.015209,
+      0.008568,
       0.015996
      ],
      [
-      0.0185,
+      0.01096,
       0.019382
      ],
      [
-      0.022174,
+      0.014444,
       0.022174
      ],
      [
-      0.027321,
+      0.019382,
       0.028426
      ],
      [
-      0.035601,
+      0.027321,
       0.040915
      ],
      [
-      0.045186,
+      0.035601,
       0.05448
      ],
      [
-      0.056128,
+      0.045186,
       0.07036
      ],
      [
-      0.084376,
+      0.068478,
       0.099899
      ],
      [
-      0.132868,
+      0.099899,
       0.130136
      ],
      [
-      0.287441,
+      0.223228,
       0.208637
      ],
      [
-      0.473532,
+      0.434154,
       0.318547
      ],
      [
-      0.863157,
+      0.913099,
       0.533276
      ]
     ],
     "g": [
      [
       0.0,
-      0.001113
+      0.001686
      ],
      [
       0.000304,
-      0.001518
-     ],
-     [
-      0.000607,
-      0.001669
-     ],
-     [
-      0.000911,
-      0.002125
-     ],
-     [
-      0.001518,
-      0.002732
-     ],
-     [
-      0.001821,
       0.003035
      ],
      [
-      0.002732,
-      0.003677
+      0.000607,
+      0.003851
      ],
      [
-      0.003035,
-      0.004025
-     ],
-     [
-      0.003677,
+      0.000911,
       0.005182
      ],
      [
-      0.004777,
+      0.001518,
       0.006049
      ],
      [
-      0.005605,
+      0.001821,
       0.006995
      ],
      [
-      0.006995,
+      0.002732,
       0.008568
      ],
      [
-      0.008568,
+      0.003677,
       0.009721
      ],
      [
-      0.01033,
+      0.004777,
       0.01096
      ],
      [
-      0.012286,
+      0.006049,
       0.013702
      ],
      [
-      0.015209,
+      0.008023,
       0.015209
      ],
      [
-      0.0185,
+      0.01033,
       0.0185
      ],
      [
-      0.022174,
+      0.013702,
       0.022174
      ],
      [
-      0.027321,
+      0.019382,
       0.028426
      ],
      [
-      0.035601,
+      0.027321,
       0.040915
      ],
      [
-      0.045186,
+      0.035601,
       0.05448
      ],
      [
-      0.05448,
+      0.045186,
       0.068478
      ],
      [
-      0.082283,
+      0.066626,
       0.097587
      ],
      [
-      0.127438,
+      0.097587,
       0.127438
      ],
      [
-      0.278894,
+      0.215861,
       0.201556
      ],
      [
-      0.467784,
+      0.423268,
       0.309469
      ],
      [
-      0.846873,
+      0.913099,
       0.527115
      ]
     ],
     "b": [
      [
       0.0,
-      0.001062
+      0.001619
      ],
      [
       0.000304,
-      0.001518
+      0.003356
      ],
      [
       0.000607,
-      0.001821
-     ],
-     [
-      0.000911,
-      0.002125
-     ],
-     [
-      0.001518,
-      0.002732
-     ],
-     [
-      0.001821,
-      0.003035
-     ],
-     [
-      0.002428,
-      0.003677
-     ],
-     [
-      0.003035,
       0.004025
      ],
      [
-      0.003677,
+      0.000911,
       0.005182
      ],
      [
-      0.004777,
+      0.001214,
       0.006049
      ],
      [
-      0.005605,
+      0.001821,
       0.006995
      ],
      [
-      0.006512,
+      0.002428,
       0.008568
      ],
      [
-      0.008568,
+      0.003347,
       0.009721
      ],
      [
-      0.009721,
+      0.004391,
       0.01096
      ],
      [
-      0.012286,
+      0.005605,
       0.012983
      ],
      [
-      0.014444,
+      0.007499,
       0.015209
      ],
      [
-      0.017642,
+      0.009721,
       0.0185
      ],
      [
-      0.021219,
+      0.012983,
       0.022174
      ],
      [
-      0.027321,
+      0.017642,
       0.028426
      ],
      [
-      0.035601,
+      0.026241,
       0.039546
      ],
      [
-      0.043735,
+      0.03434,
       0.052861
      ],
      [
-      0.05448,
+      0.043735,
       0.068478
      ],
      [
-      0.08022,
+      0.064803,
       0.097587
      ],
      [
-      0.122139,
+      0.095307,
       0.124772
      ],
      [
-      0.274677,
+      0.208637,
       0.194618
      ],
      [
-      0.467784,
+      0.417885,
       0.300544
      ],
      [
-      0.846873,
+      0.896269,
       0.514918
      ]
     ]
@@ -496,17 +1131,34 @@
    "version": "r01"
   },
   {
+   "clip": "emote02",
+   "pose": "emote02",
+   "label": "VossEmote2",
+   "kind": "stand",
+   "src": "build/video-cut/voss-emote",
+   "video": "Attachments/Voss/VossEmote.mp4",
+   "first": 0,
+   "last": 142,
+   "mode": "once",
+   "bodyAt": -0.242,
+   "edgeKey": true,
+   "version": "r01",
+   "why": "the user, 2026-11-29: \"cut the new emote instead\", \"you can save it as VossEmote2\": Attachments/Voss/VossEmote.mp4 whole (0-142, 1080p, light backdrop); \"for emote is fine\": the staff head touches the top edge in frames 85-103, the flash glare reaches the edges in 50-77"
+  },
+  {
    "clip": "move-up",
+   "flatLight": true,
+   "flatLightWhy": "the user, 2026-11-28: \"Na sequência do andar para cima ... a luz muda um pouco ao longo do loop\", the seam showed it as a \"pisco\": every frame brought to the loop's mean light per channel on its opaque pixels (video_sprite.py flatLight)",
    "pose": "walkUp",
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/voss-1080__updown",
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 29,
+   "last": 115,
    "mode": "loop",
    "why": "the user, 2026-11-19: VossWalkuUpandDown, walking away from the camera in place (0-119; the video cuts to his front at 120)",
    "version": "r01",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "move-down",
@@ -514,12 +1166,12 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/voss-1080__updown",
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 121,
-   "last": 239,
+   "first": 132,
+   "last": 234,
    "mode": "loop",
    "why": "the same video, walking toward the camera in place (121-239)",
    "version": "r01",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   }
  ]
 }

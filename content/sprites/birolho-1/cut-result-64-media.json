@@ -231,36 +231,36 @@
   },
   "move-up": {
    "video": "Attachments/Birolho/Birolho_walkingUP_in_place_43a1078e_1080p.mp4",
-   "first": 0,
-   "last": 93,
+   "first": 8,
+   "last": 83,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-1__main 0:26 + the set's grade (match_set_light.py)",
-   "loopFirst": 0,
-   "loopLast": 93,
+   "loopFirst": 8,
+   "loopLast": 83,
    "seamSteps": NaN,
-   "bootRow": 1027,
+   "bootRow": 1029,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 94,
+   "frameCountFrom": 76,
    "figurePx": 873.9,
    "scaledTo": 609.5,
    "frames": 64,
-   "frameMs": 61.197916666666664,
+   "frameMs": 49.479166666666664,
    "nat": [
     671,
     671
    ],
    "crop": [
-    3,
     4,
-    665,
-    663
+    3,
+    664,
+    665
    ],
    "box": {
-    "w": 5.43361,
-    "h": 5.43361,
-    "foot": 0.0835
+    "w": 5.42796,
+    "h": 5.42796,
+    "foot": 0.08341
    },
    "pattern": "content/sprites/birolho-1/move-up-media64-r02/move-up-{}.png"
   },

@@ -44,7 +44,6 @@ float rippleHeight(float2 p) {
 
 float4 PSMain(VSOut i) : SV_Target0 {
   const MeshFrame f = loadFrame(push.frame);
-  if (neverSeen(f, i.world)) discard;  // never-seen water is not drawn (R7)
   if (i.world.y < push.floorY) discard;
   if (push.look == 1) return emberWater(f, i.world, normalize(i.normal), -1.0, 1.0);
   if (push.look == 2) return emberWater002(f, i.world, -1.0, 1.0);

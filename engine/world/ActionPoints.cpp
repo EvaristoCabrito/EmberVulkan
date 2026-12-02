@@ -309,7 +309,7 @@ std::string apWeaponCategory(const BattleUnit& u) {
 }
 
 std::string apOffHandCategory(const BattleUnit& u) {
-  if (!u.combat.offHandWeapon) return {};
+  if (!u.combat.offHandWeapon && u.name != "Neera" && u.sprite != "neera") return {};
   return apRules().weaponCategory(u.offWeaponType.empty() ? std::string("dagger") : u.offWeaponType);
 }
 
@@ -393,14 +393,16 @@ int apCheapestStep(const Battle& b, const BattleUnit& u) {
 }
 
 std::string apCounterType(const Battle& b, const BattleUnit& d, const BattleUnit& a, BattleHex from) {
-  (void)b;
-  const int dist = Battle::distance({d.x, d.y}, from);
-  if (d.combat.offHandWeapon && dist <= d.combat.offMaxRange) return apOffHandCategory(d);  // the dagger beside the bow
+  const bool isNeera = d.name == "Neera" || d.sprite == "neera";
+  const int minRange = d.combat.offHandWeapon ? d.combat.offMinRange : 1;
+  const int maxRange = d.combat.offHandWeapon ? d.combat.offMaxRange : (isNeera ? 1 : 0);
+  if ((d.combat.offHandWeapon || isNeera) && hitFrom(b, d, minRange, maxRange, 0, {d.x, d.y}, a, from, false, true)) {
+    return apOffHandCategory(d);  // the dagger beside the bow
+  }
   const std::string category = apWeaponCategory(d);
   const bool bolt = !d.combat.arrow && (d.combat.arcane || (d.combat.staff && category != "sword"));
-  if (category == "staff" && dist <= 1) return "staff";  // its staff on the foe beside it (MapStage's counterStaff pose)
+  if (category == "staff" && hitFrom(b, d, 1, 1, 0, {d.x, d.y}, a, from, false, true)) return "staff";  // its staff on the foe beside it (MapStage's counterStaff pose)
   if (bolt) return "spell";                               // its arcane bolt from afar
-  (void)a;
   return category;
 }
 

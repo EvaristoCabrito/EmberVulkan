@@ -502,7 +502,7 @@ struct Spawner {
   }
   // Isolde (ours, the user 2026-10-24): a conjurer whose plain attack and counter work like a mage's ("its counter and ATT like a
   // mage"): the bolt at range, the staff beside her (MapStage); her class, reach and spells stay the conjurer's.
-  static bool isArcaneCaster(const Unit& u) { return isArcaneCaster(u.classId) || u.name == "Isolde"; }
+  static bool isArcaneCaster(const Unit& u) { return isArcaneCaster(u.classId) || u.name == "Isolde" || u.name == "Isolde V1"; }
   // weaponSkills.ts equippedWeaponType (the main hand)
   std::string weaponType(const Unit& u) const {
     if (u.weaponId.empty()) return "";
@@ -759,6 +759,11 @@ struct Cues {
     if (kind == "tendrilSwipe") {  // the sprite's own second attack when it has a sound for it (the BirolhoLegs' hands), else the plant's lash
       if (const json* m = monster(u.sprite, "attack2")) return *m;
       return cue("carnivorousPlantAttack");
+    }
+    if (kind == "swipe") {  // the Hipóstase's claws: its claw video's own sound (specialAttack), else its attack's
+      if (const json* m = monster(u.sprite, "specialAttack")) return *m;
+      if (const json* m = monster(u.sprite, "attack")) return *m;
+      return melee(u, kind, false);
     }
     if (oneOf(kind, {"cleave", "sweep", "shoulderSmash", "stampede", "piercingThrust", "trip", "doubleStrike"})) return melee(u, kind, false);
     if (kind == "bless") return monsterOr(u.sprite, "heal", cue("heal"));
@@ -1033,7 +1038,7 @@ std::optional<json> exportBattle(const json& mapFile, std::string* error, int pl
   // The game's own classes (content/ember-classes.json): spawned as the stand-in, named back below
   // `sounds`: the class's own cues (content/ember-classes.json "sounds", by cue name: attack, counter, walk, walkLeft, walkFade, hit,
   // death, ...), over the stand-in's (the Chain-Bound Penitent's cleave and steps, the user's own files, 2026-10-27)
-  struct Ember { std::string classId, sprite, name; bool named = false; json sounds; };
+  struct Ember { std::string classId, sprite, name; bool named = false; json sounds; bool summon = false; };
   std::map<Hex, Ember> emberAt;
   {
     std::ifstream in("content/ember-classes.json", std::ios::binary);
@@ -1047,7 +1052,8 @@ std::optional<json> exportBattle(const json& mapFile, std::string* error, int pl
           if (!classes.contains(c)) continue;
           const json& e = classes[c];
           emberAt[{integer(s, "x"), integer(s, "y")}] = {c, str(e, "sprite"), str(e, "name"), !str(s, "name").empty() && str(s, "name") != str(e, "name"),
-                                                        e.contains("sounds") && e["sounds"].is_object() ? e["sounds"] : json()};
+                                                        e.contains("sounds") && e["sounds"].is_object() ? e["sounds"] : json(),
+                                                        flag(e, "summon")};
           s["classId"] = standIn;
         }
   }
@@ -1252,7 +1258,11 @@ std::optional<json> exportBattle(const json& mapFile, std::string* error, int pl
     combat["mastery"] = ownPiece ? json{{"accuracy", number(r.all()["weaponSkill"], "accuracy", 75)}, {"damage", number(r.all()["weaponSkill"], "damage", 1)}}
                                  : sp.mastery(u, type);
     combat["offMastery"] = sp.mastery(u, "");
-    combat["offHand"] = nullptr;
+    if (u.name == "Neera" || u.sprite == "neera") {
+      combat["offHand"] = json{{"kind", "weapon"}, {"weaponType", "dagger"}, {"minRange", 1}, {"maxRange", 1}, {"dice", 1}, {"faces", 4}, {"bonus", 0}, {"dmgMul", 0.75}};
+    } else {
+      combat["offHand"] = nullptr;
+    }
     if (const json* magic = sp.staffMagic(u)) {
       const std::string element = str(*magic, "attackElement", "arcane");
       const json bonuses = has(*magic, "elementalBonusPct") ? (*magic)["elementalBonusPct"] : json::object();
@@ -1265,13 +1275,22 @@ std::optional<json> exportBattle(const json& mapFile, std::string* error, int pl
     combat["resistances"] = u.resistances;
     combat["faceDx"] = u.facing, combat["faceDy"] = 0, combat["facing"] = u.facing;
     o["combat"] = combat;
-    o["sounds"] = cues.all(u);
+    // A hero on a shared stand-in sprite (Garam plays on defaultWarrior, as Kael's classes do) takes his own row, sounds.monster
+    // "hero:<name>", cut from his own videos (the user, 2026-11-29), so the others on that sprite keep theirs
+    if (const std::string own = "hero:" + u.name; cues.monsterTable.contains(own)) {
+      Unit mine = u;
+      mine.sprite = own;
+      o["sounds"] = cues.all(mine);
+    } else {
+      o["sounds"] = cues.all(u);
+    }
     {
       const auto e = emberAt.find({u.x, u.y});
       if (e != emberAt.end()) {
         o["classId"] = e->second.classId, o["sprite"] = e->second.sprite, o["className"] = e->second.name;
         if (!e->second.named) o["name"] = e->second.name;
         o["undead"] = false, o["boss"] = false, o["spellList"] = json::array();
+        if (e->second.summon) o["summoned"] = true;
         if (e->second.sounds.is_object())
           for (const auto& [k, v] : e->second.sounds.items()) o["sounds"][k] = v;
       }

@@ -1,5 +1,17 @@
 # EmberEngineB project safeguards
 
+## O SOL ESTÁ TRAVADO (todo agente, todo chat)
+O usuário, 2026-12-01: "make sure there is a lock to never change it again"; "it was the same sun for over a month"; "that session
+changed the code poisoned the game". Em 2026-11-30 um agente trocou o sol padrão sem ordem e ele perdeu a noite para ter o sol de volta.
+- O sol do jogo é o **Sol 002** (o dos raios, aprovado por ele em 2026-11-10, chat "Weather effects and lighting"):
+  `shaders/atmosphere.hlsli` de "// Sol 002 (" até "// The night sky held", e o padrão "Sol" = 3 em `apps/sandbox/MapStage.h`
+  (`sunDisc`, `sunSize_`, `sunDegrees`, `lighting.sunLook`) e `apps/sandbox/main.cpp` (`sunDisc`).
+- **Nenhum agente muda essas linhas, o padrão, nem cria outro sol**, por nenhum motivo (desempenho, limpeza, "melhorar"), sem ele
+  pedir com as palavras dele no chat. Reclamação do sol = conferir primeiro se essas linhas estão como no git.
+- **Trava na build:** `tools/scripts/sky/check_sun_lock.py` roda em toda build do jogo (alvo `SunLock` em
+  `apps/sandbox/CMakeLists.txt`) e para a build se o sol mudou. Ninguém tira a trava, edita o script nem regrava
+  `tools/scripts/sky/sun-lock.json`, a não ser depois de uma mudança do sol que ele mesmo mandou (`--record`, e avisar).
+
 ## REGRA MÁXIMA: o maior laço possível em tudo, o movimento inteiro em toda animação
 Acima de todas as outras. O usuário, 2026-11-25: "vai usar o caralho inteiro do video em todas as animações sem exceção, salvar como
 regra máxima"; "você fazia o menor loop possível, agora vai fazer o maior loop possível para tudo". E, 2026-11-27, corrigindo quem
@@ -14,16 +26,31 @@ animal, invocação), em Alta, 64, 36 e Cinemática.
   flecha está na corda); e (2) emenda sem pulo: o último quadro leva ao primeiro como mais um passo. A tomada inteira só entra quando
   ela mesma emenda sem pulo (medido); quase nunca emenda (Vanguarda, 2026-11-27: a esquerda inteira dá um pulo de 6 passos na volta,
   o maior laço sem pulo tem 91 de 144 quadros).
-- **Como achar o maior laço:** medido, nunca a olho e nunca "a tomada toda sem medir": `build/video-cut/seamless-loops.py` (as pernas
-  de cada quadro comparadas; a emenda vale no máximo 1,5 passo, o laço tem 24 quadros ou mais; vence o trecho mais longo, e entre os
-  de mesmo tamanho a emenda mais limpa). O resultado vai em `first`/`last` do clipe. A parada pode ir em `pingpong` com o trecho bom
+- **Como achar o maior laço:** medido, nunca a olho e nunca "a tomada toda sem medir": o procedimento do usuário de 2026-11-29
+  (`docs/SPRITE_STANDARD.md`, "Laços seamless"; `tools/scripts/sprites/maior_loop.py`): a imagem inteira com textura, emenda j -> i
+  pela média de 5 quadros, dentro do p90 dos vizinhos, o maior j - i, **o quadro j fora do laço**; luz suavizada, uma âncora, 64 / 36
+  amostrados em círculo e nunca esticados, a conferência da ETAPA 6. **Uma unidade por vez, a que ele apontar, inteira** ("não quero
+  mais nenhum comando global é sempre um por um cada caso é unico"); **nunca o Aldric nem o Garam** ("aldric é o unico que funciona"). O resultado vai em `first`/`last` do clipe. A parada pode ir em `pingpong` com o trecho bom
   inteiro (ida e volta não tem emenda).
+- **Todo vídeo é escaneado do primeiro ao último quadro e montado inteiro (o usuário, 2026-11-27, Birolhos: "eu fiz uma obra de arte
+  perfeita e não foi escaneada nem montada como eu pedi"; "está tudo pela metade"; "por que ainda não usa os vídeos inteiros?"; "por que
+  eu preciso pedir e ainda não está explícito em TUDO?").** Antes de qualquer spec: uma folha de cada vídeo inteiro (um quadro a cada
+  5, do primeiro ao último) e, por escrito, cada trecho do vídeo com o que ele é (parada, golpe, volta à parada, andar de frente / de
+  costas / de lado, abrir, fechar, dano, queda, magia...). **Todo trecho bom vira uma animação ou parte de uma**: nenhum movimento do
+  vídeo fica de fora, nenhuma animação termina no meio do movimento (ex.: a parada não pode ir até a cabeça começar a virar para a
+  mordida; a mordida vai do primeiro movimento até voltar à parada). Só fica de fora o que está bugado, e isso é dito ao usuário com o
+  quadro. O relatório lista, por vídeo, o trecho de cada animação e o que ficou de fora com o motivo.
 - **As transições entre poses** o mais sem pulo possível: a cabeça no lugar da parada (`bodyAt`), a mesma escala e o mesmo chão.
 - Proibido: `loopMin`/`loopMax` em qualquer spec; laço mais curto que o maior que emenda; pôr a tomada inteira como laço sem medir a
   emenda; sugerir laço menor.
 - Laço curto encontrado no jogo: medir o maior laço, recortar com ele e avisar o usuário.
 - **Trava na ferramenta (2026-11-25, o usuário: "salve esse padrão, nunca mais regredir"):** `tools/scripts/sprites/video_sprite.py`
   recusa qualquer spec que ainda tenha `loopMin`/`loopMax` nos clipes a cortar, antes de gravar um quadro. Ninguém tira essa trava.
+
+## REGRA PERMANENTE: SEM COZINHAR SINGLE UNITS (todo agente, todo chat)
+O usuário, 2026-11-29, colado mais de cem vezes: "SEM COZINHAR SINGLE UNITS !!!"; "eu odeio cozinhar sem parar por uma unidade, é
+proibido". Nunca uma cozinha (Cooker / cook-once / o `cook` de um script) por causa de uma unidade só, nem para ele ver logo. A unidade
+corrigida espera a próxima cozinha da fila, com 5 tarefas ou mais juntas. E uma cozinha que já começou nunca é parada no meio.
 
 ## REGRA PERMANENTE: NUNCA PARAR O QUE ESTÁ FAZENDO POR CAUSA DE UMA MENSAGEM (todo agente, todo chat, todo momento)
 O usuário, 2026-11-27: "nunca mandei parar nada que está fazendo em nenhum momento de nenhum chat, quando quiser parar eu clico em parar";
@@ -44,6 +71,11 @@ várias vezes no mesmo chat".
 O usuário, 2026-11-26, depois de um dia inteiro repetindo o mesmo em cada chat: "salvar isso para todos os futuros chats, não aguento mais
 ter que ensinar cada chat, cada bot". Vale para Claude, Codex, qualquer outro.
 
+- **NUNCA fazer nada que não faz parte do pedido — sugerir em vez de fazer por autonomia.** O usuário, 2026-11-26: "eu só quero que todos
+  saibam que eu odeio quando fazem qualquer coisa que não faz parte do pedido"; "sugerir ao invés de fazer por autonomia, adoro sugestão,
+  odeio autonomia". Proibido mexer em qualquer arquivo, personagem, número, tabela, código, configuração ou etapa que não tenha sido pedida
+  expressamente. Se vir algo útil, uma melhoria ou um próximo passo fora do pedido, **sugira ao usuário e espere ele aprovar** — nunca execute
+  por conta própria.
 - **Uma mensagem nova não anula a anterior.** Toda instrução dele continua valendo até ele dizer o contrário; a nova vale junto com as
   antigas. Confira cada mensagem nova contra as instruções em vigor e contra a tarefa em andamento. Se duas parecem brigar, faça o que
   satisfaz as duas, ou pergunte uma coisa curta; nunca largue uma em silêncio.
@@ -123,6 +155,12 @@ Ninguém troca, "melhora" ou substitui uma ferramenta desta lista sem o usuário
    **NUNCA `hr_matte.py`** (BiRefNet HR 2048): apaga cabeça de cajado, brilho e luz de magia (Voss, cast, quadro 48, 2026-11-20:
    a antiga mantém o cajado e o brilho, a HR some com os dois). Ela é 8x mais lenta (99 s por quadro contra 12 s).
 2. **Spec e luz:** o `cut.json` do conjunto (clipes, quadros, `figurePx` por vídeo) e `match_light.py` para igualar a luz dos vídeos.
+   **Onde cada animação começa e termina vem do NOME DO ARQUIVO; se o nome não disser, PERGUNTAR ao usuário** (o usuário, 2026-11-28,
+   Birolho Legs: "era casting and fall, assim como já diz o arquivo, por que não usa as instruções?"; "salve no pipeline e métodos de
+   sprites para conferir instruções nos nomes dos arquivos ou perguntar sempre onde começa e onde termina"). Antes de qualquer `first`/
+   `last`: ler o nome de cada vídeo (BiroCastReactFall = magia, reação, queda; IdleATT = parada e ataque; "Atfive..." = começa aos
+   5 s; "CuttheEnd", "ignorebetween2and3"...) e cortar nas partes que ele nomeia, conferindo a fronteira quadro a quadro. Nome sem a
+   instrução de uma fronteira = perguntar onde começa e onde termina, nunca adivinhar.
 3. **Corte:** `tools/scripts/sprites/video_sprite.py <cut.json>` para Alta (todos os quadros, tamanho do vídeo), `cut-64-media.json` (64 quadros
    a ~610 px) e `cut-36-media.json` (36 a ~610 px): sempre os três.
 4. **No jogo:** entradas em `content/sprite-overrides.json`, `apply_sprite_overrides.py` (pelo passo apply dos scripts `build/video-cut/*-after-matte.py`,

@@ -8,7 +8,6 @@
 #include <glm/gtc/matrix_transform.hpp>
 
 #include "render/VfxGeometry.h"
-#include "render/vfx/ThreeMath.h"
 #include "world/LightingSpells.h"
 
 namespace ember {
@@ -18,20 +17,11 @@ namespace {
 constexpr float kPiF = std::numbers::pi_v<float>;
 constexpr float kTau = 2.0f * kPiF;
 constexpr glm::vec3 kUp{0.0f, 1.0f, 0.0f};
-
-constexpr float kModeHolyShaft = 0.0f;
 constexpr float kModeCombatSphere = 2.0f;
-constexpr float kModeCombatTrail = 4.0f;
 
 float easeSmooth(float edge0, float edge1, float x) {
   const float t = std::clamp((x - edge0) / std::max(edge1 - edge0, 1e-5f), 0.0f, 1.0f);
   return t * t * (3.0f - 2.0f * t);
-}
-
-float easeOutCubic(float edge0, float edge1, float x) {
-  const float t = std::clamp((x - edge0) / std::max(edge1 - edge0, 1e-5f), 0.0f, 1.0f);
-  const float u = 1.0f - t;
-  return 1.0f - u * u * u;
 }
 
 float hash01(uint32_t seed, uint32_t i, uint32_t salt) {
@@ -55,97 +45,14 @@ const std::vector<VfxVertex>& sphereGeometry() {
   return g;
 }
 
-const std::vector<VfxVertex>& crystalGeometry() {
-  static const std::vector<VfxVertex> g = vfxgeo::octahedron(1.0f, 1);
-  return g;
-}
-
 const std::vector<VfxVertex>& moteGeometry() {
   static const std::vector<VfxVertex> g = vfxgeo::octahedron(1.0f, 0);
   return g;
 }
 
-const std::vector<VfxVertex>& haloHorizontalGeometry() {
-  static const std::vector<VfxVertex> g = [] {
-    std::vector<VfxVertex> ring = vfxgeo::torus(1.0f, 0.055f, 10, 48, kTau);
-    const glm::mat4 flat = glm::rotate(glm::mat4(1.0f), -kPiF * 0.5f, glm::vec3(1.0f, 0.0f, 0.0f));
-    for (VfxVertex& v : ring) {
-      v.position = glm::vec3(flat * glm::vec4(v.position, 1.0f));
-      v.normal = glm::vec3(flat * glm::vec4(v.normal, 0.0f));
-    }
-    return ring;
-  }();
-  return g;
-}
-
-const std::vector<VfxVertex>& ringVerticalGeometry() {
-  static const std::vector<VfxVertex> g = vfxgeo::torus(1.0f, 0.045f, 10, 44, kTau);
-  return g;
-}
-
-const std::vector<VfxVertex>& columnGeometry() {
-  static const std::vector<VfxVertex> g = [] {
-    constexpr int kAround = 32, kUpSegs = 12;
-    auto vert = [](int i, int j) {
-      const float a = static_cast<float>(i) / kAround * kTau;
-      const float y = static_cast<float>(j) / kUpSegs;
-      return VfxVertex{{std::cos(a), y, std::sin(a)}, static_cast<float>(i) / kAround, {std::cos(a), 0.0f, std::sin(a)}, y};
-    };
-    std::vector<VfxVertex> out;
-    out.reserve(kAround * kUpSegs * 6);
-    for (int i = 0; i < kAround; ++i) {
-      for (int j = 0; j < kUpSegs; ++j) {
-        out.insert(out.end(), {vert(i, j), vert(i + 1, j), vert(i, j + 1), vert(i + 1, j), vert(i + 1, j + 1), vert(i, j + 1)});
-      }
-    }
-    return out;
-  }();
-  return g;
-}
-
-// Genuine 3D open elliptical conical frustum along +Z with analytical 3D outward surface normals.
-// Shaded with VfxMaterial::Holy mode 0.0f so Fresnel viewing angle cleanly feathers silhouette edges.
-std::vector<VfxVertex> buildBeamConeVolumeGeometry(float length, float halfAngleRad) {
-  constexpr int kAround = 32, kAlong = 12;
-  const float z0 = 0.25f;
-  const float z1 = std::max(length, 1.5f);
-  const float tanHalf = std::tan(std::clamp(halfAngleRad, glm::radians(10.0f), glm::radians(62.0f)));
-  const float drx = tanHalf * 0.60f;
-  const float ryRate = 0.10f;
-  const float ryMax = 0.85f;
-
-  auto vert = [&](int i, int j) {
-    const float u = static_cast<float>(i) / kAround;
-    const float v = static_cast<float>(j) / kAlong;
-    const float a = u * kTau;
-    const float z = glm::mix(z0, z1, v);
-    const float rx = 0.14f + z * drx;
-    const float rawRy = 0.14f + z * ryRate;
-    const float ry = std::min(rawRy, ryMax);
-    const float dry = (rawRy < ryMax) ? ryRate : 0.0f;
-
-    const float ca = std::cos(a), sa = std::sin(a);
-    const glm::vec3 pos{ca * rx, sa * ry, z};
-    const glm::vec3 ta{-rx * sa, ry * ca, 0.0f};
-    const glm::vec3 tz{drx * ca, dry * sa, 1.0f};
-    const glm::vec3 c = glm::cross(ta, tz);
-    const glm::vec3 normal = glm::dot(c, c) > 1e-8f ? glm::normalize(c) : glm::vec3(ca, sa, 0.0f);
-    return VfxVertex{pos, u, normal, v};
-  };
-
-  std::vector<VfxVertex> tris;
-  tris.reserve(kAround * kAlong * 6);
-  for (int i = 0; i < kAround; ++i) {
-    for (int j = 0; j < kAlong; ++j) {
-      tris.insert(tris.end(), {vert(i, j), vert(i + 1, j), vert(i, j + 1), vert(i + 1, j), vert(i + 1, j + 1), vert(i, j + 1)});
-    }
-  }
-  return tris;
-}
-
 struct Mote3D {
   glm::vec3 pos{0.0f};
-  float radius = 0.03f;
+  float radius = 0.024f;
   float rotY = 0.0f;
   float rotX = 0.0f;
 };
@@ -180,7 +87,7 @@ void push3dMotes(VfxFrame& frame, uint32_t& moteFirst, uint32_t& moteCount, bool
   VfxDraw d;
   d.gpu.model = glm::mat4(1.0f);
   d.gpu.params0 = {time, kModeCombatSphere, intensity, opacity};
-  d.gpu.params1 = glm::vec4(1.0f, 0.99f, 0.96f, 0.85f);
+  d.gpu.params1 = glm::vec4(1.0f, 0.99f, 0.96f, 0.92f);
   d.gpu.color = glm::vec4(tint, 0.0f);
   d.gpu.firstVertex = moteFirst;
   d.gpu.vertexCount = moteCount;
@@ -213,38 +120,16 @@ void pushCombatSurface(VfxFrame& frame, uint32_t firstVert, uint32_t vertCount, 
   frame.draws.push_back(d);
 }
 
-void pushTubeCurve(VfxFrame& frame, const std::vector<glm::vec3>& ptsIn, int tubularSegs, float tubeRadius, int radialSegs,
-                   float time, glm::vec3 color, glm::vec3 core, float intensity, float opacity, glm::vec3 sightAt) {
-  if (opacity <= 0.002f || ptsIn.size() < 3) return;
-  std::vector<glm::vec3> pts;
-  pts.reserve(ptsIn.size());
-  pts.push_back(ptsIn.front());
-  float totalLen = 0.0f;
-  for (size_t i = 1; i < ptsIn.size(); ++i) {
-    const float d = glm::length(ptsIn[i] - pts.back());
-    if (d > 0.03f) {
-      totalLen += d;
-      pts.push_back(ptsIn[i]);
-    }
-  }
-  if (pts.size() < 3 || totalLen < 0.08f) return;
-
-  const std::vector<VfxVertex> tubeVerts = vfxgeo::tube(three::CatmullRom{pts}, tubularSegs, tubeRadius, radialSegs);
-  if (tubeVerts.empty()) return;
-
-  VfxDraw d;
-  d.gpu.model = glm::mat4(1.0f);
-  d.gpu.params0 = {time, kModeCombatTrail, intensity, opacity};
-  d.gpu.params1 = glm::vec4(core, 0.0f);
-  d.gpu.color = glm::vec4(color, 0.0f);
-  d.gpu.firstVertex = frame.addVertices(tubeVerts);
-  d.gpu.vertexCount = static_cast<uint32_t>(tubeVerts.size());
-  d.gpu.firstInstance = 0xFFFFFFFFu;
-  d.gpu.material = static_cast<uint32_t>(VfxMaterial::Combat);
-  d.gpu.sightAt = sightAt;
-  d.blend = VfxBlend::Additive;
-  d.depthTest = true;
-  frame.draws.push_back(d);
+// Organic 3D glowing light source: concentric solid-heart orbs (coreWeight = 1.0f, zero soap-bubble rim shell)
+// whose HDR intensity engages the engine's real bloom pass for a natural optical halo without any 2D quads or rings.
+void pushLuminousOrb(VfxFrame& frame, uint32_t sphereFirst, uint32_t sphereCount, glm::vec3 pos,
+                     float heartR, float bodyR, float time, glm::vec3 tint,
+                     float heartIntensity, float bodyIntensity, float opacityMul, glm::vec3 sightAt) {
+  if (opacityMul <= 0.002f) return;
+  pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), pos), glm::vec3(bodyR)),
+                    time, bodyIntensity, 0.50f * opacityMul, tint, 1.0f, 0.02f, sightAt, pos);
+  pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), pos), glm::vec3(heartR)),
+                    time, heartIntensity, 0.96f * opacityMul, tint, 1.0f, 0.02f, sightAt, pos);
 }
 
 }  // namespace
@@ -257,15 +142,15 @@ void LightingSpellCastFx::cast(const std::string& kind, int look, glm::vec3 cast
   c.casterFeet = casterFeet;
   c.casterHeight = std::clamp(casterHeight > 0.0f ? casterHeight : 2.0f, 1.2f, 4.0f);
   c.facing = safeFlatNormalize(targetFeet - casterFeet, glm::vec3(0.0f, 0.0f, 1.0f));
-  c.origin = (kind == kSpellArcaneBeam)    ? casterFeet + c.facing * 0.35f + kUp * 1.25f
-           : (kind == kSpellAnchoredLight) ? targetFeet + kUp * 0.85f
+  c.origin = (kind == kSpellArcaneBeam)    ? casterFeet + c.facing * 0.35f + kUp * 1.45f
+           : (kind == kSpellAnchoredLight) ? targetFeet + kUp * 1.45f
                                            : casterFeet;
-  c.targetPos = (kind == kSpellAnchoredLight) ? (targetFeet + kUp * 0.85f) : targetFeet;
+  c.targetPos = (kind == kSpellAnchoredLight) ? (targetFeet + kUp * 1.45f) : targetFeet;
   c.start = start;
   c.impact = std::max(impact, start + 0.08f);
   c.seed = 0x71ab3u + 7919u * ++seedSerial_;
 
-  // Match the newly cast LightSpellInstance so cast animation geometry aligns with persistent power, range & direction.
+  // Align cast metadata with the newly registered LightSpellInstance
   const auto& instances = LightingSpellRegistry::get().instances();
   const glm::vec3 refPos = (kind == kSpellAnchoredLight) ? targetFeet : casterFeet;
   for (auto it = instances.rbegin(); it != instances.rend(); ++it) {
@@ -277,7 +162,7 @@ void LightingSpellCastFx::cast(const std::string& kind, int look, glm::vec3 cast
       if (kind == kSpellArcaneBeam) {
         c.facing = safeFlatNormalize(it->facing, c.facing);
       } else if (kind == kSpellAnchoredLight) {
-        c.targetPos = it->position;
+        c.targetPos = glm::vec3(it->position.x, std::max(it->position.y, it->groundY + 1.45f), it->position.z);
       }
       c.range = std::max(it->range, 2.0f);
       c.coneAngleDeg = it->coneAngleDeg;
@@ -285,7 +170,7 @@ void LightingSpellCastFx::cast(const std::string& kind, int look, glm::vec3 cast
     }
   }
 
-  c.end = c.impact + (kind == kSpellArcaneBeam ? 0.75f : 0.85f);
+  c.end = c.impact + 0.45f;
   casts_.push_back(std::move(c));
 }
 
@@ -313,158 +198,79 @@ void LightingSpellCastFx::build(float now, const Camera& camera, VfxFrame& frame
     addedSphere = true;
   };
 
-  uint32_t crystalFirst = 0, crystalCount = 0;
-  bool addedCrystal = false;
-  auto ensureCrystal = [&]() {
-    if (addedCrystal) return;
-    crystalFirst = frame.addVertices(crystalGeometry());
-    crystalCount = static_cast<uint32_t>(crystalGeometry().size());
-    addedCrystal = true;
-  };
-
-  uint32_t haloHFirst = 0, haloHCount = 0;
-  bool addedHaloH = false;
-  auto ensureHaloH = [&]() {
-    if (addedHaloH) return;
-    haloHFirst = frame.addVertices(haloHorizontalGeometry());
-    haloHCount = static_cast<uint32_t>(haloHorizontalGeometry().size());
-    addedHaloH = true;
-  };
-
-  uint32_t ringVFirst = 0, ringVCount = 0;
-  bool addedRingV = false;
-  auto ensureRingV = [&]() {
-    if (addedRingV) return;
-    ringVFirst = frame.addVertices(ringVerticalGeometry());
-    ringVCount = static_cast<uint32_t>(ringVerticalGeometry().size());
-    addedRingV = true;
-  };
-
-  uint32_t colFirst = 0, colCount = 0;
-  bool addedCol = false;
-  auto ensureColumn = [&]() {
-    if (addedCol) return;
-    colFirst = frame.addVertices(columnGeometry());
-    colCount = static_cast<uint32_t>(columnGeometry().size());
-    addedCol = true;
-  };
-
   uint32_t moteFirst = 0, moteCount = 0;
   bool addedMote = false;
   std::vector<Mote3D> motes;
 
   for (const Cast& c : casts_) {
     if (now < c.start || now >= c.end) continue;
-    const float tPower = std::clamp(static_cast<float>(c.power - 1) / 29.0f, 0.0f, 1.0f);
+    const float tPower = std::clamp(static_cast<float>(c.power - 1) / 14.0f, 0.0f, 1.0f);
     const float age = now - c.start;
 
     if (c.kind == kSpellArcaneBeam) {
       ensureSphere();
-      ensureCrystal();
-      ensureRingV();
       const glm::vec3 fwd = safeFlatNormalize(c.facing, glm::vec3(0.0f, 0.0f, 1.0f));
       const glm::vec3 right = glm::normalize(glm::cross(kUp, fwd));
-      const float yaw = std::atan2(fwd.x, fwd.z);
       const float halfRad = glm::radians(c.coneAngleDeg * 0.5f);
       const glm::vec3 col = kColorArcaneBeam;
+      const glm::vec3 sourcePos{c.origin.x, std::max(c.origin.y, c.casterFeet.y + 1.45f), c.origin.z};
+      const float heartR = (c.look == 2 ? 0.11f : 0.095f) + 0.04f * tPower;
+      const float bodyR = heartR * 1.60f;
 
       if (now < c.impact) {
         const float gatherDur = std::max(c.impact - c.start, 0.05f);
         const float q = std::clamp(age / gatherDur, 0.0f, 1.0f);
-        const float g = easeOutCubic(0.0f, 1.0f, q);
+        const float g = easeSmooth(0.0f, 1.0f, q);
 
-        // Condensing 3D crystal prism at hand focal point
-        const float coreR = 0.04f + 0.08f * g;
-        glm::mat4 mCore = glm::translate(glm::mat4(1.0f), c.origin);
-        mCore = glm::rotate(mCore, age * 4.2f, kUp);
-        mCore = glm::rotate(mCore, age * 2.5f, right);
-        mCore = glm::scale(mCore, glm::vec3(coreR));
-        pushCombatSurface(frame, crystalFirst, crystalCount, mCore, age, 1.6f + 0.4f * g, 0.85f * g, col, 0.85f, 0.0f, c.casterFeet);
+        pushLuminousOrb(frame, sphereFirst, sphereCount, sourcePos, heartR * (0.4f + 0.6f * g), bodyR * (0.4f + 0.6f * g),
+                        age, col, c.look == 2 ? 4.0f : 3.2f, c.look == 2 ? 2.0f : 1.6f, g, c.casterFeet);
 
-        // Two counter-rotating 3D aperture rings aligned with beam axis
-        for (int rIdx = 0; rIdx < 2; ++rIdx) {
-          const float rr = glm::mix(0.85f, 0.20f, g) * (rIdx == 0 ? 1.0f : 0.72f);
-          const float spin = age * (rIdx == 0 ? 3.5f : -4.8f) + static_cast<float>(rIdx) * 1.1f;
-          glm::mat4 mRing = glm::translate(glm::mat4(1.0f), c.origin + fwd * (0.14f + 0.14f * static_cast<float>(rIdx)));
-          mRing = glm::rotate(mRing, yaw, kUp);
-          mRing = glm::rotate(mRing, spin, glm::vec3(0.0f, 0.0f, 1.0f));
-          mRing = glm::scale(mRing, glm::vec3(rr));
-          pushCombatSurface(frame, ringVFirst, ringVCount, mRing, age, 1.35f, 0.55f * g, col, 0.78f, 0.0f, c.casterFeet);
+        // Organically scattered 3D light embers drawing inward toward focal source (zero hoops or bubbles)
+        for (int i = 0; i < 8; ++i) {
+          const float phase = std::clamp(q * 1.1f - 0.12f * hash01(c.seed, static_cast<uint32_t>(i), 1), 0.0f, 1.0f);
+          const float dist = 0.20f + 0.65f * (1.0f - phase) * hash01(c.seed, static_cast<uint32_t>(i), 2);
+          const float lat = (hash01(c.seed, static_cast<uint32_t>(i), 3) * 2.0f - 1.0f) * 0.45f * (1.0f - phase * 0.6f);
+          const float vert = (hash01(c.seed, static_cast<uint32_t>(i), 4) * 2.0f - 1.0f) * 0.35f * (1.0f - phase * 0.6f);
+          const glm::vec3 p = sourcePos + fwd * dist + right * lat + kUp * vert;
+          const float fade = easeSmooth(0.0f, 0.25f, phase) * (1.0f - easeSmooth(0.75f, 1.0f, phase));
+          motes.push_back({p, (0.022f + 0.008f * tPower) * fade, age * 1.5f + static_cast<float>(i), static_cast<float>(i) * 0.7f});
         }
+        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.90f, 0.72f * g, c.casterFeet);
 
-        // 12 instanced 3D octahedral shards spiralling inward
-        for (int i = 0; i < 12; ++i) {
-          const float phase = std::clamp(q * 1.15f - 0.12f * hash01(c.seed, static_cast<uint32_t>(i), 1), 0.0f, 1.0f);
-          const float rad = 1.15f * (1.0f - easeSmooth(0.0f, 1.0f, phase));
-          const float a = hash01(c.seed, static_cast<uint32_t>(i), 2) * kTau + phase * 5.5f;
-          const float back = -0.35f * (1.0f - phase);
-          const glm::vec3 p = c.origin + right * (std::cos(a) * rad) + kUp * (std::sin(a) * rad * 0.75f) + fwd * back;
-          const float fade = easeSmooth(0.0f, 0.2f, phase) * (1.0f - easeSmooth(0.8f, 1.0f, phase));
-          motes.push_back({p, (0.042f + 0.02f * tPower) * fade, age * 2.5f + a, a * 0.7f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.7f, 0.85f, c.casterFeet);
-
-        lights.push_back({c.origin, col, 4.5f * g, 4.2f});
+        lights.push_back({sourcePos, col, 4.2f * g, 4.2f});
       } else {
         const float relDur = std::max(c.end - c.impact, 0.1f);
         const float since = now - c.impact;
         const float q = std::clamp(since / relDur, 0.0f, 1.0f);
-        const float out = 1.0f - easeSmooth(0.25f, 1.0f, q);
-
-        // Surging 3D volumetric beam cone
-        const float surgeLen = std::min(c.range * 0.82f, 24.0f) * easeOutCubic(0.0f, 0.45f, q);
-        if (surgeLen > 0.6f) {
-          const std::vector<VfxVertex> coneVerts = buildBeamConeVolumeGeometry(surgeLen, halfRad);
-          glm::mat4 mCone = glm::translate(glm::mat4(1.0f), c.origin);
-          mCone = glm::rotate(mCone, yaw, kUp);
-          VfxDraw dCone;
-          dCone.gpu.model = mCone;
-          dCone.gpu.params0 = {age, kModeHolyShaft, c.look == 1 ? 0.90f : 0.72f, (c.look == 1 ? 0.18f : 0.11f) * out};
-          dCone.gpu.params1 = glm::vec4(0.95f, 0.98f, 1.0f, 0.0f);
-          dCone.gpu.color = glm::vec4(col, 1.0f);
-          dCone.gpu.firstVertex = frame.addVertices(coneVerts);
-          dCone.gpu.vertexCount = static_cast<uint32_t>(coneVerts.size());
-          dCone.gpu.firstInstance = 0xFFFFFFFFu;
-          dCone.gpu.material = static_cast<uint32_t>(VfxMaterial::Holy);
-          dCone.gpu.sightAt = c.casterFeet;
-          dCone.blend = VfxBlend::Additive;
-          dCone.depthTest = true;
-          frame.draws.push_back(dCone);
-        }
-
-        // Thin 3D Fresnel release sphere at focal aperture
-        const float burstFade = 1.0f - easeSmooth(0.0f, 0.48f, q);
-        if (burstFade > 0.01f) {
-          const float burstR = glm::mix(0.24f, 1.10f, easeOutCubic(0.0f, 0.48f, q));
-          pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), c.origin), glm::vec3(burstR)),
-                            age, 1.5f, 0.46f * burstFade, col, 0.0f, 0.03f, c.casterFeet);
-        }
-
-        // 3 expanding 3D torus wave rings gliding forward down the beam
-        const float tanHalf = std::tan(std::clamp(halfRad, glm::radians(12.0f), glm::radians(58.0f)));
-        for (int w = 0; w < 3; ++w) {
-          const float wq = std::clamp((q - static_cast<float>(w) * 0.13f) / 0.72f, 0.0f, 1.0f);
-          if (wq <= 0.001f || wq >= 1.0f) continue;
-          const float distZ = 0.35f + wq * std::min(c.range * 0.52f, 11.0f);
-          const float ringR = std::clamp(0.22f + distZ * tanHalf * 0.38f, 0.22f, 3.0f);
-          const float wAlpha = (c.look == 1 ? 0.56f : 0.42f) * (1.0f - easeSmooth(0.15f, 1.0f, wq));
-          glm::mat4 mWave = glm::translate(glm::mat4(1.0f), c.origin + fwd * distZ);
-          mWave = glm::rotate(mWave, yaw, kUp);
-          mWave = glm::scale(mWave, glm::vec3(ringR, std::min(ringR * 0.65f, 1.15f), ringR));
-          pushCombatSurface(frame, ringVFirst, ringVCount, mWave, age, 1.35f, wAlpha, col, 0.80f, 0.0f, c.casterFeet);
-        }
-
         const float decay = std::pow(1.0f - q, 1.4f);
-        lights.push_back({c.origin, col, (c.look == 1 ? 6.5f : 5.5f) * decay, 5.0f});
+
+        pushLuminousOrb(frame, sphereFirst, sphereCount, sourcePos, heartR, bodyR, age, col,
+                        c.look == 2 ? 4.0f : 3.2f, c.look == 2 ? 2.0f : 1.6f, 1.0f - 0.85f * q, c.casterFeet);
+
+        // Readable silver-white 3D light embers streaming down the beam (zero cone smear or hoops)
+        const float reach = std::min(c.range * 0.72f, 14.0f);
+        const float maxSpread = std::tan(std::clamp(halfRad * 0.72f, 0.15f, 0.90f));
+        for (int i = 0; i < 10; ++i) {
+          const float f = (static_cast<float>(i) + 0.5f) / 10.0f;
+          const float dist = 0.5f + (0.25f + 0.75f * q) * reach * (0.15f + 0.85f * hash01(c.seed, static_cast<uint32_t>(i), 5));
+          const float lat = (hash01(c.seed, static_cast<uint32_t>(i), 6) * 2.0f - 1.0f) * maxSpread * 0.65f;
+          const float vert = -0.35f + 0.65f * hash01(c.seed, static_cast<uint32_t>(i), 7);
+          const glm::vec3 p = sourcePos + fwd * dist + right * (dist * lat) + kUp * vert;
+          const float fade = (1.0f - easeSmooth(0.3f, 1.0f, q)) * std::sin(kPiF * f * 0.85f);
+          motes.push_back({p, (0.024f + 0.008f * tPower) * fade, age * 1.1f + static_cast<float>(i), static_cast<float>(i) * 0.4f});
+        }
+        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.90f, 0.72f, c.casterFeet);
+
+        lights.push_back({sourcePos, col, 5.0f * decay, 4.8f});
       }
 
     } else if (c.kind == kSpellAnchoredLight) {
       ensureSphere();
-      ensureCrystal();
-      ensureHaloH();
-      const glm::vec3 startPos = c.casterFeet + kUp * (c.casterHeight * 0.58f);
+      const glm::vec3 startPos = c.casterFeet + kUp * (c.casterHeight * 0.62f);
       const glm::vec3 anchorPos = c.targetPos;
       const glm::vec3 col = kColorAnchoredLight;
+      const float heartR = (c.look == 2 ? 0.14f : 0.12f) + 0.05f * tPower;
+      const float bodyR = heartR * 1.55f;
 
       auto arcPos = [&](float t) {
         const glm::vec3 base = glm::mix(startPos, anchorPos, t);
@@ -478,178 +284,100 @@ void LightingSpellCastFx::build(float now, const Camera& camera, VfxFrame& frame
         const glm::vec3 pos = arcPos(q);
         const float env = easeSmooth(0.0f, 0.12f, q);
 
-        // Flying 3D pearl orb + soft corona
-        const float orbR = (c.look == 1 ? 0.18f : 0.13f) + 0.04f * tPower;
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), pos), glm::vec3(orbR)),
-                          age, 1.85f, 0.85f * env, col, 0.84f, 0.03f, pos, pos);
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), pos), glm::vec3(orbR * 1.9f)),
-                          age, 1.15f, 0.22f * env, col, 0.18f, 0.03f, pos, pos);
+        // Unmistakable gliding 3D warm-pearl orb (zero CAD tube or rim bubble)
+        pushLuminousOrb(frame, sphereFirst, sphereCount, pos, heartR, bodyR, age, col,
+                        c.look == 2 ? 4.2f : 3.4f, c.look == 2 ? 2.1f : 1.7f, env, pos);
 
-        // Real 3D Catmull-Rom tube trail along the parabolic arc
-        if (q > 0.06f) {
-          std::vector<glm::vec3> trailPts;
-          const float tMin = std::max(0.0f, q - 0.38f);
-          constexpr int kSamples = 8;
-          for (int s = 0; s < kSamples; ++s) {
-            const float f = static_cast<float>(s) / static_cast<float>(kSamples - 1);
-            trailPts.push_back(arcPos(glm::mix(tMin, q, f)));
-          }
-          pushTubeCurve(frame, trailPts, 16, c.look == 1 ? 0.052f : 0.038f, 8, age, col, glm::vec3(1.0f, 0.99f, 1.0f),
-                        1.45f, 0.65f * env, pos);
-        }
-
-        // 10 instanced 3D octahedral sparks trailing the orb
-        for (int i = 0; i < 10; ++i) {
-          const float back = (static_cast<float>(i) + 0.5f) / 10.0f * 0.36f;
+        // 8 readable warm-pearl 3D embers trailing along the arc
+        for (int i = 0; i < 8; ++i) {
+          const float back = (static_cast<float>(i) + 0.5f) / 8.0f * 0.34f;
           const float tSample = q - back;
           if (tSample <= 0.01f) continue;
-          const float a = age * 4.5f + static_cast<float>(i) * 1.7f + hash01(c.seed, static_cast<uint32_t>(i), 3) * kTau;
-          const float rad = 0.08f + 0.14f * (back / 0.36f);
-          const glm::vec3 sp = arcPos(tSample) + glm::vec3(std::cos(a) * rad, std::sin(a * 1.3f) * rad, std::sin(a) * rad);
-          const float fade = 1.0f - (back / 0.36f);
-          motes.push_back({sp, (0.042f + 0.02f * tPower) * fade * env, a, a * 0.6f});
+          const float a = age * 2.4f + static_cast<float>(i) * 1.7f + hash01(c.seed, static_cast<uint32_t>(i), 3) * kTau;
+          const float rad = (0.06f + 0.16f * hash01(c.seed, static_cast<uint32_t>(i), 4)) * (0.4f + 0.6f * (back / 0.34f));
+          const float yOff = (hash01(c.seed, static_cast<uint32_t>(i), 5) * 2.0f - 1.0f) * 0.14f;
+          const glm::vec3 sp = arcPos(tSample) + glm::vec3(std::cos(a) * rad, yOff, std::sin(a) * rad);
+          const float fade = 1.0f - (back / 0.34f);
+          motes.push_back({sp, (0.024f + 0.008f * tPower) * fade * env, a, a * 0.6f});
         }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.75f, 0.85f, pos);
+        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.95f, 0.76f, pos);
 
-        lights.push_back({pos, col, 5.5f * env, 4.2f});
+        lights.push_back({pos, col, 4.8f * env, 4.4f});
       } else {
         const float setDur = std::max(c.end - c.impact, 0.1f);
         const float since = now - c.impact;
         const float q = std::clamp(since / setDur, 0.0f, 1.0f);
+        const float decay = std::pow(1.0f - q, 1.4f);
 
-        // Expanding thin 3D Fresnel energy shell on anchor settle
-        const float shellMax = (c.look == 1 ? 1.75f : 1.30f) + 0.40f * tPower;
-        const float shellR = glm::mix(0.18f, shellMax, easeOutCubic(0.0f, 0.85f, q));
-        const float shellAlpha = 0.52f * std::pow(1.0f - q, 1.6f);
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), anchorPos), glm::vec3(shellR)),
-                          age, 1.45f, shellAlpha, col, 0.0f, 0.03f, anchorPos);
+        pushLuminousOrb(frame, sphereFirst, sphereCount, anchorPos, heartR, bodyR, age, col,
+                        c.look == 2 ? 4.2f : 3.4f, c.look == 2 ? 2.1f : 1.7f, 1.0f - 0.85f * q, anchorPos);
 
-        // Tilted 3D torus ring ripple(s)
-        const int ringCount = (c.look == 1) ? 2 : 1;
-        for (int rIdx = 0; rIdx < ringCount; ++rIdx) {
-          const float rq = std::clamp((q - static_cast<float>(rIdx) * 0.12f) / 0.78f, 0.0f, 1.0f);
-          if (rq <= 0.001f || rq >= 1.0f) continue;
-          const float rRadius = glm::mix(0.16f, c.look == 1 ? 0.62f : 0.45f, easeOutCubic(0.0f, 1.0f, rq));
-          glm::mat4 mRing = glm::translate(glm::mat4(1.0f), anchorPos);
-          mRing = glm::rotate(mRing, 0.42f * (rIdx == 0 ? 1.0f : -1.0f), glm::vec3(1.0f, 0.0f, 0.4f));
-          mRing = glm::rotate(mRing, age * (rIdx == 0 ? 2.2f : -2.6f), kUp);
-          mRing = glm::scale(mRing, glm::vec3(rRadius));
-          pushCombatSurface(frame, haloHFirst, haloHCount, mRing, age, 1.4f, 0.55f * (1.0f - rq), col, 0.80f, 0.0f, anchorPos);
-        }
-
-        // 12 instanced 3D octahedral sparks blooming outward
-        for (int i = 0; i < 12; ++i) {
+        // 8 organically scattered 3D embers settling around the anchored orb
+        for (int i = 0; i < 8; ++i) {
           const float u = hash01(c.seed, static_cast<uint32_t>(i), 11);
           const float v = hash01(c.seed, static_cast<uint32_t>(i), 12);
           const float z = 2.0f * u - 1.0f;
           const float rho = std::sqrt(std::max(0.0f, 1.0f - z * z));
           const float phi = v * kTau;
-          const glm::vec3 dir{rho * std::cos(phi), z, rho * std::sin(phi)};
-          const float dist = (0.20f + 0.95f * easeOutCubic(0.0f, 1.0f, q)) * (0.75f + 0.5f * hash01(c.seed, static_cast<uint32_t>(i), 13));
+          const glm::vec3 dir{rho * std::cos(phi), z * 0.7f, rho * std::sin(phi)};
+          const float dist = (0.22f + 0.55f * hash01(c.seed, static_cast<uint32_t>(i), 13)) * (0.4f + 0.6f * easeSmooth(0.0f, 1.0f, q));
           const float fade = 1.0f - easeSmooth(0.25f, 1.0f, q);
-          motes.push_back({anchorPos + dir * dist, (0.044f + 0.02f * tPower) * fade, age * 2.0f + phi, phi * 0.5f});
+          motes.push_back({anchorPos + dir * dist, (0.025f + 0.008f * tPower) * fade, age * 1.4f + phi, phi * 0.5f});
         }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.75f, 0.85f, anchorPos);
+        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.95f, 0.76f, anchorPos);
 
-        lights.push_back({anchorPos, col, 6.8f * std::pow(1.0f - q, 1.4f), 5.2f});
+        lights.push_back({anchorPos, col, 5.2f * decay, 4.8f});
       }
 
     } else if (c.kind == kSpellLuminousHalo) {
       ensureSphere();
-      ensureColumn();
       const glm::vec3 feet = c.casterFeet;
-      const glm::vec3 chest = feet + kUp * (c.casterHeight * 0.55f);
+      const glm::vec3 sideOffset = glm::vec3(std::cos(age * 0.45f) * 0.58f, 1.48f, std::sin(age * 0.45f) * 0.58f);
+      const glm::vec3 wispPos = feet + sideOffset;
+      const glm::vec3 chest = feet + kUp * 1.50f;
       const glm::vec3 col = kColorLuminousHalo;
+      const float heartR = (c.look == 2 ? 0.11f : 0.095f) + 0.04f * tPower;
+      const float bodyR = heartR * 1.60f;
 
       if (now < c.impact) {
         const float riseDur = std::max(c.impact - c.start, 0.05f);
         const float q = std::clamp(age / riseDur, 0.0f, 1.0f);
-        const float env = easeSmooth(0.0f, 0.25f, q);
+        const float g = easeSmooth(0.0f, 1.0f, q);
 
-        // Translucent 3D open vertical light column centered on caster
-        const float shaftR = 0.62f * (1.15f - 0.35f * q);
-        const float shaftH = (c.casterHeight + 1.2f) * easeOutCubic(0.0f, 0.85f, q);
-        if (shaftH > 0.1f) {
-          glm::mat4 mCol = glm::translate(glm::mat4(1.0f), feet);
-          mCol = glm::scale(mCol, glm::vec3(shaftR, shaftH, shaftR));
-          VfxDraw dCol;
-          dCol.gpu.model = mCol;
-          dCol.gpu.params0 = {age, kModeHolyShaft, 0.85f, (c.look == 1 ? 0.16f : 0.11f) * env};
-          dCol.gpu.params1 = glm::vec4(1.0f, 0.99f, 0.94f, 0.0f);
-          dCol.gpu.color = glm::vec4(col, 1.0f);
-          dCol.gpu.firstVertex = colFirst;
-          dCol.gpu.vertexCount = colCount;
-          dCol.gpu.firstInstance = 0xFFFFFFFFu;
-          dCol.gpu.material = static_cast<uint32_t>(VfxMaterial::Holy);
-          dCol.gpu.sightAt = feet;
-          dCol.blend = VfxBlend::Additive;
-          dCol.depthTest = true;
-          frame.draws.push_back(dCol);
+        // Warm-golden lantern wisp kindling beside caster's shoulder (NEVER on/above head, ZERO rings)
+        pushLuminousOrb(frame, sphereFirst, sphereCount, wispPos, heartR * (0.45f + 0.55f * g), bodyR * (0.45f + 0.55f * g),
+                        age, col, c.look == 2 ? 4.0f : 3.2f, c.look == 2 ? 1.95f : 1.6f, g, feet);
+
+        // 8 organically scattered warm 3D embers around wisp & torso height (never circular ring, never above head)
+        for (int i = 0; i < 8; ++i) {
+          const float ox = (hash01(c.seed, static_cast<uint32_t>(i), 21) * 2.0f - 1.0f) * 0.75f;
+          const float oz = (hash01(c.seed, static_cast<uint32_t>(i), 22) * 2.0f - 1.0f) * 0.75f;
+          const float y = 0.50f + 1.15f * hash01(c.seed, static_cast<uint32_t>(i), 23) + 0.15f * q;
+          motes.push_back({feet + glm::vec3(ox, y, oz), (0.022f + 0.008f * tPower) * g, age + static_cast<float>(i), static_cast<float>(i) * 0.4f});
         }
+        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.85f, 0.72f, feet);
 
-        // Two rising 3D helical light tubes spiraling upward around caster
-        for (int h = 0; h < 2; ++h) {
-          const float hOff = static_cast<float>(h) * kPiF;
-          std::vector<glm::vec3> pts;
-          constexpr int kPts = 12;
-          const float maxH = c.casterHeight * (0.25f + 0.85f * q);
-          for (int k = 0; k < kPts; ++k) {
-            const float f = static_cast<float>(k) / static_cast<float>(kPts - 1);
-            const float y = glm::mix(0.15f, std::max(maxH, 0.35f), f);
-            const float r = glm::mix(0.76f, 0.36f, f * 0.7f + 0.3f * q);
-            const float ang = hOff + f * kTau * 1.15f + age * 2.8f;
-            pts.push_back(feet + glm::vec3(std::cos(ang) * r, y, std::sin(ang) * r));
-          }
-          pushTubeCurve(frame, pts, 20, 0.036f, 8, age, col, glm::vec3(1.0f, 0.99f, 0.95f), 1.35f, 0.52f * env, feet);
-        }
-
-        // 14 instanced 3D octahedral warm-gold motes spiralling upward
-        for (int i = 0; i < 14; ++i) {
-          const float frac = static_cast<float>(i) / 14.0f;
-          const float a = age * 2.2f + frac * kTau + hash01(c.seed, static_cast<uint32_t>(i), 21) * 1.5f;
-          const float y = (0.15f + c.casterHeight * 1.05f * std::fmod(q * 0.9f + frac, 1.0f));
-          const float rad = 0.45f + 0.35f * (1.0f - q * 0.5f);
-          motes.push_back({feet + glm::vec3(std::cos(a) * rad, y, std::sin(a) * rad), (0.040f + 0.015f * tPower) * env, a, a * 0.4f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.65f, 0.85f, feet);
-
-        lights.push_back({chest, col, 5.0f * q, 4.5f});
+        lights.push_back({chest, col, 4.4f * g, 4.6f});
       } else {
         const float bloomDur = std::max(c.end - c.impact, 0.1f);
         const float since = now - c.impact;
         const float q = std::clamp(since / bloomDur, 0.0f, 1.0f);
+        const float decay = std::pow(1.0f - q, 1.4f);
 
-        // Expanding thin 3D warm-white Fresnel shell around caster
-        const float shellMax = (c.look == 1 ? 2.05f : 1.70f) + 0.35f * tPower;
-        const float shellR = glm::mix(0.55f, shellMax, easeOutCubic(0.0f, 0.85f, q));
-        const float shellAlpha = 0.46f * std::pow(1.0f - q, 1.6f);
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), chest), glm::vec3(shellR)),
-                          age, 1.40f, shellAlpha, col, 0.0f, 0.03f, feet);
+        pushLuminousOrb(frame, sphereFirst, sphereCount, wispPos, heartR, bodyR, age, col,
+                        c.look == 2 ? 4.0f : 3.2f, c.look == 2 ? 1.95f : 1.6f, 1.0f - 0.85f * q, feet);
 
-        // V1 only: overhead 3D golden torus ring settling cleanly into the persistent halo (V2 has zero halo/holy ring)
-        if (c.look == 1) {
-          ensureHaloH();
-          const float ringR = glm::mix(0.92f, 0.32f + 0.09f * tPower, easeOutCubic(0.0f, 0.75f, q));
-          const glm::vec3 haloAt = feet + kUp * (c.casterHeight + 0.15f + 0.25f * (1.0f - q));
-          glm::mat4 mHalo = glm::translate(glm::mat4(1.0f), haloAt);
-          mHalo = glm::rotate(mHalo, age * 1.4f, kUp);
-          mHalo = glm::scale(mHalo, glm::vec3(ringR));
-          pushCombatSurface(frame, haloHFirst, haloHCount, mHalo, age, 1.45f, 0.65f * (1.0f - easeSmooth(0.6f, 1.0f, q)),
-                            col, 0.82f, 0.0f, feet);
+        // 8 organically scattered warm 3D embers drifting softly at torso/shoulder height
+        for (int i = 0; i < 8; ++i) {
+          const float ox = (hash01(c.seed, static_cast<uint32_t>(i), 31) * 2.0f - 1.0f) * (0.65f + 0.35f * q);
+          const float oz = (hash01(c.seed, static_cast<uint32_t>(i), 32) * 2.0f - 1.0f) * (0.65f + 0.35f * q);
+          const float y = 0.55f + 1.10f * hash01(c.seed, static_cast<uint32_t>(i), 33) + 0.10f * q;
+          const float fade = 1.0f - easeSmooth(0.25f, 1.0f, q);
+          motes.push_back({feet + glm::vec3(ox, y, oz), (0.024f + 0.008f * tPower) * fade, age + static_cast<float>(i), static_cast<float>(i) * 0.5f});
         }
+        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.85f, 0.72f, feet);
 
-        // 14 instanced 3D octahedral warm-white motes expanding softly around caster
-        for (int i = 0; i < 14; ++i) {
-          const float frac = static_cast<float>(i) / 14.0f;
-          const float a = age * 1.4f + frac * kTau;
-          const float rad = (0.55f + 0.65f * easeOutCubic(0.0f, 1.0f, q)) * (0.85f + 0.3f * tPower);
-          const float y = (0.35f + (c.casterHeight * 0.75f) * hash01(c.seed, static_cast<uint32_t>(i), 31)) + 0.35f * q;
-          const float fade = 1.0f - easeSmooth(0.2f, 1.0f, q);
-          motes.push_back({feet + glm::vec3(std::cos(a) * rad, y, std::sin(a) * rad), (0.042f + 0.018f * tPower) * fade, a, a * 0.5f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, age, col, 1.65f, 0.85f, feet);
-
-        lights.push_back({chest, col, 6.5f * std::pow(1.0f - q, 1.4f), 5.0f});
+        lights.push_back({chest, col, 4.8f * decay, 4.8f});
       }
     }
   }
@@ -665,6 +393,7 @@ void appendLightingSpellVfx(
     const std::function<std::optional<glm::vec3>(const std::string& casterId)>& getCasterPos,
     const std::function<std::optional<glm::vec3>(const std::string& casterId)>& getCasterHead) {
   (void)camera;
+  (void)getCasterHead;
   const auto& instances = LightingSpellRegistry::get().instances();
   if (instances.empty()) return;
 
@@ -677,33 +406,6 @@ void appendLightingSpellVfx(
     addedSphere = true;
   };
 
-  uint32_t crystalFirst = 0, crystalCount = 0;
-  bool addedCrystal = false;
-  auto ensureCrystal = [&]() {
-    if (addedCrystal) return;
-    crystalFirst = frame.addVertices(crystalGeometry());
-    crystalCount = static_cast<uint32_t>(crystalGeometry().size());
-    addedCrystal = true;
-  };
-
-  uint32_t haloHFirst = 0, haloHCount = 0;
-  bool addedHaloH = false;
-  auto ensureHaloH = [&]() {
-    if (addedHaloH) return;
-    haloHFirst = frame.addVertices(haloHorizontalGeometry());
-    haloHCount = static_cast<uint32_t>(haloHorizontalGeometry().size());
-    addedHaloH = true;
-  };
-
-  uint32_t ringVFirst = 0, ringVCount = 0;
-  bool addedRingV = false;
-  auto ensureRingV = [&]() {
-    if (addedRingV) return;
-    ringVFirst = frame.addVertices(ringVerticalGeometry());
-    ringVCount = static_cast<uint32_t>(ringVerticalGeometry().size());
-    addedRingV = true;
-  };
-
   uint32_t moteFirst = 0, moteCount = 0;
   bool addedMote = false;
   std::vector<Mote3D> motes;
@@ -713,215 +415,98 @@ void appendLightingSpellVfx(
     if (inst.isExpired(currentMinute)) continue;
     if (!currentLogicalMap.empty() && inst.logicalMapId != currentLogicalMap) continue;
     const float seedOffset = static_cast<float>(idx) * 1.37f + static_cast<float>(inst.power) * 0.53f;
-    const float tPower = std::clamp(static_cast<float>(inst.power - 1) / 29.0f, 0.0f, 1.0f);
+    const uint32_t moteSeed = 0x517cc1b7u + static_cast<uint32_t>(idx) * 2654435761u;
+    const float tPower = std::clamp(static_cast<float>(inst.power - 1) / 14.0f, 0.0f, 1.0f);
 
     if (inst.spellKind == kSpellAnchoredLight) {
       if (inst.floorId != currentFloor) continue;
       ensureSphere();
 
-      if (inst.look == 1) {
-        // V1 pure 3D: hovering luminous 3D sphere + soft corona + tilted precessing 3D torus ring + 3D octahedral motes (no 2D floor disc)
-        ensureHaloH();
-        const float bob = 0.055f * std::sin(time * 2.3f + seedOffset);
-        const float pulse = 1.0f + 0.045f * std::sin(time * 3.6f + seedOffset);
-        const float sphereRadius = (0.16f + 0.08f * tPower) * pulse;
-        const glm::vec3 orbPos = inst.position + glm::vec3(0.0f, bob, 0.0f);
+      const float breathe = 0.04f * std::sin(time * 2.1f + seedOffset);
+      const glm::vec3 orbPos{inst.position.x, std::max(inst.position.y, inst.groundY + 1.45f) + breathe, inst.position.z};
+      const float heartR = (inst.look == 2 ? 0.14f : 0.12f) + 0.05f * tPower;
+      const float bodyR = heartR * 1.55f;
 
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), orbPos), glm::vec3(sphereRadius)),
-                          time, 1.65f, 0.82f, kColorAnchoredLight, 0.80f, 0.03f, inst.position, orbPos);
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), orbPos), glm::vec3(sphereRadius * 1.65f)),
-                          time, 1.0f, 0.16f, kColorAnchoredLight, 0.18f, 0.03f, inst.position, orbPos);
+      pushLuminousOrb(frame, sphereFirst, sphereCount, orbPos, heartR, bodyR, time, kColorAnchoredLight,
+                      inst.look == 2 ? 4.2f : 3.4f, inst.look == 2 ? 2.1f : 1.7f, 1.0f, inst.position);
 
-        glm::mat4 mRing = glm::translate(glm::mat4(1.0f), orbPos);
-        mRing = glm::rotate(mRing, time * 0.45f + seedOffset, kUp);
-        mRing = glm::rotate(mRing, glm::radians(24.0f), glm::vec3(1.0f, 0.0f, 0.35f));
-        mRing = glm::scale(mRing, glm::vec3(0.30f + 0.12f * tPower));
-        pushCombatSurface(frame, haloHFirst, haloHCount, mRing, time, 1.25f, 0.36f, kColorAnchoredLight, 0.78f, 0.0f, inst.position, orbPos);
-
-        const int moteCountN = 8 + static_cast<int>(std::round(6.0f * tPower));
-        for (int m = 0; m < moteCountN; ++m) {
-          const float a = time * 0.45f + seedOffset + static_cast<float>(m) * (kTau / static_cast<float>(moteCountN));
-          const float r = (0.48f + 0.50f * tPower) + 0.18f * std::sin(time * 0.9f + static_cast<float>(m) * 1.7f);
-          const float y = 0.18f * std::sin(time * 1.15f + static_cast<float>(m) * 2.1f);
-          motes.push_back({orbPos + glm::vec3(std::cos(a) * r, y, std::sin(a) * r), 0.028f + 0.014f * tPower, a * 1.3f, a * 0.6f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorAnchoredLight, 1.55f, 0.80f, inst.position);
-      } else {
-        // V2 pure 3D: real 3D lighting primary + compact 3D faceted pearl crystal core, soft 3D corona & orbiting 3D motes
-        ensureCrystal();
-        const float breathe = 0.025f * std::sin(time * 2.1f + seedOffset);
-        const glm::vec3 orbPos = inst.position + glm::vec3(0.0f, breathe, 0.0f);
-        const float coreRadius = 0.075f + 0.045f * tPower;
-        const float coronaRadius = 0.15f + 0.09f * tPower;
-
-        glm::mat4 mCore = glm::translate(glm::mat4(1.0f), orbPos);
-        mCore = glm::rotate(mCore, time * 0.65f + seedOffset, kUp);
-        mCore = glm::rotate(mCore, time * 0.35f, glm::vec3(1.0f, 0.0f, 0.6f));
-        mCore = glm::scale(mCore, glm::vec3(coreRadius));
-        pushCombatSurface(frame, crystalFirst, crystalCount, mCore, time, 1.60f, 0.80f, kColorAnchoredLight, 0.82f, 0.0f, inst.position, orbPos);
-
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), orbPos), glm::vec3(coronaRadius)),
-                          time, 1.0f, 0.18f, kColorAnchoredLight, 0.20f, 0.03f, inst.position, orbPos);
-
-        const int moteCountN = 8 + static_cast<int>(std::round(6.0f * tPower));
-        for (int m = 0; m < moteCountN; ++m) {
-          const float a = time * 0.42f + seedOffset + static_cast<float>(m) * (kTau / static_cast<float>(moteCountN));
-          const float r = (0.45f + 0.55f * tPower) + 0.22f * std::sin(time * 0.9f + static_cast<float>(m) * 1.7f);
-          const float y = 0.18f * std::sin(time * 1.15f + static_cast<float>(m) * 2.1f);
-          motes.push_back({orbPos + glm::vec3(std::cos(a) * r, y, std::sin(a) * r), 0.026f + 0.012f * tPower, a * 1.1f, a * 0.7f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorAnchoredLight, 1.50f, 0.78f, inst.position);
+      // Organically scattered 3D embers (hash-varied radii, speeds, and heights — ZERO circular ring)
+      const int moteCountN = 10 + static_cast<int>(std::round(8.0f * tPower));
+      for (int m = 0; m < moteCountN; ++m) {
+        const uint32_t mi = static_cast<uint32_t>(m);
+        const float r = 0.35f + 0.80f * hash01(moteSeed, mi, 1);
+        const float speed = (0.28f + 0.34f * hash01(moteSeed, mi, 2)) * (hash01(moteSeed, mi, 3) > 0.5f ? 1.0f : -1.0f);
+        const float a = hash01(moteSeed, mi, 4) * kTau + time * speed + 0.4f * std::sin(time * 0.7f + static_cast<float>(m));
+        const float yBase = -0.45f + 1.10f * hash01(moteSeed, mi, 5);
+        const float yDrift = 0.14f * std::sin(time * (0.85f + 0.4f * hash01(moteSeed, mi, 6)) + hash01(moteSeed, mi, 7) * kTau);
+        motes.push_back({orbPos + glm::vec3(std::cos(a) * r, yBase + yDrift, std::sin(a) * r),
+                         0.025f + 0.009f * tPower, a * 1.1f, a * 0.7f});
       }
+      push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorAnchoredLight,
+                  1.95f, 0.76f, inst.position);
 
     } else if (inst.spellKind == kSpellArcaneBeam) {
       if (inst.floorId != currentFloor) continue;
+      ensureSphere();
+
+      // Visible floating silver-white arcane focal source right at the beam origin + streaming 3D light embers
+      const float hover = 0.025f * std::sin(time * 2.0f + seedOffset);
+      const glm::vec3 sourcePos{inst.position.x, std::max(inst.position.y, inst.groundY + 1.45f) + hover, inst.position.z};
+      const float heartR = (inst.look == 2 ? 0.11f : 0.095f) + 0.04f * tPower;
+      const float bodyR = heartR * 1.60f;
+
+      pushLuminousOrb(frame, sphereFirst, sphereCount, sourcePos, heartR, bodyR, time, kColorArcaneBeam,
+                      inst.look == 2 ? 4.0f : 3.2f, inst.look == 2 ? 2.0f : 1.6f, 1.0f, inst.position);
 
       const glm::vec3 fwd = safeFlatNormalize(inst.facing, glm::vec3(0.0f, 0.0f, 1.0f));
       const glm::vec3 right = glm::normalize(glm::cross(kUp, fwd));
-      const float yaw = std::atan2(fwd.x, fwd.z);
       const float halfRad = glm::radians(inst.coneAngleDeg * 0.5f);
-      ensureCrystal();
-
-      if (inst.look == 1) {
-        // V1 pure 3D: 3D focal crystal + thin 3D aperture ring + true 3D volumetric cone + 3D drifting motes (NO 2D ground sector!)
-        ensureRingV();
-        const float coreR = 0.085f + 0.035f * tPower;
-        glm::mat4 mCore = glm::translate(glm::mat4(1.0f), inst.position);
-        mCore = glm::rotate(mCore, time * 0.8f + seedOffset, kUp);
-        mCore = glm::rotate(mCore, time * 0.4f, right);
-        mCore = glm::scale(mCore, glm::vec3(coreR));
-        pushCombatSurface(frame, crystalFirst, crystalCount, mCore, time, 1.55f, 0.72f, kColorArcaneBeam, 0.82f, 0.0f, inst.position);
-
-        glm::mat4 mRing = glm::translate(glm::mat4(1.0f), inst.position + fwd * 0.22f);
-        mRing = glm::rotate(mRing, yaw, kUp);
-        mRing = glm::rotate(mRing, time * 0.45f, glm::vec3(0.0f, 0.0f, 1.0f));
-        mRing = glm::scale(mRing, glm::vec3(0.20f + 0.08f * tPower));
-        pushCombatSurface(frame, ringVFirst, ringVCount, mRing, time, 1.25f, 0.40f, kColorArcaneBeam, 0.78f, 0.0f, inst.position);
-
-        const std::vector<VfxVertex> coneVerts = buildBeamConeVolumeGeometry(inst.range * 0.78f, halfRad);
-        glm::mat4 mCone = glm::translate(glm::mat4(1.0f), inst.position);
-        mCone = glm::rotate(mCone, yaw, kUp);
-
-        VfxDraw dCone;
-        dCone.gpu.model = mCone;
-        dCone.gpu.params0 = {time, kModeHolyShaft, 0.72f, 0.115f};
-        dCone.gpu.params1 = glm::vec4(0.95f, 0.98f, 1.0f, 0.0f);
-        dCone.gpu.color = glm::vec4(kColorArcaneBeam, 1.0f);
-        dCone.gpu.firstVertex = frame.addVertices(coneVerts);
-        dCone.gpu.vertexCount = static_cast<uint32_t>(coneVerts.size());
-        dCone.gpu.firstInstance = 0xFFFFFFFFu;
-        dCone.gpu.material = static_cast<uint32_t>(VfxMaterial::Holy);
-        dCone.gpu.sightAt = inst.position;
-        dCone.blend = VfxBlend::Additive;
-        dCone.depthTest = true;
-        frame.draws.push_back(dCone);
-
-        const int moteCountN = 10 + static_cast<int>(std::round(12.0f * tPower));
-        const float maxDist = std::max(inst.range * 0.88f, 3.0f);
-        for (int m = 0; m < moteCountN; ++m) {
-          const float phase = std::fmod(time * 0.14f + static_cast<float>(m) / static_cast<float>(moteCountN) + seedOffset * 0.1f, 1.0f);
-          const float dist = 0.55f + phase * (maxDist - 0.55f);
-          const float spread = std::sin(static_cast<float>(m) * 2.3f + seedOffset) * std::tan(std::clamp(halfRad * 0.82f, 0.15f, 1.05f)) * 0.65f;
-          const float heightOff = -0.35f + 0.35f * std::sin(time * 0.85f + static_cast<float>(m) * 1.9f);
-          const glm::vec3 p = inst.position + fwd * dist + right * (dist * spread) + glm::vec3(0.0f, heightOff, 0.0f);
-          const float edgeFade = std::sin(kPiF * phase);
-          motes.push_back({p, (0.028f + 0.014f * tPower) * edgeFade, time * 0.9f + static_cast<float>(m), static_cast<float>(m) * 0.7f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorArcaneBeam, 1.50f, 0.78f, inst.position);
-      } else {
-        // V2 pure 3D: Real 3D persistent spotlight drives world lighting + restrained 3D crystal prism, gentle 3D volumetric Tyndall cone & 3D dust motes
-        const float coreR = 0.065f + 0.025f * tPower;
-        glm::mat4 mCore = glm::translate(glm::mat4(1.0f), inst.position);
-        mCore = glm::rotate(mCore, time * 0.7f + seedOffset, kUp);
-        mCore = glm::rotate(mCore, time * 0.35f, right);
-        mCore = glm::scale(mCore, glm::vec3(coreR));
-        pushCombatSurface(frame, crystalFirst, crystalCount, mCore, time, 1.35f, 0.58f, kColorArcaneBeam, 0.80f, 0.0f, inst.position);
-
-        const std::vector<VfxVertex> coneVerts = buildBeamConeVolumeGeometry(inst.range * 0.70f, halfRad);
-        glm::mat4 mCone = glm::translate(glm::mat4(1.0f), inst.position);
-        mCone = glm::rotate(mCone, yaw, kUp);
-
-        VfxDraw dCone;
-        dCone.gpu.model = mCone;
-        dCone.gpu.params0 = {time, kModeHolyShaft, 0.55f, 0.065f};
-        dCone.gpu.params1 = glm::vec4(0.95f, 0.98f, 1.0f, 0.0f);
-        dCone.gpu.color = glm::vec4(kColorArcaneBeam, 1.0f);
-        dCone.gpu.firstVertex = frame.addVertices(coneVerts);
-        dCone.gpu.vertexCount = static_cast<uint32_t>(coneVerts.size());
-        dCone.gpu.firstInstance = 0xFFFFFFFFu;
-        dCone.gpu.material = static_cast<uint32_t>(VfxMaterial::Holy);
-        dCone.gpu.sightAt = inst.position;
-        dCone.blend = VfxBlend::Additive;
-        dCone.depthTest = true;
-        frame.draws.push_back(dCone);
-
-        const int moteCountN = std::clamp(static_cast<int>(std::round(inst.range * 0.65f)), 10, 24);
-        const float maxDist = std::max(inst.range * 0.90f, 3.0f);
-        for (int m = 0; m < moteCountN; ++m) {
-          const float phase = std::fmod(time * 0.14f + static_cast<float>(m) / static_cast<float>(moteCountN) + seedOffset * 0.1f, 1.0f);
-          const float dist = 0.6f + phase * (maxDist - 0.6f);
-          const float spread = std::sin(static_cast<float>(m) * 2.3f + seedOffset) * std::tan(std::clamp(halfRad * 0.80f, 0.15f, 1.05f)) * 0.65f;
-          const float heightOff = -0.35f + 0.35f * std::sin(time * 0.85f + static_cast<float>(m) * 1.9f);
-          const glm::vec3 p = inst.position + fwd * dist + right * (dist * spread) + glm::vec3(0.0f, heightOff, 0.0f);
-          const float edgeFade = std::sin(kPiF * phase);
-          motes.push_back({p, (0.025f + 0.012f * tPower) * edgeFade, time * 0.8f + static_cast<float>(m), static_cast<float>(m) * 0.5f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorArcaneBeam, 1.45f, 0.75f, inst.position);
+      const float coneReach = std::min(inst.range * 0.80f, 18.0f);
+      const int moteCountN = 12 + static_cast<int>(std::round(10.0f * tPower));
+      for (int m = 0; m < moteCountN; ++m) {
+        const uint32_t mi = static_cast<uint32_t>(m);
+        const float phase = std::fmod(time * (0.12f + 0.06f * hash01(moteSeed, mi, 11)) + hash01(moteSeed, mi, 12), 1.0f);
+        const float dist = 0.45f + phase * std::max(coneReach - 0.45f, 1.0f);
+        const float spread = (hash01(moteSeed, mi, 13) * 2.0f - 1.0f) * std::tan(std::clamp(halfRad * 0.78f, 0.15f, 1.00f)) * 0.72f;
+        const float heightOff = -0.55f + 0.85f * hash01(moteSeed, mi, 14) + 0.14f * std::sin(time * 0.9f + static_cast<float>(m) * 1.7f);
+        const glm::vec3 p = sourcePos + fwd * dist + right * (dist * spread) + glm::vec3(0.0f, heightOff, 0.0f);
+        const float edgeFade = std::sin(kPiF * phase);
+        motes.push_back({p, (0.024f + 0.008f * tPower) * edgeFade, time * 0.8f + static_cast<float>(m), static_cast<float>(m) * 0.5f});
       }
+      push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorArcaneBeam,
+                  1.90f, 0.72f, inst.position);
 
     } else if (inst.spellKind == kSpellLuminousHalo) {
+      // Follows caster across floors; visible floating warm-golden lantern-wisp beside shoulder (NEVER a halo/ring on head!)
+      ensureSphere();
       const std::optional<glm::vec3> casterPos = getCasterPos ? getCasterPos(inst.casterId) : std::nullopt;
       const glm::vec3 feet = casterPos ? *casterPos : glm::vec3(inst.position.x, inst.groundY, inst.position.z);
 
-      if (inst.look == 1) {
-        // V1 pure 3D: overhead golden 3D torus halo + orbiting 3D motes (NO flat 2D ground disc!)
-        ensureHaloH();
-        const float haloRadius = 0.30f + 0.09f * tPower;
-        const float bob = 0.03f * std::sin(time * 2.4f + seedOffset);
-        const glm::vec3 haloBase =
-            (getCasterHead ? getCasterHead(inst.casterId) : std::nullopt).value_or(feet + glm::vec3(0.0f, 2.55f, 0.0f));
-        const glm::vec3 haloPos = haloBase + glm::vec3(0.0f, 0.10f + bob, 0.0f);
-        glm::mat4 mHalo = glm::translate(glm::mat4(1.0f), haloPos);
-        mHalo = glm::rotate(mHalo, time * 0.35f, kUp);
-        mHalo = glm::scale(mHalo, glm::vec3(haloRadius));
+      const float wispAngle = time * 0.45f + seedOffset;
+      const glm::vec3 wispPos = feet + glm::vec3(std::cos(wispAngle) * 0.58f,
+                                                 1.48f + 0.05f * std::sin(time * 2.2f + seedOffset),
+                                                 std::sin(wispAngle) * 0.58f);
+      const float heartR = (inst.look == 2 ? 0.11f : 0.095f) + 0.04f * tPower;
+      const float bodyR = heartR * 1.60f;
 
-        pushCombatSurface(frame, haloHFirst, haloHCount, mHalo, time, 1.55f, 0.78f, kColorLuminousHalo, 0.82f, 0.0f, feet);
+      pushLuminousOrb(frame, sphereFirst, sphereCount, wispPos, heartR, bodyR, time, kColorLuminousHalo,
+                      inst.look == 2 ? 4.0f : 3.2f, inst.look == 2 ? 1.95f : 1.6f, 1.0f, feet);
 
-        const glm::vec3 chest = feet + glm::vec3(0.0f, 1.25f, 0.0f);
-        const int moteCountN = 8 + static_cast<int>(std::round(6.0f * tPower));
-        for (int m = 0; m < moteCountN; ++m) {
-          const float a = time * 0.40f + seedOffset + static_cast<float>(m) * (kTau / static_cast<float>(moteCountN));
-          const float r = 0.52f + 0.50f * tPower;
-          const float y = 0.22f * std::sin(time * 1.1f + static_cast<float>(m) * 1.6f);
-          motes.push_back({chest + glm::vec3(std::cos(a) * r, y, std::sin(a) * r), 0.026f + 0.012f * tPower, a * 1.2f, a * 0.5f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorLuminousHalo, 1.50f, 0.78f, feet);
-      } else {
-        // V2 pure 3D: Follows caster across floors; real 3D lantern light + gentle warm 3D wisp crystal + orbiting 3D motes (NO holy halo/disc)
-        ensureCrystal();
-        ensureSphere();
-        const glm::vec3 chest = feet + glm::vec3(0.0f, 1.25f, 0.0f);
-        const float wispAngle = time * 0.55f + seedOffset;
-        const glm::vec3 wispPos = chest + glm::vec3(std::cos(wispAngle) * 0.55f, 0.20f * std::sin(wispAngle * 1.3f), std::sin(wispAngle) * 0.55f);
-        const float wispR = 0.045f + 0.02f * tPower;
-
-        glm::mat4 mWisp = glm::translate(glm::mat4(1.0f), wispPos);
-        mWisp = glm::rotate(mWisp, time * 0.9f, kUp);
-        mWisp = glm::rotate(mWisp, time * 0.5f, glm::vec3(1.0f, 0.0f, 0.5f));
-        mWisp = glm::scale(mWisp, glm::vec3(wispR));
-        pushCombatSurface(frame, crystalFirst, crystalCount, mWisp, time, 1.35f, 0.60f, kColorLuminousHalo, 0.80f, 0.0f, feet, wispPos);
-        pushCombatSurface(frame, sphereFirst, sphereCount, glm::scale(glm::translate(glm::mat4(1.0f), wispPos), glm::vec3(wispR * 2.2f)),
-                          time, 0.95f, 0.14f, kColorLuminousHalo, 0.18f, 0.02f, feet, wispPos);
-
-        const int moteCountN = 10 + static_cast<int>(std::round(6.0f * tPower));
-        for (int m = 0; m < moteCountN; ++m) {
-          const float a = time * 0.38f + seedOffset + static_cast<float>(m) * (kTau / static_cast<float>(moteCountN));
-          const float r = 0.55f + 0.55f * tPower;
-          const float y = 0.22f * std::sin(time * 1.1f + static_cast<float>(m) * 1.6f);
-          motes.push_back({chest + glm::vec3(std::cos(a) * r, y, std::sin(a) * r), 0.024f + 0.012f * tPower, a * 1.1f, a * 0.6f});
-        }
-        push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorLuminousHalo, 1.45f, 0.75f, feet);
+      // Organically scattered 3D embers around the floating lantern-wisp & torso (varied height & offset, ZERO circular ring)
+      const int moteCountN = 10 + static_cast<int>(std::round(6.0f * tPower));
+      for (int m = 0; m < moteCountN; ++m) {
+        const uint32_t mi = static_cast<uint32_t>(m);
+        const float r = 0.28f + 0.85f * hash01(moteSeed, mi, 21);
+        const float speed = (0.24f + 0.30f * hash01(moteSeed, mi, 22)) * (hash01(moteSeed, mi, 23) > 0.5f ? 1.0f : -1.0f);
+        const float a = hash01(moteSeed, mi, 24) * kTau + time * speed;
+        const float yWorld = 0.50f + 1.25f * hash01(moteSeed, mi, 25) + 0.12f * std::sin(time * 1.05f + static_cast<float>(m) * 1.9f);
+        const glm::vec3 baseXZ = (m % 2 == 0) ? wispPos : feet;
+        motes.push_back({glm::vec3(baseXZ.x + std::cos(a) * r * (m % 2 == 0 ? 0.55f : 1.0f), feet.y + yWorld,
+                                   baseXZ.z + std::sin(a) * r * (m % 2 == 0 ? 0.55f : 1.0f)),
+                         0.024f + 0.009f * tPower, a * 1.1f, a * 0.6f});
       }
+      push3dMotes(frame, moteFirst, moteCount, addedMote, motes, time, kColorLuminousHalo,
+                  1.85f, 0.72f, feet);
     }
   }
 }

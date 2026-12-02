@@ -79,7 +79,20 @@ void SpriteSystem::beginFight() {
 
 SpriteClipId SpriteSystem::find(std::string_view set, std::string_view clip) const {
   const auto it = byAsset_.find(assetId(std::string("sprites/") + std::string(set) + "/" + std::string(clip) + ".clip"));
-  return it == byAsset_.end() ? kNoSpriteClip : it->second;
+  if (it == byAsset_.end()) return kNoSpriteClip;
+  const SpriteClipId id = it->second;
+  if (normalsLooked_.size() < clips_.size()) {
+    normalsLooked_.resize(clips_.size(), false);
+    normals_.resize(clips_.size(), kNoSpriteClip);
+  }
+  if (!normalsLooked_[id]) {
+    normalsLooked_[id] = true;
+    if (clip.find('~') == std::string_view::npos) {
+      const auto n = byAsset_.find(assetId(std::string("sprites/") + std::string(set) + "/" + std::string(clip) + "~n.clip"));
+      if (n != byAsset_.end()) normals_[id] = n->second;
+    }
+  }
+  return id;
 }
 
 void SpriteSystem::request(SpriteClipId id, int32_t priority) {
@@ -96,6 +109,8 @@ void SpriteSystem::request(SpriteClipId id, int32_t priority) {
 }
 
 void SpriteSystem::pin(std::string_view set, std::string_view clip, bool twoVersions) {
+  // a pose's normal-map twin is held with it (a twin the archive does not have is dropped when the roster is read, as any)
+  if (clip.find('~') == std::string_view::npos) pin(set, std::string(clip) + "~n", twoVersions);
   const AssetId asset = assetId(std::string("sprites/") + std::string(set) + "/" + std::string(clip) + ".clip");
   if (pinned_.empty() && pendingPins_.empty()) pinsAsked_ = std::chrono::steady_clock::now();
   if (!rosterRead_) {

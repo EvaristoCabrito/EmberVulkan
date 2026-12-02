@@ -123,6 +123,9 @@ struct HeroPose {
   // The idle restarts from its first frame each time the unit comes back to it from anything else (the user, 2026-11-26: the
   // "return to frame 0 rule for Isolde and Neera only"); set on the idle pose by the set's "idleFromZero". False = the map's clock.
   bool fromZero = false;
+  // The idle drawn with its own centring shift (bodyShift) like every other pose (the user, 2026-11-29, Neera: "ela pula toda vez e
+  // isso nao deveria acontecer"): set on the idle pose by the set's "centerIdle". False = the idle drawn as cut (no shift).
+  bool centerIdle = false;
   // Played once, whole, each time this pose ends as a one-shot, before the idle comes back (the roster's "then": a skill that ends
   // with the limbs open is followed by the unit's "fold"; docs/SPRITE_STANDARD.md "Abrir / fechar"). Empty = none.
   std::string then;

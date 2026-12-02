@@ -23,10 +23,11 @@
    "kind": "stand",
    "src": "build/video-cut/swamp-blue-deer/idleatk",
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
-   "first": 96,
-   "last": 166,
+   "first": 87,
+   "last": 160,
    "impactFrame": 142,
    "mode": "once",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)",
    "scaleTo": 610
   },
   {
@@ -35,10 +36,10 @@
    "kind": "walk",
    "src": "build/video-cut/swamp-blue-deer/move",
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerWalking.mp4",
-   "first": 2,
-   "last": 191,
+   "first": 18,
+   "last": 164,
    "mode": "loop",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -47,10 +48,11 @@
    "kind": "stand",
    "src": "build/video-cut/swamp-blue-deer/cast",
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerCasting.mp4",
-   "first": 16,
-   "last": 112,
+   "first": 19,
+   "last": 117,
    "impactFrame": 68,
    "mode": "once",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)",
    "scaleTo": 610
   },
   {

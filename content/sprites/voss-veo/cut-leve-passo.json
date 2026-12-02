@@ -14,9 +14,10 @@
    "src": "build/video-cut/voss-veo/idle",
    "video": "Attachments/VeoVoss/Idle/VossV2Idle.mp4",
    "first": 16,
-   "last": 120,
+   "last": 107,
    "mode": "pingpong",
-   "scaleTo": 610
+   "scaleTo": 610,
+   "whyEnd": "the user, 2026-11-27: ends before the head starts turning again (108)"
   },
   {
    "clip": "move",
@@ -24,11 +25,11 @@
    "kind": "walk",
    "src": "build/video-cut/voss-veo/walk-right",
    "video": "Attachments/VeoVoss/WalkRight/Voss_walking_to_the_right_20261017230249.mp4",
-   "first": 20,
-   "last": 191,
+   "first": 75,
+   "last": 134,
    "mode": "loop",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "move-left",
@@ -36,11 +37,11 @@
    "kind": "walk",
    "src": "build/video-cut/voss-veo/walk-left",
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
-   "first": 0,
-   "last": 191,
+   "first": 39,
+   "last": 147,
    "mode": "loop",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "cast",
@@ -504,12 +505,12 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/voss-1080__updown",
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 29,
+   "last": 115,
    "mode": "loop",
    "version": "leve-passo-r01",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "move-down",
@@ -517,12 +518,12 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/voss-1080__updown",
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 121,
-   "last": 239,
+   "first": 132,
+   "last": 234,
    "mode": "loop",
    "version": "leve-passo-r01",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   }
  ]
 }

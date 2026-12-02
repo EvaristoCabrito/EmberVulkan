@@ -1,7 +1,7 @@
 {
  "clips": {
   "base": {
-   "video": "Attachments/Classic Animals/Creature_performing_animation_ro\u2026_fd278c24.mp4",
+   "video": "Attachments/Classic Animals/Creature_performing_animation_ro…_fd278c24.mp4",
    "first": 0,
    "last": 149,
    "bootRow": 685,
@@ -31,7 +31,7 @@
    "pattern": "content/sprites/classic-stag/base-media36-v01/base-{}.png"
   },
   "cast": {
-   "video": "Attachments/Classic Animals/Creature_performing_animation_ro\u2026_fd278c24.mp4",
+   "video": "Attachments/Classic Animals/Creature_performing_animation_ro…_fd278c24.mp4",
    "first": 150,
    "last": 210,
    "bootRow": 685,
@@ -62,35 +62,35 @@
   },
   "move": {
    "video": "Attachments/Classic Animals/Quadruped_walking_and_collapsing_7db95ead.mp4",
-   "first": 0,
-   "last": 87,
+   "first": 21,
+   "last": 61,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/classic-stag/idle-cast 104:150",
-   "loopFirst": 0,
-   "loopLast": 87,
+   "loopFirst": 21,
+   "loopLast": 61,
    "seamSteps": NaN,
    "bootRow": 674,
    "bodyDrift": [
-    -14,
-    73
+    -12,
+    19
    ],
-   "frameCountFrom": 88,
-   "figurePx": 575.0,
+   "frameCountFrom": 41,
+   "figurePx": 563.0,
    "frames": 36,
-   "frameMs": 101.85185185185185,
+   "frameMs": 47.4537037037037,
    "nat": [
-    763,
-    686
+    752,
+    665
    ],
    "crop": [
-    5,
-    0,
-    753,
-    682
+    6,
+    4,
+    741,
+    657
    ],
    "box": {
-    "w": 3.45009,
-    "h": 3.10191,
-    "foot": 0.04974
+    "w": 3.47282,
+    "h": 3.07105,
+    "foot": 0.0508
    },
    "pattern": "content/sprites/classic-stag/move-media36-v01/move-{}.png"
   },
@@ -158,69 +158,69 @@
   },
   "move-up": {
    "video": "Attachments/Monsters/UpDown/AlceUPDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 37,
+   "last": 84,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/classic-stag/idle-cast 104:150",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "loopFirst": 37,
+   "loopLast": 84,
    "seamSteps": NaN,
-   "bootRow": 680,
+   "bootRow": 681,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 48,
    "figurePx": 570.0,
    "frames": 36,
-   "frameMs": 138.88888888888889,
+   "frameMs": 55.55555555555556,
    "nat": [
-    418,
-    671
+    416,
+    670
    ],
    "crop": [
     5,
     6,
-    408,
-    659
+    406,
+    660
    ],
    "box": {
-    "w": 1.90667,
-    "h": 3.0607,
-    "foot": 0.07298
+    "w": 1.89754,
+    "h": 3.05614,
+    "foot": 0.06842
    },
    "pattern": "content/sprites/classic-stag/move-up-media36-v01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Monsters/UpDown/AlceUPDown.mp4",
-   "first": 120,
+   "first": 152,
    "last": 239,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/classic-stag/idle-cast 104:150",
-   "loopFirst": 120,
+   "loopFirst": 152,
    "loopLast": 239,
    "seamSteps": NaN,
-   "bootRow": 680,
+   "bootRow": 681,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 587.0,
+   "frameCountFrom": 88,
+   "figurePx": 588.0,
    "frames": 36,
-   "frameMs": 138.88888888888889,
+   "frameMs": 101.85185185185185,
    "nat": [
     442,
     689
    ],
    "crop": [
-    4,
+    5,
     7,
-    433,
+    432,
     677
    ],
    "box": {
-    "w": 1.95775,
-    "h": 3.05179,
-    "foot": 0.08416
+    "w": 1.95442,
+    "h": 3.0466,
+    "foot": 0.08401
    },
    "pattern": "content/sprites/classic-stag/move-down-media36-v01/move-down-{}.png"
   }

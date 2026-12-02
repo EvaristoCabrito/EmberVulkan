@@ -56,6 +56,7 @@
 // A capture exits with code 2 if the Vulkan validation layer reported any error.
 
 #include <SDL3/SDL.h>
+#include <stb_image.h>
 #include "world/Atmos2Service.h"
 #include <imgui.h>
 
@@ -652,6 +653,68 @@ struct BootStage final : Stage {
   }
 };
 
+// The first renderer build can take a long time while the GPU driver compiles its pipelines. The
+// Vulkan window cannot present the real title loader until that build is done, so keep a lightweight
+// SDL software splash above it during this one startup phase.
+struct BootSplash {
+  SDL_Window* window = nullptr;
+  SDL_Renderer* renderer = nullptr;
+  SDL_Texture* backdrop = nullptr;
+
+  BootSplash(uint32_t width, uint32_t height, int x, int y) {
+    const SDL_WindowFlags flags = SDL_WINDOW_BORDERLESS | SDL_WINDOW_ALWAYS_ON_TOP | SDL_WINDOW_NOT_FOCUSABLE |
+                                  SDL_WINDOW_HIGH_PIXEL_DENSITY;
+    window = SDL_CreateWindow("Ember Ashes - Carregando", static_cast<int>(width), static_cast<int>(height), flags);
+    if (!window) return;
+    SDL_SetWindowPosition(window, x, y);
+    renderer = SDL_CreateRenderer(window, "software");
+    if (!renderer) return;
+
+    int imageWidth = 0, imageHeight = 0;
+    stbi_uc* pixels = stbi_load("content/backdrops/title-bg.jpg", &imageWidth, &imageHeight, nullptr, 4);
+    if (pixels && imageWidth > 0 && imageHeight > 0) {
+      backdrop = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_RGBA32, SDL_TEXTUREACCESS_STATIC, imageWidth, imageHeight);
+      if (backdrop) SDL_UpdateTexture(backdrop, nullptr, pixels, imageWidth * 4);
+    }
+    if (pixels) stbi_image_free(pixels);
+    draw();
+  }
+
+  ~BootSplash() {
+    if (backdrop) SDL_DestroyTexture(backdrop);
+    if (renderer) SDL_DestroyRenderer(renderer);
+    if (window) SDL_DestroyWindow(window);
+  }
+
+  void draw() {
+    if (!renderer) return;
+    int width = 0, height = 0;
+    SDL_GetRenderOutputSize(renderer, &width, &height);
+    const float scale = std::max(1.0f, static_cast<float>(height) / 720.0f);
+    SDL_SetRenderScale(renderer, scale, scale);
+    const float logicalWidth = static_cast<float>(width) / scale;
+    const float logicalHeight = static_cast<float>(height) / scale;
+    SDL_SetRenderDrawColor(renderer, 14, 14, 14, 255);
+    SDL_RenderClear(renderer);
+    if (backdrop) {
+      const SDL_FRect target{0.0f, 0.0f, logicalWidth, logicalHeight};
+      SDL_RenderTexture(renderer, backdrop, nullptr, &target);
+      SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+      SDL_SetRenderDrawColor(renderer, 8, 8, 8, 170);
+      SDL_RenderFillRect(renderer, &target);
+    }
+    SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_NONE);
+    SDL_SetRenderDrawColor(renderer, 232, 213, 182, 255);
+    SDL_RenderDebugText(renderer, logicalWidth * 0.5f - 48.0f, logicalHeight * 0.72f, "EMBER ASHES");
+    SDL_SetRenderDrawColor(renderer, 184, 154, 112, 255);
+    static constexpr const char* dots[] = {".", "..", "...", ""};
+    const size_t phase = static_cast<size_t>((SDL_GetTicks() / 350u) % 4u);
+    SDL_RenderDebugText(renderer, logicalWidth * 0.5f - 88.0f, logicalHeight * 0.76f,
+                        (std::string("PREPARANDO GRAFICOS") + dots[phase]).c_str());
+    SDL_RenderPresent(renderer);
+  }
+};
+
 MapStageOptions mapOptions(const Options& o);
 // The form each hero chose on the Party screen (save.heroForms, world/HeroForms.h: Garam's): the fight opens in it unless the moon
 // forces another. The campaign and Modo teste alike.
@@ -723,6 +786,7 @@ MapStageOptions mapOptions(const Options& o) {
     m.cutsceneAuto = o.cutsceneAuto;
     m.tatica = o.tatica;
     m.spellsMenuOpen = o.spellsMenuOpen;
+    if (o.spellsMenuOpen) m.spellsMenu = true;
     m.measureSeconds = o.measureSeconds;
     m.fog = o.fog;
     m.scout = o.scout;
@@ -1220,6 +1284,13 @@ int runWindow(const Options& o) {
   window.pixelSize(width, height);
   auto swapchain = std::make_unique<Swapchain>(context, width, height, true);
   DebugUi ui(context, window.handle(), Renderer::outputFormat());
+  std::unique_ptr<BootSplash> bootSplash;
+  if (titleMode) {
+    int splashWidth = 0, splashHeight = 0, splashX = 0, splashY = 0;
+    SDL_GetWindowSize(window.handle(), &splashWidth, &splashHeight);
+    SDL_GetWindowPosition(window.handle(), &splashX, &splashY);
+    bootSplash = std::make_unique<BootSplash>(static_cast<uint32_t>(splashWidth), static_cast<uint32_t>(splashHeight), splashX, splashY);
+  }
   // The renderer is built on a worker: after a shader change the driver compiles a pipeline for up to a minute
   // (water.PSMain: 30-55 s on the RX 6400; 2 ms once cached), and with the window's messages unanswered that long Windows
   // reported the game as "not responding" (AppHangB1, 2026-11-04) and the user closed it as a crash. The main thread
@@ -1233,10 +1304,13 @@ int runWindow(const Options& o) {
     bool closed = false;
     while (building.wait_for(std::chrono::milliseconds(10)) != std::future_status::ready) {
       if (!closed && !window.pumpEvents()) closed = true;
+      if (bootSplash) bootSplash->draw();
     }
     rendererOwner = building.get();
     if (closed) return 0;
   }
+  bootSplash.reset();
+  SDL_RaiseWindow(window.handle());
   Renderer& renderer = *rendererOwner;
   renderer.setUi(&ui);
   logInfo("startup: GPU ready at {:.0f} ms", bootMs());
@@ -1783,6 +1857,7 @@ int runWindow(const Options& o) {
         spells.battleRules = "content/data/battles/aldeia015.battle.json";
         renderer.setDebugView(o.debugView);
         MapStageOptions options = mapOptions(spells);
+        options.spellsMenu = options.choicesPanel = true;
         options.spellsMenuOpen = true;
         if (pendingElementPreview) {
           options.elementPreview = static_cast<int>(pendingElementPreview->first);
@@ -1821,7 +1896,7 @@ int runWindow(const Options& o) {
         options.world = &world;  // the Mochila / Equipar of the status sheet
         playing = pending->campaignId;
         // Magias and Escolhas are Modo teste's tools: a campaign battle shows only the game (user 2026-10-16).
-        options.spellsMenu = options.choicesPanel = testSession.has_value() || playing.empty();
+        options.spellsMenu = options.choicesPanel = testSession.has_value();
         if (!playing.empty() && !testSession) applySaveHeroes(options, campaign.activeSave());
         if (testSession) applyTestHeroes(options, testSession->save);
         // The sky follows the campaign's clock (the save's hour) on every campaign map; Modo teste (classic and RPG maps alike) and the

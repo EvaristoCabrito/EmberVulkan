@@ -63,28 +63,28 @@
   "move": {
    "video": "Attachments/BigZombie_dog_walk_and_attack_6e721e64_720p.mp4",
    "first": 13,
-   "last": 123,
+   "last": 119,
    "loopFirst": 13,
-   "loopLast": 123,
+   "loopLast": 119,
    "seamSteps": NaN,
    "bootRow": 655,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 111,
+   "frameCountFrom": 107,
    "figurePx": 512.5,
    "frames": 36,
-   "frameMs": 128.47222222222223,
+   "frameMs": 123.84259259259258,
    "nat": [
     745,
     548
    ],
    "crop": [
     4,
-    9,
-    735,
-    530
+    11,
+    736,
+    531
    ],
    "box": {
     "w": 3.25431,
@@ -126,29 +126,29 @@
   },
   "hit": {
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 16,
-   "last": 62,
+   "first": 14,
+   "last": 68,
    "bootRow": 648,
    "bootRows": [
     648,
     648
    ],
-   "frameCountFrom": 47,
+   "frameCountFrom": 55,
    "figurePx": 512.5,
    "frames": 36,
-   "frameMs": 54.398148148148145,
+   "frameMs": 63.657407407407405,
    "nat": [
-    951,
+    952,
     630
    ],
    "crop": [
     4,
     5,
-    942,
+    943,
     621
    ],
    "box": {
-    "w": 4.15415,
+    "w": 4.15852,
     "h": 2.75196,
     "foot": 0.03058
    },
@@ -156,31 +156,31 @@
   },
   "death": {
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 144,
-   "last": 205,
-   "bootRow": 648,
+   "first": 127,
+   "last": 215,
+   "bootRow": 649,
    "bootRows": [
-    648,
-    648
+    649,
+    649
    ],
-   "frameCountFrom": 62,
+   "frameCountFrom": 89,
    "figurePx": 512.5,
    "frames": 36,
-   "frameMs": 71.75925925925925,
+   "frameMs": 103.00925925925925,
    "nat": [
-    918,
-    488
+    940,
+    542
    ],
    "crop": [
-    6,
-    6,
-    906,
-    478
+    5,
+    4,
+    929,
+    533
    ],
    "box": {
-    "w": 4.01,
-    "h": 2.13168,
-    "foot": 0.083
+    "w": 4.1061,
+    "h": 2.36756,
+    "foot": 0.11357
    },
    "pattern": "content/sprites/zombie-dog/death-media36-r01/death-{}.png"
   }

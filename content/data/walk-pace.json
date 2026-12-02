@@ -1,0 +1,6 @@
+{
+ "about": "O andar. rate: as pernas, em vezes a velocidade do vídeo (1,5 = as que o usuário testou e aprovou em 2026-11-27: \"os movimentos estão bons\"; não mexer sem ele pedir). body: quanto o corpo anda a mais, sem mudar as pernas (1,5 = 50% a mais; o usuário, 2026-11-27: \"eu queria com 50%\"). hexSeconds: só para quem não tem pé para medir. MapStage.h feetSpeed / walkRate / walkBody / walkSpeed.",
+ "rate": 1.5,
+ "body": 1.5,
+ "hexSeconds": 1.5
+}

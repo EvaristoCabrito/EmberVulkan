@@ -39,7 +39,7 @@ static const uint kMaterialBasic = 0, kMaterialMissileCore = 1, kMaterialMissile
                   kMaterialStandard = 4, kMaterialFlame = 5, kMaterialImpactParticle = 6, kMaterialImpactFlash = 7,
                   kMaterialBlessWave = 8, kMaterialSpriteSheet = 9, kMaterialVenomSmoke = 10, kMaterialPfTendril = 11, kMaterialPfCore = 12,
                   kMaterialPfShell = 13, kMaterialWebThread = 14, kMaterialFlipbookParticle = 15, kMaterialHoly = 16,
-                  kMaterialCombat = 17, kMaterialIceStorm = 18, kMaterialTextured = 19, kMaterialFireVolume = 21, kMaterialGasVolume = 22, kMaterialArcane = 23, kMaterialArcaneSurface = 24, kMaterialDarkness = 25;
+                  kMaterialCombat = 17, kMaterialIceStorm = 18, kMaterialTextured = 19, kMaterialFireVolume = 21, kMaterialGasVolume = 22, kMaterialArcane = 23, kMaterialArcaneSurface = 24, kMaterialDarkness = 25, kMaterialEmber = 26;
 
 struct Push {
   uint64_t vertices;   // VfxVertex[]
@@ -278,6 +278,20 @@ float4 fireBound(VfxDraw d) {
   const float3 tail = d.model[0].xyz;
   return float4(d.params1.xyz + tail * 0.5, d.params0.w * 1.35 + length(tail) * 0.5);
 }
+
+// Ember's colours by heat (the user's spec of 2026-11-27, sampled from its reference clips, linear): dark red -> red -> salmon -> pale
+// pink. Never orange or yellow: the blue never falls under the green, so the tone map bends the hot end to pink.
+float3 emberRamp(float h) {
+  static const float3 k0 = float3(0.198, 0.026, 0.026), k1 = float3(0.371, 0.034, 0.032), k2 = float3(0.716, 0.038, 0.047), k3 = float3(0.815, 0.110, 0.115),
+                      k4 = float3(1.000, 0.255, 0.235), k5 = float3(0.965, 0.420, 0.400);
+  const float x = saturate(h) * 5.0;
+  float3 c = lerp(k0, k1, saturate(x));
+  c = lerp(c, k2, saturate(x - 1.0));
+  c = lerp(c, k3, saturate(x - 2.0));
+  c = lerp(c, k4, saturate(x - 3.0));
+  return lerp(c, k5, saturate(x - 4.0));
+}
+static const float3 kEmberSoot = float3(0.023, 0.019, 0.019);  // charcoal, alpha-blended, never emissive
 
 struct VSOut {
   float4 position : SV_Position;
@@ -1440,6 +1454,58 @@ float4 PSMain(VSOut i) : SV_Target0 {
     if (a < 0.004) discard;
     c = d.color.rgb * (rim + edge * 1.4) * d.params0.z * push.brightness * volumeTransmittance(f, i.world);
     return float4(c * a, a);
+  } else if (d.material == kMaterialEmber) {
+    // Ember (the user's spec of 2026-11-27; vfx/EmberFx), on real meshes only: sparks, glowing threads and soot, no flames. What is hot
+    // is light added over the scene (above 1: the bloom picks it up); what has cooled is soot, which covers (it can never be added).
+    // params0 = time, mode, the glow, opacity; params1.z = seed.
+    //   0 sparks (instanced ellipsoids stretched along their motion; c = heat, alpha, seed): a pale core, a red glow round it, a thin
+    //     dark rim, so they read on a light floor as on a black one
+    //   1 a thread (a tube: u from its head to its tail, v round it): params1 = how much of its length still glows, the noise's repeats,
+    //     seed, its heat; color.a = eaten away (0 fresh .. 1 gone). The hot red head cools into black soot behind it, and the soot is
+    //     eaten into wisps through a noise
+    //   2 the swing's arc (a lens along the blade's path: u from where the swing began to its end, v round it): params1 = its life
+    //     (0..1), the repeats, seed, how far the blade has swept. Brightest at its leading edge, streaked along the swing; it breaks
+    //     apart into threads from its tail, what is left cooling to soot at its torn edges
+    const MeshFrame f = loadFrame(push.frame);
+    const float t = d.params0.x, mode = d.params0.y, seed = d.params1.z;
+    const float facing = abs(dot(normalize(i.normal), normalize(f.cameraPosition - i.world)));
+    const float own = d.params0.z * push.brightness * volumeTransmittance(f, i.world);
+    const float shown = saturate(d.params0.w) * i.sight;
+    if (mode < 0.5) {
+      const float heat = saturate(i.particleC.x), fade = saturate(i.particleC.y) * shown;
+      if (fade < 0.004) discard;
+      const float core = smoothstep(0.3, 0.95, facing), rim = 1.0 - smoothstep(0.0, 0.32, facing);
+      const float flick = 0.85 + 0.15 * sin(t * 23.0 + i.particleC.z * 40.0);
+      const float3 light = emberRamp(heat * (0.45 + 0.55 * core)) * (0.35 + 0.95 * core) * (1.0 - 0.85 * rim) * smoothstep(0.0, 0.2, heat) * flick * own;
+      a = fade * lerp(0.2, 0.8, rim);
+      return float4(light * fade + kEmberSoot * a, a);
+    }
+    if (mode < 1.5) {
+      const float along = saturate(i.uv.x), turn = i.uv.y * 6.2831853;
+      const float3 q = float3(cos(turn) * 0.6, sin(turn) * 0.6, along * d.params1.y) + seed * float3(0.37, 0.61, 0.83);
+      const float keep = noise3(q * 1.7 + float3(0.0, 0.0, t * 0.15)) * 0.6 + noise3(q * 4.1 + 5.3) * 0.4;
+      const float gone = saturate(d.color.a * 1.25 + along * along * 0.45 - 0.08);
+      const float cover = smoothstep(gone - 0.1, gone + 0.02, keep) * smoothstep(1.0, 0.82, along);
+      const float heat = saturate(d.params1.w) * saturate(1.0 - along / max(d.params1.x, 0.02));
+      a = cover * lerp(0.5, 0.9, saturate(heat * 2.0)) * shown;  // the soot: half seen through
+      if (a < 0.004) discard;
+      const float3 light = emberRamp(heat * (0.5 + 0.5 * facing)) * (0.4 + 0.8 * facing) * smoothstep(0.0, 0.22, heat) * cover * shown * own;
+      return float4(light + kEmberSoot * a, a);
+    }
+    const float life = saturate(d.params1.x), swept = d.params1.w, along = i.uv.x, turn = i.uv.y * 6.2831853;
+    if (along > swept) discard;  // the blade has not been there yet
+    const float lead = saturate(1.0 - (swept - along) * 1.7);  // 1 at the blade, falling behind it
+    const float3 q = float3(cos(turn) * 2.2, sin(turn) * 2.2, along * d.params1.y) + seed * float3(0.37, 0.61, 0.83);
+    const float streak = noise3(float3(q.xy * 3.0, q.z * 0.35));  // lines along the swing
+    const float keep = streak * 0.6 + noise3(float3(q.xy * 7.0, q.z * 1.3 - t * 0.6)) * 0.4;
+    const float gone = saturate(life * 1.4 - lead * 0.3 * (1.0 - life));
+    const float cover = smoothstep(gone - 0.08, gone + 0.04, keep) * smoothstep(0.0, 0.06, along);
+    const float torn = (1.0 - smoothstep(gone, gone + 0.16, keep)) * smoothstep(0.15, 0.6, life);  // its edges where it is breaking
+    const float heat = saturate((0.35 + 0.65 * lead) * (1.0 - 0.8 * life) * (0.55 + 0.45 * facing) * (0.7 + 0.5 * streak)) * (1.0 - 0.9 * torn);
+    a = cover * lerp(0.55, 0.9, heat) * shown;
+    if (a < 0.004) discard;
+    const float3 light = emberRamp(heat) * (0.4 + 1.6 * heat * heat) * smoothstep(0.02, 0.2, heat) * cover * shown * own;
+    return float4(light + kEmberSoot * a, a);
   } else if (d.material == 20u) {
     // Analytic optical footprints: clean subpixel edges, no textures or noisy screen overlay.
     const float2 q = i.uv * 2.0 - 1.0;

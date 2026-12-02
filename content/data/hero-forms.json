@@ -17,13 +17,15 @@
           "aboutEn": "The hunter: more life and attack, walks farther, less defence; weaker guards for his allies."
         },
         "fullWolf": {
-          "name": "Lobo Completo", "nameEn": "Full Wolf", "art": "garamWerewolf",
+          "name": "Lobo Completo", "nameEn": "Full Wolf", "art": "garamWolfA",
+          "bodySize": 2,
           "hpPct": 25, "atkPct": 35, "defPct": -35, "mov": 2, "guardPct": 50,
           "about": "Só na lua cheia, sem escolha: a fera, mais forte e rápida, a defesa baixa.",
           "aboutEn": "Only under the full moon, never chosen: the beast, stronger and faster, low defence."
         },
         "redWolf": {
-          "name": "Lobo Vermelho", "nameEn": "Red Wolf", "art": "garamWerewolf",
+          "name": "Lobo Vermelho", "nameEn": "Red Wolf", "art": "garamWolfB",
+          "bodySize": 2,
           "hpPct": 35, "atkPct": 50, "defPct": -45, "mov": 2, "guardPct": 40,
           "about": "Só na lua de sangue: a fúria, ainda mais forte e rápido, a menor defesa.",
           "aboutEn": "Only under the blood moon: the fury, stronger and faster still, the least defence."

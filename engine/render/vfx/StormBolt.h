@@ -64,6 +64,10 @@ class StormBolt {
   // cast gathers from `start`. scale 1 = Relâmpago, 0.75 = Choque.
   StormBolt(Style style, glm::vec3 casterFeet, float casterHeight, const std::vector<Target>& targets, float start, float impact, float scale, uint32_t seed);
 
+  // A caster whose art shows the bolt leaving its own body (content/fx/cast-hands.json "beam": the Birolhos' mouth; the user, 2026-11-29:
+  // "o raio não sai nem remotamente de perto da boca dele"): every bolt of a Raio or a Choque leaves from `at` instead of the sky.
+  void fromBody(glm::vec3 at);
+
   float end() const { return last_ + tail_; }
   bool done(float now) const { return now >= end(); }
   void build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const;

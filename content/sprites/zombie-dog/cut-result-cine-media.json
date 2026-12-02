@@ -61,9 +61,9 @@
   "move": {
    "video": "Attachments/BigZombie_dog_walk_and_attack_6e721e64_720p.mp4",
    "first": 13,
-   "last": 123,
+   "last": 119,
    "loopFirst": 13,
-   "loopLast": 123,
+   "loopLast": 119,
    "seamSteps": NaN,
    "bootRow": 655,
    "bodyDrift": [
@@ -71,7 +71,7 @@
     0
    ],
    "figurePx": 512.5,
-   "frames": 111,
+   "frames": 107,
    "frameMs": 41.666666666666664,
    "nat": [
     745,
@@ -122,28 +122,28 @@
   },
   "hit": {
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 16,
-   "last": 62,
+   "first": 14,
+   "last": 68,
    "bootRow": 648,
    "bootRows": [
     648,
     648
    ],
    "figurePx": 512.5,
-   "frames": 47,
+   "frames": 55,
    "frameMs": 41.666666666666664,
    "nat": [
-    951,
+    952,
     630
    ],
    "crop": [
     4,
     5,
-    942,
+    943,
     621
    ],
    "box": {
-    "w": 4.15415,
+    "w": 4.15852,
     "h": 2.75196,
     "foot": 0.03058
    },
@@ -151,30 +151,30 @@
   },
   "death": {
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 144,
-   "last": 205,
-   "bootRow": 648,
+   "first": 127,
+   "last": 215,
+   "bootRow": 649,
    "bootRows": [
-    648,
-    648
+    649,
+    649
    ],
    "figurePx": 512.5,
-   "frames": 62,
+   "frames": 89,
    "frameMs": 41.666666666666664,
    "nat": [
-    918,
-    488
+    940,
+    542
    ],
    "crop": [
-    6,
-    6,
-    906,
-    478
+    5,
+    4,
+    929,
+    533
    ],
    "box": {
-    "w": 4.01,
-    "h": 2.13168,
-    "foot": 0.083
+    "w": 4.1061,
+    "h": 2.36756,
+    "foot": 0.11357
    },
    "pattern": "content/sprites/zombie-dog/death-cine-r01/death-{}.png"
   }

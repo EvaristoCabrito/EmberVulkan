@@ -155,8 +155,16 @@ void applyEmberClass(BattleUnit& o) {
   // its own Ignites a fight (the Ember Mushroom's), on top of its tier uses
   o.igniteCharges.reset();
   if (c.contains("igniteCharges") && c["igniteCharges"].is_number()) o.igniteCharges = integer(c, "igniteCharges");
+  // its own Blazes a fight (the DeepGround Beetle's two, 2026-11-28)
+  o.blazeCharges.reset();
+  if (c.contains("blazeCharges") && c["blazeCharges"].is_number()) o.blazeCharges = integer(c, "blazeCharges");
   o.undead = c.value("undead", false);
   o.footprintOffsets.reset();
+  if (c.contains("footprintOffsets") && c["footprintOffsets"].is_array()) {
+    std::vector<BattleHex> offsets;
+    for (const json& f : c["footprintOffsets"]) offsets.push_back({integer(f, "dx"), integer(f, "dy")});
+    o.footprintOffsets = std::move(offsets);
+  }
 }
 
 }  // namespace
@@ -341,6 +349,12 @@ std::optional<Battle> Battle::load(const std::filesystem::path& battleJson) {
         p.offMinRange = integer(h, "minRange", 1), p.offMaxRange = integer(h, "maxRange", 1);
         p.offDice = integer(h, "dice", 1), p.offFaces = integer(h, "faces", 4), p.offBonus = integer(h, "bonus");
         p.offShieldMul = number(h, "dmgMul", 0.75);
+      } else if (o.name == "Neera" || o.sprite == "neera") {
+        p.offHandWeapon = true;
+        p.offMinRange = 1, p.offMaxRange = 1;
+        p.offDice = 1, p.offFaces = 4, p.offBonus = 0;
+        p.offShieldMul = 0.75;
+        o.offWeaponType = "dagger";
       }
       if (c.contains("staff") && c["staff"].is_object()) {
         p.staff = true;

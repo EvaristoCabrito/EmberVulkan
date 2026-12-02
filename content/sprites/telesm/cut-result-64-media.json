@@ -3,175 +3,179 @@
   "base": {
    "video": "Attachments/Telesm/TelesmIdle-cropped.mp4",
    "first": 0,
-   "last": 143,
-   "bootRow": 626,
+   "last": 161,
+   "bootRow": 628,
    "bootRows": [
     605,
     634
    ],
-   "frameCountFrom": 144,
-   "figurePx": 494.0,
+   "frameCountFrom": 162,
+   "figurePx": 674.0,
+   "scaledTo": 609.6,
    "frames": 64,
-   "frameMs": 93.75,
+   "frameMs": 105.46875,
    "nat": [
-    1090,
-    521
+    986,
+    502
    ],
    "crop": [
     4,
     4,
-    1081,
-    513
+    977,
+    492
    ],
    "box": {
-    "w": 6.61943,
-    "h": 3.16397,
-    "foot": 0.14575
+    "w": 2.42582,
+    "h": 1.23505,
+    "foot": 0.05774
    },
    "pattern": "content/sprites/telesm/base-media64-v01/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Telesm/TelesmATTandDefense.mp4",
-   "first": 12,
-   "last": 124,
+   "first": 20,
+   "last": 101,
    "colorMatch": "build/video-cut/telesm/idle 0:143",
    "bootRow": 692,
    "bootRows": [
     682,
     705
    ],
-   "frameCountFrom": 113,
+   "frameCountFrom": 82,
    "figurePx": 658.0,
+   "scaledTo": 610.1,
    "frames": 64,
-   "frameMs": 73.56770833333333,
+   "frameMs": 53.385416666666664,
    "nat": [
-    1052,
-    678
+    975,
+    624
    ],
    "crop": [
-    5,
-    5,
-    1042,
-    668
+    4,
+    4,
+    967,
+    616
    ],
    "box": {
-    "w": 4.79635,
-    "h": 3.09119,
-    "foot": 0.08663
+    "w": 2.39818,
+    "h": 1.53483,
+    "foot": 0.0364
    },
    "pattern": "content/sprites/telesm/atk-media64-v01/atk-{}.png",
-   "impact": 0.3717
+   "impact": 0.6341
   },
   "defend": {
    "video": "Attachments/Telesm/TelesmATTandDefense.mp4",
-   "first": 124,
-   "last": 239,
+   "first": 115,
+   "last": 225,
    "colorMatch": "build/video-cut/telesm/idle 0:143",
-   "bootRow": 672,
+   "bootRow": 671,
    "bootRows": [
     669,
-    715
+    704
    ],
-   "frameCountFrom": 116,
+   "frameCountFrom": 111,
    "figurePx": 658.0,
+   "scaledTo": 609.8,
    "frames": 64,
-   "frameMs": 75.52083333333333,
+   "frameMs": 72.265625,
    "nat": [
-    1064,
-    693
+    986,
+    633
    ],
    "crop": [
     5,
     5,
-    1054,
-    683
+    976,
+    622
    ],
    "box": {
-    "w": 4.85106,
-    "h": 3.15957,
-    "foot": 0.09119
+    "w": 2.42553,
+    "h": 1.55716,
+    "foot": 0.04779
    },
    "pattern": "content/sprites/telesm/defend-media64-v01/defend-{}.png"
   },
   "move": {
    "video": "Attachments/Telesm/TelesmMoveand Casting.mp4",
-   "first": 0,
-   "last": 136,
+   "first": 18,
+   "last": 127,
    "colorMatch": "build/video-cut/telesm/idle 0:143",
-   "loopFirst": 0,
-   "loopLast": 136,
+   "loopFirst": 18,
+   "loopLast": 127,
    "seamSteps": NaN,
    "bootRow": 682,
    "bodyDrift": [
-    0,
-    72
+    -15,
+    13
    ],
-   "frameCountFrom": 137,
+   "frameCountFrom": 110,
    "figurePx": 648.0,
    "scaledTo": 609.7,
    "frames": 64,
-   "frameMs": 89.19270833333333,
+   "frameMs": 71.61458333333333,
    "nat": [
-    792,
+    793,
     653
    ],
    "crop": [
     5,
-    5,
+    4,
     782,
-    641
+    645
    ],
    "box": {
-    "w": 3.89352,
-    "h": 3.21019,
-    "foot": 0.16175
+    "w": 1.94907,
+    "h": 1.60498,
+    "foot": 0.08087
    },
    "pattern": "content/sprites/telesm/move-media64-v01/move-{}.png"
   },
   "cast": {
    "video": "Attachments/Telesm/TelesmMoveand Casting.mp4",
-   "first": 136,
-   "last": 224,
+   "first": 135,
+   "last": 221,
    "colorMatch": "build/video-cut/telesm/idle 0:143",
-   "bootRow": 617,
+   "bootRow": 616,
    "bootRows": [
     579,
     683
    ],
-   "frameCountFrom": 89,
+   "frameCountFrom": 87,
    "figurePx": 648.0,
+   "scaledTo": 609.6,
    "frames": 64,
-   "frameMs": 57.94270833333333,
+   "frameMs": 56.640625,
    "nat": [
-    803,
-    642
+    756,
+    604
    ],
    "crop": [
-    5,
+    4,
     0,
-    793,
-    637
+    747,
+    600
    ],
    "box": {
-    "w": 3.71759,
-    "h": 2.97222,
-    "foot": 0.11111
+    "w": 1.8588,
+    "h": 1.48507,
+    "foot": 0.05776
    },
    "pattern": "content/sprites/telesm/cast-media64-v01/cast-{}.png",
-   "impact": 0.3596
+   "impact": 0.4943
   },
   "hit": {
    "video": "Attachments/Telesm/TelesmHitAndFall.mp4",
    "first": 33,
-   "last": 84,
+   "last": 86,
    "colorMatch": "build/video-cut/telesm/idle 0:143",
    "bootRow": 628,
    "bootRows": [
     608,
     644
    ],
-   "figurePx": 551.0,
-   "frames": 52,
+   "figurePx": 596.0,
+   "frames": 54,
    "frameMs": 41.666666666666664,
    "nat": [
     888,
@@ -184,110 +188,107 @@
     574
    ],
    "box": {
-    "w": 4.83485,
-    "h": 3.17423,
-    "foot": 0.13067
+    "w": 2.2349,
+    "h": 1.46728,
+    "foot": 0.0604
    },
    "pattern": "content/sprites/telesm/hit-media64-v01/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Telesm/TelesmHitAndFall.mp4",
-   "first": 138,
-   "last": 239,
+   "first": 140,
+   "last": 188,
    "colorMatch": "build/video-cut/telesm/idle 0:143",
    "bootRow": 645,
    "bootRows": [
     645,
     645
    ],
-   "frameCountFrom": 102,
-   "figurePx": 551.0,
-   "frames": 64,
-   "frameMs": 66.40625,
+   "figurePx": 596.0,
+   "frames": 49,
+   "frameMs": 41.666666666666664,
    "nat": [
-    1103,
-    537
+    1104,
+    531
    ],
    "crop": [
     6,
     4,
-    1092,
-    529
+    1093,
+    523
    ],
    "box": {
-    "w": 6.00544,
-    "h": 2.92377,
-    "foot": 0.11978
+    "w": 2.77852,
+    "h": 1.33641,
+    "foot": 0.05537
    },
    "pattern": "content/sprites/telesm/death-media64-v01/death-{}.png"
   },
   "move-up": {
    "video": "Attachments/Monsters/TelesmUpandDown.mp4",
-   "first": 0,
+   "first": 72,
    "last": 119,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/telesm/idle 0:143",
-   "loopFirst": 0,
+   "loopFirst": 72,
    "loopLast": 119,
    "seamSteps": NaN,
-   "bootRow": 998,
+   "bootRow": 997,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 842.5,
-   "scaledTo": 610.0,
-   "frames": 64,
-   "frameMs": 78.125,
+   "figurePx": 817.0,
+   "scaledTo": 609.9,
+   "frames": 48,
+   "frameMs": 41.666666666666664,
    "nat": [
-    677,
-    635
+    659,
+    651
    ],
    "crop": [
+    4,
     3,
-    3,
-    670,
-    628
+    650,
+    645
    ],
    "box": {
-    "w": 3.32938,
-    "h": 3.12283,
-    "foot": 0.0741
+    "w": 1.61934,
+    "h": 1.59968,
+    "foot": 0.02904
    },
    "pattern": "content/sprites/telesm/move-up-media64-v01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Monsters/TelesmUpandDown.mp4",
-   "first": 120,
-   "last": 239,
+   "first": 150,
+   "last": 202,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/telesm/idle 0:143",
-   "loopFirst": 120,
-   "loopLast": 239,
+   "loopFirst": 150,
+   "loopLast": 202,
    "seamSteps": NaN,
    "bootRow": 1007,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 874.0,
-   "scaledTo": 610.4,
-   "frames": 64,
-   "frameMs": 78.125,
+   "figurePx": 806.0,
+   "scaledTo": 610.3,
+   "frames": 53,
+   "frameMs": 41.666666666666664,
    "nat": [
-    648,
-    630
+    694,
+    680
    ],
    "crop": [
     4,
     3,
-    639,
-    623
+    686,
+    673
    ],
    "box": {
-    "w": 3.18879,
-    "h": 3.10021,
-    "foot": 0.05081
+    "w": 1.70658,
+    "h": 1.67215,
+    "foot": 0.02577
    },
    "pattern": "content/sprites/telesm/move-down-media64-v01/move-down-{}.png"
   }

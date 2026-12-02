@@ -86,6 +86,9 @@ double hitChance(const Fighter& attacker, const Fighter& defender, double accura
 double weaponAccuracy(const Battle& b, const Fighter& attacker, bool offHand);
 // The unit placed at (x, y), with the affinity bonus its party neighbours there give it (BattleEngine.affinityUnit).
 Fighter fighterAt(const Battle& b, size_t unit, int x, int y);
+// Footprint-aware reach check (hitFrom).
+bool hitFrom(const Battle& b, const BattleUnit& u, int minRange, int maxRange, double mag, BattleHex from, const BattleUnit& foe, BattleHex at,
+             bool decorations, bool fullFootprint = true);
 // Whether the unit, standing at `from`, reaches the foe with its weapon and has a clear shot (canHitFrom).
 bool canHitFrom(const Battle& b, size_t unit, BattleHex from, size_t foe, bool withDecorations = true);
 // The same with the off-hand weapon's reach (Ember offHandReach: a dagger or katar beside a bow reaches by its own range,

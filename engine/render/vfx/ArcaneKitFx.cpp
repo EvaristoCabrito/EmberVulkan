@@ -68,6 +68,18 @@ void ArcaneKitFx::cast(const std::string& kind, const Target& caster, const std:
   effects_.push_back(std::move(e));
 }
 
+void ArcaneKitFx::plainBolt(const Target& caster, const Target& foe, float start, float release, float impact) {
+  Effect e;
+  e.caster = {caster.feet, bodyHeight(caster.height)};
+  e.targets.push_back({foe.feet, bodyHeight(foe.height)});
+  e.tier = 0, e.scale = kPlainScale, e.radius = 1.0f;
+  e.start = std::min(start, impact - 0.05f), e.release = std::clamp(release, e.start, impact), e.impact = impact;
+  e.seed = 0xa5c1u + 7919u * ++serial_;
+  e.colour = glm::vec3(-1.0f);  // the purple ramp, the plain arcane
+  e.recipe = Recipe::Bolt, e.end = impact + 0.9f;
+  effects_.push_back(std::move(e));
+}
+
 bool ArcaneKitFx::active(float now) const {
   return std::any_of(effects_.begin(), effects_.end(), [&](const Effect& e) { return e.end > now; });
 }

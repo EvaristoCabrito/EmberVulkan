@@ -110,11 +110,18 @@ struct CombatProfile {
   bool arcane = false;  // an arcane caster: its plain attack is an arcane bolt
   bool arrow = false;   // its plain attack is an arrow
   std::vector<std::pair<std::string, double>> resistances;
+  // Water and ice share one elemental defense (the user, 2026-11-27: "make it so water and ice spells share the same elemental defense
+  // so things dont spread too thin"): a water spell is met by the unit's ice resistance.
+  // Moon magic shares resistance with arcane (the user, 2026-11-30: "make it so moon magic is also considered arcane for resistances,
+  // similar to ice and water who share a resistance"): a moon spell is met by the unit's arcane resistance.
   double resistance(const std::string& element) const {
+    const std::string& key = element == "water" ? kIceElement : (element == "moon" || element == "lunar") ? kArcaneElement : element;
     for (const auto& [e, v] : resistances)
-      if (e == element) return v;
+      if (e == key) return v;
     return 0;
   }
+  inline static const std::string kIceElement = "ice";
+  inline static const std::string kArcaneElement = "arcane";
 };
 
 // One reachable hex: the movement it costs and the hex it is reached from (none for the start).
@@ -204,6 +211,8 @@ struct BattleUnit {
   std::optional<int> acidArrowCharges;
   // Ignite on casts of its own, on top of its tier uses (Rocco's two, an Ember class's "igniteCharges"); unset = its tier-2 uses
   std::optional<int> igniteCharges;
+  // Blaze (the monsters' tier-1 fire, 2026-11-28) on casts of its own a fight, an Ember class's "blazeCharges"; unset = none
+  std::optional<int> blazeCharges;
   int fantomDice = 0, fantomFaces = 0;
   int xp = 0;
   bool guaranteedDrop = false;
@@ -219,6 +228,7 @@ struct BattleUnit {
   std::string rank;  // ours: a non-party unit's class of strength, F .. S++ (content/enemy-ranks.json); empty = none
   std::string form;  // a hero's form in this fight (world/HeroForms.h: Garam's human / werewolf / fullWolf / redWolf); empty = none
   std::vector<std::array<int, 16>> formBase;  // its growth rows before any form (applyHeroForm starts from them on every change)
+  int formBaseSize = 0;  // the class's body size, restored when switching to a form without a bodySize override
   // A hero's growth: per level 1..30 the class's hp atk mag def dex and its uses per tier (levelUpUnit), and what its
   // gear adds over the class's stats.
   std::vector<std::array<int, 16>> growth;  // hp atk mag def dex, tier1..tier10 uses, mov
@@ -388,7 +398,20 @@ struct BattleUnit {
   int burialWeightAnchorX = 0, burialWeightAnchorY = 0;
   int spellCharges = 0;              // a familiar's own spell (Míssil Mágico / Bola de Fogo / Veneno Menor)
   std::optional<int> lifeDrainCharges;  // a Familiar Maior / Radiante's Dreno de Vida
+
+  bool isFemale() const {
+    if (name == "Aranha Gigante" || name == "aranha-gigante" || classId == "giantSpider" || sprite == "giant-spider") return true;
+    if (name == "Neera" || name == "Isolde" || name == "Isolde V1" || name == "Vespera" || name == "Bruxa" || name == "Nekomata") return true;
+    if (sprite == "neera" || sprite == "isolde" || sprite == "isolde-v2" || sprite == "vespera" || sprite == "witch" || sprite == "nekomata") return true;
+    return false;
+  }
 };
+
+inline bool isFemaleName(const std::string& name) {
+  if (name == "Aranha Gigante" || name == "aranha-gigante" || name == "giantSpider" || name == "giant-spider") return true;
+  if (name == "Neera" || name == "Isolde" || name == "Isolde V1" || name == "Vespera" || name == "Bruxa" || name == "Nekomata") return true;
+  return false;
+}
 
 // The Cruzado's Juramento (docs/SKILLS_CRUSADER.md), a passive: while the unit knows it and stands under kOathHpPct % of its HP, its ATK
 // is up by kOathAtkPct % (Combat.cpp fighterAt); it lifts as soon as the HP is back over the line.

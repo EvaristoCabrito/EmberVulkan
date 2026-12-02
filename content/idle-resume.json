@@ -1,0 +1,18 @@
+{
+ "about": "For a hero whose idle starts again from its zero point after any action (idleFromZero: Neera, Isolde), the idle frame that looks most",
+ "neera": {
+  "attack": 70,
+  "attackShort": 7,
+  "attack2": 0,
+  "hit": 66,
+  "turnBack": 120
+ },
+ "isoldeV1": {
+  "cast": 96,
+  "counterStaff": 108,
+  "hit": 84,
+  "turnBack": 107,
+  "castBack": 107,
+  "attack": 108
+ }
+}

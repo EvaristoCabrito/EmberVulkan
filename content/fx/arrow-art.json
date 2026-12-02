@@ -1,0 +1,10 @@
+{
+ "about": "A unit's own arrows (SpellEffects::ArrowArt, MapStage registerArrowArt), by its catalog key: \"plain\" flies for its plain shot, \"multi\" for its Tiro Múltiplo; clip = an fx clip, height = the card's height in world units, angle = the art's axis (radians from +u). Written by build/video-cut/neera-after-matte.py from her video.",
+ "neera": {
+  "plain": {
+   "clip": "neera-arrow",
+   "height": 0.1183,
+   "angle": 0.0526
+  }
+ }
+}

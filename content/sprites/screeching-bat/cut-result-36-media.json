@@ -3,25 +3,25 @@
   "base": {
    "video": "Attachments/Monsters/Bat/Screeching Bat Idle.mp4",
    "first": 0,
-   "last": 52,
+   "last": 45,
    "bootRow": 825,
    "bootRows": [
     825,
     825
    ],
-   "frameCountFrom": 53,
+   "frameCountFrom": 46,
    "figurePx": 464.0,
    "frames": 36,
-   "frameMs": 61.34259259259258,
+   "frameMs": 53.24074074074073,
    "nat": [
     1280,
     658
    ],
    "crop": [
     0,
-    6,
+    4,
     1280,
-    605
+    611
    ],
    "box": {
     "w": 3.86207,
@@ -32,17 +32,17 @@
   },
   "atk": {
    "video": "Attachments/Monsters/Bat/Screeching Bat Idle.mp4",
-   "first": 52,
+   "first": 46,
    "last": 100,
    "bootRow": 825,
    "bootRows": [
     825,
     825
    ],
-   "frameCountFrom": 49,
+   "frameCountFrom": 55,
    "figurePx": 464.0,
    "frames": 36,
-   "frameMs": 56.71296296296296,
+   "frameMs": 63.657407407407405,
    "nat": [
     1280,
     639
@@ -50,7 +50,7 @@
    "crop": [
     0,
     5,
-    1275,
+    1280,
     568
    ],
    "box": {
@@ -62,10 +62,10 @@
   },
   "move": {
    "video": "Attachments/Monsters/Bat/Bat_flying_and_snapping_jaws_93b456f6.mp4",
-   "first": 0,
+   "first": 6,
    "last": 239,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/screeching-bat/idle 0:52",
-   "loopFirst": 0,
+   "loopFirst": 6,
    "loopLast": 239,
    "seamSteps": NaN,
    "bootRow": 707,
@@ -73,18 +73,18 @@
     0,
     0
    ],
-   "frameCountFrom": 240,
+   "frameCountFrom": 234,
    "figurePx": 420.5,
    "frames": 36,
-   "frameMs": 277.77777777777777,
+   "frameMs": 270.8333333333333,
    "nat": [
     889,
     713
    ],
    "crop": [
-    64,
+    31,
     4,
-    816,
+    844,
     709
    ],
    "box": {
@@ -189,31 +189,31 @@
   },
   "hover-side": {
    "video": "Attachments/Monsters/Bat/BatHitandFall.mp4",
-   "first": 0,
-   "last": 55,
+   "first": 17,
+   "last": 54,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/screeching-bat/idle 0:52",
    "bootRow": 651,
    "bootRows": [
     651,
     651
    ],
-   "frameCountFrom": 56,
+   "frameCountFrom": 38,
    "figurePx": 479.0,
    "frames": 36,
-   "frameMs": 64.81481481481481,
+   "frameMs": 43.98148148148148,
    "nat": [
     1204,
-    647
+    638
    ],
    "crop": [
-    8,
     5,
-    1196,
-    637
+    5,
+    1199,
+    628
    ],
    "box": {
     "w": 3.519,
-    "h": 1.89102,
+    "h": 1.86472,
     "foot": 0.09061
    },
    "pattern": "content/sprites/screeching-bat/hover-side-media36-r01/hover-side-{}.png"
@@ -252,29 +252,29 @@
   "move-up": {
    "video": "Attachments/Monsters/Bat/Bat_flying_in_studio_ab821b20.mp4",
    "first": 0,
-   "last": 119,
+   "last": 112,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/screeching-bat/idle 0:52",
    "loopFirst": 0,
-   "loopLast": 119,
+   "loopLast": 112,
    "seamSteps": NaN,
    "bootRow": 586,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 113,
    "figurePx": 230.5,
    "frames": 36,
-   "frameMs": 138.88888888888889,
+   "frameMs": 130.78703703703704,
    "nat": [
     826,
     426
    ],
    "crop": [
-    8,
+    6,
     5,
-    809,
-    410
+    815,
+    404
    ],
    "box": {
     "w": 5.01692,
@@ -286,33 +286,33 @@
   "move-down": {
    "video": "Attachments/Monsters/Bat/Bat_flying_in_studio_ab821b20.mp4",
    "first": 120,
-   "last": 239,
+   "last": 232,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/screeching-bat/idle 0:52",
    "loopFirst": 120,
-   "loopLast": 239,
+   "loopLast": 232,
    "seamSteps": NaN,
    "bootRow": 674,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 113,
    "figurePx": 337.5,
    "frames": 36,
-   "frameMs": 138.88888888888889,
+   "frameMs": 130.78703703703704,
    "nat": [
     1100,
-    553
+    544
    ],
    "crop": [
-    9,
     7,
-    1081,
-    520
+    5,
+    1084,
+    513
    ],
    "box": {
     "w": 4.56296,
-    "h": 2.29393,
+    "h": 2.25659,
     "foot": 0.04563
    },
    "pattern": "content/sprites/screeching-bat/move-down-media36-r01/move-down-{}.png"

@@ -35,9 +35,12 @@
 #include "render/vfx/FrostLine.h"
 #include "render/vfx/IceFx.h"
 #include "render/vfx/WaterFx.h"
+#include "render/vfx/Blaze.h"
+#include "render/vfx/CorrosiveOoze.h"
 #include "render/vfx/FireBolt.h"
 #include "render/vfx/PoisonFx.h"
 #include "render/vfx/DarknessFx.h"
+#include "render/vfx/EmberFx.h"
 #include "render/vfx/HolyFx.h"
 #include "render/vfx/ArcaneFx.h"
 #include "render/vfx/IceStorm.h"
@@ -192,6 +195,11 @@ class SpellEffects {
   bool active(float now) const;
   // The Mago Negro's plain ranged attack and counter as a small bolt of arcane energy (vfx/ArcaneFx, the Missile with every part at
   // `scale` of its size and light: a lesser blow than the spell).
+  // The Mago Negro's plain attack out of the arcane texture kit (vfx/ArcaneKitFx::plainBolt, 2026-11-27): smaller than the old
+  // arcaneAttack below, which stays the Cultista Negro's.
+  void arcaneKitAttack(glm::vec3 from, float fromHeight, glm::vec3 to, float toHeight, float start, float release, float impact) {
+    arcaneKit_.plainBolt({from, fromHeight}, {to, toHeight}, start, release, impact);
+  }
   void arcaneAttack(glm::vec3 from, float fromHeight, glm::vec3 to, float toHeight, float start, float release, float impact, float scale, int unit = -1,
                     float palmUntil = 0.0f, float palmScale = 0.0f) {
     arcanes_.emplace_back(ArcaneSpell::Style::Missile, from, fromHeight, to, toHeight, start, impact, static_cast<uint32_t>(random() * 4294967295.0f));
@@ -206,7 +214,7 @@ class SpellEffects {
   void arcaneAimFrom(int unit, glm::vec3 hand, float now) {
     for (ArcaneSpell& a : arcanes_) a.aimFrom(unit, hand, now);
   }
-  void clear() { arcaneKit_.clear(), arcanes_.clear(), holySpells_.clear(), poisons_.clear(), darks_.clear(), ices_.clear(), waters_.clear(), fireBolts_.clear(), combat_.clear(), elements_.clear(), missiles_.clear(), fireballs_.clear(), ignites_.clear(), blesses_.clear(), venoms_.clear(), phantasms_.clear(), webs_.clear(), dreamWebs_.clear(), burns_.clear(), cleaves_.clear(), sweeps_.clear(), holies_.clear(), storms_.clear(), bolts_.clear(), lightnings_.clear(), stormBolts_.clear(), chainBolts_.clear(), frosts_.clear(), warrior_.clear(), vanguard_.clear(), arms_.clear(), ranger_.clear(), lancer_.clear(), turnUndead_.clear(), healer_.clear(), conjurer_.clear(), status_.clear(), daggers_.clear(), mage_.clear(), lightingCasts_.clear(), crusader_.clear(), selene_.clear(), handBolts_.clear(), witchStitch_.clear(), burialWeight_.clear(), moonwarden_.clear(); }
+  void clear() { arcaneKit_.clear(), arcanes_.clear(), holySpells_.clear(), poisons_.clear(), darks_.clear(), ices_.clear(),waters_.clear(), fireBolts_.clear(), blazes_.clear(), burningBeaks_.clear(), oozes_.clear(), combat_.clear(), elements_.clear(), missiles_.clear(), fireballs_.clear(), ignites_.clear(), blesses_.clear(), venoms_.clear(), phantasms_.clear(), webs_.clear(), dreamWebs_.clear(), burns_.clear(), cleaves_.clear(), sweeps_.clear(), holies_.clear(), storms_.clear(), bolts_.clear(), lightnings_.clear(), stormBolts_.clear(), chainBolts_.clear(), frosts_.clear(), warrior_.clear(), vanguard_.clear(), arms_.clear(), ranger_.clear(), lancer_.clear(), turnUndead_.clear(), healer_.clear(), conjurer_.clear(), status_.clear(), daggers_.clear(), mage_.clear(), lightingCasts_.clear(), crusader_.clear(), selene_.clear(), handBolts_.clear(), witchStitch_.clear(), burialWeight_.clear(), moonwarden_.clear(); embers_.clear(); }
   // The Mago Negro's Nuvem de Adagas standing round its caster (vfx/DaggerFx, ours, 3D): the stage keeps one cloud per unit (MapStage
   // syncDaggers); cast() plays the conjuring, the thrown dagger ("daggerStrike") and, through intercept(), the shot knocked down.
   DaggerFx& daggers() { return daggers_; }
@@ -222,6 +230,9 @@ class SpellEffects {
   // that land and keeps the standing Juramento / Manto (MapStage syncCrusader).
   CrusaderFx& crusader() { return crusader_; }
   MoonwardenFx& moonwarden() { return moonwarden_; }  // Garam's techniques (the Guardião da Lua, ours, 3D)
+  // The Ember element (vfx/EmberFx, ours, 3D; the user's spec of 2026-11-27): the stage starts an ember sword's blow with its pose and
+  // its hit (the sparks off the body, the smouldering) when it lands.
+  EmberFx& embers() { return embers_; }
   VanguardFx& vanguard() { return vanguard_; }  // Kael's techniques: the Riposta, the movement reactions, the stone's impact, timed by the stage
   // Selene's Lâmina Arcana (vfx/SeleneFx, ours, 3D): cast() plays the blade's glow and the mark's burst; the stage times the mark laid on
   // a landed blow and keeps the standing mark (MapStage syncArcaneMarks).
@@ -358,12 +369,16 @@ class SpellEffects {
   int acidCloudLook_ = 1;             // the version of the last Névoa Ácida cast: its field (zoneStart) is drawn in it
   std::vector<DarknessSpell> darks_;  // the darkness of 2026-11-27 (vfx/DarknessFx): the Bruxo's eight and Lança de Ossos, 02 (the Mortalha's
                                       // field among them: it stands until its zone ends)
+  int emberGroundLook_ = 1;           // the version of the last Brasa Primordial cast: the ground it leaves in embers is drawn in it
   int shroudLook_ = 1;                // the version of the last Mortalha de Sombras cast: its field (zoneStart) is drawn in it
   // The darkness spells in 3D (vfx/DarknessFx): the heroes'; the enemies keep each spell's first version.
   static bool isDarkness(const std::string& kind, int look) {
     return look == 2 && (kind == "markOfRuin" || kind == "boneLance" || kind == "lifeDrain" || kind == "shroudOfShadows" || kind == "hemorrhage" ||
                          kind == "profaneSilence" || kind == "curseOfDecay" || kind == "soulHarvest" || kind == "devouringVoid");
   }
+  std::vector<BurningBeak> burningBeaks_;  // Rocco The Bird's Burning Beak (vfx/Blaze, 2026-11-29): a gout of fire from the beak through the cone
+  std::vector<CorrosiveOoze> oozes_;       // Corrosive Slime's spell (vfx/CorrosiveOoze, 2026-11-29): 3D boiling corrosive ooze glob and geyser splash
+  std::vector<BlazeBolt> blazes_;    // Blaze 02 (vfx/Blaze, 2026-11-29): its own ball of fire, a small impact on the struck unit only
   std::vector<FireBolt> fireBolts_;  // a ball of fire thrown straight from a palm (vfx/FireBolt, 2026-11-26): the Bruxa's Ignite and attack
   std::vector<WaterSpell> waters_;  // the water spells (vfx/WaterFx, 2026-11-26): Jato d'Água (the Sahagin's), Maremoto (the Elementalista's T6)
   std::vector<IceSpell> ices_;        // the ice look of 2026-11-12 (vfx/IceFx): Frost 03, Lança de Gelo / Zero Absoluto / Vendaval Glacial 02
@@ -400,9 +415,22 @@ class SpellEffects {
            (look == 2 && (kind == "creepingPlague" || kind == "blackPestilence"));
   }
   // The ice spells in the ice look (vfx/IceFx): Frost 03; the Elementalista's three 02.
-  static bool isWater(const std::string& kind, int look) { return look == 1 && (kind == "waterJet" || kind == "tidalWave"); }
+  static bool isWater(const std::string& kind, int look) {
+    return look == 1 && (kind == "waterJet" || kind == "tidalWave" || kind == "geyser" || kind == "waterPrison" || kind == "deluge" || kind == "maelstrom" ||
+                         kind == "tsunami" || kind == "brineGeysers");
+  }
+  // Which of vfx/WaterFx's shapes a water spell is drawn with.
+  static WaterSpell::Style waterStyle(const std::string& kind) {
+    return kind == "waterJet" ? WaterSpell::Style::Jet : kind == "geyser" || kind == "brineGeysers" ? WaterSpell::Style::Geyser
+           : kind == "waterPrison" ? WaterSpell::Style::Bubble : kind == "deluge" ? WaterSpell::Style::Deluge
+           : kind == "maelstrom" ? WaterSpell::Style::Whirlpool : WaterSpell::Style::Wave;
+  }
+  // The six ice spells of 2026-11-27 (one version each, vfx/IceFx).
+  static bool isNewIce(const std::string& kind) {
+    return kind == "iceShard" || kind == "iceShackle" || kind == "hail" || kind == "shatter" || kind == "iceAge" || kind == "frostNova";
+  }
   static bool isIce(const std::string& kind, int look) {
-    return (look == 3 && kind == "frost") || (look == 2 && (kind == "iceLance" || kind == "absoluteZero" || kind == "glacialGale"));
+    return (look == 3 && kind == "frost") || (look == 2 && (kind == "iceLance" || kind == "absoluteZero" || kind == "glacialGale")) || (look == 1 && isNewIce(kind));
   }
   // The lightning spells' 3D version (02).
   // Relâmpago / Choque 02, and 03 = the same at a small size (the enemies', the user 2026-10-20: "tiny ... thunder").
@@ -417,6 +445,10 @@ class SpellEffects {
   }
   // The size of the small versions (Míssil Mágico 04, Relâmpago / Choque 03).
   static constexpr float kTinyFx = 0.55f;
+  // Blaze (the monsters' tier-1 fire, 2026-11-28, "um efeito visual modesto"): its ball of fire's radius (the Bruxa's attack ball is
+  // 0.17) and how long it kindles at the caster before it flies.
+  static constexpr float kBlazeRadius = 0.12f;
+  static constexpr float kBlazeKindle = 0.35f;
   // Raio Divino's struck hex: the one nearest the middle of its area (the rules list the area row by row).
   static const Spot& areaCentre(const std::vector<Spot>& hexes);
   static glm::vec3 aimedHex(const std::vector<Spot>& targets);  // the area's aimed hex, ground + 0.04 (Veneno Cáustico's flight ends there)
@@ -432,6 +464,7 @@ class SpellEffects {
   HealerFx healer_;        // the Curandeiro's Círculo de Cura / Ressurreição / Julgamento (ours, 3D)
   static bool isHealer(const std::string& kind) { return kind == "circleOfHealing" || kind == "resurrection" || kind == "judgment"; }
   MoonwardenFx moonwarden_;  // Garam's techniques: moonlight crescents, shield shells, threads, barriers (ours, 3D)
+  EmberFx embers_;           // the Ember element: sparks, glowing threads, soot (ours, 3D)
   CrusaderFx crusader_;    // the Cruzado's Golpe Consagrado / Toque Sagrado / Juramento / Manto do Cruzado (ours, 3D)
   static bool isCrusader(const std::string& kind) { return kind == "holyStrike" || kind == "holyTouch" || kind == "crusaderMantle"; }
   SeleneFx selene_;        // Selene's Lâmina Arcana and its mark (ours, 3D)
@@ -467,6 +500,23 @@ class SpellEffects {
   VfxFrame vfx_;
   // Ember's caster point (battleSpells3d unit(): the anchor, 0.9 above the ground).
   static glm::vec3 classicOrigin(const Spot& caster) { return caster.feet + glm::vec3(0.0f, 0.9f, 0.0f); }
+  // Rocco's beak: the caster's mouth when cast-hands.json gives it ("beam"), else the classic origin a little toward the cone
+  static glm::vec3 beakOf(const Spot& caster, const std::vector<Spot>& targets) {
+    if (caster.fromBody) return caster.body;
+    glm::vec3 mean(0.0f);
+    for (const Spot& s : targets) mean += s.feet;
+    if (!targets.empty()) mean /= static_cast<float>(targets.size());
+    glm::vec3 way(mean.x - caster.feet.x, 0.0f, mean.z - caster.feet.z);
+    const float len = glm::length(way);
+    return classicOrigin(caster) + (len > 1e-4f ? way / len * 0.2f : glm::vec3(0.0f));
+  }
+  // the bodies an area burns: its spots with a card (the units it reaches), not its bare hexes
+  static std::vector<glm::vec3> struckBodies(const std::vector<Spot>& targets) {
+    std::vector<glm::vec3> bodies;
+    for (const Spot& s : targets)
+      if (s.cardHeight > 0.0f) bodies.push_back(s.body);
+    return bodies;
+  }
   uint32_t seed_ = 0x9e3779b9u;
   float random();  // 0..1, the visuals' own sequence (never the rules')
   // build()'s tally since the last report (logged once a second while something is not drawn)

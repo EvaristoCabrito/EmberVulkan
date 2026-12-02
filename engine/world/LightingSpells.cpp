@@ -59,10 +59,10 @@ bool LightingSpellRegistry::cast(const std::string& kind,
     return false;
   }
 
-  const int power = effectiveLightPower(casterLevel);
+  const int power = effectiveLightPower(kind, casterLevel);
   const LightSpellMetrics metrics = lightMetricsForPower(power);
   const int effectiveLook = (look <= 0) ? 1 : std::clamp(look, 1, 2);
-  const float t = static_cast<float>(power - 1) / 29.0f;
+  const float t = static_cast<float>(power - 1) / 14.0f;
 
   // Recasting the same version replaces the previous instance of that caster with fresh full duration
   std::erase_if(instances_, [&](const LightSpellInstance& inst) {
@@ -93,11 +93,11 @@ bool LightingSpellRegistry::cast(const std::string& kind,
     inst.coneAngleDeg = metrics.coneAngleDegrees;
     inst.color = kColorArcaneBeam;
     if (effectiveLook == 2) {
-      inst.intensity = 4.2f + 1.8f * t;
-      inst.decay = 0.60f;
+      inst.intensity = 9.2f + 2.0f * t;
+      inst.decay = 0.25f;
     } else {
-      inst.intensity = 3.6f + 1.4f * t;
-      inst.decay = 0.62f;
+      inst.intensity = 7.8f + 1.7f * t;
+      inst.decay = 0.28f;
     }
   } else if (kind == kSpellAnchoredLight) {
     inst.bindType = LightBindType::FixedPosition;
@@ -106,11 +106,11 @@ bool LightingSpellRegistry::cast(const std::string& kind,
     inst.range = metrics.conjurerRadiusWorld;
     inst.color = kColorAnchoredLight;
     if (effectiveLook == 2) {
-      inst.intensity = 3.8f + 1.6f * t;
-      inst.decay = 0.62f;
+      inst.intensity = 9.5f + 2.0f * t;
+      inst.decay = 0.22f;
     } else {
-      inst.intensity = 3.2f + 1.3f * t;
-      inst.decay = 0.65f;
+      inst.intensity = 8.0f + 1.7f * t;
+      inst.decay = 0.26f;
     }
   } else if (kind == kSpellLuminousHalo) {
     inst.bindType = LightBindType::CasterEntity;
@@ -119,11 +119,11 @@ bool LightingSpellRegistry::cast(const std::string& kind,
     inst.range = metrics.healerRadiusWorld;
     inst.color = kColorLuminousHalo;
     if (effectiveLook == 2) {
-      inst.intensity = 3.5f + 1.5f * t;
-      inst.decay = 0.65f;
+      inst.intensity = 9.0f + 2.0f * t;
+      inst.decay = 0.24f;
     } else {
-      inst.intensity = 3.0f + 1.2f * t;
-      inst.decay = 0.68f;
+      inst.intensity = 7.5f + 1.7f * t;
+      inst.decay = 0.28f;
     }
   }
 
@@ -149,8 +149,8 @@ std::vector<LocalLight> LightingSpellRegistry::activeLightsForFloor(
       if (inst.floorId != floorId) continue;
 
       LocalLight l;
-      l.position = inst.position;
-      l.range = inst.range;
+      l.position = glm::vec3(inst.position.x, std::max(inst.position.y, inst.groundY + 1.45f), inst.position.z);
+      l.range = inst.range * 1.20f;
       l.color = inst.color * inst.intensity;
       l.decay = inst.decay;
       l.facing = inst.facing;
@@ -162,23 +162,23 @@ std::vector<LocalLight> LightingSpellRegistry::activeLightsForFloor(
       if (inst.floorId != floorId) continue;
 
       LocalLight l;
-      l.position = inst.position;
-      l.range = inst.range;
+      l.position = glm::vec3(inst.position.x, std::max(inst.position.y, inst.groundY + 1.45f), inst.position.z);
+      l.range = inst.range * 1.35f;
       l.color = inst.color * inst.intensity;
       l.decay = inst.decay;
       l.facing = glm::vec3(0.0f);
       l.behind = 1.0f;
       out.push_back(l);
     } else if (inst.bindType == LightBindType::CasterEntity) {
-      // Priest halo: follows caster entity across floors in same logical map
+      // Priest light: follows caster entity across floors in same logical map
       std::optional<glm::vec3> casterPos = getCasterPos ? getCasterPos(inst.casterId) : std::nullopt;
       if (!casterPos) {
         // Fallback to stored position if caster position not resolvable this frame
         casterPos = inst.position;
       }
       LocalLight l;
-      l.position = *casterPos + glm::vec3(0.0f, 1.25f, 0.0f);
-      l.range = inst.range;
+      l.position = *casterPos + glm::vec3(0.0f, 1.55f, 0.0f);
+      l.range = inst.range * 1.35f;
       l.color = inst.color * inst.intensity;
       l.decay = inst.decay;
       l.facing = glm::vec3(0.0f);

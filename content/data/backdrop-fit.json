@@ -41,7 +41,9 @@
     ],
     "wisp-forest-crossing": [
       "wisp-forest-crossing-panorama-v04-alpha.png",
-      "wisp-forest-crossing-panorama-v14-alpha.png"
+      "wisp-forest-crossing-panorama-v14-alpha.png",
+      "planta-carnivora-panorama-v01.png",
+      "wisp-forest-crossing-panorama-v18-alpha.png"
     ],
     "random-amanita-glade": [
       "vau-panorama-tira-teima-v05.png",
@@ -100,19 +102,28 @@
       "re-panorama-09-v01.png"
     ],
     "farmlands": [
-      "fields-revisited-panorama-v01.png"
+      "fields-revisited-panorama-v01.png",
+      "fields-revisited-panorama-v02-alpha.png"
     ],
     "watchtower-gate-floor": [
-      "watchtower-entry-panorama-v02.png"
+      "watchtower-entry-panorama-v03-alpha.png#gate-floor"
     ],
     "watchtower-barracks": [
-      "watchtower-entry-panorama-v02.png"
+      "watchtower-entry-panorama-v03-alpha.png#barracks"
     ],
     "watchtower-command": [
-      "watchtower-entry-panorama-v02.png"
+      "watchtower-entry-panorama-v03-alpha.png#command"
     ],
     "watchtower-beacon": [
-      "watchtower-entry-panorama-v02.png"
+      "watchtower-entry-panorama-v03-alpha.png#beacon"
+    ],
+    "watchtower-undercroft": [
+      "watchtower-upper-bg.jpg#foundations",
+      "watchtower-foundations-panorama-v01.png#foundations"
+    ],
+    "watchtower-prison": [
+      "watchtower-dungeon-bg.jpg#prison",
+      "watchtower-prison-panorama-v01.png#prison"
     ],
     "ashen-forest-crossing": [
       "ashen-forest-panorama-v06-wide-alpha.png",
@@ -747,6 +758,21 @@
       "groundFar": 300,
       "groundFromDegrees": 3
     },
+    "fields-revisited-panorama-v02-alpha.png": {
+      "horizon": 0.44,
+      "bottom": 1,
+      "skyTop": 0,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119,
+      "glowColumn": 0.8,
+      "horizonDegrees": 0,
+      "alphaSky": true,
+      "ground": "fields-revisited-ground-v03.png",
+      "groundTile": 180,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
     "watchtower-entry-panorama-v01.png": {
       "horizon": 0.35,
       "bottom": 1,
@@ -775,6 +801,138 @@
       "groundFar": 300,
       "groundFromDegrees": 3
     },
+    "watchtower-entry-panorama-v03-alpha.png#gate-floor": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-gate-floor-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 360.0,
+      "groundFromDegrees": 3.0
+    },
+    "watchtower-entry-panorama-v03-alpha.png#barracks": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-barracks-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 360.0,
+      "groundFromDegrees": 3.0
+    },
+    "watchtower-entry-panorama-v03-alpha.png#command": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-command-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 360.0,
+      "groundFromDegrees": 3.0
+    },
+    "watchtower-entry-panorama-v03-alpha.png#beacon": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-beacon-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 360.0,
+      "groundFromDegrees": 3.0
+    },
+    "watchtower-upper-bg.jpg#foundations": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-upper-bg.jpg",
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "ceilingImage": "watchtower-foundations-ceiling-v02.png",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 80.0
+    },
+    "watchtower-dungeon-bg.jpg#prison": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-dungeon-bg.jpg",
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "ceilingImage": "watchtower-prison-ceiling-v02.png",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 48.0
+    },
+    "watchtower-foundations-panorama-v01.png#foundations": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-upper-bg.jpg",
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "ceilingImage": "watchtower-foundations-ceiling-v02.png",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 80.0
+    },
+    "watchtower-prison-panorama-v01.png#prison": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-dungeon-bg.jpg",
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "ceilingImage": "watchtower-prison-ceiling-v02.png",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 48.0
+    },
     "wisp-forest-crossing-panorama-v10-alpha.png": {
       "horizon": 0.47,
       "bottom": 1.0,
@@ -791,6 +949,21 @@
       "groundFromDegrees": 3.0
     },
     "wisp-forest-crossing-panorama-v14-alpha.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "wisp-forest-crossing-panorama-v18-alpha.png": {
       "horizon": 0.47,
       "bottom": 1.0,
       "skyTop": 0.0,
@@ -1010,6 +1183,45 @@
       "horizonDegrees": 0.0,
       "alphaSky": true,
       "_note": "Céu em alfa verdadeiro para o clima dinâmico do jogo; o panorama fornece mar, naufrágios, falésias e rocha."
+    },
+    "ElysianA.png": {
+      "horizon": 0.82,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 35.0,
+      "bottomDegrees": 20.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0,
+      "alphaSky": true,
+      "ground": "ElysyanGround.png",
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "TestMapPanorama.png": {
+      "horizon": 0.82,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 35.0,
+      "bottomDegrees": 20.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0,
+      "ground": "ElysyanGround.png",
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "ElysyanGround.png": {
+      "horizon": 0.5,
+      "bottom": 1.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "groundTile": 120.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
     }
   }
 }

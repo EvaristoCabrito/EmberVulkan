@@ -39,9 +39,8 @@
    "src": "build/video-cut/redo-sonnet/zombie-dog__big-walkattack",
    "video": "Attachments/BigZombie_dog_walk_and_attack_6e721e64_720p.mp4",
    "first": 13,
-   "last": 123,
+   "last": 119,
    "mode": "loop",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
    "scaleTo": 610,
    "version": "cine-r01"
   },
@@ -65,10 +64,11 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/zombie-dog__big-hitdeath",
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 16,
-   "last": 62,
+   "first": 14,
+   "last": 68,
    "standUntil": 20,
    "mode": "once",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix-after-matte.py)",
    "scaleTo": 610,
    "version": "cine-r01"
   },
@@ -78,10 +78,11 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/zombie-dog__big-hitdeath",
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 144,
-   "last": 205,
+   "first": 127,
+   "last": 215,
    "standUntil": 150,
    "mode": "once",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix-after-matte.py)",
    "scaleTo": 610,
    "version": "cine-r01"
   }

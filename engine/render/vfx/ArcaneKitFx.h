@@ -61,6 +61,12 @@ class ArcaneKitFx {
   void cast(const std::string& kind, const Target& caster, const std::vector<Target>& targets, const std::vector<Target>& bodies, float radius, float start,
             float release, float impact);
 
+  // The Mago Negro's plain attack (Voss's ATT; the user, 2026-11-27: "crie um efeito novo para o ATT de Voss usando as novas texturas
+  // arcanas, mantenha o tamanho do efeito menor do que o atual"): the Bolt, purple, at the plain blow's size (kPlainScale: under every
+  // spell's, the old one of vfx/ArcaneFx stays the Cultista Negro's).
+  void plainBolt(const Target& caster, const Target& foe, float start, float release, float impact);
+  static constexpr float kPlainScale = 0.65f;
+
   bool active(float now) const;
   float latestEnd() const;
   void clear() { effects_.clear(); }

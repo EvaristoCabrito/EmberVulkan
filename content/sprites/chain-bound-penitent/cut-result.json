@@ -31,101 +31,384 @@
    "pattern": "content/sprites/chain-bound-penitent/base-v01/base-{}.png"
   },
   "atk": {
-   "video": "Attachments/ChainBoundPenitent/ATT/sprite-max-px-frames-36-rows-6-cols-6.png",
+   "video": "Attachments/ChainBoundPenitent/ATT/sprite-upscale-frames-64-rows-8-cols-8.png",
    "first": 0,
-   "last": 35,
-   "bootRow": 609,
+   "last": 63,
+   "bootRow": 871,
    "bootRows": [
-    609,
-    609
+    871,
+    871
    ],
-   "figurePx": 406.0,
+   "figurePx": 581.5,
    "bodyAt": 0.0,
-   "frames": 36,
-   "frameMs": 90.0,
+   "frames": 64,
+   "frameMs": 51.0,
    "nat": [
-    601,
-    617
+    841,
+    880
    ],
    "crop": [
-    159,
+    209,
     2,
-    442,
-    610
+    632,
+    873
    ],
    "box": {
-    "w": 4.44089,
-    "h": 4.55911,
-    "foot": 0.05172
+    "w": 4.33878,
+    "h": 4.53998,
+    "foot": 0.04127
    },
-   "pattern": "content/sprites/chain-bound-penitent/atk-v01/atk-{}.png",
-   "impact": 0.5278
+   "pattern": "content/sprites/chain-bound-penitent/atk-r1130/atk-{}.png",
+   "impact": 0.5312
   },
   "move": {
-   "video": "Attachments/ChainBoundPenitent/Walkright/sprite-max-px-frames-36-rows-6-cols-6.png",
+   "video": "Attachments/ChainBoundPenitent/Walkright/sprite-upscale-frames-64-rows-8-cols-8.png",
    "first": 0,
-   "last": 35,
+   "last": 63,
    "loopFirst": 0,
-   "loopLast": 35,
+   "loopLast": 63,
    "seamSteps": NaN,
-   "bootRow": 683,
+   "bootRow": 977,
    "bodyDrift": [
-    -13,
-    2
+    0,
+    0
    ],
-   "figurePx": 659.5,
+   "figurePx": 942.5,
    "bodyAt": 0.0,
-   "frames": 36,
-   "frameMs": 79.0,
+   "frames": 64,
+   "frameMs": 45.0,
    "nat": [
-    496,
-    694
+    681,
+    997
    ],
    "crop": [
-    53,
-    0,
-    438,
-    688
+    68,
+    6,
+    611,
+    989
    ],
    "box": {
-    "w": 2.25625,
-    "h": 3.15694,
-    "foot": 0.04549
+    "w": 2.16764,
+    "h": 3.17347,
+    "foot": 0.07003
    },
-   "pattern": "content/sprites/chain-bound-penitent/move-v02/move-{}.png"
+   "pattern": "content/sprites/chain-bound-penitent/move-r1130/move-{}.png"
   },
   "move-left": {
-   "video": "Attachments/ChainBoundPenitent/WalkLeft/sprite-max-px-frames-36-rows-6-cols-6.png",
+   "video": "Attachments/ChainBoundPenitent/WalkLeft/sprite-upscale-frames-64-rows-8-cols-8.png",
    "first": 0,
-   "last": 35,
+   "last": 63,
    "loopFirst": 0,
-   "loopLast": 35,
+   "loopLast": 63,
    "seamSteps": NaN,
-   "bootRow": 478,
+   "bootRow": 684,
    "bodyDrift": [
-    -2,
-    25
+    0,
+    0
    ],
-   "figurePx": 461.5,
+   "figurePx": 658.0,
    "bodyAt": 0.0,
-   "frames": 36,
-   "frameMs": 101.0,
+   "frames": 64,
+   "frameMs": 58.0,
    "nat": [
-    505,
-    496
+    712,
+    701
    ],
    "crop": [
+    2,
     5,
-    4,
-    397,
-    487
+    552,
+    694
    ],
    "box": {
-    "w": 3.28277,
-    "h": 3.22427,
-    "foot": 0.11051
+    "w": 3.2462,
+    "h": 3.19605,
+    "foot": 0.09574
    },
-   "pattern": "content/sprites/chain-bound-penitent/move-left-v01/move-left-{}.png"
+   "pattern": "content/sprites/chain-bound-penitent/move-left-r1130/move-left-{}.png"
+  },
+  "hit": {
+   "video": "Attachments/ChainBoundPenitent/HitandFall/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 29,
+   "bootRow": 637,
+   "bootRows": [
+    637,
+    648
+   ],
+   "figurePx": 540.0,
+   "bodyAt": 0.0,
+   "frames": 30,
+   "frameMs": 58.0,
+   "nat": [
+    700,
+    598
+   ],
+   "crop": [
+    6,
+    5,
+    623,
+    587
+   ],
+   "box": {
+    "w": 3.88889,
+    "h": 3.32222,
+    "foot": 0.1
+   },
+   "pattern": "content/sprites/chain-bound-penitent/hit-r1130/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/ChainBoundPenitent/HitandFall/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "bootRow": 637,
+   "bootRows": [
+    637,
+    637
+   ],
+   "figurePx": 540.0,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 58.0,
+   "nat": [
+    816,
+    657
+   ],
+   "crop": [
+    2,
+    5,
+    685,
+    649
+   ],
+   "box": {
+    "w": 4.53333,
+    "h": 3.65,
+    "foot": 0.48889
+   },
+   "pattern": "content/sprites/chain-bound-penitent/death-r1130/death-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/ChainBoundPenitent/WalkUp/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "loopFirst": 0,
+   "loopLast": 63,
+   "seamSteps": NaN,
+   "bootRow": 734,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 698.0,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 57.0,
+   "nat": [
+    593,
+    738
+   ],
+   "crop": [
+    74,
+    6,
+    517,
+    729
+   ],
+   "box": {
+    "w": 2.54871,
+    "h": 3.17192,
+    "foot": 0.08166
+   },
+   "pattern": "content/sprites/chain-bound-penitent/move-up-r1130/move-up-{}.png"
+  },
+  "move~n": {
+   "video": "Attachments/ChainBoundPenitent/Walkright/sprite-upscale-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "loopFirst": 0,
+   "loopLast": 63,
+   "seamSteps": NaN,
+   "bootRow": 977,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 942.5,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 45.0,
+   "nat": [
+    681,
+    997
+   ],
+   "crop": [
+    68,
+    6,
+    611,
+    989
+   ],
+   "box": {
+    "w": 2.16764,
+    "h": 3.17347,
+    "foot": 0.07003
+   },
+   "pattern": "content/sprites/chain-bound-penitent/move~n-r1130/move~n-{}.png"
+  },
+  "move-left~n": {
+   "video": "Attachments/ChainBoundPenitent/WalkLeft/sprite-upscale-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "loopFirst": 0,
+   "loopLast": 63,
+   "seamSteps": NaN,
+   "bootRow": 684,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 658.0,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 58.0,
+   "nat": [
+    712,
+    701
+   ],
+   "crop": [
+    2,
+    5,
+    552,
+    694
+   ],
+   "box": {
+    "w": 3.2462,
+    "h": 3.19605,
+    "foot": 0.09574
+   },
+   "pattern": "content/sprites/chain-bound-penitent/move-left~n-r1130/move-left~n-{}.png"
+  },
+  "move-up~n": {
+   "video": "Attachments/ChainBoundPenitent/WalkUp/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "loopFirst": 0,
+   "loopLast": 63,
+   "seamSteps": NaN,
+   "bootRow": 734,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 698.0,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 57.0,
+   "nat": [
+    593,
+    738
+   ],
+   "crop": [
+    74,
+    6,
+    517,
+    729
+   ],
+   "box": {
+    "w": 2.54871,
+    "h": 3.17192,
+    "foot": 0.08166
+   },
+   "pattern": "content/sprites/chain-bound-penitent/move-up~n-r1130/move-up~n-{}.png"
+  },
+  "atk~n": {
+   "video": "Attachments/ChainBoundPenitent/ATT/sprite-upscale-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "bootRow": 871,
+   "bootRows": [
+    871,
+    871
+   ],
+   "figurePx": 581.5,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 51.0,
+   "nat": [
+    841,
+    880
+   ],
+   "crop": [
+    209,
+    2,
+    632,
+    873
+   ],
+   "box": {
+    "w": 4.33878,
+    "h": 4.53998,
+    "foot": 0.04127
+   },
+   "pattern": "content/sprites/chain-bound-penitent/atk~n-r1130/atk~n-{}.png",
+   "impact": 0.5312
+  },
+  "hit~n": {
+   "video": "Attachments/ChainBoundPenitent/HitandFall/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 29,
+   "bootRow": 637,
+   "bootRows": [
+    637,
+    648
+   ],
+   "figurePx": 540.0,
+   "bodyAt": 0.0,
+   "frames": 30,
+   "frameMs": 58.0,
+   "nat": [
+    700,
+    598
+   ],
+   "crop": [
+    6,
+    5,
+    623,
+    587
+   ],
+   "box": {
+    "w": 3.88889,
+    "h": 3.32222,
+    "foot": 0.1
+   },
+   "pattern": "content/sprites/chain-bound-penitent/hit~n-r1130/hit~n-{}.png"
+  },
+  "death~n": {
+   "video": "Attachments/ChainBoundPenitent/HitandFall/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "bootRow": 637,
+   "bootRows": [
+    637,
+    637
+   ],
+   "figurePx": 540.0,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 58.0,
+   "nat": [
+    816,
+    657
+   ],
+   "crop": [
+    2,
+    5,
+    685,
+    649
+   ],
+   "box": {
+    "w": 4.53333,
+    "h": 3.65,
+    "foot": 0.48889
+   },
+   "pattern": "content/sprites/chain-bound-penitent/death~n-r1130/death~n-{}.png"
   }
  }
 }

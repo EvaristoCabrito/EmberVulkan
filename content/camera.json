@@ -6,6 +6,12 @@
     "marginHexes": 2.0,
     "maxLookUpAngleDegrees": 60.0
   },
+  "bigUnits": {
+    "fromUnits": 4.0,
+    "margin": 0.15,
+    "ceiling": 1.5,
+    "classes": {}
+  },
   "framing": {
     "meleePitch": 12.0,
     "rangedPitch": 14.0,

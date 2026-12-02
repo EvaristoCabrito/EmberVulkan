@@ -4,6 +4,7 @@
    "video": "Attachments/Sahagin/SahaginIdleandLeftATT.mp4",
    "first": 0,
    "last": 120,
+   "colorMatch": "build/video-cut/sahagin/idleatk 0:120 + the set's grade (match_set_light.py)",
    "bootRow": 681,
    "bootRows": [
     667,
@@ -11,57 +12,62 @@
    ],
    "frameCountFrom": 121,
    "figurePx": 634.0,
+   "bodyAt": -0.7309,
+   "scaledTo": 610.1,
    "frames": 64,
    "frameMs": 78.77604166666666,
    "nat": [
-    898,
-    662
+    906,
+    637
    ],
    "crop": [
+    46,
     4,
-    4,
-    889,
-    653
+    856,
+    628
    ],
    "box": {
-    "w": 3.96593,
-    "h": 2.92366,
-    "foot": 0.053
+    "w": 4.16025,
+    "h": 2.92503,
+    "foot": 0.05294
    },
-   "pattern": "content/sprites/sahagin/base-media64-v01/base-{}.png"
+   "pattern": "content/sprites/sahagin/base-media64-r01/base-{}.png"
   },
   "atk-left": {
    "video": "Attachments/Sahagin/SahaginIdleandLeftATT.mp4",
    "first": 124,
    "last": 180,
+   "colorMatch": "build/video-cut/sahagin/idleatk 0:120 + the set's grade (match_set_light.py)",
    "bootRow": 680,
    "bootRows": [
     680,
     680
    ],
    "figurePx": 634.0,
+   "bodyAt": -0.7309,
+   "scaledTo": 610.3,
    "frames": 57,
    "frameMs": 41.666666666666664,
    "nat": [
-    1270,
-    696
+    1230,
+    670
    ],
    "crop": [
-    6,
+    5,
     0,
-    1264,
-    691
+    1218,
+    666
    ],
    "box": {
-    "w": 5.60883,
-    "h": 3.07382,
-    "foot": 0.06625
+    "w": 5.64416,
+    "h": 3.07446,
+    "foot": 0.06617
    },
-   "pattern": "content/sprites/sahagin/atk-left-media64-v01/atk-left-{}.png",
+   "pattern": "content/sprites/sahagin/atk-left-media64-r01/atk-left-{}.png",
    "impact": 0.5614
   },
   "move": {
-   "video": "Attachments/Sahagin/SahaginRightCharacter_walking_and_thrusting_\u2026_4884a850.mp4",
+   "video": "Attachments/Sahagin/SahaginRightCharacter_walking_and_thrusting_…_4884a850.mp4",
    "first": 0,
    "last": 87,
    "colorMatch": "build\\video-cut\\sahagin\\idleatk 0:120",
@@ -95,10 +101,10 @@
    "pattern": "content/sprites/sahagin/move-media64-v01/move-{}.png"
   },
   "atk": {
-   "video": "Attachments/Sahagin/SahaginRightCharacter_walking_and_thrusting_\u2026_4884a850.mp4",
+   "video": "Attachments/Sahagin/SahaginRightCharacter_walking_and_thrusting_…_4884a850.mp4",
    "first": 88,
    "last": 200,
-   "colorMatch": "build\\video-cut\\sahagin\\idleatk 0:120",
+   "colorMatch": "build/video-cut/sahagin/idleatk 0:120 + the set's grade (match_set_light.py)",
    "bootRow": 664,
    "bootRows": [
     664,
@@ -106,24 +112,25 @@
    ],
    "frameCountFrom": 113,
    "figurePx": 609.0,
+   "bodyAt": 0.731,
    "frames": 64,
    "frameMs": 73.56770833333333,
    "nat": [
-    1280,
+    1330,
     660
    ],
    "crop": [
-    0,
+    50,
     4,
     1280,
     651
    ],
    "box": {
-    "w": 5.88506,
+    "w": 6.11494,
     "h": 3.03448,
     "foot": 0.05977
    },
-   "pattern": "content/sprites/sahagin/atk-media64-v01/atk-{}.png",
+   "pattern": "content/sprites/sahagin/atk-media64-r01/atk-{}.png",
    "impact": 0.6726
   },
   "move-left": {
@@ -196,7 +203,7 @@
    "video": "Attachments/Sahagin/HitReactFigure_recoiling_with_spear_d360d14d.mp4",
    "first": 17,
    "last": 100,
-   "colorMatch": "build\\video-cut\\sahagin\\idleatk 0:120",
+   "colorMatch": "build/video-cut/sahagin/idleatk 0:120 + the set's grade (match_set_light.py)",
    "bootRow": 681,
    "bootRows": [
     681,
@@ -204,30 +211,32 @@
    ],
    "frameCountFrom": 84,
    "figurePx": 634.0,
+   "bodyAt": -0.7309,
+   "scaledTo": 610.2,
    "frames": 64,
    "frameMs": 54.6875,
    "nat": [
-    1063,
-    720
+    1163,
+    693
    ],
    "crop": [
     0,
     0,
-    1058,
-    720
+    1018,
+    693
    ],
    "box": {
-    "w": 4.69464,
-    "h": 3.17981,
-    "foot": 0.16782
+    "w": 5.33943,
+    "h": 3.18162,
+    "foot": 0.16783
    },
-   "pattern": "content/sprites/sahagin/hit-media64-v01/hit-{}.png"
+   "pattern": "content/sprites/sahagin/hit-media64-r01/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Sahagin/SahaginwalkfetandFall.mp4",
    "first": 112,
    "last": 200,
-   "colorMatch": "build\\video-cut\\sahagin\\idleatk 0:120",
+   "colorMatch": "build/video-cut/sahagin/idleatk 0:120 + the set's grade (match_set_light.py)",
    "bootRow": 670,
    "bootRows": [
     670,
@@ -235,24 +244,25 @@
    ],
    "frameCountFrom": 89,
    "figurePx": 600.0,
+   "bodyAt": -0.7303,
    "frames": 64,
    "frameMs": 57.94270833333333,
    "nat": [
-    1074,
+    1253,
     635
    ],
    "crop": [
-    5,
+    183,
     5,
     1064,
     626
    ],
    "box": {
-    "w": 5.012,
+    "w": 5.84733,
     "h": 2.96333,
     "foot": 0.098
    },
-   "pattern": "content/sprites/sahagin/death-media64-v01/death-{}.png"
+   "pattern": "content/sprites/sahagin/death-media64-r01/death-{}.png"
   }
  }
 }

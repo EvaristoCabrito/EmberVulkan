@@ -1,6 +1,7 @@
 {
  "enemies": {
   "auraOfProtection": 1,
+  "blaze": 2,
   "bless": 1,
   "bloodyShot": 1,
   "bullRush": 1,
@@ -52,6 +53,7 @@
   "webOfDreams": 1
  },
  "heroes": {
+  "acidCloud": 2,
   "blackPestilence": 2,
   "bless": 2,
   "burningHands": 2,
@@ -62,7 +64,7 @@
   "glacialGale": 2,
   "iceLance": 2,
   "iceStorm": 2,
-  "lightning": 5,
+  "lightning": 3,
   "lightningTier3": 5,
   "magicMissile": 6,
   "magicMissileV2": 6,
@@ -70,6 +72,7 @@
   "poisonBreath": 3,
   "shock": 5,
   "warp": 2,
-  "webOfDreams": 3
+  "webOfDreams": 3,
+  "wrathOfTheSkies": 2
  }
 }

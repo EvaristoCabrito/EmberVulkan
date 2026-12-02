@@ -26,8 +26,10 @@ bool Window::pumpEvents() {
     if (hook_) hook_(event);
     switch (event.type) {
       case SDL_EVENT_QUIT:
-      case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
         running = false;
+        break;
+      case SDL_EVENT_WINDOW_CLOSE_REQUESTED:
+        if (event.window.windowID == SDL_GetWindowID(window_)) running = false;
         break;
       case SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED:
         resized_ = true;

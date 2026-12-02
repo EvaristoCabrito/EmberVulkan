@@ -4,188 +4,191 @@
    "video": "Attachments/Monsters/EmberMushroom/EmberMushroomIdle.mp4",
    "first": 0,
    "last": 143,
-   "bootRow": 648,
+   "colorMatch": "build/video-cut/ember-mushroom-r/idle 0:143 + the set's grade (match_set_light.py)",
+   "bootRow": 677,
    "bootRows": [
-    642,
-    653
+    677,
+    677
    ],
-   "loopFirst": 17,
-   "loopLast": 140,
-   "seamSteps": 3.96,
-   "figurePx": 564.0,
-   "frames": 124,
+   "figurePx": 565.0,
+   "bodyAt": -0.0106,
+   "frames": 144,
    "frameMs": 41.666666666666664,
    "nat": [
-    685,
+    686,
     587
    ],
    "crop": [
-    4,
+    6,
     5,
-    675,
-    578
+    676,
+    577
    ],
    "box": {
-    "w": 2.42908,
-    "h": 2.08156,
-    "foot": 0.12057
+    "w": 2.42832,
+    "h": 2.07788,
+    "foot": 0.02124
    },
-   "pattern": "content/sprites/ember-mushroom/base-v01/base-{}.png"
+   "pattern": "content/sprites/ember-mushroom/base-r01/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Monsters/EmberMushroom/EmberMushroomIdleCasting.mp4",
    "first": 16,
    "last": 60,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/ember-mushroom/idle 0:143",
-   "bootRow": 651,
+   "colorMatch": "build/video-cut/ember-mushroom-r/idle 0:143 + the set's grade (match_set_light.py)",
+   "bootRow": 686,
    "bootRows": [
-    650,
-    655
+    686,
+    686
    ],
-   "figurePx": 615.0,
+   "figurePx": 602.9,
+   "bodyAt": -0.01,
    "frames": 45,
    "frameMs": 41.666666666666664,
    "nat": [
     698,
-    636
+    631
    ],
    "crop": [
-    5,
+    6,
     5,
     688,
-    626
+    621
    ],
    "box": {
-    "w": 2.26992,
-    "h": 2.06829,
-    "foot": 0.13333
+    "w": 2.31548,
+    "h": 2.09322,
+    "foot": 0.01659
    },
-   "pattern": "content/sprites/ember-mushroom/atk-v01/atk-{}.png",
+   "pattern": "content/sprites/ember-mushroom/atk-r01/atk-{}.png",
    "impact": 0.4
   },
   "cast": {
    "video": "Attachments/Monsters/EmberMushroom/EmberMushroomIdleCasting.mp4",
    "first": 136,
    "last": 208,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/ember-mushroom/idle 0:143",
-   "bootRow": 654,
+   "colorMatch": "build/video-cut/ember-mushroom-r/idle 0:143 + the set's grade (match_set_light.py)",
+   "bootRow": 686,
    "bootRows": [
-    645,
-    655
+    686,
+    686
    ],
-   "figurePx": 615.0,
+   "figurePx": 602.9,
+   "bodyAt": -0.01,
    "frames": 73,
    "frameMs": 41.666666666666664,
    "nat": [
-    725,
-    636
+    732,
+    633
    ],
    "crop": [
     5,
     5,
     715,
-    626
+    623
    ],
    "box": {
-    "w": 2.35772,
-    "h": 2.06829,
-    "foot": 0.13659
+    "w": 2.42826,
+    "h": 2.09985,
+    "foot": 0.02322
    },
-   "pattern": "content/sprites/ember-mushroom/cast-v01/cast-{}.png",
+   "pattern": "content/sprites/ember-mushroom/cast-r01/cast-{}.png",
    "impact": 0.3836
   },
   "move": {
    "video": "Attachments/Monsters/EmberMushroom/EmberMushroomWalk.mp4",
    "first": 0,
    "last": 143,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/ember-mushroom/idle 0:143",
-   "loopFirst": 3,
-   "loopLast": 132,
-   "seamSteps": 0.85,
-   "bootRow": 631,
+   "colorMatch": "build/video-cut/ember-mushroom-r/idle 0:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 143,
+   "seamSteps": NaN,
+   "bootRow": 663,
    "bodyDrift": [
     0,
     0
    ],
-   "figurePx": 537.0,
-   "frames": 130,
+   "figurePx": 610.0,
+   "frames": 144,
    "frameMs": 41.666666666666664,
    "nat": [
-    717,
-    579
+    716,
+    561
    ],
    "crop": [
     5,
-    4,
+    5,
     706,
-    570
+    552
    ],
    "box": {
-    "w": 2.67039,
-    "h": 2.15642,
-    "foot": 0.20857
+    "w": 2.34754,
+    "h": 1.83934,
+    "foot": 0.02623
    },
-   "pattern": "content/sprites/ember-mushroom/move-v01/move-{}.png"
+   "pattern": "content/sprites/ember-mushroom/move-r01/move-{}.png"
   },
   "hit": {
    "video": "Attachments/Monsters/EmberMushroom/EmberMushroomHitReaqctandFalldontusethisound.mp4",
    "first": 6,
    "last": 36,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/ember-mushroom/idle 0:143",
-   "bootRow": 639,
+   "colorMatch": "build/video-cut/ember-mushroom-r/idle 0:143 + the set's grade (match_set_light.py)",
+   "bootRow": 675,
    "bootRows": [
-    638,
-    639
+    675,
+    675
    ],
-   "figurePx": 608.0,
+   "figurePx": 600.5,
+   "bodyAt": -0.01,
    "frames": 31,
    "frameMs": 41.666666666666664,
    "nat": [
-    721,
-    622
+    725,
+    621
    ],
    "crop": [
-    5,
+    9,
     5,
     711,
-    612
+    611
    ],
    "box": {
-    "w": 2.37171,
-    "h": 2.04605,
-    "foot": 0.13816
+    "w": 2.41465,
+    "h": 2.06828,
+    "foot": 0.01665
    },
-   "pattern": "content/sprites/ember-mushroom/hit-v01/hit-{}.png"
+   "pattern": "content/sprites/ember-mushroom/hit-r01/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Monsters/EmberMushroom/EmberMushroomHitReaqctandFalldontusethisound.mp4",
    "first": 150,
    "last": 239,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/ember-mushroom/idle 0:143",
-   "bootRow": 643,
+   "colorMatch": "build/video-cut/ember-mushroom-r/idle 0:143 + the set's grade (match_set_light.py)",
+   "bootRow": 675,
    "bootRows": [
-    643,
-    643
+    675,
+    675
    ],
-   "figurePx": 608.0,
+   "figurePx": 600.5,
+   "bodyAt": -0.01,
    "frames": 90,
    "frameMs": 41.666666666666664,
    "nat": [
-    786,
+    796,
     629
    ],
    "crop": [
     5,
-    5,
-    777,
+    6,
+    776,
     619
    ],
    "box": {
-    "w": 2.58553,
-    "h": 2.06908,
-    "foot": 0.15461
+    "w": 2.65112,
+    "h": 2.09492,
+    "foot": 0.04663
    },
-   "pattern": "content/sprites/ember-mushroom/death-v01/death-{}.png"
+   "pattern": "content/sprites/ember-mushroom/death-r01/death-{}.png"
   }
  }
 }

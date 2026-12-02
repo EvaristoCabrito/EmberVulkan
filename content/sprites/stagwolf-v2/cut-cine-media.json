@@ -14,9 +14,9 @@
    "src": "build/video-cut/stagwolf-v2/walk",
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
    "first": 0,
-   "last": 117,
+   "last": 40,
    "mode": "loop",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -26,10 +26,10 @@
    "src": "build/video-cut/stagwolf-v2/walk",
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
    "first": 0,
-   "last": 117,
+   "last": 40,
    "mode": "loop",
    "mirror": true,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -38,10 +38,10 @@
    "kind": "walk",
    "src": "build/video-cut/stagwolf-v2/walk",
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
-   "first": 118,
-   "last": 239,
+   "first": 120,
+   "last": 211,
    "mode": "loop",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
    "scaleTo": 610
   }
  ],

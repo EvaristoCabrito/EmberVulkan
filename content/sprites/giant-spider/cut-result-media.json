@@ -65,35 +65,35 @@
    "impact": 0.5669
   },
   "move": {
-   "video": "Attachments/Giant Spider/Giant_spider_animation_movementandATT.mp4",
-   "first": 30,
-   "last": 116,
-   "loopFirst": 57,
-   "loopLast": 97,
-   "seamSteps": 2.85,
-   "bootRow": 567,
+   "video": "Attachments/Monsters/Giant_spider_animation_movementandATT.mp4",
+   "first": 11,
+   "last": 118,
+   "loopFirst": 11,
+   "loopLast": 118,
+   "seamSteps": NaN,
+   "bootRow": 565,
    "bodyDrift": [
-    -4,
-    19
+    -1,
+    64
    ],
-   "figurePx": 407.0,
-   "scaledTo": 226.3,
-   "frames": 41,
+   "figurePx": 402.0,
+   "scaledTo": 223.2,
+   "frames": 108,
    "frameMs": 41.666666666666664,
    "nat": [
-    508,
-    268
+    516,
+    271
    ],
    "crop": [
+    2,
     3,
-    3,
-    502,
-    262
+    511,
+    266
    ],
    "box": {
-    "w": 3.82312,
-    "h": 2.01692,
-    "foot": 0.24521
+    "w": 3.92983,
+    "h": 2.06392,
+    "foot": 0.27321
    },
    "pattern": "content/sprites/giant-spider/move-media-v01/move-{}.png"
   },

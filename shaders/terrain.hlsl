@@ -120,7 +120,6 @@ ShadowOut VSShadow(uint id : SV_VertexID) {
   return o;
 }
 void PSShadow(ShadowOut i) {
-  if (neverSeen(loadFrame(push.frame), i.world)) discard;
   if (any(i.world.xz < push.clip.xy) || any(i.world.xz > push.clip.zw)) discard;
   if (inGroundHole(i.world.xz)) discard;
 }
@@ -274,9 +273,7 @@ float4 PSMain(VSOut i) : SV_Target0 {
   g.dx = ddx(tuv), g.dy = ddy(tuv);
   gzy.dx = ddx(wp.zy / 2.0), gzy.dy = ddy(wp.zy / 2.0);
   gxy.dx = ddx(wp.xy / 2.0), gxy.dy = ddy(wp.xy / 2.0);
-  // Never-seen ground is not drawn at all (R7): the black background shows, so no outline over lit ground.
-  // (After the derivatives: neighbouring pixels may still need this one's.)
-  if (neverSeen(f, wp)) discard;
+  // Ground is solid and never discarded for sight (the user: "não deixar o ground level transparente").
   if (any(wp.xz < push.clip.xy) || any(wp.xz > push.clip.zw)) discard;
   if (inGroundHole(wp.xz)) discard;
   const float4 sA = i.surfacesA, sB = i.surfacesB;

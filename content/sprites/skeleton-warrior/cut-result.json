@@ -1,0 +1,293 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_idling_animation_e362bf56.mp4",
+   "first": 0,
+   "last": 191,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "bootRow": 687,
+   "bootRows": [
+    687,
+    688
+   ],
+   "figurePx": 665.0,
+   "bodyAt": 0.0417,
+   "frames": 192,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    408,
+    678
+   ],
+   "crop": [
+    5,
+    4,
+    399,
+    670
+   ],
+   "box": {
+    "w": 1.61973,
+    "h": 2.69161,
+    "foot": 0.03176
+   },
+   "pattern": "content/sprites/skeleton-warrior/base-r01/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_melee_and_spell\u2026_21296cab.mp4",
+   "first": 30,
+   "last": 90,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "bootRow": 704,
+   "bootRows": [
+    681,
+    705
+   ],
+   "figurePx": 661.0,
+   "bodyAt": 0.0419,
+   "frames": 61,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    952,
+    705
+   ],
+   "crop": [
+    185,
+    5,
+    762,
+    695
+   ],
+   "box": {
+    "w": 3.80224,
+    "h": 2.81573,
+    "foot": 0.04393
+   },
+   "pattern": "content/sprites/skeleton-warrior/atk-r01/atk-{}.png",
+   "impact": 0.2951
+  },
+  "cast": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_melee_and_spell\u2026_21296cab.mp4",
+   "first": 120,
+   "last": 226,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "bootRow": 687,
+   "bootRows": [
+    686,
+    687
+   ],
+   "figurePx": 661.0,
+   "bodyAt": 0.0419,
+   "frames": 107,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    868,
+    677
+   ],
+   "crop": [
+    172,
+    5,
+    690,
+    667
+   ],
+   "box": {
+    "w": 3.46675,
+    "h": 2.7039,
+    "foot": 0.03595
+   },
+   "pattern": "content/sprites/skeleton-warrior/cast-r01/cast-{}.png",
+   "impact": 0.6542
+  },
+  "move": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_walking_right_51a618d4.mp4",
+   "first": 43,
+   "last": 98,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "loopFirst": 43,
+   "loopLast": 98,
+   "seamSteps": NaN,
+   "bootRow": 686,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 664.5,
+   "frames": 56,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    459,
+    706
+   ],
+   "crop": [
+    5,
+    5,
+    449,
+    696
+   ],
+   "box": {
+    "w": 1.82357,
+    "h": 2.80488,
+    "foot": 0.12316
+   },
+   "pattern": "content/sprites/skeleton-warrior/move-r01/move-{}.png"
+  },
+  "move-left": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_walking_left_edf5aa32.mp4",
+   "first": 27,
+   "last": 100,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "loopFirst": 27,
+   "loopLast": 100,
+   "seamSteps": NaN,
+   "bootRow": 684,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 640.0,
+   "frames": 74,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    506,
+    670
+   ],
+   "crop": [
+    4,
+    4,
+    498,
+    661
+   ],
+   "box": {
+    "w": 2.08725,
+    "h": 2.76375,
+    "foot": 0.066
+   },
+   "pattern": "content/sprites/skeleton-warrior/move-left-r01/move-left-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_walking_animati\u2026_4c5355ad.mp4",
+   "first": 0,
+   "last": 118,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 118,
+   "seamSteps": NaN,
+   "bootRow": 669,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 606.0,
+   "frames": 119,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    416,
+    640
+   ],
+   "crop": [
+    6,
+    5,
+    406,
+    631
+   ],
+   "box": {
+    "w": 1.81228,
+    "h": 2.78812,
+    "foot": 0.09149
+   },
+   "pattern": "content/sprites/skeleton-warrior/move-up-r01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_walking_animati\u2026_4c5355ad.mp4",
+   "first": 148,
+   "last": 233,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "loopFirst": 148,
+   "loopLast": 233,
+   "seamSteps": NaN,
+   "bootRow": 674,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 624.0,
+   "frames": 86,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    396,
+    647
+   ],
+   "crop": [
+    5,
+    4,
+    385,
+    639
+   ],
+   "box": {
+    "w": 1.67538,
+    "h": 2.73731,
+    "foot": 0.04231
+   },
+   "pattern": "content/sprites/skeleton-warrior/move-down-r01/move-down-{}.png"
+  },
+  "hit": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_hit_and_collapse_e162b473.mp4",
+   "first": 18,
+   "last": 64,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "bootRow": 688,
+   "bootRows": [
+    687,
+    688
+   ],
+   "figurePx": 662.0,
+   "bodyAt": 0.0419,
+   "frames": 47,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    541,
+    673
+   ],
+   "crop": [
+    5,
+    5,
+    532,
+    664
+   ],
+   "box": {
+    "w": 2.15746,
+    "h": 2.68387,
+    "foot": 0.0319
+   },
+   "pattern": "content/sprites/skeleton-warrior/hit-r01/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/Monsters/Skeleton Warrior/Skeleton_warrior_hit_and_collapse_e162b473.mp4",
+   "first": 128,
+   "last": 239,
+   "colorMatch": "build/video-cut/skeleton-warrior/idle 0:191 + the set's grade (match_set_light.py)",
+   "bootRow": 685,
+   "bootRows": [
+    685,
+    685
+   ],
+   "figurePx": 662.0,
+   "bodyAt": 0.0419,
+   "frames": 112,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    786,
+    672
+   ],
+   "crop": [
+    38,
+    5,
+    742,
+    667
+   ],
+   "box": {
+    "w": 3.1345,
+    "h": 2.67988,
+    "foot": 0.13559
+   },
+   "pattern": "content/sprites/skeleton-warrior/death-r01/death-{}.png"
+  }
+ }
+}

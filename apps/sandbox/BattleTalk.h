@@ -125,7 +125,7 @@ struct BattleTalk {
       });
       if (closed) {
         dialog.reset();
-        if (map.actionCameraOn()) map.endShot(true);
+        map.endShot(true);
       }
     } else if (won && !epilogueDone) {
       epilogueDone = true;
@@ -163,9 +163,9 @@ inline std::shared_ptr<BattleTalk> attachBattleTalk(MapStage& map, const std::st
   talk->world = &world;
   MapStage* stage = &map;
   map.overlay = [talk, stage] { talk->draw(*stage); };
-  map.escapeOverlay = [talk] {
+  map.escapeOverlay = [talk, stage] {
     if (talk->film) { talk->film.reset(); return true; }
-    if (talk->dialog) { talk->dialog.reset(); return true; }
+    if (talk->dialog) { talk->dialog.reset(); stage->endShot(true); return true; }
     return false;
   };
   return talk;

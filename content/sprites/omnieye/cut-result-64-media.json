@@ -2,48 +2,49 @@
  "clips": {
   "base": {
    "video": "Attachments/Classic Animals/Omnieye.mp4",
-   "first": 96,
-   "last": 140,
-   "bootRow": 707,
+   "first": 20,
+   "last": 95,
+   "bootRow": 692,
    "bootRows": [
-    707,
-    707
+    692,
+    692
    ],
-   "figurePx": 665.0,
-   "scaledTo": 610.1,
-   "frames": 45,
-   "frameMs": 41.666666666666664,
+   "frameCountFrom": 76,
+   "figurePx": 658.0,
+   "scaledTo": 609.6,
+   "frames": 64,
+   "frameMs": 49.479166666666664,
    "nat": [
-    314,
-    634
+    638,
+    643
    ],
    "crop": [
+    4,
     5,
-    5,
-    304,
-    629
+    629,
+    638
    ],
    "box": {
-    "w": 1.13143,
-    "h": 2.28448,
-    "foot": 0.03952
+    "w": 2.3003,
+    "h": 2.31833,
+    "foot": 0.09006
    },
    "pattern": "content/sprites/omnieye/base-media64-v01/base-{}.png"
   },
   "cast": {
    "video": "Attachments/Classic Animals/Omnieye.mp4",
-   "first": 140,
+   "first": 139,
    "last": 236,
    "bootRow": 707,
    "bootRows": [
     707,
     707
    ],
-   "frameCountFrom": 97,
+   "frameCountFrom": 98,
    "figurePx": 665.0,
    "scaledTo": 609.9,
    "frames": 64,
-   "frameMs": 63.151041666666664,
+   "frameMs": 63.80208333333333,
    "nat": [
     1072,
     631
@@ -62,70 +63,72 @@
    "pattern": "content/sprites/omnieye/cast-media64-v01/cast-{}.png"
   },
   "move-left": {
-   "video": "Attachments/Classic Animals/Omnieye.mp4",
-   "first": 0,
-   "last": 95,
-   "loopFirst": 0,
-   "loopLast": 95,
+   "video": "Attachments/Monsters/OmniEyeFloating.mp4",
+   "first": 1,
+   "last": 143,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/omnieye/main 20:95",
+   "loopFirst": 1,
+   "loopLast": 143,
    "seamSteps": NaN,
-   "bootRow": 707,
+   "bootRow": 856,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 96,
-   "figurePx": 665.0,
-   "scaledTo": 610.4,
+   "frameCountFrom": 143,
+   "figurePx": 955.2,
+   "scaledTo": 609.7,
    "frames": 64,
-   "frameMs": 62.5,
+   "frameMs": 93.09895833333333,
    "nat": [
-    631,
-    637
+    488,
+    450
    ],
    "crop": [
-    4,
-    5,
-    622,
-    632
+    3,
+    3,
+    483,
+    421
    ],
    "box": {
-    "w": 2.27609,
-    "h": 2.29773,
-    "foot": 0.03958
+    "w": 1.75963,
+    "h": 1.62261,
+    "foot": -0.31597
    },
    "pattern": "content/sprites/omnieye/move-left-media64-v01/move-left-{}.png"
   },
   "move": {
-   "video": "Attachments/Classic Animals/Omnieye.mp4",
-   "first": 0,
-   "last": 95,
-   "loopFirst": 0,
-   "loopLast": 95,
+   "video": "Attachments/Monsters/OmniEyeFloating.mp4",
+   "first": 1,
+   "last": 143,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/omnieye/main 20:95",
+   "loopFirst": 1,
+   "loopLast": 143,
    "seamSteps": NaN,
-   "bootRow": 707,
+   "bootRow": 856,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 96,
-   "figurePx": 665.0,
-   "scaledTo": 610.4,
+   "frameCountFrom": 143,
+   "figurePx": 955.2,
+   "scaledTo": 609.7,
    "frames": 64,
-   "frameMs": 62.5,
+   "frameMs": 93.09895833333333,
    "nat": [
-    631,
-    637
+    488,
+    450
    ],
    "crop": [
-    5,
-    5,
-    622,
-    632
+    2,
+    3,
+    483,
+    421
    ],
    "box": {
-    "w": 2.27609,
-    "h": 2.29773,
-    "foot": 0.03958
+    "w": 1.75963,
+    "h": 1.62261,
+    "foot": -0.31597
    },
    "pattern": "content/sprites/omnieye/move-media64-v01/move-{}.png"
   },
@@ -189,6 +192,73 @@
     "foot": 0.10131
    },
    "pattern": "content/sprites/omnieye/death-media64-v01/death-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Monsters/OmieyeupandDownignorebetween2amd3.mp4",
+   "first": 0,
+   "last": 51,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/omnieye/main 20:95",
+   "loopFirst": 0,
+   "loopLast": 51,
+   "seamSteps": NaN,
+   "bootRow": 623,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 513.4,
+   "frames": 52,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    271,
+    576
+   ],
+   "crop": [
+    5,
+    5,
+    262,
+    566
+   ],
+   "box": {
+    "w": 1.16128,
+    "h": 2.46825,
+    "foot": 0.23997
+   },
+   "pattern": "content/sprites/omnieye/move-up-media64-v01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Monsters/OmieyeupandDownignorebetween2amd3.mp4",
+   "first": 68,
+   "last": 239,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/omnieye/main 20:95",
+   "loopFirst": 68,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 623,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 172,
+   "figurePx": 538.9,
+   "frames": 64,
+   "frameMs": 111.97916666666666,
+   "nat": [
+    281,
+    592
+   ],
+   "crop": [
+    4,
+    5,
+    273,
+    582
+   ],
+   "box": {
+    "w": 1.14715,
+    "h": 2.41677,
+    "foot": 0.19595
+   },
+   "pattern": "content/sprites/omnieye/move-down-media64-v01/move-down-{}.png"
   }
  }
 }

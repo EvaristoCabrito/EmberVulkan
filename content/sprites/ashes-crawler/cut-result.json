@@ -9,8 +9,11 @@
     671,
     707
    ],
-   "figurePx": 689.5,
-   "frames": 80,
+   "loopFirst": 16,
+   "loopLast": 86,
+   "seamSteps": 6.72,
+   "figurePx": 689.0,
+   "frames": 71,
    "frameMs": 41.666666666666664,
    "nat": [
     1280,
@@ -19,47 +22,55 @@
    "crop": [
     0,
     0,
-    1275,
+    1276,
     720
    ],
    "box": {
-    "w": 3.00962,
-    "h": 1.69291,
-    "foot": 0.03997
+    "w": 3.01181,
+    "h": 1.69414,
+    "foot": 0.04
    },
-   "pattern": "content/sprites/ashes-crawler/base-v01/base-{}.png"
+   "pattern": "content/sprites/ashes-crawler/base-v02/base-{}.png",
+   "steadied": {
+    "from": "content/sprites/ashes-crawler/base-v01",
+    "columns": [
+     0.0,
+     0.5
+    ],
+    "why": "the video's camera drifted (the user, 2026-11-11): each frame moved onto frame 1's still part"
+   }
   },
   "move": {
    "video": "Attachments/SandCrawler/aSHCRAWLERWALKatt.mp4",
    "first": 1,
-   "last": 92,
+   "last": 85,
    "loopFirst": 1,
-   "loopLast": 92,
+   "loopLast": 85,
    "seamSteps": NaN,
    "bootRow": 646,
    "bodyDrift": [
     0,
     0
    ],
-   "figurePx": 523.0,
-   "frames": 92,
+   "figurePx": 522.0,
+   "frames": 85,
    "frameMs": 41.666666666666664,
    "nat": [
-    1046,
-    599
+    1029,
+    573
    ],
    "crop": [
     5,
-    4,
-    1036,
-    591
+    5,
+    1019,
+    564
    ],
    "box": {
-    "w": 3.2424,
-    "h": 1.85679,
-    "foot": 0.08679
+    "w": 3.19581,
+    "h": 1.77959,
+    "foot": 0.08696
    },
-   "pattern": "content/sprites/ashes-crawler/move-v01/move-{}.png"
+   "pattern": "content/sprites/ashes-crawler/move-v02/move-{}.png"
   },
   "atk": {
    "video": "Attachments/SandCrawler/aSHCRAWLERWALKatt.mp4",
@@ -148,6 +159,72 @@
     "foot": 0.08623
    },
    "pattern": "content/sprites/ashes-crawler/death-v01/death-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Monsters/Rastreador das Cinzas UPandDown.mp4",
+   "first": 0,
+   "last": 119,
+   "colorMatch": "build/video-cut/ashes-crawler/idle 16:95 + the identity grade (match_set_light.py's measure)",
+   "loopFirst": 0,
+   "loopLast": 119,
+   "seamSteps": NaN,
+   "bootRow": 606,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 468.0,
+   "frames": 120,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    538,
+    512
+   ],
+   "crop": [
+    4,
+    5,
+    530,
+    502
+   ],
+   "box": {
+    "w": 1.86369,
+    "h": 1.77362,
+    "foot": 0.1351
+   },
+   "pattern": "content/sprites/ashes-crawler/move-up-v01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Monsters/Rastreador das Cinzas UPandDown.mp4",
+   "first": 120,
+   "last": 239,
+   "colorMatch": "build/video-cut/ashes-crawler/idle 16:95 + the identity grade (match_set_light.py's measure)",
+   "loopFirst": 120,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 608,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 496.0,
+   "frames": 120,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    615,
+    544
+   ],
+   "crop": [
+    5,
+    5,
+    605,
+    535
+   ],
+   "box": {
+    "w": 2.01016,
+    "h": 1.77809,
+    "foot": 0.12094
+   },
+   "pattern": "content/sprites/ashes-crawler/move-down-v01/move-down-{}.png"
   }
  }
 }

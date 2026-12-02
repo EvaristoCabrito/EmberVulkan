@@ -3,94 +3,94 @@
   "move": {
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
    "first": 0,
-   "last": 117,
+   "last": 40,
    "loopFirst": 0,
-   "loopLast": 117,
+   "loopLast": 40,
    "seamSteps": NaN,
-   "bootRow": 689,
+   "bootRow": 695,
    "bodyDrift": [
     -2,
-    19
+    11
    ],
    "figurePx": 665.0,
-   "frames": 118,
+   "frames": 41,
    "frameMs": 41.666666666666664,
    "nat": [
-    899,
-    720
+    893,
+    715
    ],
    "crop": [
-    5,
-    5,
-    889,
-    713
+    4,
+    6,
+    885,
+    709
    ],
    "box": {
-    "w": 3.53381,
-    "h": 2.8302,
-    "foot": 0.11792
+    "w": 3.51023,
+    "h": 2.81054,
+    "foot": 0.09434
    },
    "pattern": "content/sprites/stagwolf-v2/move-v01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
    "first": 0,
-   "last": 117,
+   "last": 40,
    "loopFirst": 0,
-   "loopLast": 117,
+   "loopLast": 40,
    "seamSteps": NaN,
-   "bootRow": 689,
+   "bootRow": 695,
    "bodyDrift": [
     -2,
-    19
+    11
    ],
    "figurePx": 665.0,
-   "frames": 118,
+   "frames": 41,
    "frameMs": 41.666666666666664,
    "nat": [
-    899,
-    720
+    893,
+    715
    ],
    "crop": [
-    5,
-    5,
-    889,
-    713
+    4,
+    6,
+    885,
+    709
    ],
    "box": {
-    "w": 3.53381,
-    "h": 2.8302,
-    "foot": 0.11792
+    "w": 3.51023,
+    "h": 2.81054,
+    "foot": 0.09434
    },
    "pattern": "content/sprites/stagwolf-v2/move-left-v01/move-left-{}.png"
   },
   "movefront": {
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
-   "first": 118,
-   "last": 239,
-   "loopFirst": 118,
-   "loopLast": 239,
+   "first": 120,
+   "last": 211,
+   "loopFirst": 120,
+   "loopLast": 211,
    "seamSteps": NaN,
    "bootRow": 689,
    "bodyDrift": [
-    -35,
-    5
+    -32,
+    3
    ],
    "figurePx": 665.0,
-   "frames": 122,
+   "frames": 92,
    "frameMs": 41.666666666666664,
    "nat": [
-    472,
+    468,
     720
    ],
    "crop": [
     5,
     0,
-    462,
+    458,
     716
    ],
    "box": {
-    "w": 1.85535,
+    "w": 1.83963,
     "h": 2.8302,
     "foot": 0.11792
    },

@@ -53,6 +53,77 @@ def apply_pingpong(over, roster):
                 print(f"{pp['hero']} {p['pose']}: back and forth, {n} frames at {per:.2f} ticks ({len(old)} -> {len(p['pace'])} ticks)")
 
 
+_CENTRE_CACHE_PATH = os.path.join(ROOT, "build", "sprites", "center-cache.json")
+_centre_cache = None
+
+
+def body_x(path, upp):
+    """Where the feet are, in world units from the card's centre (+ = right; the user, 2026-11-28: "existia um lance chamado body
+    type quando o jogo era 2D, agora só conta onde estão os pés"): the solid figure (alpha > 128) with every part thinner than 0.12
+    units taken off (a sword tip on the floor, a staff, a spear, tentacle tips), then the middle of what stands in its lowest 0.25
+    units, from the leftmost to the rightmost foot (a horse's hooves front and back, a knight's two boots, the shell's base)."""
+    import numpy as np
+    from PIL import Image
+    from scipy import ndimage
+    im = Image.open(path)
+    a = np.asarray(im.convert("RGBA"))[..., 3]
+    h, w = a.shape
+    s = min(1.0, 400.0 / max(h, w))
+    if s < 1.0:
+        a = np.asarray(Image.fromarray(a).resize((max(1, round(w * s)), max(1, round(h * s))), Image.BILINEAR))
+    u = upp / s
+    m = a > 128
+    k = max(1, round(0.12 / u))
+    body = ndimage.binary_opening(m, structure=np.ones((k, k), bool))
+    if body.sum() < 0.2 * m.sum():
+        body = m
+    ys, xs = np.nonzero(body)
+    low = ys.max()
+    band = ys >= low - max(1, round(0.25 / u))
+    return ((xs[band].min() + xs[band].max() + 1) / 2 - a.shape[1] / 2) * u
+
+
+def centre_shift(st, clip, pose, r):
+    """[first, last] world units that move the pose's feet (body_x) to the card's centre (the idle: one value, the median over its
+    frames; a fall / death: its first frame's, held), or None when the frames are not on disk. Cached by the frame files' names and
+    times."""
+    global _centre_cache
+    from PIL import Image  # noqa: E402
+    pat, n = r.get("pattern"), r.get("frames", 0)
+    if not pat or n < 1:
+        return None
+    path = lambda i: os.path.join(ROOT, pat.replace("{}", str(i)))
+    if not os.path.exists(path(1)) or not os.path.exists(path(n)):
+        return None
+    if _centre_cache is None:
+        try:
+            _centre_cache = load(_CENTRE_CACHE_PATH)
+        except Exception:
+            _centre_cache = {}
+    idle = pose == "idle"
+    fall = pose.startswith(("death", "fall")) or "Fall" in pose
+    key = f"feet|{pat}|{n}|{os.path.getmtime(path(1)):.0f}|{os.path.getmtime(path(n)):.0f}|{'idle' if idle else 'fall' if fall else 'pose'}"
+    if key not in _centre_cache:
+        upp = r["box"]["w"] / Image.open(path(1)).width
+        try:
+            if idle:
+                import numpy as np
+                at = float(np.median([body_x(path(i), upp) for i in range(1, n + 1, max(1, n // 20))]))
+                v = [round(-at, 4), round(-at, 4)]
+            else:
+                h0 = body_x(path(1), upp)
+                h1 = h0 if fall else body_x(path(n), upp)
+                v = [round(-h0, 4), round(-h1, 4)]
+        except Exception as e:  # an empty frame: no shift for that pose
+            print(f"{st['set']}/{clip}: centre not measured ({e})")
+            v = None
+        if v and any(x != x for x in v):
+            v = None
+        _centre_cache[key] = v
+        save(_CENTRE_CACHE_PATH, _centre_cache, 0)
+    return _centre_cache[key]
+
+
 # APPLY_SKIP_INCOMPLETE=1 (the user, 2026-11-26: "vai fazer tudo ao mesmo tempo"): a set or clip whose frames another cut is rewriting
 # right now is left as it was in the manifest and the roster instead of stopping the whole apply; its own apply puts it in afterwards.
 SKIP_INCOMPLETE = os.environ.get("APPLY_SKIP_INCOMPLETE") == "1"
@@ -165,6 +236,10 @@ def main():
             # the set's next cut (build/video-cut/redo-sonnet.py cut, cine-chain.py); until then the game draws the Média copy
             print(f"{st['set']}: not cut yet, skipped")
             continue
+        if not os.path.exists(os.path.join(ROOT, st["cut"])):
+            # the same as below for a unit whose cut spec is not written yet either (the Armored Lancer, in the queue)
+            print(f"{st['set']}: not cut yet, skipped (waiting for its art)")
+            continue
         cut_spec = load(os.path.join(ROOT, st["cut"]))
         result_path = os.path.join(cut_dir, cut_spec.get("result", "cut-result.json"))
         if not os.path.exists(result_path):
@@ -175,8 +250,10 @@ def main():
         cut = load(result_path)["clips"]
         spec = {c["clip"]: c for c in cut_spec["clips"]}
         clips = []
-        if SKIP_INCOMPLETE and any(not os.path.exists(os.path.join(ROOT, r["pattern"]).replace("{}", str(i)))
-                                   for r in cut.values() for i in range(1, r["frames"] + 1)):
+        # ... or whose spec and result don't match yet (another cut mid-way: a clip in the result its spec no longer has, 2026-11-27)
+        # a clip's normal-map twin "<clip>~n" (video_sprite.py `normalMap`, 2026-11-30) goes in with it: its clip's mode and pack
+        if SKIP_INCOMPLETE and (any(name.split("~")[0] not in spec for name in cut) or any(not os.path.exists(os.path.join(ROOT, r["pattern"]).replace("{}", str(i)))
+                                   for r in cut.values() for i in range(1, r["frames"] + 1))):
             print(f"{st['set']}: frames being rewritten right now (another cut), left as it was")
             continue
         for name, r in cut.items():
@@ -185,7 +262,7 @@ def main():
                 if not os.path.exists(pattern.replace("{}", str(i))):
                     raise SystemExit(f"missing frame {pattern.replace('{}', str(i))}")
             clips.append({"fps": 1000.0 / r["frameMs"], "frames": {"count": r["frames"], "pattern": pattern},
-                          "mode": spec[name]["mode"], "name": name, "pack": st["packs"].get(name, "combat")})
+                          "mode": spec[name.split("~")[0]]["mode"], "name": name, "pack": st["packs"].get(name.split("~")[0], "combat")})
         manifest["sets"] = [s for s in manifest["sets"] if s["name"] != st["set"]] + [{"name": st["set"], "clips": clips}]
         if st.get("unused"):
             # kept in the pack, drawn by nobody (the user: nothing is thrown away), e.g. voss-veo-media after the 64-frame Média
@@ -227,6 +304,10 @@ def main():
             roster["heroes"].append(hero)
         if hero is None:
             raise SystemExit(f"{st['hero']}: not in {roster_path}")
+        # "heroReversed": which way the unit's art faces, for a unit that already exists (newHero sets it for a new one; the user,
+        # 2026-11-27: "familiar radiante is not facing the enemy when it att": its idle and attack are drawn facing left)
+        if "heroReversed" in st:
+            hero["reversed"] = bool(st["heroReversed"])
         for pose, name in st["poses"].items():
             if name not in cut:
                 # a pose written before its clip is cut (waiting for its art): the hero keeps the art it has for that pose
@@ -270,10 +351,21 @@ def main():
                 fields["fromZero"] = True
             else:
                 p.pop("fromZero", None)
+            # the set's "centerIdle" (the user, 2026-11-29, Neera: "ela pula toda vez"): the game draws the idle with its centring
+            # shift too, so the feet stay where every other pose puts them
+            if pose == "idle" and st.get("centerIdle"):
+                fields["centerIdle"] = True
+            else:
+                p.pop("centerIdle", None)
             # the set's "headShift" (docs/SPRITE_STANDARD.md, "Cabeça onde o parado tem"): {clip: [first, last]}, world units the card is
             # moved toward the art's right so the head sits where the idle has it, from the first frame to the last (in between, a
             # straight line); written as the pose's per-frame bodyShift (the game moves the card by -bodyShift x its width)
-            hs = st.get("headShift", {}).get(name)
+            # CENTRED ON THE HEX (the user, 2026-11-28, the Telesm and the Embered Vanguard standing between hexes: "make sure he stays
+            # centered on the HEX never in middle like this", then "faz todos"; "agora só conta onde estão os pés"): every unit cut from
+            # its videos stands with its feet over the middle of its hex (a two-hex unit: of its two hexes, where the game puts its
+            # card) in every pose, whatever a sword, a tentacle or a wing widens the frame by; a fall starts centred. Read off the cut frames (head_shift.py's
+            # measure, cached by frame file); a set with "center": false keeps its own "headShift" (relative to its idle) instead.
+            hs = centre_shift(st, name, pose, r) if st.get("center", True) else st.get("headShift", {}).get(name)
             if hs:
                 n = r["frames"]
                 fields["bodyShift"] = [round(-(hs[0] + (hs[1] - hs[0]) * i / max(1, n - 1)) / r["box"]["w"], 5) for i in range(n)]
@@ -303,6 +395,12 @@ def main():
                 roster["heroes"].append(hero)
             if hero is None:
                 raise SystemExit(f"reuse: {key} not in {roster_path}")
+            # A reuse entry may also define a hero's identity. Refresh it even when the roster entry
+            # already exists, so a changed newHero sprite cannot silently keep the previous art key.
+            if "newHero" in ru:
+                nh = ru["newHero"]
+                hero.update(name=nh["name"], group=nh.get("group", "hero"), sprite=nh.get("sprite", key),
+                            reversed=bool(nh.get("reversed", False)))
             hero["poses"] = copy.deepcopy(src)
             print(f"reuse {key}: {len(src)} poses of {ru['poses']}")
 

@@ -719,8 +719,8 @@ class Renderer {
   VkPipeline cullInstancesLatePipeline_ = VK_NULL_HANDLE, hizPipeline_ = VK_NULL_HANDLE;
   VkPipeline cullInstancesPipeline_ = VK_NULL_HANDLE, cullPreparePipeline_ = VK_NULL_HANDLE,
              cullTraversePipeline_ = VK_NULL_HANDLE, cullPrepareDrawPipeline_ = VK_NULL_HANDLE,
-             meshletPipeline_ = VK_NULL_HANDLE, resolvePipeline_ = VK_NULL_HANDLE, skyPipeline_ = VK_NULL_HANDLE,
-             panoramaResolvePipeline_ = VK_NULL_HANDLE, panoramaSkyPipeline_ = VK_NULL_HANDLE;  // resolve_panorama.hlsl (every map but the Inn)
+             meshletPipeline_ = VK_NULL_HANDLE, resolvePipeline_ = VK_NULL_HANDLE,
+             panoramaResolvePipeline_ = VK_NULL_HANDLE;  // resolve_panorama.hlsl (every map but the Inn)
   bool panoramaShader_ = false;  // usePanoramaShader
   MeshSceneView meshView_;
   Lighting lighting_;

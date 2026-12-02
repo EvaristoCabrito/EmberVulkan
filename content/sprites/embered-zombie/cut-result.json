@@ -186,6 +186,72 @@
     "foot": 0.10079
    },
    "pattern": "content/sprites/embered-zombie/death-v01/death-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Monsters/Embered Zombie/walkup/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "loopFirst": 0,
+   "loopLast": 63,
+   "seamSteps": NaN,
+   "bootRow": 1023,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 958.5,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 72.0,
+   "nat": [
+    474,
+    1031
+   ],
+   "crop": [
+    3,
+    4,
+    465,
+    1019
+   ],
+   "box": {
+    "w": 1.33521,
+    "h": 2.90423,
+    "foot": 0.03099
+   },
+   "pattern": "content/sprites/embered-zombie/move-up-v01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Monsters/Embered Zombie/walkdown/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "loopFirst": 0,
+   "loopLast": 63,
+   "seamSteps": NaN,
+   "bootRow": 1011,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 953.5,
+   "bodyAt": 0.0,
+   "frames": 64,
+   "frameMs": 73.0,
+   "nat": [
+    573,
+    1042
+   ],
+   "crop": [
+    75,
+    6,
+    496,
+    1030
+   ],
+   "box": {
+    "w": 1.62255,
+    "h": 2.9506,
+    "foot": 0.08495
+   },
+   "pattern": "content/sprites/embered-zombie/move-down-v01/move-down-{}.png"
   }
  }
 }

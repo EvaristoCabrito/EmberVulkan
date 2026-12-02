@@ -67,6 +67,9 @@
    "first": 126,
    "last": 224,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/witch/idle 0:119",
+   "edgeSoften": [
+    "right"
+   ],
    "bootRow": 688,
    "bootRows": [
     687,
@@ -83,7 +86,7 @@
    "crop": [
     5,
     5,
-    877,
+    853,
     617
    ],
    "box": {
@@ -96,11 +99,11 @@
   },
   "move": {
    "video": "Attachments/Witch/Woman_walking_in_place_4635965f (1).mp4",
-   "first": 0,
-   "last": 143,
+   "first": 2,
+   "last": 130,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/witch/idle 0:119",
-   "loopFirst": 0,
-   "loopLast": 143,
+   "loopFirst": 2,
+   "loopLast": 130,
    "seamSteps": NaN,
    "bootRow": 674,
    "bodyDrift": [
@@ -109,7 +112,7 @@
    ],
    "figurePx": 625.0,
    "scaledTo": 609.6,
-   "frames": 144,
+   "frames": 129,
    "frameMs": 41.666666666666664,
    "nat": [
     388,
@@ -192,45 +195,45 @@
   },
   "move-up": {
    "video": "Attachments/Witch/WitchUpandDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 25,
+   "last": 105,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/witch/idle 0:119",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "loopFirst": 25,
+   "loopLast": 105,
    "seamSteps": NaN,
-   "bootRow": 1179,
+   "bootRow": 1178,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 1076.0,
-   "scaledTo": 610.4,
-   "frames": 120,
+   "scaledTo": 610.3,
+   "frames": 81,
    "frameMs": 41.666666666666664,
    "nat": [
     265,
-    662
+    650
    ],
    "crop": [
     4,
-    5,
+    6,
     257,
-    654
+    641
    ],
    "box": {
     "w": 1.15695,
-    "h": 2.8902,
-    "foot": 0.08574
+    "h": 2.83781,
+    "foot": 0.08572
    },
    "pattern": "content/sprites/witch/move-up-cine-v01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Witch/WitchUpandDown.mp4",
-   "first": 120,
-   "last": 239,
+   "first": 129,
+   "last": 238,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/witch/idle 0:119",
-   "loopFirst": 120,
-   "loopLast": 239,
+   "loopFirst": 129,
+   "loopLast": 238,
    "seamSteps": NaN,
    "bootRow": 1181,
    "bodyDrift": [
@@ -239,7 +242,7 @@
    ],
    "figurePx": 1074.5,
    "scaledTo": 609.6,
-   "frames": 120,
+   "frames": 110,
    "frameMs": 41.666666666666664,
    "nat": [
     249,

@@ -1,0 +1,296 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_holding_polearm_s\u2026_b1a7d6fd.mp4",
+   "first": 3,
+   "last": 143,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "bootRow": 676,
+   "bootRows": [
+    674,
+    676
+   ],
+   "figurePx": 604.0,
+   "bodyAt": 0.094,
+   "frames": 141,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    608,
+    624
+   ],
+   "crop": [
+    4,
+    5,
+    599,
+    614
+   ],
+   "box": {
+    "w": 2.65748,
+    "h": 2.72742,
+    "foot": 0.0306
+   },
+   "pattern": "content/sprites/armored-lancer/base-cine-r01/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_executing_polearm\u2026_f393f14a.mp4",
+   "first": 1,
+   "last": 143,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "bootRow": 674,
+   "bootRows": [
+    653,
+    679
+   ],
+   "figurePx": 612.0,
+   "bodyAt": 0.0949,
+   "scaledTo": 610.1,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    926,
+    640
+   ],
+   "crop": [
+    21,
+    5,
+    899,
+    630
+   ],
+   "box": {
+    "w": 4.00745,
+    "h": 2.76973,
+    "foot": 0.03019
+   },
+   "pattern": "content/sprites/armored-lancer/atk-cine-r01/atk-{}.png",
+   "impact": 0.5245
+  },
+  "special": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_executing_special\u2026_c228450f.mp4",
+   "first": 0,
+   "last": 143,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "bootRow": 675,
+   "bootRows": [
+    667,
+    692
+   ],
+   "figurePx": 605.0,
+   "bodyAt": 0.0938,
+   "frames": 144,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    875,
+    697
+   ],
+   "crop": [
+    83,
+    0,
+    787,
+    693
+   ],
+   "box": {
+    "w": 3.81818,
+    "h": 3.04145,
+    "foot": 0.09164
+   },
+   "pattern": "content/sprites/armored-lancer/special-cine-r01/special-{}.png",
+   "impact": 0.6111
+  },
+  "move": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_marching_left_right_4f21a774.mp4",
+   "first": 139,
+   "last": 235,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 139,
+   "loopLast": 235,
+   "seamSteps": NaN,
+   "bootRow": 682,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 614.0,
+   "scaledTo": 610.2,
+   "frames": 97,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    335,
+    641
+   ],
+   "crop": [
+    5,
+    4,
+    325,
+    632
+   ],
+   "box": {
+    "w": 1.44899,
+    "h": 2.77255,
+    "foot": 0.04297
+   },
+   "pattern": "content/sprites/armored-lancer/move-cine-r01/move-{}.png"
+  },
+  "move-left": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_marching_left_right_4f21a774.mp4",
+   "first": 22,
+   "last": 118,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 22,
+   "loopLast": 118,
+   "seamSteps": NaN,
+   "bootRow": 684,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 622.0,
+   "scaledTo": 609.9,
+   "frames": 97,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    308,
+    656
+   ],
+   "crop": [
+    5,
+    4,
+    298,
+    648
+   ],
+   "box": {
+    "w": 1.33273,
+    "h": 2.83855,
+    "foot": 0.08482
+   },
+   "pattern": "content/sprites/armored-lancer/move-left-cine-r01/move-left-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_marching_in_place_3a2db315.mp4",
+   "first": 6,
+   "last": 72,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 6,
+   "loopLast": 72,
+   "seamSteps": NaN,
+   "bootRow": 678,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 591.0,
+   "frames": 67,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    291,
+    638
+   ],
+   "crop": [
+    5,
+    5,
+    281,
+    628
+   ],
+   "box": {
+    "w": 1.2999,
+    "h": 2.84995,
+    "foot": 0.0402
+   },
+   "pattern": "content/sprites/armored-lancer/move-up-cine-r01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Monsters/Armored Lancer/Armored_lancer_marching_in_place_3a2db315.mp4",
+   "first": 169,
+   "last": 239,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 169,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 681,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 602.0,
+   "frames": 71,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    305,
+    640
+   ],
+   "crop": [
+    5,
+    5,
+    296,
+    630
+   ],
+   "box": {
+    "w": 1.33754,
+    "h": 2.80664,
+    "foot": 0.04385
+   },
+   "pattern": "content/sprites/armored-lancer/move-down-cine-r01/move-down-{}.png"
+  },
+  "hit": {
+   "video": "Attachments/ArmoredLancerReact.mp4",
+   "first": 0,
+   "last": 95,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "bootRow": 665,
+   "bootRows": [
+    664,
+    675
+   ],
+   "figurePx": 603.0,
+   "bodyAt": 0.0941,
+   "frames": 96,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    522,
+    626
+   ],
+   "crop": [
+    77,
+    4,
+    440,
+    618
+   ],
+   "box": {
+    "w": 2.28537,
+    "h": 2.7407,
+    "foot": 0.05692
+   },
+   "pattern": "content/sprites/armored-lancer/hit-cine-r01/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/Monsters/Armored Lancer/ArmoredLancerFall.mp4",
+   "first": 120,
+   "last": 196,
+   "colorMatch": "build/video-cut/armored-lancer/idle 3:143 + the set's grade (match_set_light.py)",
+   "bootRow": 668,
+   "bootRows": [
+    668,
+    668
+   ],
+   "figurePx": 594.0,
+   "bodyAt": 0.0933,
+   "frames": 77,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    656,
+    635
+   ],
+   "crop": [
+    4,
+    4,
+    636,
+    626
+   ],
+   "box": {
+    "w": 2.91556,
+    "h": 2.82222,
+    "foot": 0.15111
+   },
+   "pattern": "content/sprites/armored-lancer/death-cine-r01/death-{}.png"
+  }
+ }
+}

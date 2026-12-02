@@ -65,6 +65,9 @@ class SpriteSystem {
   }
 
   SpriteClipId find(std::string_view set, std::string_view clip) const;
+  // A clip's normal-map twin ("<clip>~n" in the same set, cut beside it from the art's normal map; video_sprite.py `normalMap`), or
+  // kNoSpriteClip. Known once find() has named the clip (the cooked header holds no set name).
+  SpriteClipId normalOf(SpriteClipId id) const { return id < normals_.size() ? normals_[id] : kNoSpriteClip; }
   size_t clipCount() const { return clips_.size(); }
   const SpriteClipHeader& header(SpriteClipId id) const { return clips_[id]->header; }
 
@@ -181,6 +184,9 @@ class SpriteSystem {
   AssetHandle rosterHandle_;
   std::vector<std::unique_ptr<Clip>> clips_;  // stable addresses: uploads point at members
   std::unordered_map<AssetId, SpriteClipId> byAsset_;
+  // find(): each clip's normal-map twin (normalOf), and whether it was looked for already
+  mutable std::vector<SpriteClipId> normals_;
+  mutable std::vector<bool> normalsLooked_;
   uint32_t headersPending_ = 0, tailsPending_ = 0;
 
   // Full clips live in one pool allocated up front: creating an image then never asks the driver

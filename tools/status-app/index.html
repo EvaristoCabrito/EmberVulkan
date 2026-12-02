@@ -52,7 +52,8 @@ button { font: inherit; }
 .hero-list li span { color: var(--muted); font-weight: 500; }
 .hero-empty { font-size: 18px; font-weight: 600; margin: 0; }
 .hero-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
-.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.tile.when b { font-size: 17px; line-height: 1.3; }
 .tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
 .tile b { display: block; font-size: 22px; line-height: 1.1; font-weight: 700; }
 .tile span { color: var(--muted); font-size: 12.5px; }
@@ -86,12 +87,12 @@ section.block { margin-bottom: 28px; }
 .job-now { margin: 12px 0 0; font-size: 14.5px; font-weight: 550; }
 .progress { margin-top: 12px; }
 .bar { height: 12px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; position: relative; }
-.bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); min-width: 6px;
+.bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent));
   transition: width .6s ease; position: relative; overflow: hidden; }
 .bar.moving i::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(110deg, transparent 0 35%, rgba(255,255,255,.35) 50%, transparent 65% 100%); animation: shine 2.6s linear infinite; }
 @keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .bar.moving i::after, .pulse { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
 .progress-text { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
 .progress-text b { color: var(--text); font-size: 15px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0 0; }
@@ -123,9 +124,15 @@ details.rowwrap > summary:hover { background: var(--surface-2); }
 details.rowwrap > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .row-title { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
 .row-sub { color: var(--muted); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.row-orig { color: var(--faint); font-size: 12.5px; line-height: 1.35; font-style: italic; overflow-wrap: anywhere; }
 .row-side { text-align: right; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
 .row-side .mini { width: 90px; height: 6px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; margin: 4px 0 0 auto; }
-.row-side .mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 999px; }
+.row-side .mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 999px;
+  position: relative; overflow: hidden; }   /* no minimum: nothing done = no yellow at all (the user, 2026-11-29) */
+/* the same moving shine as the cutting bar, on every bar of something running now; a finished or waiting one stays still (the user,
+   2026-11-29: "the same effect that is on the cutting bar on all loading bars", "the ones that are finished shouldnt move, only the ones running") */
+li.is-now .row-side .mini i::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 0 35%, rgba(255,255,255,.35) 50%, transparent 65% 100%); animation: shine 2.6s linear infinite; }
 .st { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
 .st-done { background: var(--ok-soft); color: var(--ok); }
 .st-now { background: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
@@ -162,6 +169,20 @@ details.fold > summary .hint { color: var(--muted); font-weight: 500; font-size:
 .finished li:last-child { border-bottom: 0; }
 .finished ul { list-style: none; margin: 0; padding: 0; }
 
+/* the saved list */
+.saved-intro { color: var(--muted); font-size: 13.5px; margin: -4px 2px 12px; }
+.search { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text); font: inherit; margin-bottom: 12px; }
+.search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search::placeholder { color: var(--faint); }
+.unit-group { margin-top: 14px; }
+.unit-group:first-child { margin-top: 2px; }
+.unit-head { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
+.unit-head .avatar { width: 28px; height: 28px; border-radius: 8px; font-size: 13px; }
+.unit-group .steps { margin-top: 6px; }
+.saved-empty { color: var(--muted); font-size: 14px; padding: 6px 2px; }
+.tile a { color: inherit; text-decoration: none; }
+
 /* notes */
 .md { font-size: 13.5px; color: var(--text); overflow-wrap: anywhere; }
 .md h1 { font-size: 17px; margin: 14px 0 6px; }
@@ -191,7 +212,16 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
     <div class="live" id="live" role="status"><span class="pulse"></span><span id="updated">Loading…</span></div>
   </header>
   <div id="app"></div>
-  <footer>Refreshes by itself every 15 seconds. Speeds and times come only from what the jobs measured on this PC.</footer>
+  <section class="block" id="savedBlock" hidden>
+    <div class="block-head"><h2>Saved list</h2><span class="hint" id="savedHint"></span></div>
+    <p class="saved-intro">Every job ever put in line or seen running on this PC, kept for good: nothing is ever taken off this list.
+      What runs or waits in an open queue is on top; a job whose queue ended goes to "Done or ended", with why.</p>
+    <input class="search" id="savedSearch" type="search" placeholder="Find a unit or a move…" aria-label="Find in the saved list" autocomplete="off">
+    <div id="savedBody"></div>
+  </section>
+  <div id="notesBox"></div>
+  <footer>Refreshes by itself every 10 seconds. Speeds and times come only from what the jobs measured on this PC.<br>
+    The saved list lives in EmberEngineB\build\status-app\saved-list.json and keeps growing while this page's reader runs.</footer>
 </div>
 <script>
 (() => {
@@ -199,7 +229,7 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
   const updated = document.getElementById("updated");
   const live = document.getElementById("live");
   const openState = new Map();   // the folds a person opened or closed stay that way between refreshes
-  let lastOk = null, data = null, timer = null;
+  let lastOk = null, data = null, timer = null, pageVersion = null, lastAt = 0;
 
   document.addEventListener("toggle", (e) => {
     const d = e.target;
@@ -211,9 +241,17 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
   const num = (n) => Number(n).toLocaleString("en-US");
   const isOpen = (key, dflt) => openState.has(key) ? openState.get(key) : dflt;
 
-  const ICON = { done: "✓", now: "", waiting: "", left: "", failed: "✕", stopped: "❚❚", unknown: "?", moved: "→", doneElsewhere: "✓" };
-  const WORD = { done: "Done", now: "Now", waiting: "In line", left: "Not done", failed: "Error", stopped: "Stopped", unknown: "Not known",
+  const ICON = { done: "✓", now: "", waiting: "", left: "", failed: "✕", stopped: "–", unknown: "?", moved: "→", doneElsewhere: "✓" };
+  const WORD = { done: "Done", now: "Now", waiting: "In line", left: "Still to do", failed: "Error", stopped: "Not finished", unknown: "Not known",
                  moved: "In line elsewhere", doneElsewhere: "Done elsewhere" };
+  const SAVED_DOT = { running: "now", inline: "waiting", todo: "left", done: "done", ended: "done" };
+  const PAGE = 150;
+  const savedBlock = document.getElementById("savedBlock");
+  const savedBody = document.getElementById("savedBody");
+  const savedHint = document.getElementById("savedHint");
+  const search = document.getElementById("savedSearch");
+  const notesBox = document.getElementById("notesBox");
+  let query = "";
   const TIP = { unknown: "This page can't see whether this ran: the queue's own window or log says it." };
 
   function dot(st) { return `<span class="st st-${esc(st)}" title="${esc(TIP[st] || WORD[st] || st)}">${ICON[st] ?? ""}</span>`; }
@@ -235,7 +273,8 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
   function rowHtml(r, key) {
     const cls = `is-${r.status}`;
     const head = `<div class="row">${dot(r.status)}<div><div class="row-title">${esc(r.title)}</div>` +
-      (r.sub ? `<div class="row-sub">${esc(r.sub)}</div>` : "") + `</div><div class="row-side">${sideText(r)}</div></div>`;
+      (r.sub ? `<div class="row-sub">${esc(r.sub)}</div>` : "") + (r.original ? `<div class="row-orig">${esc(r.original)}</div>` : "") +
+      `</div><div class="row-side">${sideText(r)}</div></div>`;
     if (!r.items || !r.items.length) return `<li class="${cls}">${head}</li>`;
     const items = r.items.map((it) => `<li>${dot(it.status)}<span>${esc(it.unit ? it.unit + ": " : "")}${esc(it.what)}</span>` +
       `<span class="it-side">${it.total ? `${num(it.done)} of ${num(it.total)} frames` : esc(WORD[it.status] || "")}</span></li>`).join("");
@@ -269,14 +308,23 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
     const facts = (c.facts || []).map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${s ? `<small>${esc(s)}</small>` : ""}</dd></div>`).join("");
     const next = c.next && c.next.length ? `<div class="next">Next in the ${esc(c.queue)}:<ol>${c.next.map((n) => `<li>${esc(n)}</li>`).join("")}</ol></div>`
       : (c.queue ? `<div class="next">Part of the ${esc(c.queue)}.</div>` : `<div class="next">Not part of a queue: started on its own.</div>`);
+    // a waiting job: what works ahead of it now (each with its finish time) and the newest line of its own log
+    const ahead = c.state === "waiting" ? (c.ahead && c.ahead.length
+      ? `<div class="next">Working now, ahead of it:<ol>${c.ahead.map((n) => `<li>${esc(n)}</li>`).join("")}</ol></div>`
+      : `<div class="next">Nothing else is working right now: it should start within a minute.</div>`) : "";
+    const log = c.log ? `<div class="q-last">Its own log (${esc(c.log.at)}): <b>${esc(c.log.text)}</b></div>` : "";
     return `<article class="card job">
       <div class="job-top"><div class="avatar" style="--h:${hue(c.unit)}">${esc((c.unit || "?").slice(0, 1))}</div>
         <div class="job-titles"><div class="job-unit">${esc(c.unit)}</div><div class="job-what">${esc(c.what)}</div></div>
         <span class="tag ${c.state === "waiting" ? "" : "now"}">${esc(c.action)}</span></div>
+      ${c.about ? `<div class="q-last">What it does, in its author's words: ${esc(c.about)}</div>` : ""}
       ${c.now ? `<p class="job-now">${esc(c.now)}</p>` : ""}
+      ${c.soFar ? `<div class="q-last"><b>${esc(c.soFar)}</b></div>` : ""}
       ${bar}
       ${facts ? `<dl class="facts">${facts}</dl>` : ""}
       ${c.warn ? `<div class="warnline">${esc(c.warn)}</div>` : ""}
+      ${log}
+      ${ahead}
       ${next}
     </article>`;
   }
@@ -293,20 +341,63 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
     </article>`;
   }
 
-  function stoppedCard(s) {
-    const cls = s.stateText.startsWith("Stopped at an error") ? "failed" : (s.allMoved ? "moved" : "stopped");
-    const left = s.rows.filter((r) => r.status === "left" || r.status === "stopped").length;
-    const summary = s.allMoved ? "Nothing to worry about here" : `${left} thing${left === 1 ? "" : "s"} left that nothing else is doing`;
-    const key = s.id;
-    const open = isOpen(key, false);
-    return `<article class="card ${cls}">
-      <div class="q-head"><div><h3>${esc(s.name)}</h3>${s.summary ? `<div class="q-sum">${esc(s.summary)}</div>` : ""}<div class="muted">Last word in its log (${esc(s.lastWordAt)}): ${esc(s.lastWord)}</div></div>
-        <span class="tag ${cls === "failed" ? "bad" : cls === "moved" ? "info" : "warn"}" title="${esc(s.file)}">${cls === "moved" ? "Not running" : cls === "failed" ? "Error" : "Stopped"}</span></div>
-      <p class="q-state">${esc(s.stateText)}</p>
-      ${s.restart ? `<div class="restart">${esc(s.restart)}</div>` : ""}
-      <details class="rowwrap more" data-key="${esc(key)}"${open ? " open" : ""}><summary><span class="linkbtn">${esc(summary)} · show its list (${s.rows.length})</span></summary>
-        <ol class="steps">${s.rows.map((r, i) => rowHtml(r, `${key}:${i}`)).join("")}</ol></details>
-    </article>`;
+  // the saved list: every job ever put in line or seen running, kept for good
+  function savedSide(v) {
+    let s = esc(v.side);
+    if (v.total && v.group !== "done") {
+      const pct = Math.round(100 * (v.done || 0) / v.total);
+      s += `<br>${num(v.done || 0)} of ${num(v.total)} frames<div class="mini"><i style="width:${pct}%"></i></div>`;
+    }
+    return s;
+  }
+
+  function savedRow(v, withUnit) {
+    const bits = [];
+    if (v.why) bits.push(v.why);
+    bits.push(v.queues && v.queues.length ? `Put in line ${v.added} by the ${v.queues.join(", the ")}` : `First seen ${v.added}, started on its own`);
+    const st = SAVED_DOT[v.state] || "left";
+    return `<li class="is-${st}"><div class="row">${dot(st)}<div><div class="row-title">${esc(withUnit ? `${v.unit}: ${v.what}` : v.what)}</div>` +
+      (v.labels && v.labels.length ? `<div class="row-orig">${esc(v.labels.join(" · "))}</div>` : "") +
+      `<div class="row-sub">${esc(bits.join(". "))}</div></div><div class="row-side">${savedSide(v)}</div></div></li>`;
+  }
+
+  function byUnit(list) {
+    const groups = new Map();
+    for (const v of list) { if (!groups.has(v.unit)) groups.set(v.unit, []); groups.get(v.unit).push(v); }
+    return [...groups.entries()].map(([u, vs]) => `<div class="unit-group"><div class="unit-head"><span class="avatar" style="--h:${hue(u)}">` +
+      `${esc(u.slice(0, 1))}</span>${esc(u)} <span class="tag">${vs.length}</span></div><ol class="steps">${vs.map((v) => savedRow(v, false)).join("")}</ol></div>`).join("");
+  }
+
+  function limited(key, list, fn) {
+    const n = Number(openState.get(key + ":n")) || PAGE;
+    let html = fn(list.slice(0, n));
+    if (list.length > n) html += `<div class="more"><button class="linkbtn" data-more="${esc(key)}">Show ${Math.min(PAGE, list.length - n)} more ` +
+      `(${num(list.length - n)} not shown yet)</button></div>`;
+    return html;
+  }
+
+  function renderSaved(s) {
+    if (!s) { savedBlock.hidden = true; return; }
+    savedBlock.hidden = false;
+    // any language, any accents: "radiante" finds the Radiant Familiar through the queue's own name, "Familiar Radiante do zero"
+    const plain = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const q = plain(query.trim());
+    const items = q ? s.items.filter((v) => plain([v.unit, v.what, v.side, v.why, ...(v.queues || []), ...(v.labels || [])].join(" ")).includes(q)) : s.items;
+    const todo = items.filter((v) => v.group === "todo");
+    const live = items.filter((v) => v.group === "running" || v.group === "inline");
+    const done = items.filter((v) => v.group === "done");
+    const k = (name) => q ? name + ":q" : name;    // folds opened while searching are their own
+    savedHint.textContent = `${num(s.total)} jobs saved`;
+    let html = q && !items.length ? `<div class="empty">Nothing in the saved list matches “${esc(query.trim())}”.</div>` : "";
+    // only what runs or truly waits is live; a step whose queue ended is history ("Done or ended"), never "still to do"
+    html += `<div class="stack">` +
+      fold(k("saved-live"), `Running and in line <span class="tag now">${num(live.length)}</span>`, "by unit",
+        live.length ? limited(k("saved-live"), live, byUnit) : `<div class="saved-empty">Nothing is running or in line.</div>`, true) +
+      fold(k("saved-done"), `Done or ended <span class="tag ok">${num(done.length)}</span>`, "newest first; ended = its queue ended before it",
+        done.length ? limited(k("saved-done"), done, (l) => `<ol class="steps">${l.map((v) => savedRow(v, true)).join("")}</ol>`)
+          : `<div class="saved-empty">Nothing yet.</div>`, !!q) + `</div>`;
+    savedBody.querySelectorAll("details").forEach((x) => { x.dataset.rendering = "1"; });
+    savedBody.innerHTML = html;
   }
 
   function fold(key, title, hint, body, dflt) {
@@ -339,65 +430,72 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
   function render(d) {
     const c = d.counts || {};
     let html = "";
-    if (d.error) html += `<div class="errorbox">The status reader hit a problem: ${esc(d.error)}. It keeps trying every 15 seconds.</div>`;
+    if (d.error) html += `<div class="errorbox">The status reader hit a problem: ${esc(d.error)}. It keeps trying every 10 seconds.</div>`;
+    for (const p of d.problems || []) html += `<div class="errorbox">${esc(p)}</div>`;
     // hero
     const lines = (d.headline || []).map((h) => { const k = h.indexOf(": "); return k > 0 ? `<li>${esc(h.slice(0, k))} <span>— ${esc(h.slice(k + 2))}</span></li>` : `<li>${esc(h)}</li>`; });
-    const stoppedN = c.stopped || 0;
     html += `<section class="hero"><div class="hero-label">Right now</div>` +
       (lines.length ? `<ul class="hero-list">${lines.join("")}</ul>` : `<p class="hero-empty">Nothing is running right now.</p>`) +
       (d.unreadable ? `<p class="hero-note">${d.unreadable} more job${d.unreadable === 1 ? "" : "s"} can't be read by this page (started as administrator).</p>` : "") +
+      (d.laneNotes || []).map((n) => `<p class="hero-note"><b>${esc(n)}</b></p>`).join("") +
+      `<p class="hero-note">${c.waitingJobs ? `${c.waitingJobs} more started but waiting their turn (not using the PC now) · ` : ""}` +
+      `${c.queues || 0} queue${c.queues === 1 ? "" : "s"} open</p>` +
       `<div class="tiles">
         <div class="tile ${c.working ? "hot" : ""}"><b>${c.working || 0}</b><span>working now</span></div>
-        <div class="tile"><b>${c.queues || 0}</b><span>queue${c.queues === 1 ? "" : "s"} open</span></div>
-        <div class="tile ${stoppedN ? "alert" : ""}"><b>${stoppedN}</b><span>stopped, work left</span></div>
-        <div class="tile"><b>${esc(d.boot || "–")}</b><span>PC started</span></div>
+        <div class="tile"><b>${num(c.inline || 0)}</b><span>in line</span></div>
+        <div class="tile"><b>${num(c.waitingJobs || 0)}</b><span>waiting their turn</span></div>
+        <div class="tile"><a href="#savedBlock"><b>${num(c.saved || 0)}</b><span>saved in the list</span></a></div>
+        <div class="tile when"><b>${esc(d.boot || "–")}</b><span>PC started</span></div>
       </div></section>`;
-    // working now
-    html += `<section class="block"><div class="block-head"><h2>Working now</h2><span class="hint">${c.working ? "the PC is busy with these" : ""}</span></div>` +
-      (d.jobs && d.jobs.length ? `<div class="stack">${d.jobs.map(jobCard).join("")}</div>` : `<div class="empty">No matte, cut or cook is running on this PC.</div>`) + `</section>`;
+    // working now: only what uses the PC; the jobs that only wait their turn are a short folded list under it
+    const on = (d.jobs || []).filter((j) => j.state !== "waiting");
+    const off = (d.jobs || []).filter((j) => j.state === "waiting");
+    html += `<section class="block"><div class="block-head"><h2>Working now</h2><span class="hint">${on.length ? "the PC is busy with these" : ""}</span></div>` +
+      (on.length ? `<div class="stack">${on.map(jobCard).join("")}</div>` : `<div class="empty">No matte, cut or cook is working on this PC right now.</div>`);
+    if (off.length) {
+      const rows = off.map((j) => `<li class="is-waiting"><div class="row">${dot("waiting")}<div><div class="row-title">${esc(j.unit)}: ${esc(j.what)}</div>` +
+        `<div class="row-sub">${esc((j.facts || []).filter((f) => f[0] === "In line since").map((f) => `In line since ${f[1]}, ${f[2]}`).join(""))}` +
+        `${j.log ? `. Its log (${esc(j.log.at)}): ${esc(j.log.text)}` : ""}</div></div><div class="row-side">Waiting</div></div></li>`).join("");
+      html += `<div style="margin-top:12px">` + fold("waiting-jobs", `Started, but waiting their turn <span class="tag">${off.length}</span>`,
+        "not using the PC; each starts when the jobs above end", `<ol class="steps">${rows}</ol>`, false) + `</div>`;
+    }
+    html += `</section>`;
     // queues
     html += `<section class="block"><div class="block-head"><h2>Queues</h2><span class="hint">each one does its list in order, one job at a time</span></div>` +
       (d.queues && d.queues.length ? `<div class="stack">${d.queues.map(queueCard).join("")}</div>` : `<div class="empty">No queue is open.</div>`) + `</section>`;
-    // stopped
-    const st = d.stopped || [];
-    const recent = st.filter((s) => s.recent && !s.allMoved);
-    const moved = st.filter((s) => s.recent && s.allMoved);
-    const older = st.filter((s) => !s.recent);
-    if (st.length) {
-      html += `<section class="block"><div class="block-head"><h2>Not running</h2><span class="hint">queues that stopped; this page never restarts them</span></div><div class="stack">`;
-      if (recent.length) html += fold("stopped-recent", `Stopped with work left <span class="tag warn">${recent.length}</span>`,
-        "nothing else is doing part of their work", `<div class="stack">${recent.map(stoppedCard).join("")}</div>`, true);
-      if (moved.length) html += fold("stopped-moved", `Stopped, but their work is done or in line elsewhere <span class="tag info">${moved.length}</span>`,
-        "nothing lost", `<div class="stack">${moved.map(stoppedCard).join("")}</div>`, false);
-      if (older.length) html += fold("stopped-older", `Older than a day <span class="tag">${older.length}</span>`, "",
-        `<div class="stack">${older.map(stoppedCard).join("")}</div>`, false);
-      html += `</div></section>`;
-    }
-    if (d.finished && d.finished.length) {
-      html += `<section class="block finished">` + fold("finished", "Finished in the last 12 hours", `${d.finished.length}`,
-        `<ul>${d.finished.map((f) => `<li><span>${esc(f.name)}</span><span class="muted">${esc(f.at)}</span></li>`).join("")}</ul>`, false) + `</section>`;
-    }
-    if (d.notes) {
-      html += `<section class="block">` + fold("notes", "Notes the sessions wrote", `updated ${esc(d.notes.updated)}`,
-        `<div class="md">${markdown(d.notes.text)}</div>`, false) + `</section>`;
-    }
     // keep the folds as the person left them while the page is redrawn
     app.querySelectorAll("details").forEach((x) => { x.dataset.rendering = "1"; });
     app.innerHTML = html;
+    renderSaved(d.saved);
+    notesBox.querySelectorAll("details").forEach((x) => { x.dataset.rendering = "1"; });
+    notesBox.innerHTML = d.notes ? `<section class="block">` + fold("notes", "Notes the sessions wrote", `updated ${esc(d.notes.updated)}`,
+      `<div class="md">${markdown(d.notes.text)}</div>`, false) + `</section>` : "";
   }
 
-  app.addEventListener("click", (e) => {
+  document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-show]");
-    if (b) { e.preventDefault(); openState.set(b.dataset.show, true); if (data) render(data); }
+    if (b) { e.preventDefault(); openState.set(b.dataset.show, true); if (data) render(data); return; }
+    const m = e.target.closest("[data-more]");
+    if (m) {
+      e.preventDefault();
+      const key = m.dataset.more;
+      openState.set(key + ":n", (Number(openState.get(key + ":n")) || PAGE) + PAGE);
+      if (data) renderSaved(data.saved);
+    }
   });
+  search.addEventListener("input", () => { query = search.value; if (data) renderSaved(data.saved); });
 
   async function refresh(force) {
-    if (document.hidden && !force) return;   // nobody is looking: no reads until the page is shown again
+    // every 10 s, seen or not (the user, 2026-11-29: "ele atualiza quando quer aleatoriamente": a window behind another one counts as
+    // hidden, and skipping those reads made the updates look random); the reader answers in under a second from this PC
     try {
       const r = await fetch("/api/status", { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       data = await r.json();
+      if (data.page && pageVersion && data.page !== pageVersion) { location.reload(); return; }   // the app changed: show the new page
+      pageVersion = pageVersion || data.page;
       lastOk = data.nowFull || data.now;
+      lastAt = Date.now();
       live.classList.remove("off");
       updated.textContent = `Updated ${lastOk}`;
       render(data);
@@ -407,7 +505,16 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
     }
   }
   refresh(true);
-  timer = setInterval(() => refresh(false), 15000);
+  timer = setInterval(() => refresh(false), 10000);
+  // how old the shown data is, every second (the user, 11-30 2:16 AM: "essa bagaça nao esta atualizando"): a page the browser slowed down
+  // or an old copy says so in red, never shows old numbers as if they were now
+  setInterval(() => {
+    if (!lastAt) return;
+    const s = Math.round((Date.now() - lastAt) / 1000);
+    const stale = s > 30;
+    live.classList.toggle("off", stale);
+    updated.textContent = stale ? `Not updated for ${s} s: press F5 (last ${lastOk})` : `Updated ${lastOk} · ${s} s ago`;
+  }, 1000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(true); });
 })();
 </script>

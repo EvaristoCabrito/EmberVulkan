@@ -363,6 +363,9 @@
     },
     "moonwarden": {
       "mov": 5
+    },
+    "skeletonWarrior": {
+      "mov": 3
     }
   }
 }

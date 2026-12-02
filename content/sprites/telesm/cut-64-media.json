@@ -2,8 +2,8 @@
  "about": "telesm's Personagens Média (tools/scripts/sprites/quality_copies.py, the rule of 2026-10-25): every clip of cut.json from the same matted frames, at most 64 frames picked evenly (no blend, the clip's timing kept), the figure ~610 px tall (a clip already shorter keeps its own size).",
  "set": "telesm-64-media",
  "version": "media64-v01",
- "figureUnits": 3.0,
- "figureNote": "first value, the user's to set: the standing figure (shell top to the tentacle tips on the ground) 3.0 units tall, about the Hipóstase's 3.07. Each video has its own camera, so each clip's figurePx is that video's standing height (idle 494 px, attack + defence 658, walk + cast 648, hit + fall 551): the shell stands the same size in every clip",
+ "figureUnits": 1.5,
+ "figureNote": "the user, 2026-11-27: \"the telesm shouldnt be this huge at all ... he is half of that size\": 1.5 units (3.0 before). first value, the user's to set: the standing figure (shell top to the tentacle tips on the ground) 3.0 units tall, about the Hipóstase's 3.07. Each video has its own camera, so each clip's figurePx is that video's standing height (idle 494 px, attack + defence 658, walk + cast 648, hit + fall 551): the shell stands the same size in every clip",
  "edgeKey": true,
  "clips": [
   {
@@ -13,10 +13,12 @@
    "src": "build/video-cut/telesm/idle",
    "video": "Attachments/Telesm/TelesmIdle-cropped.mp4",
    "first": 0,
-   "last": 143,
+   "last": 161,
    "mode": "pingpong",
-   "figurePx": 494,
-   "scaleTo": 610
+   "figurePx": 674.0,
+   "scaleTo": 610,
+   "why": "the idle stretch 0-161 (a tentacle lifts from 162); back and forth; figurePx so the shell is the size it is in the other poses",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix2-after-matte.py)"
   },
   {
    "clip": "atk",
@@ -24,9 +26,9 @@
    "kind": "stand",
    "src": "build/video-cut/telesm/attdef",
    "video": "Attachments/Telesm/TelesmATTandDefense.mp4",
-   "first": 12,
-   "last": 124,
-   "impactFrame": 54,
+   "first": 20,
+   "last": 101,
+   "impactFrame": 72,
    "mode": "once",
    "figurePx": 658,
    "colorMatch": {
@@ -419,7 +421,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the tentacles rise from 20, slam the ground at 72 (the cyan splash), lie still again by 101",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
   },
   {
    "clip": "defend",
@@ -427,8 +431,8 @@
    "kind": "stand",
    "src": "build/video-cut/telesm/attdef",
    "video": "Attachments/Telesm/TelesmATTandDefense.mp4",
-   "first": 124,
-   "last": 239,
+   "first": 115,
+   "last": 225,
    "mode": "once",
    "figurePx": 658,
    "colorMatch": {
@@ -821,7 +825,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "draws into the shell from 115, holds, comes out, standing again by 225",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
   },
   {
    "clip": "move",
@@ -829,8 +835,8 @@
    "kind": "walk",
    "src": "build/video-cut/telesm/movecast",
    "video": "Attachments/Telesm/TelesmMoveand Casting.mp4",
-   "first": 0,
-   "last": 136,
+   "first": 18,
+   "last": 127,
    "mode": "loop",
    "figurePx": 648,
    "colorMatch": {
@@ -1204,7 +1210,9 @@
     ]
    },
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "why": "walking in place: the biggest loop whose seam joins (127 -> 18, checked by eye); 0-17 starts from standing",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
   },
   {
    "clip": "cast",
@@ -1212,9 +1220,9 @@
    "kind": "stand",
    "src": "build/video-cut/telesm/movecast",
    "video": "Attachments/Telesm/TelesmMoveand Casting.mp4",
-   "first": 136,
-   "last": 224,
-   "impactFrame": 168,
+   "first": 135,
+   "last": 221,
+   "impactFrame": 178,
    "mode": "once",
    "figurePx": 648,
    "colorMatch": {
@@ -1587,7 +1595,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the tentacles gather from 135, the bolt leaves at 178, standing again by 221",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
   },
   {
    "clip": "hit",
@@ -1596,9 +1606,9 @@
    "src": "build/video-cut/telesm/hitfall",
    "video": "Attachments/Telesm/TelesmHitAndFall.mp4",
    "first": 33,
-   "last": 84,
+   "last": 86,
    "mode": "once",
-   "figurePx": 551,
+   "figurePx": 596.0,
    "colorMatch": {
     "reference": "build/video-cut/telesm/idle 0:143",
     "frames": "0:20",
@@ -1993,7 +2003,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the hook gone by 33; recoils, settled by 86; figurePx so the shell matches the other poses",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix2-after-matte.py)"
   },
   {
    "clip": "death",
@@ -2001,11 +2013,11 @@
    "kind": "stand",
    "src": "build/video-cut/telesm/hitfall",
    "video": "Attachments/Telesm/TelesmHitAndFall.mp4",
-   "first": 138,
-   "last": 239,
+   "first": 140,
+   "last": 188,
    "standUntil": 144,
    "mode": "once",
-   "figurePx": 551,
+   "figurePx": 596.0,
    "colorMatch": {
     "reference": "build/video-cut/telesm/idle 0:143",
     "frames": "0:20",
@@ -2400,7 +2412,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "tips over from 140, the shell down by 188; the hit's take, the hit's scale",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix2-after-matte.py)"
   },
   {
    "clip": "move-up",
@@ -2408,11 +2422,11 @@
    "kind": "walk",
    "src": "build/video-cut/updown/telesm",
    "video": "Attachments/Monsters/TelesmUpandDown.mp4",
-   "first": 0,
+   "first": 72,
    "last": 119,
    "inPlace": true,
    "mode": "loop",
-   "figurePx": 842.5,
+   "figurePx": 817.0,
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/telesm/idle 0:143",
     "frames": "0:119",
@@ -2808,7 +2822,9 @@
     ]
    },
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
+   "why": "the shell the size of the other poses",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix2-after-matte.py)"
   },
   {
    "clip": "move-down",
@@ -2816,11 +2832,11 @@
    "kind": "walk",
    "src": "build/video-cut/updown/telesm",
    "video": "Attachments/Monsters/TelesmUpandDown.mp4",
-   "first": 120,
-   "last": 239,
+   "first": 150,
+   "last": 202,
    "inPlace": true,
    "mode": "loop",
-   "figurePx": 874.0,
+   "figurePx": 806.0,
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/telesm/idle 0:143",
     "frames": "120:239",
@@ -3216,7 +3232,9 @@
     ]
    },
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
+   "why": "the shell the size of the other poses",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix2-after-matte.py)"
   }
  ],
  "result": "cut-result-64-media.json",

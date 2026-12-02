@@ -33,6 +33,9 @@ int main() {
   assert(ember::spellTargetsGroundOrFreeHex("arrowRain") == true);
   assert(ember::spellTargetsGroundOrFreeHex("fireball") == true);
   assert(ember::spellTargetsGroundOrFreeHex("anchoredLight") == true);
+  assert(ember::spellIsSummon("summonFamiliar") == true);
+  assert(ember::spellTargetsGroundOrFreeHex("summonFamiliar") == true);
+  assert(ember::spellTargetsGroundOrFreeHex("summonHypostasis") == true);
   assert(ember::spellTargetsGroundOrFreeHex("hookPull") == false);
   assert(ember::spellTargetsGroundOrFreeHex("poleVault") == false);
   assert(ember::spellTargetsGroundOrFreeHex("swapPost") == false);
@@ -176,6 +179,17 @@ int main() {
 
   bool thrustHas = ember::spellHasValidTargets(b, playerIdx, "piercingThrust");
   std::cout << "  [INFO] piercingThrust has valid targets: " << (thrustHas ? "true" : "false") << "\n";
+
+  bool summonFamHas = ember::spellHasValidTargets(b, playerIdx, "summonFamiliar");
+  std::cout << "  [INFO] summonFamiliar has valid targets: " << (summonFamHas ? "true" : "false") << "\n";
+  assert(summonFamHas == true);
+
+  bool summonHypoHas = ember::spellHasValidTargets(b, playerIdx, "summonHypostasis");
+  std::cout << "  [INFO] summonHypostasis has valid targets: " << (summonHypoHas ? "true" : "false") << "\n";
+  assert(summonHypoHas == true);
+
+  std::vector<ember::BattleHex> summonZone = ember::spellZone(b, playerIdx, "summonFamiliar");
+  assert(!summonZone.empty());
 
   std::cout << "  [PASS] spellHasValidTargets evaluated cleanly without crash\n";
 

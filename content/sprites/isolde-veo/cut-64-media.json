@@ -23,12 +23,12 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/isolde-1080__walk",
    "video": "Attachments/TurnAround/IsoldeWalk2.mp4",
-   "first": 7,
+   "first": 37,
    "last": 189,
    "mode": "loop",
    "version": "media64-r01",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "move-left",
@@ -36,13 +36,13 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/isolde-1080__walk",
    "video": "Attachments/TurnAround/IsoldeWalk2.mp4",
-   "first": 7,
+   "first": 37,
    "last": 189,
    "mode": "loop",
    "mirror": true,
    "version": "media64-r01",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "cast",
@@ -107,11 +107,11 @@
    "kind": "walk",
    "src": "build/video-cut/isolde-veo/updown",
    "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 20,
+   "last": 59,
    "mode": "loop",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)"
   },
   {
    "clip": "move-down",
@@ -119,11 +119,11 @@
    "kind": "walk",
    "src": "build/video-cut/isolde-veo/updown",
    "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
-   "first": 121,
-   "last": 239,
+   "first": 135,
+   "last": 217,
    "mode": "loop",
    "scaleTo": 610,
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "turn-back",

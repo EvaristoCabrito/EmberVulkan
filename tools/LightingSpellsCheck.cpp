@@ -1,3 +1,7 @@
+#ifdef NDEBUG
+#undef NDEBUG
+#endif
+#include <algorithm>
 #include <cassert>
 #include <cmath>
 #include <iostream>
@@ -18,45 +22,81 @@ static void assertAlmostEqual(float a, float b, float eps = 1e-3f, const std::st
   }
 }
 
-static void testPowerProgressionTable() {
-  std::cout << "[1/11] Testing power progression table (levels 1..30)...\n";
+static bool hasSpell(const std::vector<std::string>& list, const std::string& kind) {
+  return std::find(list.begin(), list.end(), kind) != list.end();
+}
 
-  // Level 1 baseline
+static void testPowerProgressionTable() {
+  std::cout << "[1/11] Testing 15-rank progression table anchored at Tier 2 (Lv 3..17) and Tier 3 (Lv 6..20)...\n";
+
+  // Tier and learn level checks (battle-rules.json: T2 at Lv 3, T3 at Lv 6)
+  assert(lightingSpellTier("arcaneBeam") == 2);
+  assert(lightingSpellTier("anchoredLight") == 3);
+  assert(lightingSpellTier("luminousHalo") == 3);
+  assert(lightingSpellLearnLevel("arcaneBeam") == 3);
+  assert(lightingSpellLearnLevel("anchoredLight") == 6);
+  assert(lightingSpellLearnLevel("luminousHalo") == 6);
+  assert(spellLearnLevel("arcaneBeam") == 3);
+  assert(spellLearnLevel("anchoredLight") == 6);
+  assert(spellLearnLevel("luminousHalo") == 6);
+
+  // Feixe de Luz (T2, learn 3 -> Lv 3..17 maps to rank 1..15, clamped below 3 / above 17)
+  assert(effectiveLightPower("arcaneBeam", 1) == 1);
+  assert(effectiveLightPower("arcaneBeam", 2) == 1);
+  for (int lv = 3; lv <= 17; ++lv) {
+    assert(effectiveLightPower("arcaneBeam", lv) == lv - 2);
+  }
+  assert(effectiveLightPower("arcaneBeam", 18) == 15);
+  assert(effectiveLightPower("arcaneBeam", 20) == 15);
+  assert(effectiveLightPower("arcaneBeam", 30) == 15);
+
+  // Luz Ancorada and Halo Luminoso (T3, learn 6 -> Lv 6..20 maps to rank 1..15, clamped below 6 / above 20)
+  for (const char* t3Kind : {"anchoredLight", "luminousHalo"}) {
+    assert(effectiveLightPower(t3Kind, 1) == 1);
+    assert(effectiveLightPower(t3Kind, 5) == 1);
+    for (int lv = 6; lv <= 20; ++lv) {
+      assert(effectiveLightPower(t3Kind, lv) == lv - 5);
+    }
+    assert(effectiveLightPower(t3Kind, 21) == 15);
+    assert(effectiveLightPower(t3Kind, 30) == 15);
+  }
+
+  // Rank 1 baseline (T2 Lv 3 / T3 Lv 6)
   const LightSpellMetrics m1 = lightMetricsForPower(1);
   assert(m1.power == 1);
   assert(m1.durationMinutes == 60);
-  assertAlmostEqual(m1.coneLengthHex, 8.0f, 1e-4f, "cone length hex L1");
-  assertAlmostEqual(m1.coneAngleDegrees, 65.0f, 1e-4f, "cone angle deg L1");
-  assertAlmostEqual(m1.conjurerRadiusHex, 5.0f, 1e-4f, "conjurer radius hex L1");
-  assertAlmostEqual(m1.conjurerRangeHex, 8.0f, 1e-4f, "conjurer range hex L1");
-  assertAlmostEqual(m1.healerRadiusHex, 4.0f, 1e-4f, "healer radius hex L1");
+  assertAlmostEqual(m1.coneLengthHex, 9.0f, 1e-4f, "cone length hex rank 1");
+  assertAlmostEqual(m1.coneAngleDegrees, 65.0f, 1e-4f, "cone angle deg rank 1");
+  assertAlmostEqual(m1.conjurerRadiusHex, 6.5f, 1e-4f, "conjurer radius hex rank 1");
+  assertAlmostEqual(m1.conjurerRangeHex, 6.0f, 1e-4f, "conjurer range hex rank 1");
+  assertAlmostEqual(m1.healerRadiusHex, 6.0f, 1e-4f, "healer radius hex rank 1");
 
-  // Level 15 (end of base class / next 15 levels)
+  // Rank 8 midpoint (T2 Lv 10 / T3 Lv 13)
+  const LightSpellMetrics m8 = lightMetricsForPower(8);
+  assert(m8.power == 8);
+  assert(m8.durationMinutes == 270);
+  assertAlmostEqual(m8.coneLengthHex, 16.0f, 1e-4f, "cone length hex rank 8");
+  assertAlmostEqual(m8.coneAngleDegrees, 82.5f, 1e-4f, "cone angle deg rank 8");
+  assertAlmostEqual(m8.conjurerRadiusHex, 10.0f, 1e-4f, "conjurer radius hex rank 8");
+  assertAlmostEqual(m8.conjurerRangeHex, 9.5f, 1e-4f, "conjurer range hex rank 8");
+  assertAlmostEqual(m8.healerRadiusHex, 9.5f, 1e-4f, "healer radius hex rank 8");
+
+  // Rank 15 cap (T2 Lv 17 / T3 Lv 20)
   const LightSpellMetrics m15 = lightMetricsForPower(15);
   assert(m15.power == 15);
-  assert(m15.durationMinutes >= 360);
-  assert(m15.coneLengthHex >= 18.0f);
-  assert(m15.coneAngleDegrees >= 85.0f);
-  assert(m15.conjurerRadiusHex >= 11.0f);
-  assert(m15.conjurerRangeHex >= 16.0f);
-  assert(m15.healerRadiusHex >= 9.5f);
+  assert(m15.durationMinutes == 480);
+  assertAlmostEqual(m15.coneLengthHex, 23.0f, 1e-4f, "cone length hex rank 15");
+  assertAlmostEqual(m15.coneAngleDegrees, 100.0f, 1e-4f, "cone angle deg rank 15");
+  assertAlmostEqual(m15.conjurerRadiusHex, 13.5f, 1e-4f, "conjurer radius hex rank 15");
+  assertAlmostEqual(m15.conjurerRangeHex, 13.0f, 1e-4f, "conjurer range hex rank 15");
+  assertAlmostEqual(m15.healerRadiusHex, 13.0f, 1e-4f, "healer radius hex rank 15");
 
-  // Level 30 (epic scale)
-  const LightSpellMetrics m30 = lightMetricsForPower(30);
-  assert(m30.power == 30);
-  assert(m30.durationMinutes == 720);
-  assertAlmostEqual(m30.coneLengthHex, 30.0f, 1e-4f, "cone length hex L30");
-  assertAlmostEqual(m30.coneAngleDegrees, 110.0f, 1e-4f, "cone angle deg L30");
-  assertAlmostEqual(m30.conjurerRadiusHex, 18.0f, 1e-4f, "conjurer radius hex L30");
-  assertAlmostEqual(m30.conjurerRangeHex, 26.0f, 1e-4f, "conjurer range hex L30");
-  assertAlmostEqual(m30.healerRadiusHex, 16.0f, 1e-4f, "healer radius hex L30");
-
-  // Every single level from 1 to 30 strictly scales up:
+  // Every single rank from 1 to 15 strictly grows across ALL metrics:
   LightSpellMetrics prev = m1;
-  for (int lvl = 2; lvl <= 30; ++lvl) {
-    const LightSpellMetrics cur = lightMetricsForPower(lvl);
-    assert(cur.power == lvl);
-    assert(cur.coneLengthHex >= prev.coneLengthHex);
+  for (int rank = 2; rank <= 15; ++rank) {
+    const LightSpellMetrics cur = lightMetricsForPower(rank);
+    assert(cur.power == rank);
+    assert(cur.coneLengthHex > prev.coneLengthHex);
     assert(cur.coneAngleDegrees > prev.coneAngleDegrees);
     assert(cur.conjurerRadiusHex > prev.conjurerRadiusHex);
     assert(cur.conjurerRangeHex > prev.conjurerRangeHex);
@@ -64,34 +104,38 @@ static void testPowerProgressionTable() {
     assert(cur.durationMinutes > prev.durationMinutes);
     prev = cur;
   }
+
+  // Tier-specific metrics check at max cap level
+  assertAlmostEqual(lightMetricsForPower(effectiveLightPower("arcaneBeam", 30)).coneLengthHex, 23.0f, 1e-4f, "cone length cap");
+  assertAlmostEqual(lightMetricsForPower(effectiveLightPower("anchoredLight", 30)).conjurerRangeHex, 13.0f, 1e-4f, "conjurer range cap");
 }
 
 static void testSpellPropertiesAndProgressionGrant() {
-  std::cout << "[2/11] Testing spell properties, Tier 2, mana and AP costs...\n";
+  std::cout << "[2/11] Testing spell properties, Tier 2/3 gates, mana and AP costs...\n";
   assert(isLightingSpell("arcaneBeam"));
   assert(isLightingSpell("anchoredLight"));
   assert(isLightingSpell("luminousHalo"));
   assert(!isLightingSpell("fireball"));
 
-  assert(spellTierOf("arcaneBeam") == 2);
-  assert(spellTierOf("anchoredLight") == 2);
-  assert(spellTierOf("luminousHalo") == 2);
+  assert(spellTierNumber("arcaneBeam") == 2);
+  assert(spellTierNumber("anchoredLight") == 3);
+  assert(spellTierNumber("luminousHalo") == 3);
 
   // Fixed costs (AP and Mana are fixed, never scale down)
-  assert(lightingSpellApCost("arcaneBeam", 1) == 4);
-  assert(lightingSpellApCost("anchoredLight", 1) == 4);
-  assert(lightingSpellApCost("luminousHalo", 1) == 4);
-  assert(lightingSpellManaCost("arcaneBeam", 1) == 6);
-  assert(lightingSpellManaCost("anchoredLight", 1) == 7);
-  assert(lightingSpellManaCost("luminousHalo", 1) == 6);
+  assert(lightingSpellApCost("arcaneBeam", 3) == 4);
+  assert(lightingSpellApCost("anchoredLight", 6) == 4);
+  assert(lightingSpellApCost("luminousHalo", 6) == 4);
+  assert(lightingSpellManaCost("arcaneBeam", 3) == 6);
+  assert(lightingSpellManaCost("anchoredLight", 6) == 7);
+  assert(lightingSpellManaCost("luminousHalo", 6) == 6);
 
   // Across levels: AP is always 4 PA, mana is always 7 / 6
-  assert(lightingSpellApCost("arcaneBeam", 15) == 4);
-  assert(lightingSpellApCost("anchoredLight", 15) == 4);
-  assert(lightingSpellApCost("luminousHalo", 15) == 4);
-  assert(lightingSpellManaCost("arcaneBeam", 15) == 6);
-  assert(lightingSpellManaCost("anchoredLight", 15) == 7);
-  assert(lightingSpellManaCost("luminousHalo", 15) == 6);
+  assert(lightingSpellApCost("arcaneBeam", 17) == 4);
+  assert(lightingSpellApCost("anchoredLight", 20) == 4);
+  assert(lightingSpellApCost("luminousHalo", 20) == 4);
+  assert(lightingSpellManaCost("arcaneBeam", 17) == 6);
+  assert(lightingSpellManaCost("anchoredLight", 20) == 7);
+  assert(lightingSpellManaCost("luminousHalo", 20) == 6);
 
   assert(lightingSpellApCost("arcaneBeam", 30) == 4);
   assert(lightingSpellApCost("anchoredLight", 30) == 4);
@@ -100,31 +144,58 @@ static void testSpellPropertiesAndProgressionGrant() {
   assert(lightingSpellManaCost("anchoredLight", 30) == 7);
   assert(lightingSpellManaCost("luminousHalo", 30) == 6);
 
-  // Test class grants
+  // Mage unlocks Feixe de Luz at Tier 2 (level 3)
   BattleUnit mage;
   mage.classId = "mage";
   mage.side = "player";
-  mage.level = 1;
   mage.mag = 10;
+  mage.level = 1;
   grantClassSpells(mage);
-  assert(contains(mage.spellList, std::string("arcaneBeam")));
+  assert(!hasSpell(mage.spellList, "arcaneBeam"));
+  mage.level = 2;
+  mage.spellList.push_back("arcaneBeam");  // Legacy pre-level-3 snapshot entry must be pruned
+  grantClassSpells(mage);
+  assert(!hasSpell(mage.spellList, "arcaneBeam"));
+  mage.level = 3;
+  grantClassSpells(mage);
+  assert(hasSpell(mage.spellList, "arcaneBeam"));
   assert(mage.mana == mage.maxMana && mage.maxMana >= 30);
 
+  // Conjurer unlocks Luz Ancorada at Tier 3 (level 6)
   BattleUnit conjurer;
   conjurer.classId = "sorcerer";  // Arcanista
   conjurer.side = "player";
-  conjurer.level = 1;
   conjurer.mag = 10;
+  conjurer.level = 5;
   grantClassSpells(conjurer);
-  assert(contains(conjurer.spellList, std::string("anchoredLight")));
+  assert(!hasSpell(conjurer.spellList, "anchoredLight"));
+  conjurer.level = 6;
+  grantClassSpells(conjurer);
+  assert(hasSpell(conjurer.spellList, "anchoredLight"));
 
+  // Healer unlocks Halo Luminoso at Tier 3 (level 6)
   BattleUnit priest;
   priest.classId = "priest";  // Priest maps to healer family
   priest.side = "player";
-  priest.level = 1;
   priest.mag = 10;
+  priest.level = 5;
   grantClassSpells(priest);
-  assert(contains(priest.spellList, std::string("luminousHalo")));
+  assert(!hasSpell(priest.spellList, "luminousHalo"));
+  priest.level = 6;
+  grantClassSpells(priest);
+  assert(hasSpell(priest.spellList, "luminousHalo"));
+
+  // Tooltip header formatting checks
+  BattleUnit mageLv3;
+  mageLv3.level = 3;
+  assert(spellTooltip(mageLv3, "arcaneBeam").find("T2 · Arcano") != std::string::npos);
+  assert(spellTooltip(mageLv3, "arcaneBeam").find("Grau 1/15 (níveis 3–17)") != std::string::npos);
+  BattleUnit t3Lv6;
+  t3Lv6.level = 6;
+  assert(spellTooltip(t3Lv6, "anchoredLight").find("T3 · Arcano") != std::string::npos);
+  assert(spellTooltip(t3Lv6, "anchoredLight").find("Grau 1/15 (níveis 6–20)") != std::string::npos);
+  assert(spellTooltip(t3Lv6, "luminousHalo").find("T3 · Sagrado") != std::string::npos);
+  assert(spellTooltip(t3Lv6, "luminousHalo").find("Grau 1/15 (níveis 6–20)") != std::string::npos);
 }
 
 static void testMageArcaneBeamStationary() {
@@ -136,7 +207,7 @@ static void testMageArcaneBeamStationary() {
   const glm::vec3 castPos{5.0f, 1.0f, 5.0f};
   const glm::vec3 castFacing{1.0f, 0.0f, 0.0f};  // East
   std::string err;
-  bool ok = reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 1, castPos, castFacing, 100, &err);
+  bool ok = reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 3, castPos, castFacing, 100, &err);
   assert(ok);
 
   auto getCasterPos = [](const std::string&) -> std::optional<glm::vec3> {
@@ -163,7 +234,7 @@ static void testConjurerAnchoredLightStationary() {
 
   const glm::vec3 placedPoint{12.0f, 0.6f, 14.0f};
   std::string err;
-  bool ok = reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 2, placedPoint, {0, 0, 1}, 100, &err);
+  bool ok = reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 6, placedPoint, {0, 0, 1}, 100, &err);
   assert(ok);
 
   auto getCasterPos = [](const std::string&) -> std::optional<glm::vec3> {
@@ -186,7 +257,7 @@ static void testPriestLuminousHaloFollowing() {
   reg.setLogicalMap("watchtower", 100);
 
   std::string err;
-  bool ok = reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 1, {2.0f, 1.0f, 2.0f}, {0, 0, 1}, 100, &err);
+  bool ok = reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 6, {2.0f, 1.0f, 2.0f}, {0, 0, 1}, 100, &err);
   assert(ok);
 
   glm::vec3 priestPos{10.0f, 1.0f, 15.0f};
@@ -216,9 +287,9 @@ static void testTowerFloorTransitionsSameLogicalMap() {
   reg.setLogicalMap("watchtower", 200);
 
   // Cast all 3 spells on Floor 1
-  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 1, {5.0f, 1.2f, 5.0f}, {1, 0, 0}, 200);
-  reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 1, {8.0f, 0.6f, 8.0f}, {0, 0, 1}, 200);
-  reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 1, {3.0f, 1.0f, 3.0f}, {0, 0, 1}, 200);
+  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 3, {5.0f, 1.2f, 5.0f}, {1, 0, 0}, 200);
+  reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 6, {8.0f, 0.6f, 8.0f}, {0, 0, 1}, 200);
+  reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 6, {3.0f, 1.0f, 3.0f}, {0, 0, 1}, 200);
 
   glm::vec3 priestPos{3.0f, 1.0f, 3.0f};
   auto getCasterPos = [&](const std::string& id) -> std::optional<glm::vec3> {
@@ -252,9 +323,9 @@ static void testLogicalMapExitTerminatesImmediately() {
   reg.clear();
   reg.setLogicalMap("watchtower", 300);
 
-  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 1, {5.0f, 1.0f, 5.0f}, {1, 0, 0}, 300);
-  reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 1, {8.0f, 0.6f, 8.0f}, {0, 0, 1}, 300);
-  reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 1, {3.0f, 1.0f, 3.0f}, {0, 0, 1}, 300);
+  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 3, {5.0f, 1.0f, 5.0f}, {1, 0, 0}, 300);
+  reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 6, {8.0f, 0.6f, 8.0f}, {0, 0, 1}, 300);
+  reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 6, {3.0f, 1.0f, 3.0f}, {0, 0, 1}, 300);
   assert(reg.instances().size() == 3);
 
   // Exit watchtower to exterior: logical map changes to "wisp-forest"
@@ -273,7 +344,7 @@ static void testExpirationWhileFloorUnloaded() {
   reg.setLogicalMap("watchtower", 400);
 
   // 60 min duration -> expires at 460
-  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 1, {5.0f, 1.0f, 5.0f}, {1, 0, 0}, 400);
+  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 3, {5.0f, 1.0f, 5.0f}, {1, 0, 0}, 400);
 
   // Go to floor 2 and advance 70 minutes (minute 470)
   reg.updateTime(470);
@@ -290,8 +361,8 @@ static void testSaveLoadPreservation() {
   reg.clear();
   reg.setLogicalMap("watchtower", 500);
 
-  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 2, {5.0f, 1.5f, 5.0f}, {1, 0, 0}, 500, nullptr, 2, 0.25f);  // 80 min -> 580
-  reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 1, {8.0f, 0.85f, 8.0f}, {0, 0, 1}, 500, nullptr, 1, 0.0f); // 60 min -> 560
+  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 4, {5.0f, 1.5f, 5.0f}, {1, 0, 0}, 500, nullptr, 2, 0.25f);  // T2 lv 4 -> rank 2 (90 min -> 590)
+  reg.cast("anchoredLight", "conjurer1", "watchtower", "watchtower-f1", 6, {8.0f, 0.85f, 8.0f}, {0, 0, 1}, 500, nullptr, 1, 0.0f); // T3 lv 6 -> rank 1 (60 min -> 560)
 
   // Advance to minute 520 (20 min passed)
   reg.updateTime(520);
@@ -308,12 +379,13 @@ static void testSaveLoadPreservation() {
 
   const LightSpellInstance* beam = reg.findCasterSpell("mage1");
   assert(beam != nullptr);
-  assert(beam->minutesRemaining(520) == 60);  // 80 - 20
+  assert(beam->minutesRemaining(520) == 70);  // 90 - 20
   assert(beam->power == 2);
   assert(beam->look == 2);
   assertAlmostEqual(beam->groundY, 0.25f, 1e-4f, "saved groundY");
   const LightSpellInstance* anchored = reg.findCasterSpell("conjurer1");
   assert(anchored != nullptr);
+  assert(anchored->power == 1);
   assert(anchored->look == 1);
 
   // Now restore at minute 570: anchoredLight (expired at 560) must be discarded!
@@ -329,7 +401,7 @@ static void testCombatTurnClockAndResting() {
   LightingSpellRegistry& reg = LightingSpellRegistry::get();
   reg.clear();
   reg.setLogicalMap("watchtower", 600);
-  reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 1, {0, 1, 0}, {0, 0, 1}, 600);
+  reg.cast("luminousHalo", "priest1", "watchtower", "watchtower-f1", 6, {0, 1, 0}, {0, 0, 1}, 600);
 
   // Simulate battle round advancement: 1 combat turn = 1 game minute
   Battle b;
@@ -347,8 +419,8 @@ static void testRecastingAndSimultaneousLamps() {
   reg.clear();
   reg.setLogicalMap("watchtower", 700);
 
-  // Mage 1 casts
-  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 1, {0, 1, 0}, {1, 0, 0}, 700);
+  // Mage 1 casts (learn level 3 -> 60 min)
+  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 3, {0, 1, 0}, {1, 0, 0}, 700);
   assert(reg.instances().size() == 1);
   assert(reg.findCasterSpell("mage1")->minutesRemaining(700) == 60);
 
@@ -357,12 +429,12 @@ static void testRecastingAndSimultaneousLamps() {
   assert(reg.findCasterSpell("mage1")->minutesRemaining(710) == 50);
 
   // Mage 1 recasts: replaces previous instance with full integral duration!
-  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 1, {1, 1, 0}, {0, 0, 1}, 710);
+  reg.cast("arcaneBeam", "mage1", "watchtower", "watchtower-f1", 3, {1, 1, 0}, {0, 0, 1}, 710);
   assert(reg.instances().size() == 1);  // No duplicate!
   assert(reg.findCasterSpell("mage1")->minutesRemaining(710) == 60);
 
   // Different caster (Mage 2) casts: maintains simultaneous light!
-  reg.cast("arcaneBeam", "mage2", "watchtower", "watchtower-f1", 1, {5, 1, 5}, {0, 0, 1}, 710);
+  reg.cast("arcaneBeam", "mage2", "watchtower", "watchtower-f1", 3, {5, 1, 5}, {0, 0, 1}, 710);
   assert(reg.instances().size() == 2);
   assert(reg.findCasterSpell("mage1") != nullptr);
   assert(reg.findCasterSpell("mage2") != nullptr);

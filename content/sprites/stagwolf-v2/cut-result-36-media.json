@@ -3,102 +3,102 @@
   "move": {
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
    "first": 0,
-   "last": 117,
+   "last": 40,
    "loopFirst": 0,
-   "loopLast": 117,
+   "loopLast": 40,
    "seamSteps": NaN,
-   "bootRow": 689,
+   "bootRow": 695,
    "bodyDrift": [
     -2,
-    19
+    11
    ],
-   "frameCountFrom": 118,
+   "frameCountFrom": 41,
    "figurePx": 665.0,
-   "scaledTo": 609.6,
+   "scaledTo": 610.1,
    "frames": 36,
-   "frameMs": 136.57407407407405,
+   "frameMs": 47.4537037037037,
    "nat": [
-    825,
-    660
+    819,
+    656
    ],
    "crop": [
+    4,
     5,
-    5,
-    813,
+    811,
     651
    ],
    "box": {
-    "w": 3.53381,
-    "h": 2.82705,
-    "foot": 0.11762
+    "w": 3.51023,
+    "h": 2.81161,
+    "foot": 0.0942
    },
    "pattern": "content/sprites/stagwolf-v2/move-media36-v01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
    "first": 0,
-   "last": 117,
+   "last": 40,
    "loopFirst": 0,
-   "loopLast": 117,
+   "loopLast": 40,
    "seamSteps": NaN,
-   "bootRow": 689,
+   "bootRow": 695,
    "bodyDrift": [
     -2,
-    19
+    11
    ],
-   "frameCountFrom": 118,
+   "frameCountFrom": 41,
    "figurePx": 665.0,
-   "scaledTo": 609.6,
+   "scaledTo": 610.1,
    "frames": 36,
-   "frameMs": 136.57407407407405,
+   "frameMs": 47.4537037037037,
    "nat": [
-    825,
-    660
+    819,
+    656
    ],
    "crop": [
-    7,
+    4,
     5,
-    813,
+    811,
     651
    ],
    "box": {
-    "w": 3.53381,
-    "h": 2.82705,
-    "foot": 0.11762
+    "w": 3.51023,
+    "h": 2.81161,
+    "foot": 0.0942
    },
    "pattern": "content/sprites/stagwolf-v2/move-left-media36-v01/move-left-{}.png"
   },
   "movefront": {
    "video": "Attachments/ZombieBOgWolfCharacter_walking_in_place_1ed8f6c1.mp4",
-   "first": 118,
-   "last": 239,
-   "loopFirst": 118,
-   "loopLast": 239,
+   "first": 120,
+   "last": 211,
+   "loopFirst": 120,
+   "loopLast": 211,
    "seamSteps": NaN,
    "bootRow": 689,
    "bodyDrift": [
-    -35,
-    5
+    -32,
+    3
    ],
-   "frameCountFrom": 122,
+   "frameCountFrom": 92,
    "figurePx": 665.0,
    "scaledTo": 609.6,
    "frames": 36,
-   "frameMs": 141.2037037037037,
+   "frameMs": 106.48148148148147,
    "nat": [
-    433,
+    429,
     660
    ],
    "crop": [
-    4,
+    5,
     0,
-    424,
+    419,
     656
    ],
    "box": {
-    "w": 1.85535,
-    "h": 2.82802,
-    "foot": 0.11766
+    "w": 1.83963,
+    "h": 2.8302,
+    "foot": 0.11775
    },
    "pattern": "content/sprites/stagwolf-v2/movefront-media36-v01/movefront-{}.png"
   }

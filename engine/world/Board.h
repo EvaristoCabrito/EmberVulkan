@@ -89,6 +89,10 @@ struct MapSpawn {
   // Ember Spawn.useClassSprite: drawn as its class, whatever its name (the map editor sets it when a spawn is given a class: a
   // spawn named after a hero is then that class's unit, not the hero)
   bool useClassSprite = false;
+  // A hero's form pinned by the map (world/HeroForms.h; the WolfMoon test map, the user 2026-11-29: "both Garams Wolf and Red Wolf and
+  // his WereWolf are playable"): this spawn is that form for the whole fight, its stats and its art, whatever the moon or the Party
+  // screen says; "" = the hero's form as always (the moon's, else the Party screen's).
+  std::string form;
 };
 
 // An Ember map file ({serial, savedAt, draft}); only the fields EmberEngine reads so far.

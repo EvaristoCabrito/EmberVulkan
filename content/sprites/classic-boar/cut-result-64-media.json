@@ -1,7 +1,7 @@
 {
  "clips": {
   "base": {
-   "video": "Attachments/Classic Animals/Creature_performing_movement_rou\u2026_49af85e4 (1).mp4",
+   "video": "Attachments/Classic Animals/Creature_performing_movement_rou…_49af85e4 (1).mp4",
    "first": 0,
    "last": 149,
    "bootRow": 652,
@@ -31,7 +31,7 @@
    "pattern": "content/sprites/classic-boar/base-media64-v01/base-{}.png"
   },
   "cast": {
-   "video": "Attachments/Classic Animals/Creature_performing_movement_rou\u2026_49af85e4 (1).mp4",
+   "video": "Attachments/Classic Animals/Creature_performing_movement_rou…_49af85e4 (1).mp4",
    "first": 150,
    "last": 228,
    "bootRow": 654,
@@ -62,36 +62,36 @@
   },
   "move": {
    "video": "Attachments/Classic Animals/Creature_walking_and_falling_down_c6c5f507 (1).mp4",
-   "first": 7,
-   "last": 88,
+   "first": 4,
+   "last": 96,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/classic-boar/idle-cast 96:118",
-   "loopFirst": 7,
-   "loopLast": 88,
+   "loopFirst": 4,
+   "loopLast": 96,
    "seamSteps": NaN,
-   "bootRow": 695,
+   "bootRow": 697,
    "bodyDrift": [
     0,
-    64
+    60
    ],
-   "frameCountFrom": 82,
-   "figurePx": 642.0,
-   "scaledTo": 610.2,
+   "frameCountFrom": 93,
+   "figurePx": 644.0,
+   "scaledTo": 610.3,
    "frames": 64,
-   "frameMs": 53.385416666666664,
+   "frameMs": 60.546875,
    "nat": [
-    1088,
-    653
+    1082,
+    652
    ],
    "crop": [
     4,
     5,
-    1077,
+    1071,
     642
    ],
    "box": {
-    "w": 3.03193,
-    "h": 1.81972,
-    "foot": 0.02907
+    "w": 3.0146,
+    "h": 1.81656,
+    "foot": 0.02897
    },
    "pattern": "content/sprites/classic-boar/move-media64-v01/move-{}.png"
   },
@@ -160,55 +160,55 @@
   },
   "move-up": {
    "video": "Attachments/Monsters/UpDown/JavaliUpDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 6,
+   "last": 111,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/classic-boar/idle-cast 96:118",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "loopFirst": 6,
+   "loopLast": 111,
    "seamSteps": NaN,
-   "bootRow": 661,
+   "bootRow": 662,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 496.5,
+   "frameCountFrom": 106,
+   "figurePx": 497.0,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 69.01041666666666,
    "nat": [
     274,
     557
    ],
    "crop": [
     5,
-    6,
+    5,
     265,
     547
    ],
    "box": {
-    "w": 0.93817,
-    "h": 1.90715,
-    "foot": 0.04794
+    "w": 0.93722,
+    "h": 1.90523,
+    "foot": 0.04789
    },
    "pattern": "content/sprites/classic-boar/move-up-media64-v01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Monsters/UpDown/JavaliUpDown.mp4",
    "first": 120,
-   "last": 239,
+   "last": 230,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/classic-boar/idle-cast 96:118",
    "loopFirst": 120,
-   "loopLast": 239,
+   "loopLast": 230,
    "seamSteps": NaN,
    "bootRow": 663,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 523.0,
+   "frameCountFrom": 111,
+   "figurePx": 522.0,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 72.265625,
    "nat": [
     306,
     581
@@ -217,12 +217,12 @@
     5,
     6,
     297,
-    571
+    569
    ],
    "box": {
-    "w": 0.99465,
-    "h": 1.88853,
-    "foot": 0.03901
+    "w": 0.99655,
+    "h": 1.89215,
+    "foot": 0.03908
    },
    "pattern": "content/sprites/classic-boar/move-down-media64-v01/move-down-{}.png"
   }

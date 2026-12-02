@@ -30,7 +30,8 @@ namespace ember {
 // (TestModeStage freshTestSession, "partyActive"); the Party screen moves heroes between the two.
 // Garam starts on the reserve too, for the user to pick on the Party screen (2026-11-13: "coloca na party para eu escolher").
 // Vespera too (2026-11-20), as Garam: the Party screen puts her in.
-inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Vespera"};
+// Isolde V1 too (the original Isolde, 2026-12-01): the Party screen puts her in beside Isolde, the chosen six untouched.
+inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Vespera", "Isolde V1"};
 
 // Modo teste's party is the player's, as the campaign save's is (the user, 2026-11-13: "the party size is 6 only 6 why each map keeps
 // changing and ignoring the party setup"): what the Party screen chose (the six, the formation, the leader, the class paths) is kept in
@@ -425,8 +426,8 @@ class SlotScreen {
     float hy = 0.75f * rem;
     spacedText(dl, uiFont(UiFont::Ui), 0.65f * rem, {hx, hy}, IM_COL32(184, 154, 112, 255), upperUtf8(tr("Arquivos", "Archives")).c_str(), 0.18f, false);
     hy += 0.65f * rem * 1.2f + 0.25f * rem;
-    const std::string heading = mode_ == Mode::Load ? (inGame_ ? tr("Carregar jogo") : tr("Carregar campanha", "Load campaign"))
-                                : mode_ == Mode::Save ? tr("Salvar jogo") : tr("Nova campanha", "New campaign");
+    const std::string heading = mode_ == Mode::Load ? (inGame_ ? tr("Carregar jogo", "Load game") : tr("Carregar campanha", "Load campaign"))
+                                : mode_ == Mode::Save ? tr("Salvar jogo", "Save game") : tr("Nova campanha", "New campaign");
     dl->AddText(uiFont(UiFont::Display), title, {hx, hy + 2.0f}, IM_COL32(0, 0, 0, 255), heading.c_str());
     dl->AddText(uiFont(UiFont::Display), title, {hx, hy}, IM_COL32(241, 220, 192, 255), heading.c_str());
     hy += title + 0.3f * rem;

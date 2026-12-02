@@ -65,6 +65,36 @@
     "foot": 0.09085
    },
    "pattern": "content/sprites/mush/move-left-cine-v01/move-left-{}.png"
+  },
+  "death": {
+   "video": "Attachments/Mush/MushroomManHitandFall.mp4",
+   "first": 150,
+   "last": 232,
+   "bootRow": 690,
+   "bootRows": [
+    690,
+    690
+   ],
+   "figurePx": 699.0,
+   "scaledTo": 610.0,
+   "frames": 83,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    654,
+    507
+   ],
+   "crop": [
+    4,
+    4,
+    645,
+    503
+   ],
+   "box": {
+    "w": 3.10744,
+    "h": 2.40898,
+    "foot": 0.11994
+   },
+   "pattern": "content/sprites/mush/death-cine-v01/death-{}.png"
   }
  }
 }

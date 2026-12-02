@@ -11,10 +11,10 @@
    "src": "build/video-cut/giant-spider/idlecast",
    "video": "Attachments/Monsters/Giant_spider_performing IdleandCasting.mp4",
    "first": 0,
-   "last": 90,
-   "mode": "loop",
+   "last": 80,
+   "mode": "pingpong",
    "scaleTo": 610,
-   "maxLoop": "REGRA M\u00c1XIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "why": "the user, 2026-11-27: an idle never carries its spell's start (read on the video's frames)"
   },
   {
    "clip": "cast",
@@ -22,11 +22,12 @@
    "kind": "stand",
    "src": "build/video-cut/giant-spider/idlecast",
    "video": "Attachments/Monsters/Giant_spider_performing IdleandCasting.mp4",
-   "first": 90,
+   "first": 81,
    "last": 216,
    "impactFrame": 162,
    "mode": "once",
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-27: an idle never carries its spell's start (read on the video's frames)"
   },
   {
    "clip": "move",
@@ -34,11 +35,11 @@
    "kind": "walk",
    "src": "build/video-cut/giant-spider/moveatk",
    "video": "Attachments/Monsters/Giant_spider_animation_movementandATT.mp4",
-   "first": 7,
-   "last": 119,
+   "first": 30,
+   "last": 105,
    "mode": "loop",
    "scaleTo": 610,
-   "maxLoop": "REGRA M\u00c1XIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "why": "walking turned to its side (the video's middle; it starts and ends facing the camera, which read as a crab walk in play), the whole turned stretch, 30-105 (the user, 2026-11-27: \"pode fazer a aranha como quiser, depois crio novos vídeos\", then \"arrumar tudo que cagou hoje\": never a short piece)"
   },
   {
    "clip": "atk",

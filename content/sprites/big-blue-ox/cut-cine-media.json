@@ -1589,7 +1589,7 @@
    "mirror": true,
    "src": "build/video-cut/redo-sonnet/big-blue-ox__walkatt",
    "video": "Attachments/Monsters/SwampBlueCalf/WalkATTV1.mp4",
-   "first": 0,
+   "first": 49,
    "last": 117,
    "mode": "loop",
    "colorMatch": {
@@ -1970,7 +1970,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610,
    "version": "cine-r01"
   },
@@ -1981,7 +1981,7 @@
    "inPlace": true,
    "src": "build/video-cut/redo-sonnet/big-blue-ox__walkatt",
    "video": "Attachments/Monsters/SwampBlueCalf/WalkATTV1.mp4",
-   "first": 0,
+   "first": 49,
    "last": 117,
    "mode": "loop",
    "colorMatch": {
@@ -2362,7 +2362,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610,
    "version": "cine-r01"
   }

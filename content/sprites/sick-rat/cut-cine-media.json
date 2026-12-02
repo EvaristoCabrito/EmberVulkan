@@ -14,9 +14,10 @@
    "src": "build/video-cut/sick-rat/combat",
    "video": "Attachments/Monsters/Horse/Rat_animation_movement_instructions_c85756ad_1080p.mp4",
    "first": 0,
-   "last": 96,
+   "last": 118,
    "mode": "loop",
    "figurePx": 784.0,
+   "whole": "the user, 2026-11-29 (\"esse parado dele também poderia ser maior e melhor\"): 0-118, the whole first 5 s scene of the video",
    "scaleTo": 610
   },
   {
@@ -25,11 +26,12 @@
    "kind": "stand",
    "src": "build/video-cut/sick-rat/combat",
    "video": "Attachments/Monsters/Horse/Rat_animation_movement_instructions_c85756ad_1080p.mp4",
-   "first": 96,
+   "first": 119,
    "last": 239,
-   "impactFrame": 132,
+   "impactFrame": 162,
    "mode": "once",
    "figurePx": 784.0,
+   "sync": "the user, 2026-11-29 (\"very slow bite\", \"everything needs to sync\"): 119-239, the still first second (96-118) out; the impact at 162, the bite (head farthest forward), not 132",
    "scaleTo": 610
   },
   {
@@ -38,8 +40,8 @@
    "kind": "walk",
    "src": "build/video-cut/sick-rat/walk-fall",
    "video": "Attachments/Monsters/Horse/Rat_walks,_recoils,_and_collapses_4bffe6bf_1080p.mp4",
-   "first": 1,
-   "last": 83,
+   "first": 16,
+   "last": 75,
    "inPlace": true,
    "mode": "loop",
    "figurePx": 697.0,
@@ -429,7 +431,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -1235,7 +1237,7 @@
    "kind": "walk",
    "src": "build/video-cut/updown/sickrat",
    "video": "Attachments/Monsters/SickRatUpandDown.mp4",
-   "first": 0,
+   "first": 11,
    "last": 119,
    "inPlace": true,
    "mode": "loop",
@@ -1630,7 +1632,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -1639,7 +1641,7 @@
    "kind": "walk",
    "src": "build/video-cut/updown/sickrat",
    "video": "Attachments/Monsters/SickRatUpandDown.mp4",
-   "first": 120,
+   "first": 132,
    "last": 239,
    "inPlace": true,
    "mode": "loop",
@@ -2030,7 +2032,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   }
  ],

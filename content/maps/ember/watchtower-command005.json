@@ -3113,9 +3113,9 @@
     ],
     "neutralSpawns": [],
     "emberTiles": "torre-v01",
-    "emberFloor": "watchtower-entry-bg.jpg",
+    "emberFloor": "watchtower-command-ground-v01.png",
     "emberFloorDepth": 0.0,
-    "emberFloorTile": 120.0,
+    "emberFloorTile": 180.0,
     "emberBaseLevels": 0
   }
 }

@@ -339,9 +339,17 @@ AiPlan Battle::planEnemy(size_t unit) const {
       if (!canHitFrom(*this, unit, {c.x, c.y}, h)) continue;
       if (!roaming_ && u.ap - c.ap < attackCost) continue;  // it cannot pay for the blow from there
       const BattleUnit& foe = units_[h];
-      const double score = (foe.maxHp - foe.hp) * 3 + cell(c.x, c.y).def * 2 + (foe.hp <= 8 ? 20 : 0) + enmityBonus(unit, h) -
+      double score = (foe.maxHp - foe.hp) * 3 + cell(c.x, c.y).def * 2 + (foe.hp <= 8 ? 20 : 0) + enmityBonus(unit, h) -
                            ((c.x != u.x || c.y != u.y) ? stitchMovementPenalty * 2.0 : 0.0) +
                            (roaming_ ? 0.0 : std::max(0, u.ap - c.ap - attackCost) * apRules().ai.counterReserveWeight);
+      if (u.classId == "banditHorseman") {
+        for (size_t other : heroes) {
+          if (other != h && canHitFrom(*this, unit, {c.x, c.y}, other)) {
+            score += 25.0;  // cleave: can strike a second adjacent target
+            break;
+          }
+        }
+      }
       if (!bestScore || score > *bestScore) bestScore = score, from = {c.x, c.y}, plan.target = static_cast<int>(h);
     }
   if (bestScore) {

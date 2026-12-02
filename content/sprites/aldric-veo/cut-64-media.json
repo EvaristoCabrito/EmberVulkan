@@ -820,8 +820,8 @@
       "kind": "walk",
       "src": "build/video-cut/redo-sonnet/aldric__walk",
       "video": "Attachments/Aldric/Aldric_walking_left_in_place_51472b70_1080p.mp4",
-      "first": 33,
-      "last": 96,
+      "first": 31,
+      "last": 139,
       "inPlace": true,
       "mode": "loop",
       "mirror": true,
@@ -1174,7 +1174,7 @@
       },
       "scaleTo": 610,
       "version": "media64-r01",
-      "maxLoop": "the longest seamless loop before the bug (2026-11-26): his face darkens from ~100 on; 33-96 closes as one step (aldric-seam.py)"
+      "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
     },
     {
       "clip": "move-left",
@@ -1182,8 +1182,8 @@
       "kind": "walk",
       "src": "build/video-cut/redo-sonnet/aldric__walk",
       "video": "Attachments/Aldric/Aldric_walking_left_in_place_51472b70_1080p.mp4",
-      "first": 33,
-      "last": 96,
+      "first": 31,
+      "last": 139,
       "inPlace": true,
       "mode": "loop",
       "figurePx": 952.0,
@@ -1535,7 +1535,7 @@
       },
       "scaleTo": 610,
       "version": "media64-r01",
-      "maxLoop": "the longest seamless loop before the bug (2026-11-26): his face darkens from ~100 on; 33-96 closes as one step (aldric-seam.py)"
+      "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
     },
     {
       "clip": "hit",
@@ -3067,13 +3067,13 @@
       "version": "media64-r01"
     },
     {
-      "clip": "move-up",
+      "clip": "move-up", "maxClosedLoop": "the user, 2026-11-28: \"a unica regra é usar o máximo loop que encontrar\": build/video-cut/max_closed_loop.py on 0-119 (the up half of the 5 s + 5 s combo): 30-109, 80 frames, the seam 1.40 steps (was 65-108, 44 frames: he skated)",
       "pose": "walkUp",
       "kind": "walk",
       "src": "build/video-cut/redo-sonnet/aldric__down",
       "video": "Attachments/Aldric/AldricWalkupandDown.mp4",
-      "first": 0,
-      "last": 119,
+      "first": 30,
+      "last": 109,
       "inPlace": true,
       "mode": "loop",
       "figurePx": 1012.0,
@@ -3457,7 +3457,7 @@
       },
       "scaleTo": 610,
       "version": "media64-r01",
-      "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+      "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
     },
     {
       "clip": "move-down",
@@ -3465,8 +3465,8 @@
       "kind": "walk",
       "src": "build/video-cut/redo-sonnet/aldric__down",
       "video": "Attachments/Aldric/AldricWalkupandDown.mp4",
-      "first": 120,
-      "last": 239,
+      "first": 141,
+      "last": 225,
       "inPlace": true,
       "mode": "loop",
       "figurePx": 1021.0,
@@ -3834,7 +3834,7 @@
       },
       "scaleTo": 610,
       "version": "media64-r01",
-      "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+      "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
     }
   ],
   "result": "cut-result-64-media.json",

@@ -159,52 +159,52 @@
   },
   "move": {
    "video": "Attachments/KaelV3/supersize/WalkRight.mp4",
-   "first": 0,
-   "last": 239,
+   "first": 16,
+   "last": 110,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 0,
-   "loopLast": 239,
+   "loopFirst": 16,
+   "loopLast": 110,
    "seamSteps": NaN,
-   "bootRow": 1050,
+   "bootRow": 1051,
    "bodyDrift": [
-    -13,
-    27
+    0,
+    28
    ],
-   "figurePx": 992.0,
-   "frames": 240,
+   "figurePx": 993.0,
+   "frames": 95,
    "frameMs": 41.666666666666664,
    "nat": [
-    875,
-    1040
+    682,
+    1035
    ],
    "crop": [
+    6,
     5,
-    4,
-    866,
-    1031
+    669,
+    1025
    ],
    "box": {
-    "w": 2.27571,
-    "h": 2.70484,
-    "foot": 0.03641
+    "w": 1.77196,
+    "h": 2.68912,
+    "foot": 0.03378
    },
    "pattern": "content/sprites/kael-v3/move-v1121/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/KaelV3/supersize/WalkLeft.mp4",
    "first": 0,
-   "last": 142,
+   "last": 117,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
    "loopFirst": 0,
-   "loopLast": 142,
+   "loopLast": 117,
    "seamSteps": NaN,
-   "bootRow": 1053,
+   "bootRow": 1052,
    "bodyDrift": [
     0,
     50
    ],
-   "figurePx": 995.0,
-   "frames": 143,
+   "figurePx": 994.0,
+   "frames": 118,
    "frameMs": 41.666666666666664,
    "nat": [
     1053,
@@ -217,9 +217,9 @@
     1042
    ],
    "box": {
-    "w": 2.73039,
-    "h": 2.73298,
-    "foot": 0.05705
+    "w": 2.73314,
+    "h": 2.73573,
+    "foot": 0.0571
    },
    "pattern": "content/sprites/kael-v3/move-left-v1121/move-left-{}.png"
   },
@@ -443,66 +443,66 @@
   },
   "move-up": {
    "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 35,
+   "last": 116,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "loopFirst": 35,
+   "loopLast": 116,
    "seamSteps": NaN,
-   "bootRow": 1046,
+   "bootRow": 1045,
    "bodyDrift": [
-    -22,
-    44
+    -33,
+    23
    ],
-   "figurePx": 984.0,
-   "frames": 120,
+   "figurePx": 981.0,
+   "frames": 82,
    "frameMs": 41.666666666666664,
    "nat": [
-    623,
-    1025
-   ],
-   "crop": [
-    6,
-    4,
-    612,
+    616,
     1016
    ],
+   "crop": [
+    4,
+    4,
+    607,
+    1006
+   ],
    "box": {
-    "w": 1.63348,
-    "h": 2.6875,
-    "foot": 0.02622
+    "w": 1.62006,
+    "h": 2.67205,
+    "foot": 0.0263
    },
    "pattern": "content/sprites/kael-v3/move-up-v1121/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
-   "first": 121,
-   "last": 239,
+   "first": 138,
+   "last": 213,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 121,
-   "loopLast": 239,
+   "loopFirst": 138,
+   "loopLast": 213,
    "seamSteps": NaN,
-   "bootRow": 1048,
+   "bootRow": 1047,
    "bodyDrift": [
     -64,
-    25
+    0
    ],
    "figurePx": 991.0,
-   "frames": 119,
+   "frames": 76,
    "frameMs": 41.666666666666664,
    "nat": [
-    580,
-    1030
+    559,
+    1027
    ],
    "crop": [
     4,
     5,
-    571,
-    1020
+    550,
+    1017
    ],
    "box": {
-    "w": 1.50999,
-    "h": 2.68153,
+    "w": 1.45532,
+    "h": 2.67372,
     "foot": 0.03384
    },
    "pattern": "content/sprites/kael-v3/move-down-v1121/move-down-{}.png"
@@ -631,6 +631,39 @@
    },
    "pattern": "content/sprites/kael-v3/special-lightning-v1121/special-lightning-{}.png",
    "impact": 0.4533
+  },
+  "move-down-left": {
+   "video": "Attachments/KaelV3/Kael34ignoreheadtilt.mp4",
+   "first": 44,
+   "last": 123,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 44,
+   "loopLast": 123,
+   "seamSteps": NaN,
+   "bootRow": 1039,
+   "bodyDrift": [
+    -46,
+    0
+   ],
+   "figurePx": 1018.0,
+   "frames": 80,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    802,
+    1055
+   ],
+   "crop": [
+    7,
+    2,
+    786,
+    1048
+   ],
+   "box": {
+    "w": 2.03257,
+    "h": 2.67377,
+    "foot": 0.03802
+   },
+   "pattern": "content/sprites/kael-v3/move-down-left-v1121/move-down-left-{}.png"
   }
  }
 }

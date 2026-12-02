@@ -33,36 +33,36 @@
    "impact": 0.2667
   },
   "hit": {
-   "video": "Attachments/KaelV3/VossCharacter_taking_impact_jolt_3f33452d_1080p.mp4",
-   "first": 2,
-   "last": 52,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/voss-veo/idle 16:120",
-   "bootRow": 1037,
+   "video": "Attachments/Voss/VossRecoilSeamless.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/voss-veo/idle 16:120",
+   "bootRow": 1047,
    "bootRows": [
-    1037,
-    1037
+    1047,
+    1049
    ],
-   "figurePx": 943.0,
-   "bodyAt": -0.2422,
-   "scaledTo": 610.0,
-   "frames": 51,
+   "figurePx": 988.0,
+   "bodyAt": -0.242,
+   "scaledTo": 609.9,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
-    481,
-    676
+    453,
+    650
    ],
    "crop": [
-    29,
-    0,
-    447,
-    673
+    5,
+    4,
+    440,
+    643
    ],
    "box": {
-    "w": 2.11712,
-    "h": 2.97541,
-    "foot": 0.01915
+    "w": 1.99349,
+    "h": 2.86042,
+    "foot": 0.01546
    },
-   "pattern": "content/sprites/voss-veo/hit-cine-r01/hit-{}.png"
+   "pattern": "content/sprites/voss-veo/hit-cine-r02/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Voss/Mage_hit_and_fall_animations_a0ec26d6_1080p.mp4",
@@ -190,74 +190,86 @@
   },
   "move-up": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 0,
-   "last": 119,
-   "loopFirst": 0,
-   "loopLast": 119,
+   "first": 29,
+   "last": 115,
+   "loopFirst": 29,
+   "loopLast": 115,
    "seamSteps": NaN,
    "bootRow": 1052,
    "bodyDrift": [
-    -19,
-    31
+    -47,
+    0
    ],
-   "figurePx": 966.0,
-   "scaledTo": 609.9,
-   "frames": 120,
+   "flatLight": {
+    "before": [
+     0.01135,
+     0.01392
+    ],
+    "after": [
+     0.01252,
+     0.01252
+    ],
+    "seamAfter": 0.0,
+    "neighbourMaxAfter": 2e-06
+   },
+   "figurePx": 965.0,
+   "scaledTo": 610.3,
+   "frames": 87,
    "frameMs": 41.666666666666664,
    "nat": [
-    356,
-    644
+    358,
+    640
    ],
    "crop": [
-    4,
     3,
-    348,
-    638
+    3,
+    352,
+    633
    ],
    "box": {
-    "w": 1.56881,
-    "h": 2.83796,
-    "foot": 0.0604
+    "w": 1.57879,
+    "h": 2.82241,
+    "foot": 0.06055
    },
    "pattern": "content/sprites/voss-veo/move-up-cine-r01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 121,
-   "last": 239,
-   "loopFirst": 121,
-   "loopLast": 239,
+   "first": 132,
+   "last": 234,
+   "loopFirst": 132,
+   "loopLast": 234,
    "seamSteps": NaN,
-   "bootRow": 1049,
+   "bootRow": 1050,
    "bodyDrift": [
-    -14,
-    38
+    -55,
+    2
    ],
    "figurePx": 978.0,
-   "scaledTo": 609.8,
-   "frames": 119,
+   "scaledTo": 609.7,
+   "frames": 103,
    "frameMs": 41.666666666666664,
    "nat": [
-    408,
-    646
+    410,
+    644
    ],
    "crop": [
     4,
     4,
-    399,
-    639
+    401,
+    637
    ],
    "box": {
-    "w": 1.79683,
-    "h": 2.84498,
-    "foot": 0.03212
+    "w": 1.80782,
+    "h": 2.8396,
+    "foot": 0.03216
    },
    "pattern": "content/sprites/voss-veo/move-down-cine-r01/move-down-{}.png"
   },
   "base": {
    "video": "Attachments/VeoVoss/Idle/VossV2Idle.mp4",
    "first": 16,
-   "last": 120,
+   "last": 107,
    "bootRow": 1210,
    "bootRows": [
     1210,
@@ -265,7 +277,7 @@
    ],
    "figurePx": 1087.0,
    "scaledTo": 610.4,
-   "frames": 105,
+   "frames": 92,
    "frameMs": 41.666666666666664,
    "nat": [
     367,
@@ -285,70 +297,135 @@
    "pattern": "content/sprites/voss-veo/base-cine-v01/base-{}.png"
   },
   "move": {
-   "video": "Attachments/VeoVoss/WalkRight/Voss_walking_to_the_right_20261017230249.mp4",
-   "first": 20,
-   "last": 191,
-   "loopFirst": 20,
-   "loopLast": 191,
+   "video": "Attachments/Voss/VossWalkRightV2.mp4",
+   "first": 24,
+   "last": 128,
+   "loopFirst": 24,
+   "loopLast": 128,
    "seamSteps": NaN,
-   "bootRow": 1208,
+   "bootRow": 1026,
    "bodyDrift": [
-    -19,
-    28
+    -15,
+    11
    ],
-   "figurePx": 1082.0,
-   "scaledTo": 609.9,
-   "frames": 172,
+   "figurePx": 969.0,
+   "scaledTo": 609.8,
+   "frames": 105,
    "frameMs": 41.666666666666664,
    "nat": [
-    367,
-    673
+    419,
+    652
    ],
    "crop": [
+    4,
     3,
-    3,
-    364,
-    667
+    412,
+    645
    ],
    "box": {
-    "w": 1.61667,
-    "h": 2.96463,
-    "foot": 0.04373
+    "w": 1.84679,
+    "h": 2.87377,
+    "foot": 0.06853
    },
    "pattern": "content/sprites/voss-veo/move-cine-v01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
-   "first": 0,
-   "last": 191,
-   "loopFirst": 0,
-   "loopLast": 191,
+   "first": 39,
+   "last": 147,
+   "loopFirst": 39,
+   "loopLast": 147,
    "seamSteps": NaN,
-   "bootRow": 1223,
+   "bootRow": 1218,
    "bodyDrift": [
-    -18,
-    29
+    -19,
+    22
    ],
-   "figurePx": 1135.0,
-   "scaledTo": 609.7,
-   "frames": 192,
+   "figurePx": 1125.0,
+   "scaledTo": 609.9,
+   "frames": 109,
    "frameMs": 41.666666666666664,
    "nat": [
-    387,
-    650
+    366,
+    656
    ],
    "crop": [
     0,
     4,
-    387,
-    643
+    362,
+    649
    ],
    "box": {
-    "w": 1.70453,
-    "h": 2.8629,
-    "foot": 0.05813
+    "w": 1.6122,
+    "h": 2.88963,
+    "foot": 0.05869
    },
    "pattern": "content/sprites/voss-veo/move-left-cine-v01/move-left-{}.png"
+  },
+  "move-left2": {
+   "video": "Attachments/Voss/VossWalkLeftV3.mp4",
+   "first": 1,
+   "last": 138,
+   "colorMatch": "build/video-cut/voss-veo/idle 16:120",
+   "loopFirst": 1,
+   "loopLast": 138,
+   "seamSteps": NaN,
+   "bootRow": 988,
+   "bodyDrift": [
+    -18,
+    18
+   ],
+   "figurePx": 881.0,
+   "scaledTo": 609.6,
+   "frames": 138,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    436,
+    649
+   ],
+   "crop": [
+    4,
+    4,
+    428,
+    641
+   ],
+   "box": {
+    "w": 1.91841,
+    "h": 2.85562,
+    "foot": 0.04194
+   },
+   "pattern": "content/sprites/voss-veo/move-left2-cine-r02/move-left2-{}.png"
+  },
+  "emote02": {
+   "video": "Attachments/Voss/VossEmote.mp4",
+   "first": 0,
+   "last": 142,
+   "bootRow": 1048,
+   "bootRows": [
+    1048,
+    1048
+   ],
+   "figurePx": 996.0,
+   "bodyAt": -0.2415,
+   "scaledTo": 610.5,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    475,
+    646
+   ],
+   "crop": [
+    35,
+    0,
+    437,
+    644
+   ],
+   "box": {
+    "w": 2.09079,
+    "h": 2.84347,
+    "foot": 0.01264
+   },
+   "pattern": "content/sprites/voss-veo/emote02-cine-r01/emote02-{}.png"
   }
  }
 }

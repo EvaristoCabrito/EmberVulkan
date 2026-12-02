@@ -13,8 +13,8 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/birolho-legs__idleatt",
    "video": "Attachments/Birolho/BiroLegs/Birolho2IdleATT.mp4",
-   "first": 0,
-   "last": 139,
+   "first": 2,
+   "last": 62,
    "mode": "loop",
    "figurePx": 878.0,
    "floorRow": 1022,
@@ -605,7 +605,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"vai fazer os birolhos com o máximo loop possível ... essa é a única regra\": the biggest seamless loop measured (build/video-cut/rcut.py longest_loop, seam up to 1.5 steps, 24+ frames): 2..62, 61 of the still part 0..127, seam 1.38 steps"
   },
   {
    "clip": "atk",
@@ -613,8 +614,8 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/birolho-legs__idleatt",
    "video": "Attachments/Birolho/BiroLegs/Birolho2IdleATT.mp4",
-   "first": 140,
-   "last": 200,
+   "first": 128,
+   "last": 194,
    "mode": "once",
    "impactFrame": 176,
    "figurePx": 878.0,
@@ -1206,7 +1207,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (atk 128..194)"
   },
   {
    "clip": "atk2",
@@ -1215,7 +1217,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-legs__ext",
    "video": "Attachments/Birolho/BiroLegs/Birolhoextending_limbs_and_posing_ef1650aa_1080p.mp4",
    "first": 1,
-   "last": 93,
+   "last": 89,
    "mode": "once",
    "impactFrame": 86,
    "standUntil": 2,
@@ -1580,7 +1582,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-27: the whole opening, the floating ball to the arms wide open (1..89; 90..93 already still, 0 is a frame of another video); closed afterwards by the same frames backwards (attack2Close)"
   },
   {
    "clip": "unfold",
@@ -1589,7 +1592,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-legs__ext",
    "video": "Attachments/Birolho/BiroLegs/Birolhoextending_limbs_and_posing_ef1650aa_1080p.mp4",
    "first": 1,
-   "last": 32,
+   "last": 35,
    "mode": "once",
    "standUntil": 2,
    "figurePx": 858.6,
@@ -1953,7 +1956,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-27: the legs' whole opening, the floating ball to the crouch the walk starts from (1..35); closed by the same frames backwards (fold)"
   },
   {
    "clip": "cast",
@@ -1962,7 +1966,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-legs__cast",
    "video": "Attachments/Birolho/BiroLegs/BiroCastReactFall.mp4",
    "first": 1,
-   "last": 160,
+   "last": 139,
    "mode": "once",
    "impactFrame": 60,
    "standUntil": 6,
@@ -2331,7 +2335,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-28: the cast ran into the reaction and fall (144..) of BiroCastReactFall; the whole cast is 1..139, the floating ball to the lightning and back to rest with the arms out (0 is a frame of another video)"
   },
   {
    "clip": "hit",
@@ -2340,7 +2345,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-legs__hit",
    "video": "Attachments/Birolho/BiroLegs/BirolhoHitReactV2.mp4",
    "first": 4,
-   "last": 60,
+   "last": 56,
    "mode": "once",
    "impactFrame": 12,
    "standUntil": 6,
@@ -2697,35 +2702,36 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (hit 4..56)"
   },
   {
    "clip": "death",
    "pose": "death",
    "kind": "stand",
-   "src": "build/video-cut/redo-sonnet/birolho-legs__hit",
-   "video": "Attachments/Birolho/BiroLegs/BirolhoHitReactV2.mp4",
-   "first": 88,
-   "last": 142,
+   "src": "build/video-cut/redo-sonnet/birolho-legs__cast",
+   "video": "Attachments/Birolho/BiroLegs/BiroCastReactFall.mp4",
+   "first": 144,
+   "last": 195,
    "mode": "once",
-   "standUntil": 94,
-   "figurePx": 897.8,
-   "floorRow": 987,
+   "standUntil": 146,
+   "figurePx": 966.6,
+   "floorRow": 1051,
    "bodyAt": -0.1484,
    "colorMatch": {
     "reference": "build/video-cut/redo-sonnet/birolho-legs__idleatt 0:139 + the set's grade (match_set_light.py)",
-    "frames": "30:90",
+    "frames": "1:30",
     "r": [
      [
       0.0,
       0.0
      ],
      [
-      0.000304,
+      0.000607,
       0.000304
      ],
      [
-      0.000911,
+      0.001214,
       0.000911
      ],
      [
@@ -2733,108 +2739,112 @@
       0.001821
      ],
      [
-      0.003035,
+      0.002732,
       0.002428
      ],
      [
-      0.004777,
+      0.004025,
       0.003677
      ],
      [
-      0.006512,
+      0.005605,
       0.005182
      ],
      [
-      0.008568,
+      0.006995,
       0.006512
      ],
      [
-      0.012983,
+      0.01096,
       0.009721
      ],
      [
-      0.017642,
+      0.014444,
       0.013702
      ],
      [
-      0.024158,
+      0.019382,
       0.017642
      ],
      [
-      0.030713,
+      0.025187,
       0.023153
      ],
      [
-      0.038204,
+      0.031896,
       0.029557
      ],
      [
-      0.048172,
+      0.040915,
       0.038204
      ],
      [
-      0.061246,
+      0.051269,
       0.048172
      ],
      [
-      0.078187,
+      0.066626,
       0.061246
      ],
      [
-      0.097587,
+      0.084376,
       0.076185
      ],
      [
-      0.122139,
+      0.107023,
       0.095307
      ],
      [
-      0.14996,
+      0.132868,
       0.119538
      ],
      [
-      0.187821,
+      0.162029,
       0.147027
      ],
      [
-      0.23074,
+      0.201556,
       0.184475
      ],
      [
-      0.287441,
+      0.254152,
       0.23074
      ],
      [
-      0.361307,
+      0.318547,
       0.300544
      ],
      [
-      0.473532,
+      0.417885,
       0.40724
      ],
      [
-      0.564712,
+      0.508881,
       0.502887
      ],
      [
-      0.651406,
+      0.590619,
       0.590619
      ],
      [
-      0.768151,
+      0.693872,
       0.708376
      ],
      [
-      0.854993,
+      0.775822,
       0.783538
      ],
      [
-      0.955974,
+      0.896269,
       0.913099
      ],
      [
+      0.982251,
+      0.991102
+     ],
+     [
       1.0,
-      0.995551
+      0.999632
      ]
     ],
     "g": [
@@ -2847,117 +2857,125 @@
       0.0
      ],
      [
-      0.001214,
+      0.000607,
+      0.0
+     ],
+     [
+      0.001518,
       0.000304
      ],
      [
-      0.003035,
+      0.002428,
       0.001214
      ],
      [
-      0.004391,
+      0.003347,
       0.002125
      ],
      [
-      0.007499,
+      0.005605,
       0.004025
      ],
      [
-      0.01096,
+      0.008568,
       0.006049
      ],
      [
-      0.015209,
+      0.011612,
       0.008568
      ],
      [
-      0.019382,
+      0.015209,
       0.011612
      ],
      [
-      0.024158,
+      0.019382,
       0.015209
      ],
      [
-      0.030713,
+      0.025187,
       0.019382
      ],
      [
-      0.036889,
+      0.030713,
       0.024158
      ],
      [
-      0.046665,
+      0.039546,
       0.030713
      ],
      [
-      0.057805,
+      0.049707,
       0.039546
      ],
      [
-      0.072272,
+      0.06301,
       0.049707
      ],
      [
-      0.090842,
+      0.08022,
       0.064803
      ],
      [
-      0.116971,
+      0.102242,
       0.084376
      ],
      [
-      0.147027,
+      0.132868,
       0.109462
      ],
      [
-      0.191202,
+      0.171441,
       0.144128
      ],
      [
-      0.250158,
+      0.226966,
       0.201556
      ],
      [
-      0.346704,
+      0.318547,
       0.291771
      ],
      [
-      0.428691,
+      0.401978,
       0.371238
      ],
      [
-      0.502887,
+      0.47932,
       0.450786
      ],
      [
-      0.603827,
+      0.577581,
       0.552011
      ],
      [
-      0.679543,
+      0.64448,
       0.62396
      ],
      [
-      0.775822,
+      0.730461,
       0.715694
      ],
      [
-      0.871367,
+      0.806952,
       0.791298
      ],
      [
-      0.973445,
+      0.947307,
       0.904661
      ]
     ],
     "b": [
      [
       0.0,
-      6.1e-05
+      0.0
      ],
      [
-      0.001214,
+      0.000607,
+      0.000304
+     ],
+     [
+      0.001518,
       0.000911
      ],
      [
@@ -2965,95 +2983,95 @@
       0.001821
      ],
      [
-      0.004025,
+      0.003677,
       0.002732
      ],
      [
-      0.007499,
+      0.006049,
       0.004777
      ],
      [
-      0.01096,
+      0.009134,
       0.006995
      ],
      [
-      0.014444,
+      0.012286,
       0.009721
      ],
      [
-      0.0185,
+      0.015209,
       0.012286
      ],
      [
-      0.022174,
+      0.019382,
       0.015996
      ],
      [
-      0.027321,
+      0.023153,
       0.019382
      ],
      [
-      0.03434,
+      0.028426,
       0.024158
      ],
      [
-      0.040915,
+      0.035601,
       0.030713
      ],
      [
-      0.051269,
+      0.043735,
       0.038204
      ],
      [
-      0.06301,
+      0.05448,
       0.046665
      ],
      [
-      0.078187,
+      0.068478,
       0.059511
      ],
      [
-      0.097587,
+      0.0865,
       0.076185
      ],
      [
-      0.124772,
+      0.111932,
       0.097587
      ],
      [
-      0.162029,
+      0.144128,
       0.127438
      ],
      [
-      0.212231,
+      0.194618,
       0.177888
      ],
      [
-      0.296138,
+      0.274677,
       0.262251
      ],
      [
-      0.381326,
+      0.3564,
       0.346704
      ],
      [
-      0.456411,
+      0.439657,
       0.423268
      ],
      [
-      0.55834,
+      0.53948,
       0.527115
      ],
      [
-      0.630757,
+      0.603827,
       0.590619
      ],
      [
-      0.737911,
+      0.693872,
       0.686685
      ],
      [
-      0.846873,
+      0.783538,
       0.775822
      ],
      [
@@ -3062,7 +3080,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-28: \"era casting and fall\": BiroCastReactFall is the cast (1..139) and then the fall; the fall is his death, 144 (the head starts to tilt) to 195 (the last frame that moves; still frames after it left out), the same camera as the cast"
   },
   {
    "clip": "move-down",
@@ -3071,7 +3090,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-legs__walk",
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
    "first": 36,
-   "last": 71,
+   "last": 69,
    "mode": "loop",
    "inPlace": true,
    "figurePx": 630.1,
@@ -3421,7 +3440,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
+   "why": "the user, 2026-11-29: \"vai fazer os birolhos com o máximo loop possível ... essa é a única regra\": the biggest seamless loop measured (build/video-cut/rcut.py longest_loop, seam up to 1.5 steps, 24+ frames): 36..69, 34 of 36, seam 1.16"
   },
   {
    "clip": "move-up",
@@ -3429,7 +3450,7 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/birolho-legs__walk",
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
-   "first": 72,
+   "first": 73,
    "last": 106,
    "mode": "loop",
    "inPlace": true,
@@ -3780,7 +3801,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
+   "why": "the user, 2026-11-29: \"vai fazer os birolhos com o máximo loop possível ... essa é a única regra\": the biggest seamless loop measured (build/video-cut/rcut.py longest_loop, seam up to 1.5 steps, 24+ frames): 73..106, 34 of 35, seam 1.12"
   },
   {
    "clip": "move-left",
@@ -3788,8 +3811,8 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/birolho-legs__walk",
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
-   "first": 107,
-   "last": 176,
+   "first": 108,
+   "last": 168,
    "mode": "loop",
    "inPlace": true,
    "figurePx": 632.7,
@@ -4139,7 +4162,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
+   "why": "the user, 2026-11-29: \"vai fazer os birolhos com o máximo loop possível ... essa é a única regra\": the biggest seamless loop measured (build/video-cut/rcut.py longest_loop, seam up to 1.5 steps, 24+ frames): 108..168, 61 of 70, seam 1.41"
   },
   {
    "clip": "move",
@@ -4147,8 +4172,8 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/birolho-legs__walk",
    "video": "Attachments/Birolho/BiroLegs/BirolhoWalkandATT2.mp4",
-   "first": 107,
-   "last": 176,
+   "first": 108,
+   "last": 168,
    "mode": "loop",
    "inPlace": true,
    "mirror": true,
@@ -4499,7 +4524,9 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
+   "why": "the user, 2026-11-29: \"vai fazer os birolhos com o máximo loop possível ... essa é a única regra\": the biggest seamless loop measured (build/video-cut/rcut.py longest_loop, seam up to 1.5 steps, 24+ frames): 108..168, 61 of 70, seam 1.41"
   }
  ],
  "bodyAtWhy": "docs/SPRITE_STANDARD.md: every standing pose has the ball where the idle has it, or he jumps sideways as a pose starts",
@@ -4525,5 +4552,8 @@
   }
  },
  "result": "cut-result-64-media.json",
- "frameCount": 64
+ "frameCount": 64,
+ "solidBody": {
+  "why": "the user, 2026-11-29 (asked about 20 times, back in the queue 5 times): the web under the Birolho's chin was see-through in the game (the ground showing through it); solidBody makes the half-clear body solid with the video's own colour, only the outer edge soft (measured on the chin: 12 % see-through before, 2 % after)"
+ }
 }

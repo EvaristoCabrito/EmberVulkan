@@ -156,7 +156,7 @@ class DialogScreen {
       const ImVec2 bsize{hasNext ? 104.0f : 64.0f, 30.0f};
       const ImVec2 p{textX + textW - bsize.x, areaBottom};
       ImGui::SetCursorScreenPos(p);
-      const bool buttonClicked = emberBigButton("##next", upperUtf8(hasNext ? tr("Próximo") : tr("Ok")).c_str(), p, bsize, true, 13.0f);
+      const bool buttonClicked = emberBigButton("##next", upperUtf8(hasNext ? tr("Próximo", "Next") : tr("Ok")).c_str(), p, bsize, true, 13.0f);
       const bool clickAnywhere = advanceRequested_;
       advanceRequested_ = false;
       if (clickAnywhere || buttonClicked) {

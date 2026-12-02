@@ -23,6 +23,7 @@ staff's orb or spikes) to boot row is `figureUnits` tall: the hero stands as tal
     python -I tools/scripts/sprites/video_sprite.py content/sprites/voss-veo/cut.json [--only clip,clip]
 """
 import argparse
+import importlib.util
 import json
 import os
 
@@ -82,14 +83,21 @@ def load_frames(src, first, last):
     return np.stack(rgb), np.stack(alpha)
 
 
-def load_sheet(sheet, first, last):
+def load_sheet(sheet, first, last, rgb_from=None):
     """A clip from a sprite sheet (the user's art already cut out: straight alpha, a TexturePacker-style JSON beside it with
     "frames": {"frame_NNN": {"frame": {x, y, w, h}, "duration": ms}}): frames first..last (0-based, the JSON's own numbering),
-    as float straight RGBA, and the frame time in ms (the JSON's median duration). Nothing is unmixed: the alpha is the art's."""
+    as float straight RGBA, and the frame time in ms (the JSON's median duration). Nothing is unmixed: the alpha is the art's.
+    `rgb_from`: another picture of the same grid (the sheet's normal map, Hydra's "-normal-map.webp") gives the colour channels,
+    the sheet its alpha, so the twin is cut exactly as the art."""
     path = os.path.join(ROOT, sheet)
     meta = json.load(open(os.path.splitext(path)[0] + ".json", encoding="utf-8"))["frames"]
     names = sorted(meta)
     img = np.asarray(Image.open(path).convert("RGBA"))
+    if rgb_from:
+        rgb = np.asarray(Image.open(os.path.join(ROOT, rgb_from)).convert("RGB"))
+        if rgb.shape[:2] != img.shape[:2]:
+            raise SystemExit(f"{rgb_from}: {rgb.shape[1]} x {rgb.shape[0]}, the sheet is {img.shape[1]} x {img.shape[0]}")
+        img = np.dstack([rgb, img[..., 3]])
     frames, durs = [], []
     for name in names[first:last + 1]:
         r = meta[name]["frame"]
@@ -98,6 +106,76 @@ def load_sheet(sheet, first, last):
     if len({f.shape for f in frames}) != 1:
         raise SystemExit(f"{sheet}: frames {first}..{last} differ in size")
     return frames, float(np.median(durs))
+
+
+def edge_from_figure(f, solid=250.0, reach=3.0):
+    """`edgeFromFigure` (the user, 2026-11-30, OldNeera's Hydra IdleV02: "i want to know where these white edges came from", "can you do
+    a better job ?"): a Hydra sheet keeps, in its see-through edge pixels, the light colour of the wall it was cut from (OldNeera: edges
+    ~165 grey around a ~40 dark figure), which the game draws as a white rim. Every pixel under `solid` alpha takes the colour of the
+    nearest solid pixel of the figure (the clear ones too, so the GPU's filtering bleeds no other colour in); the alpha stays the art's,
+    the solid pixels untouched. Only the rim within `reach` px of the solid figure: a thin see-through part of its own farther out (her
+    light bowstring) keeps its colour."""
+    from scipy import ndimage
+    a = f[..., 3]
+    core = a >= solid
+    if not core.any() or core.all():
+        return f
+    dist, (iy, ix) = ndimage.distance_transform_edt(~core, return_indices=True)
+    g = f.copy()
+    soft = ~core & ((dist <= reach) | (a == 0))
+    g[..., :3][soft] = f[..., :3][iy[soft], ix[soft]]
+    return g
+
+
+def light_wall(rgb, alpha, every=3):
+    """The wall behind a light effect, full size: each pixel's median over the clip's frames where neither the figure (its matte grown
+    7 px) nor a light is on it (the darker part of what was seen there: a spark passing is brighter than the wall); where the figure
+    always stands, the nearest seen wall on the same row (the floor beside her)."""
+    from scipy import ndimage
+    idx = range(0, len(rgb), every)
+    st = np.stack([np.asarray(rgb[i], np.float32) for i in idx])
+    ok = np.stack([ndimage.maximum_filter(alpha[i], 15) < 8 for i in idx])
+    lum = st.mean(-1)
+    seen = np.where(ok, lum, np.nan)
+    with np.errstate(all="ignore"):
+        cut = np.nanpercentile(seen, 60, axis=0)
+        ok &= lum <= cut[None] + 6
+        wall = np.nanmedian(np.where(ok[..., None], st, np.nan), 0)
+    for y in range(wall.shape[0]):
+        row = wall[y]
+        good = ~np.isnan(row[:, 0])
+        if good.any() and not good.all():
+            xs = np.nonzero(good)[0]
+            near = xs[np.clip(np.searchsorted(xs, np.arange(len(row))), 0, len(xs) - 1)]
+            row[~good] = row[near[~good]]
+    with np.errstate(all="ignore"):
+        return np.where(np.isnan(wall), np.nanmedian(wall.reshape(-1, 3), 0), wall).astype(np.float32)
+
+
+def light_key(rgb, body, wall, key):
+    """`lightKey`: light mixes over a wall like a screen (video = 1 - (1 - wall)(1 - light)), so the light is 1 - (1 - video) / (1 - wall):
+    white where the video burns white, whatever the wall was; under `knee` (0.08) it is the video's grain, left out; `gain` (1 = as
+    filmed). Drawn as a pixel whose colour is the light's own and whose alpha is its strength, so on any ground it shines as it did on
+    the wall. The figure (`body`, straight RGBA 0..255 from the matte) is laid over the light."""
+    knee, gain = float(key.get("knee", 0.08)), float(key.get("gain", 1.0))
+    c = np.asarray(rgb, np.float32) / 255.0
+    luma = np.array([0.2126, 0.7152, 0.0722], np.float32)
+    # the strength from the brightness (per channel, a near-white wall made the grain of each channel burst into colour)
+    y, wy = c @ luma, (wall / 255.0) @ luma
+    ae = np.clip(1 - (1 - y) / np.maximum(1 - wy, 0.12), 0, 1)
+    ae = np.clip((ae - knee) / (1 - knee) * gain, 0, 1)
+    # its colour: half the hue of the light it adds over the wall (the gold of the rays), half the video's own hue there (white where
+    # the video burns white), at full brightness
+    add = np.clip(c - wall / 255.0, 0, 1)
+    peak = add.max(-1, keepdims=True)
+    hue_add = add / np.maximum(peak, 1e-3)
+    hue_vid = c / np.maximum(c.max(-1, keepdims=True), 1e-3)
+    w = 0.5 * np.clip((peak - 0.08) / 0.17, 0, 1)   # the added light's hue only where it is strong (a faint one is grain: blue specks)
+    ce = (w * hue_add + (1 - w) * hue_vid) * 255.0
+    ab = np.clip(body[..., 3] / 255.0, 0, 1)
+    a = ab + ae * (1 - ab)
+    col = (body[..., :3] * ab[..., None] + ce * (ae * (1 - ab))[..., None]) / np.maximum(a[..., None], 1e-3)
+    return np.dstack([np.clip(col, 0, 255), a * 255.0]).astype(np.float32)
 
 
 def backdrop_plate(rgb, alpha, step=8):
@@ -191,6 +269,21 @@ def solid_body(rgb, alpha, plate, key):
     return np.dstack([fg, an * 255.0]).astype(np.float32)
 
 
+def solid_parts(frame, key):
+    """A clip's `solidParts` (the user, 2026-11-29, Neera's idle: "o arco e as flechas ... estão um pouco apagados, eu gostaria de um
+    carinho especial nessas areas para ficarem mais nitidas"): thin things the matte keeps half see-through (the arrows in a quiver, a
+    bow's string) made solid inside the given boxes only, the rest of the figure as cut. In each box (video pixels, [x0, y0, x1, y1])
+    the alpha rises from `lo` and is full from `hi`; the colour stays the one the cut already unmixed from the wall, so nothing of the
+    wall comes back with it."""
+    out = frame.copy()
+    lo, hi = key.get("lo", 0.08), key.get("hi", 0.5)
+    for x0, y0, x1, y1 in key["regions"]:
+        a = out[y0:y1, x0:x1, 3] / 255.0
+        ramp = np.clip((a - lo) / (hi - lo), 0, 1)
+        out[y0:y1, x0:x1, 3] = np.where(a > 0, np.maximum(a, ramp), 0) * 255.0
+    return out
+
+
 def wall_key(rgb, alpha, plate, key):
     """A clip's `wallKey` (the cast, 2026-10-20): inside a region of the video, whatever differs from the wall is figure too.
     The model drops a bright light against the dark wall as background and the staff's head with it (the cast's flash and
@@ -227,6 +320,94 @@ def wall_key(rgb, alpha, plate, key):
     p = plate.copy()
     p[y0:y1, x0:x1] = fit * win[..., None] + plate[y0:y1, x0:x1] * (1 - win[..., None])
     return a, p
+
+
+CAST_WORDS = ("cast", "spell")
+
+
+def is_cast_clip(c):
+    """The soft edge only where the user asked for it, clip by clip (`"edgeSoften": true` in that clip), never by itself (the user,
+    2026-11-28: "que porra de suavizar, eu pedi em específico"): no clip gets it from its name."""
+    return bool(c.get("edgeSoften", False))
+
+
+def cut_sides(alpha, strong=128, run=12):
+    """The sides where the matte's window (the video frame, or the matte's crop: the union of every frame's alpha) cuts the figure or
+    its effect straight: in some frame at least `run` pixels of the window's outermost two lines are solid (alpha > `strong`). A thing
+    that ends by itself inside the picture (a tentacle tip at its farthest reach, a cloud's soft rim) leaves at most a few faint pixels
+    there; a cloud cut by the edge leaves a solid straight line. Returns (window x0, y0, x1, y1, {side: True}) or None."""
+    any_a = alpha.max(0) > 8
+    ys, xs = np.nonzero(any_a)
+    if not len(xs):
+        return None
+    x0, x1, y0, y1 = int(xs.min()), int(xs.max()) + 1, int(ys.min()), int(ys.max()) + 1
+    lines = {"left": alpha[:, y0:y1, x0:x0 + 2], "right": alpha[:, y0:y1, x1 - 2:x1],
+             "top": alpha[:, y0:y0 + 2, x0:x1], "bottom": alpha[:, y1 - 2:y1, x0:x1]}
+    sides = {s: bool(((v > strong).reshape(len(v), -1).sum(1) >= run).any()) for s, v in lines.items()}
+    # the top and the bottom only at the picture's own edge: the floor line of feet, roots or a shell is flat and solid by nature (the
+    # mattes' crops in this project are side crops, so a crop line is a left or right one)
+    h, w = alpha.shape[1:]
+    sides["top"] = sides["top"] and y0 == 0
+    sides["bottom"] = sides["bottom"] and y1 == h
+    return x0, y0, x1, y1, sides
+
+
+def soften_edges(frames, alpha, band=0.04, grow=6):
+    """`edgeSoften` (the user, 2026-11-28, the Carnivorous Plant's poison mist reaching both sides of the picture: "tem que ter uma
+    maneira de suavizar as bordas ao invés de ter uma fumaça quadrada, isso seria útil em uma infinidade de castings"; "faz em todas as
+    cenas de casting que chegam na borda, coloque no pipeline ... para nunca sair do padrão"): in a casting scene whose effect is cut
+    straight by the picture's edge (cut_sides), the effect fades to nothing only right at that edge: in each frame, only the pixels within
+    `band` of the video's height (~29 px at 720p, ~43 px at 1080p) of the very spots where the effect touches the edge in that frame;
+    everything farther in keeps every pixel as drawn (the first version faded a wide strip measured from the figure's own box and took
+    the Omnieye's whole body: "focado no centro da imagem ao invés das bordas", "estava literalmente pegando 100% de área"). Colour
+    untouched, nothing resampled; only the alpha. Returns the sides softened."""
+    found = cut_sides(alpha)
+    if not found:
+        return []
+    x0, y0, x1, y1, sides = found
+    sides = [s for s, on in sides.items() if on]
+    if not sides:
+        return []
+    from scipy import ndimage
+    h, w = alpha.shape[1:]
+    f = max(8.0, band * h)
+    lines = {"left": (slice(y0, y1), slice(x0, x0 + 2)), "right": (slice(y0, y1), slice(x1 - 2, x1)),
+             "top": (slice(y0, y0 + 2), slice(x0, x1)), "bottom": (slice(y1 - 2, y1), slice(x0, x1))}
+
+    def ramp_of(a):
+        """1 everywhere except within `f` px of the spots where this frame's effect touches a cut edge (smoothstep, 0 at the spot)."""
+        seed = np.zeros((h, w), bool)
+        for s in sides:
+            seed[lines[s]] |= a[lines[s]] > 128
+        if not seed.any():
+            return None
+        d = ndimage.distance_transform_edt(~seed).astype(np.float32)
+        t = np.clip(d / f, 0.0, 1.0)
+        return t * t * (3.0 - 2.0 * t)
+    # ONLY THE EFFECT fades, never the body (the user, 2026-11-28: "porque eu suavizaria a cabeça do monstro?", "o conceito de
+    # suavizar só vale para efeitos especiais"): in every frame the creature is the biggest solid piece of the matte (alpha > 200: its head,
+    # claws, wings, crest, the staff in its hand) plus the body of the clip's first and last frames; all of it keeps every pixel as drawn.
+    # The protection is soft at its rim (a hard square-cornered one left a block of unfaded beam beside the Omnieye's roots, 2026-11-28).
+    still = (alpha[0] > 128) | (alpha[-1] > 128)
+
+    def protect(a):
+        solid = a > 200
+        lab, n = ndimage.label(solid)
+        body = still.copy()
+        if n:
+            body |= lab == (int(np.argmax(ndimage.sum(solid, lab, range(1, n + 1)))) + 1)
+        m = Image.fromarray(body.astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(2 * grow + 1))
+        return np.clip(np.asarray(m.filter(ImageFilter.GaussianBlur(grow)), np.float32) / 255.0 * 2.0, 0.0, 1.0)
+
+    # NEVER anything solid, only the effect (the user, 2026-11-28: "bordas que escapam e mais nada", "NUNCA SÓLIDO, SÓ EFEITOS"): a pixel
+    # the matte holds solid (alpha >= 230) is never touched, wherever it is; only the see-through effect at the escaping edge fades
+    for fr, a in zip(frames, alpha):
+        ramp = ramp_of(a)
+        if ramp is not None:
+            keep = np.maximum(ramp, protect(a))
+            keep[a >= 230] = 1.0
+            fr[..., 3] *= keep
+    return sides
 
 
 def resize_premultiplied(f, nw, nh):
@@ -392,13 +573,39 @@ def main():
                  "Todo laço é o maior laço possível (o maior trecho bom que emenda sem pulo, medido com build/video-cut/"
                  "seamless-loops.py) em first/last, não o vídeo inteiro: tire loopMin e loopMax do spec e corte de novo.")
 
+    # Os laços seamless pelo procedimento do usuário (2026-11-29, docs/SPRITE_STANDARD.md "Laços seamless"): luz igualada com média
+    # móvel circular de 5, nenhum quadro movido um a um (uma âncora por laço), 64 / 36 amostrados em círculo sem o quadro que fecha o
+    # laço, a conferência da ETAPA 6 no resultado. Um conjunto por vez (o usuário, 2026-11-29: "não quero mais nenhum comando global é
+    # sempre um por um cada caso é unico"): só no spec com `"seamlessProcedure": true`, posto quando aquela unidade é feita. NUNCA no
+    # Aldric nem no Garam ("aldric é o unico que funciona dont mess with aldric or Garam"): aldric* / garam* cortam como antes.
+    seamless_std = bool(spec.get("seamlessProcedure")) and not os.path.basename(here).startswith(("aldric", "garam"))
+    ml_spec = importlib.util.spec_from_file_location("maior_loop", os.path.join(os.path.dirname(os.path.abspath(__file__)), "maior_loop.py"))
+    maior_loop = importlib.util.module_from_spec(ml_spec)
+    ml_spec.loader.exec_module(maior_loop)
+
+    # A sheet clip with `normalMap` (the user, 2026-11-30, the Chain-Bound Penitent: "this one also has a normal map for us to try"):
+    # true = the Hydra normal map beside the sheet ("<sheet>-normal-map.webp"), or a path. Its twin clip "<clip>~n" is cut from that
+    # picture with the sheet's own alpha and none of the colour steps, so every crop, shift, pick and scale is the art's exactly; the
+    # game lights the art with it (sprites.hlsl). Red = right, green = up, blue = toward the viewer; a mirrored frame turns red over.
+    clips = []
     for c in spec["clips"]:
-        if only and c["clip"] not in only:
+        clips.append(c)
+        if c.get("normalMap") and "sheet" in c:
+            nm = c["normalMap"] if isinstance(c["normalMap"], str) else os.path.splitext(c["sheet"])[0] + "-normal-map.webp"
+            twin = {k: v for k, v in c.items() if k not in ("exposure", "colorMatch", "flatLight", "normalMap")}
+            clips.append(dict(twin, clip=c["clip"] + "~n", normalOf=nm))
+    for c in clips:
+        if only and c["clip"] not in only and c["clip"].split("~")[0] not in only:
             continue
         frame_ms = 1000.0 / FPS
+        # só os andares: a parada é a cena inteira como está, nunca mexida por este procedimento (o usuário, 2026-11-29: "IDLE é uma
+        # fucking cena inteira e ponto final", "idle não é um loop")
+        seamless = seamless_std and c.get("mode") == "loop" and c.get("kind") == "walk" and "sheet" not in c
         if "sheet" in c:
             # a sprite sheet (the Cultist's hit and death, 2026-10-22): the user's own frames and timing, alpha as drawn
-            frames, frame_ms = load_sheet(c["sheet"], c["first"], c["last"])
+            frames, frame_ms = load_sheet(c["sheet"], c["first"], c["last"], c.get("normalOf"))
+            if c.get("edgeFromFigure") and "normalOf" not in c:
+                frames = [edge_from_figure(f) for f in frames]
             if c.get("andBack"):
                 # `andBack` (the Embered Zombie's hit, 2026-11-12: "make a hit and fall from this fall video"): the frames
                 # played forward, then back to the first, so the start of a fall becomes a recoil that returns to the stance
@@ -414,6 +621,62 @@ def main():
             plate = backdrop_plate(rgb, alpha)
         if "sheet" in c:
             pass
+        elif "lightKey" in c:
+            # `lightKey` (the user, 2026-11-30, VesperaHolyStrike: "qual é a dificuldade em deixar a porra da luz, ela não tem nada a
+            # ver com o fundo"; "precisa desenvolver um método correto e já botar no pipeline"): an effect made of LIGHT (rays, a
+            # pillar, sparks, a glow) kept as light, on its `frames` [first, last]; the figure as the matte has it, over it
+            lo, hi = c["lightKey"].get("frames", [c["first"], c["last"]])
+            wall = light_wall(rgb, alpha)
+            # `bodyFill` {"low", "high", "above"} (the user, 2026-11-30, the Full Wolf's claw: the trail crossing him took his chest and
+            # paw out of the matte): inside the key's frames, what is darker than the wall above row `above` (his paws' line: the floor
+            # shadow stays out) is figure too, from `low` to `high` darker; the light is then laid under it as before
+            fill = c["lightKey"].get("bodyFill")
+            bodyA = alpha
+            if fill:
+                rows = np.arange(alpha.shape[1])[:, None] < int(fill["above"])
+                bodyA = alpha.copy()
+                for i in range(len(rgb)):
+                    if lo <= c["first"] + i <= hi:
+                        d = wall.mean(-1) - np.asarray(rgb[i], np.float32).mean(-1)
+                        k = np.clip((d - fill["low"]) / (fill["high"] - fill["low"]), 0, 1) * rows
+                        bodyA[i] = np.maximum(alpha[i], np.round(k * 255)).astype(alpha.dtype)
+                        # `close` px (the user, 2026-11-30: "all the middle frames are bad"): where the trail sweeps across him the
+                        # matte cut a band out of his body; the body bridged over gaps up to that wide, only where the video shows light
+                        # there, is solid with the video's own colour (the light over his fur, as filmed)
+                        if fill.get("close"):
+                            from scipy import ndimage
+                            r = int(fill["close"])
+                            disk = np.hypot(*np.mgrid[-r:r + 1, -r:r + 1]) <= r
+                            solid = bodyA[i] > 128
+                            bridged = ndimage.binary_closing(solid, structure=disk) & ~solid & rows
+                            # not wall: any channel more than `notWall` off the wall (the light over his fur can be as bright as
+                            # the wall but never its colour); the bare wall between his legs stays open
+                            off = np.abs(np.asarray(rgb[i], np.float32) - wall).max(-1) > float(fill.get("notWall", 12))
+                            bodyA[i][bridged & off] = 255
+            body = (lambda i: edge_key(rgb[i], bodyA[i], plate)) if c.get("edgeKey", spec.get("edgeKey")) else (lambda i: unmix(rgb[i], bodyA[i], plate))
+            frames = [light_key(rgb[i], body(i), wall, c["lightKey"]) if lo <= c["first"] + i <= hi else body(i) for i in range(len(rgb))]
+            # `lightOver` (the user, 2026-11-30, choosing "his body from the filled cut with the glowing trail laid OVER him"): where the
+            # fill closed the band the trail cut through him, his fur there is the nearest solid fur beside it and the trail's light is
+            # screened on top of it (light = what the video shows brighter than that fur), so the trail shines in front of his chest
+            if fill and fill.get("lightOver"):
+                from scipy import ndimage
+                knee, gain = float(c["lightKey"].get("knee", 0.08)), float(c["lightKey"].get("gain", 1.0))
+                for i in range(len(rgb)):
+                    if not lo <= c["first"] + i <= hi:
+                        continue
+                    band = (bodyA[i].astype(np.int32) > alpha[i].astype(np.int32) + 64) & (alpha[i] < 128)
+                    solid = alpha[i] > 200
+                    if not band.any() or not solid.any():
+                        continue
+                    _, (iy, ix) = ndimage.distance_transform_edt(~solid, return_indices=True)
+                    f = frames[i]
+                    fur = f[..., :3][iy, ix] / 255.0
+                    v = np.asarray(rgb[i], np.float32) / 255.0
+                    light = np.clip(1 - (1 - v) / np.maximum(1 - fur, 0.03), 0, 1)
+                    light = np.clip((light - knee) / (1 - knee) * gain, 0, 1)
+                    col = 1 - (1 - fur) * (1 - light)
+                    f[..., :3][band] = col[band] * 255.0
+                    f[..., 3][band] = 255.0
         elif "wallKey" in c:
             # a key's `frames` [first, last] (video numbering) limits it to those frames (the death: only while the staff falls)
             lo, hi = c["wallKey"].get("frames", [c["first"], c["last"]])
@@ -426,11 +689,16 @@ def main():
             frames = [edge_key(rgb[i], alpha[i], plate) for i in range(len(rgb))]
         else:
             frames = [unmix(rgb[i], alpha[i], plate) for i in range(len(rgb))]
+        if "solidParts" in c and "sheet" not in c:
+            frames = [solid_parts(f, c["solidParts"]) for f in frames]
         if "dropLoose" in c:
             # {"from": video frame, "gap": px}: from that frame on, the body only (drop_loose); before the boot rows and the clip's box
             dl = c["dropLoose"]
             k = dl["from"] - c["first"]
             frames = [drop_loose(f, dl.get("gap", 6)) if i >= k else f for i, f in enumerate(frames)]
+        # every casting scene whose effect is cut straight by the picture's edge: the effect fades to nothing before that edge
+        # (soften_edges; the user, 2026-11-28: "faz em todas as cenas de casting que chegam na borda ... para nunca sair do padrão")
+        softened = soften_edges(frames, alpha) if "sheet" not in c and is_cast_clip(c) else []
         if "mirrorFrom" in c:
             # `mirrorFrom` (the user, 2026-10-28, the Giant Beetle's fall: "no final quando ele morre ele vira para o lado errado"):
             # the video's frames from this one on (video numbering) are turned left for right, before anything else, about the
@@ -450,6 +718,9 @@ def main():
                 return g
 
             frames = [turned(f) if i >= k else f for i, f in enumerate(frames)]
+            if "normalOf" in c:  # a normal map's turned frames point the other way: red turned over
+                for f in frames[k:]:
+                    f[..., 0] = 255.0 - f[..., 0]
         if "exposure" in c:
             # `exposure` (stops; the user, 2026-10-24, Isolde's hit on a darker stone-wall set: "a shade lighter to match the
             # other light"): the figure's colour scaled in linear light, as more light on her, the alpha untouched
@@ -481,6 +752,9 @@ def main():
             info["colorMatch"] = c["colorMatch"]["reference"]
         if "mirrorFrom" in c:
             info["mirrorFrom"] = c["mirrorFrom"]
+        if softened:
+            info["edgeSoften"] = softened
+            print(f"{c['clip']}: the effect cut by the picture's {' / '.join(softened)} edge fades out before it (edgeSoften)")
         # Every video is framed its own way (the cast is landscape, ~660 px of figure; the staff counter ~4% closer than the
         # idle) and he steps in some (both strikes settle back in their first half second): each clip's frames are set on
         # its own feet line, and its median hood top to boot row is `figureUnits` tall, so he stands as tall on the same
@@ -494,9 +768,12 @@ def main():
             ys, xs = np.nonzero(al[0][rows[0]:rows[1]] > 128)
             mid = int(np.median(xs))
             cols = (max(0, mid - 110), min(w, mid + 110))
+            # the procedure's walks (`seamless`) follow the body's TEXTURE (grey x alpha), not its alpha: a big solid body (the horse's
+            # barrel) is one flat blot in the alpha, every shift matches it and the old tracker ran 40 px a frame off (2026-11-29)
+            trk = [f[..., :3].mean(-1) * (f[..., 3] > 128) for f in frames] if seamless else al
             x_off = [0]
             for i in range(1, n):
-                x_off.append(x_off[-1] - body_shift(al[i - 1], al[i], rows, cols))
+                x_off.append(x_off[-1] - body_shift(trk[i - 1], trk[i], rows, cols))
             if c.get("inPlace"):
                 # `inPlace` (the Ashes Crawler, 2026-11-06): the video already walks in place; its wide flat shell fools the body
                 # patch's tracking (the error adds up past the frame's width), so no frame is moved sideways
@@ -507,6 +784,10 @@ def main():
                 # sole_row, which read the belly as the feet; the video's floor row is the feet line and no frame is moved
                 soles = [int(c.get("floorRow", spec.get("floorRow")))] * n
             target = int(np.median(soles))
+            if seamless:
+                # ETAPA 4: uma âncora por laço (a linha mediana), nenhum quadro levantado ou baixado um a um (o tremido); só o
+                # deslocamento de lado de um andar que atravessa o vídeo (sem `inPlace`) continua como estava
+                soles = [target] * n
             frames = [shifted(f, x_off[i], target - soles[i]) for i, f in enumerate(frames)]
             if "loopMin" in c:
                 s, e, seam = best_loop(frames, c["loopMin"], c["loopMax"])
@@ -546,6 +827,8 @@ def main():
             else:
                 sole = int(np.median(boots))
                 height = float(np.median([boots[i] - tops[i] for i in range(n)]))
+            if seamless:
+                boots = [sole] * n  # ETAPA 4: uma âncora por laço, nenhum quadro movido um a um
             frames = [shifted(f, 0, sole - boots[i]) if boots[i] != sole else f for i, f in enumerate(frames)]
             info["bootRow"], info["bootRows"] = sole, [int(min(boots)), int(max(boots))]
             print(f"{c['clip']}: boot rows {min(boots)}..{max(boots)} -> {sole}")
@@ -589,6 +872,38 @@ def main():
             cycle = frames + frames[-2:0:-1]
             frames = cycle[r:] + cycle[:r]
             info["zeroFrame"] = c["zeroFrame"]
+        if seamless and c.get("flatLight") is not False and not isinstance(c.get("flatLight"), dict):
+            # ETAPA 3: todo laço com a luz igualada à média do laço inteiro, cada quadro (sem suavizar: no cavalo, 2026-11-29, a média
+            # móvel de 5 deixou 6% de brilho a mais na volta, 3,3x o maior passo entre vizinhos: o pisco que a etapa quer tirar)
+            c = dict(c, flatLight=True)
+        if c.get("flatLight"):
+            # `flatLight` (the user, 2026-11-28, Voss's walk up: "a luz muda um pouco ao longo do loop ... a diferença de luz aparece
+            # como um 'pisco' a cada repetição"): every frame of the loop brought to the loop's own mean light. Per frame, the mean of
+            # each channel (linear light) over the opaque pixels only; multiplier = the loop's mean / the frame's, per channel, applied
+            # to the frame's colour; pose, place, size, alpha and frame count untouched. Done on the whole loop before a copy picks its
+            # frames, so Alta, Média, Leve and Cinemática get the same correction. {"smooth": 5} = the multipliers averaged over that
+            # many frames, circular (only if the seam still flickers after the plain correction).
+            def lin(v):
+                v = v / 255.0
+                return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+            means = np.array([lin(f[..., :3][f[..., 3] >= 250].astype(np.float64)).mean(0) for f in frames])
+            mult = means.mean(0) / means
+            sm = int(c["flatLight"].get("smooth", 0)) if isinstance(c["flatLight"], dict) else 0
+            if sm > 1:
+                h = sm // 2
+                mult = np.array([mult[[(i + k) % len(mult) for k in range(-h, h + 1)]].mean(0) for i in range(len(mult))])
+            luma = np.array([0.2126, 0.7152, 0.0722])
+            before = means @ luma
+            for f, g in zip(frames, mult):
+                x = lin(f[..., :3].astype(np.float64)) * g
+                f[..., :3] = np.where(x <= 0.0031308, x * 12.92, 1.055 * np.clip(x, 0, 1) ** (1 / 2.4) - 0.055).clip(0, 1) * 255
+            after = np.array([lin(f[..., :3][f[..., 3] >= 250].astype(np.float64)).mean(0) for f in frames]) @ luma
+            info["flatLight"] = {"before": [round(float(before.min()), 5), round(float(before.max()), 5)],
+                                 "after": [round(float(after.min()), 5), round(float(after.max()), 5)],
+                                 "seamAfter": round(float(abs(after[-1] - after[0])), 6),
+                                 "neighbourMaxAfter": round(float(np.abs(np.diff(after)).max()), 6)}
+            print(f"{c['clip']}: flatLight {info['flatLight']}")
         # `frameCount` (a clip's or the spec's; the user, 2026-10-22, "Slime36 with 36 frames per animation"): that many of the
         # clip's frames, picked evenly from its first to its last, each kept as it is (no blend); the clip keeps its duration
         n_full = len(frames)
@@ -600,7 +915,12 @@ def main():
             m |= f[..., 3] > 0
         want_n = c.get("frameCount", spec.get("frameCount"))
         if want_n and want_n < n_full:
-            pick = [round(k * (n_full - 1) / (want_n - 1)) for k in range(want_n)]
+            if seamless:
+                # ETAPA 5: o laço amostrado em círculo, o fim exclusivo (o quadro que fecharia o laço é o próprio quadro 0): cada
+                # troca anda o mesmo tanto, a volta também; a duração não muda. Menor que 64 / 36: fica como está, nunca esticado
+                pick = [k * n_full // want_n for k in range(want_n)]
+            else:
+                pick = [round(k * (n_full - 1) / (want_n - 1)) for k in range(want_n)]
             frames = [frames[k] for k in pick]
             frame_ms = frame_ms * n_full / want_n
             info["frameCountFrom"] = n_full
@@ -657,6 +977,7 @@ def main():
         units_out = clip_units_px * w0 / nw if scale < 1.0 else clip_units_px
         sole_out = (sole - y0 + 0.5) * nh / h0 - 0.5
         bb = np.zeros((nh, nw), bool)
+        drawn = []  # the frames as the game draws them, for the ETAPA 6 check of a loop
         for i, f in enumerate(frames):
             if x0 >= 0 and x1 <= f.shape[1]:
                 cut = f[y0:y1, x0:x1]
@@ -672,7 +993,11 @@ def main():
                 px = despeck(px, dsp["maxArea"] * scale * scale, dsp["minGap"] * scale)
             if c.get("mirror"):  # the clip faces the other way in its video (the slime's strike): turned to face as the others
                 px = np.ascontiguousarray(px[:, ::-1])
+                if "normalOf" in c:  # the normal map's right is now left: red turned over
+                    px[..., 0] = 255 - px[..., 0]
             bb |= px[..., 3] > 60
+            if seamless:
+                drawn.append(px[::2, ::2].copy())  # half size: the check's own reduction is coarser; the memory stays small
             Image.fromarray(px, "RGBA").save(os.path.join(out_dir, f"{c['clip']}-{i + 1}.png"), optimize=False, compress_level=6)
         nat = [nw, nh]
         bys, bxs = np.nonzero(bb)
@@ -685,6 +1010,13 @@ def main():
                     box={"w": round(nat[0] * units_out, 5), "h": round(nat[1] * units_out, 5),
                          "foot": round(float(nh - 1 - sole_out) * units_out, 5)},
                     pattern=os.path.relpath(os.path.join(out_dir, f"{c['clip']}-{{}}.png"), ROOT).replace("\\", "/"))
+        if drawn:
+            # ETAPA 6, numérica (maior_loop.loop_check): se falhar, nada é remendado; fica escrito qual conferência falhou
+            info["loopCheck"] = maior_loop.loop_check(drawn)
+            q = info["loopCheck"]
+            print(f"{c['clip']}: ETAPA 6 {'ok' if q['ok'] else 'FALHOU: ' + ', '.join(q['failed'])} (emenda {q.get('seam')}, "
+                  f"luz {q.get('light')}, posição {q.get('position')})")
+            del drawn
         if "impactFrame" in c:
             info["impact"] = round((c["impactFrame"] - c["first"]) / n_full, 4)
         if "releaseFrame" in c:  # a bow pose: the share at which the arrow leaves the bow (the game's arrow flies from there)

@@ -39,11 +39,10 @@
    "src": "build/video-cut/redo-sonnet/zombie-dog__big-walkattack",
    "video": "Attachments/BigZombie_dog_walk_and_attack_6e721e64_720p.mp4",
    "first": 13,
-   "last": 123,
+   "last": 119,
    "mode": "loop",
-   "why": "walking in place, facing right, until he crouches for the leap at ~124",
-   "version": "r01",
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
+   "why": "walking in place, facing right: the whole walk of the video, 13-119 (the user, 2026-11-27: \"eu quero que fique igual do vídeo e ponto final\"; 120-123 already crouch for the leap: \"pegaram um loop inexistente\": 13-123 began on him still standing and jumped 6.6 steps at its seam)",
+   "version": "r01"
   },
   {
    "clip": "atk",
@@ -65,12 +64,13 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/zombie-dog__big-hitdeath",
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 16,
-   "last": 62,
+   "first": 14,
+   "last": 68,
    "standUntil": 20,
    "mode": "once",
-   "why": "recoils from ~20, rears with a front paw up at ~36..40, standing again by ~60",
-   "version": "r01"
+   "why": "the head jerks up from 14, rears 36-42, standing again by 68",
+   "version": "r01",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix-after-matte.py)"
   },
   {
    "clip": "death",
@@ -78,12 +78,13 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/zombie-dog__big-hitdeath",
    "video": "Attachments/BigZombie_dog_animation_reference_efc4c366_720p.mp4",
-   "first": 144,
-   "last": 205,
+   "first": 127,
+   "last": 215,
    "standUntil": 150,
    "mode": "once",
-   "why": "stumbles at ~152, down by ~168, lying still from ~176",
-   "version": "r01"
+   "why": "the head sinks from 127, stumbles 146-160, down by 186, the last twitch at 215 (lies still after it)",
+   "version": "r01",
+   "whyRead": "read on the video's numbered frames by eye, 2026-11-27 (review-fix-after-matte.py)"
   }
  ]
 }

@@ -1215,7 +1215,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-1__main",
    "video": "Attachments/Birolho/BirolhoIdlewalkUpSidewaysattCast.mp4",
    "first": 160,
-   "last": 194,
+   "last": 187,
    "mode": "once",
    "impactFrame": 172,
    "standUntil": 164,
@@ -1808,7 +1808,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (atk 160..187)"
   },
   {
    "clip": "cast",
@@ -1816,8 +1817,8 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/birolho-1__main",
    "video": "Attachments/Birolho/BirolhoIdlewalkUpSidewaysattCast.mp4",
-   "first": 192,
-   "last": 239,
+   "first": 188,
+   "last": 238,
    "mode": "once",
    "impactFrame": 210,
    "standUntil": 194,
@@ -2410,7 +2411,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (cast 188..238)"
   },
   {
    "clip": "hit",
@@ -2418,8 +2420,8 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/birolho-1__hit",
    "video": "Attachments/Birolho/Birolho_reacts_to_hit_and_2c5336c6_1080p.mp4",
-   "first": 1,
-   "last": 69,
+   "first": 8,
+   "last": 62,
    "mode": "once",
    "impactFrame": 12,
    "standUntil": 4,
@@ -2812,7 +2814,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (hit 8..62)"
   },
   {
    "clip": "death",
@@ -2821,7 +2824,7 @@
    "src": "build/video-cut/redo-sonnet/birolho-1__hit",
    "video": "Attachments/Birolho/Birolho_reacts_to_hit_and_2c5336c6_1080p.mp4",
    "first": 70,
-   "last": 142,
+   "last": 139,
    "mode": "once",
    "standUntil": 76,
    "figurePx": 754.0,
@@ -3213,7 +3216,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (death 70..139)"
   },
   {
    "clip": "fold",
@@ -3221,7 +3225,7 @@
    "kind": "stand",
    "src": "build/video-cut/redo-sonnet/birolho-1__retract",
    "video": "Attachments/Birolho/Birolho_retracting_limbs_and_flo…_e8745763_1080p.mp4",
-   "first": 30,
+   "first": 0,
    "last": 93,
    "mode": "once",
    "standUntil": 31,
@@ -3610,7 +3614,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "why": "the user, 2026-11-29: \"it doesnt look like he has all the requested frames and animations\"; \"esse abrir e fechar, eu nunca vi completa\": every move whole, as the file names say, boundaries checked frame by frame (fold 0..93)"
   },
   {
    "clip": "move-up",
@@ -3618,8 +3623,8 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/birolho-1__walkup",
    "video": "Attachments/Birolho/Birolho_walkingUP_in_place_43a1078e_1080p.mp4",
-   "first": 0,
-   "last": 93,
+   "first": 7,
+   "last": 82,
    "mode": "loop",
    "inPlace": true,
    "figurePx": 873.9,
@@ -4014,7 +4019,9 @@
     ]
    },
    "scaleTo": 610,
-   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)"
+   "scaleWhy": "measured 2026-11-26 on the r02 cut: standing on his legs, the walk away was 6.73 units tall and the side walk 4.44 against the walk toward the camera 5.14 (the Birolho Legs: 6.06 / 5.74 / 5.83); one height for the three walks (docs/SPRITE_STANDARD.md, the same size in every pose)",
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
+   "why": "the user, 2026-11-29: \"vai fazer os birolhos com o máximo loop possível ... essa é a única regra\": the biggest seamless loop measured (build/video-cut/rcut.py longest_loop, seam up to 1.5 steps, 24+ frames): 7..82, 76 of 94, seam 1.40"
   },
   {
    "clip": "move-down",
@@ -5839,5 +5846,8 @@
   }
  },
  "result": "cut-result-64-media.json",
- "frameCount": 64
+ "frameCount": 64,
+ "solidBody": {
+  "why": "the user, 2026-11-29 (asked about 20 times, back in the queue 5 times): the web under the Birolho's chin was see-through in the game (the ground showing through it); solidBody makes the half-clear body solid with the video's own colour, only the outer edge soft (measured on the chin: 12 % see-through before, 2 % after)"
+ }
 }

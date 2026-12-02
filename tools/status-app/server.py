@@ -8,18 +8,26 @@ already running, --open only opens the page.
 http://127.0.0.1:8737/ is the page (index.html next to this file), /api/status the data it shows. The user, 2026-11-26: "cant you just
 make a proper app that shows what youre doing and doesnt look like a DOS trash?"; it replaces the console progress tables.
 
-It only READS: the Windows process list (command lines and start times), the alpha-NNNN.png files in the matte folders, the clip folders
-of a cut, the tails of the queue logs, the queue scripts (build/video-cut/*.ps1, run_all.ps1) and build/RODANDO.md. It never starts,
-stops, reorders or relaunches a job, opens no window and answers only this PC (127.0.0.1). One snapshot at most every 10 s, whatever the
-number of open pages; queue scripts, specs, folder counts and log tails are cached until their files change. Speeds and finish times are
-only measured ones: the time between the newest alpha files of a running matte (or the "s a frame" its log writes), the time per part of a
-running cut. --once prints one snapshot as JSON and exits.
+It READS: the Windows process list (command lines and start times), the alpha-NNNN.png files in the matte folders, the clip folders
+of a cut, the tails of the queue logs, the queue scripts (build/video-cut/*.ps1, run_all.ps1, the Python matte lanes fila-*.py) and
+build/RODANDO.md. It never starts, stops, reorders or relaunches a job, opens no window and answers only this PC (127.0.0.1). One snapshot at
+most every 10 s, whatever the number of open pages; queue scripts, specs, folder counts and log tails are cached until their files change.
+Speeds and finish times are only measured ones: the time between the newest alpha files of a running matte (or the "s a frame" its log
+writes), the time per part of a running cut.
+
+The saved list (the user, 2026-11-29: "é para salvar tudo sempre nunca perder o tracking de nenhum trabalho programado"): every job any
+queue script on disk puts in line, of any age, and every job seen running is kept in build/status-app/saved-list.json for good (a backup
+copy beside it, hourly). Nothing is ever taken off it: a job only moves between running, in line, still to do and done. The reader records
+every 30 s while it runs, page open or not; that file is the only thing it writes. --saved-list names another file (a test copy).
+--once prints one snapshot as JSON (and records it) and exits.
 """
 import argparse
+import ast
 import ctypes
 import json
 import os
 import re
+import shutil
 import socket
 import sys
 import threading
@@ -35,8 +43,6 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 VC = os.path.join(ROOT, "build", "video-cut")
 NOTES = os.path.join(ROOT, "build", "RODANDO.md")
 SNAPSHOT_EVERY = 10.0      # seconds: the page asks every 15 s; more pages never mean more work
-STOPPED_HOURS = 48         # a queue that is not running is listed as stopped while its log is younger than this
-FINISHED_HOURS = 12        # and as finished (its log ends with "all done") while younger than this
 NC = os.path.normcase
 
 
@@ -88,6 +94,8 @@ FOLDER_UNITS = {
     "giant-spider": "Giant Spider", "corrosive-slime": "Corrosive Slime", "ashes-crawler": "Ashes Crawler",
     "apparition-centre": "Apparition", "hypostasis": "Hypostasis", "telesm": "Telesm", "sickrat": "Sick Rat", "nekomata": "Nekomata",
     "omnieye": "Omnieye", "garran": "Garam", "voss": "Voss", "witch": "Witch", "bat": "Bat", "sahagin": "Sahagin",
+    "garam-wolfa": "Garam Full Wolf", "garam-wolfb": "Garam Red Wolf", "garam-werewolf": "Garam Werewolf", "familiar-base": "Familiar Base",
+    "garam-wolf-a": "Garam Full Wolf", "garam-wolf-b": "Garam Red Wolf", "isolde-veo-34": "Isolde", "salazar-v2": "Salazar",
 }
 SCRIPT_UNITS = {
     "garam": "Garam", "garran": "Garam", "neera": "Neera", "neera2": "Neera", "neera3": "Neera", "vespera": "Vespera",
@@ -96,7 +104,13 @@ SCRIPT_UNITS = {
     "birolhos-r": "Birolhos", "birolho1": "Birolho", "birolho": "Birolho", "skeleton-r": "Skeleton Warrior", "bat": "Bat",
     "isolde": "Isolde", "kael": "Kael", "aldric": "Aldric", "beetle": "Beetle", "beetle-1080": "Deepground Beetle",
     "animals": "Animals", "hypostasis": "Hypostasis", "telesm": "Telesm", "voss": "Voss", "witch": "Witch",
+    "garam-wolfa": "Garam Full Wolf", "garam-wolfb": "Garam Red Wolf", "garam-werewolf": "Garam Werewolf",
+    "familiar-base": "Familiar Base", "salazar-v2": "Salazar", "salazar": "Salazar", "apostasis": "Apostasis",
 }
+# a script whose first word names the unit (corte-unidade.py familiar: build the Familiar Base for the game)
+UNIT_ARG_SCRIPTS = {"corte-unidade": ("cut it and put it into the game", "cutting it and putting it into the game")}
+KEY_UNITS = {"familiar": "Familiar Base", "garam-werewolf": "Garam Werewolf", "salazar": "Salazar", "wolfa": "Garam Full Wolf",
+             "wolfb": "Garam Red Wolf", "apostasis": "Apostasis"}
 SPECIAL_SCRIPTS = {
     "seamless-cut": ("Every unit", "longest seamless walk loops"),
     "seamless-loops": ("Every unit", "measuring the walk loops"),
@@ -157,7 +171,12 @@ def unit_of_folder(name):
     if n in FOLDER_UNITS:
         return FOLDER_UNITS[n]
     base = re.sub(r"-(r\d*|veo|hr|1080|v\d+|src)$", "", n)
-    return FOLDER_UNITS.get(base) or titled(base)
+    if base in FOLDER_UNITS:
+        return FOLDER_UNITS[base]
+    for k in sorted(FOLDER_UNITS, key=len, reverse=True):     # voss-recoil, voss-castv3 -> Voss
+        if base.startswith(k + "-"):
+            return FOLDER_UNITS[k]
+    return titled(base)
 
 
 def anim_of(name):
@@ -174,6 +193,8 @@ def matte_names(out):
     """(unit, animation) of a matte folder: build/video-cut/vespera-r/ud3 -> Vespera, walk up and down."""
     rel = os.path.relpath(out, NC(VC)) if out.startswith(NC(VC)) else os.path.basename(os.path.dirname(out)) + os.sep + os.path.basename(out)
     parts = [p for p in rel.split(os.sep) if p and p != ".."]
+    if len(parts) >= 3 and re.search(r"\d{8}", parts[0]):  # achados-20261129\telesm\idle: a dated batch folder, the unit below it
+        parts = parts[1:]
     if len(parts) == 1:
         return unit_of_folder(parts[0]), ""
     if len(parts) == 2 and parts[0].lower() in ANIMS:      # updown\sickrat: the move first, the unit second
@@ -200,7 +221,7 @@ def unit_of_script(name):
             return SCRIPT_UNITS[k]
     if s.startswith("queue-"):
         return unit_of_script(s[6:])
-    return titled(s.split("-")[0]) if s else "Sprites"
+    return unit_of_folder(s) if s else "Sprites"       # deepground-beetle-r -> Deepground Beetle, armored-lancer -> Armored Lancer
 
 
 def step_words(script, args, table):
@@ -213,6 +234,9 @@ def step_words(script, args, table):
         unit, what = SPECIAL_SCRIPTS[stem]
         words = [table.get(a.lower(), a) for a in args]
         return unit, what + (": " + ", then ".join(words) if words else "")
+    if stem in UNIT_ARG_SCRIPTS and args:
+        key = args[0].lower()
+        return KEY_UNITS.get(key) or unit_of_folder(key), UNIT_ARG_SCRIPTS[stem][0 if table is STEP_TODO else 1]
     unit = unit_of_script(name)
     words = [table.get(a.lower(), a) for a in args if a.lower() not in ("both",)]
     if not words:
@@ -279,10 +303,11 @@ def _cmdline(nt, h):
 
 
 def _started(k32, h):
+    """(when it started, the processor seconds it has used so far)."""
     c, e, k, u = (ctypes.c_ulonglong() for _ in range(4))
     if not k32.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e), ctypes.byref(k), ctypes.byref(u)):
-        return None
-    return (c.value - 116444736000000000) / 1e7
+        return None, None
+    return (c.value - 116444736000000000) / 1e7, (k.value + u.value) / 1e7
 
 
 def list_processes():
@@ -313,9 +338,97 @@ def list_processes():
             continue
         try:
             p["cmd"] = _cmdline(nt, h)
-            p["start"] = _started(k32, h)
+            p["start"], p["cpu"] = _started(k32, h)
         finally:
             k32.CloseHandle(h)
+    return out
+
+
+def matte_lock(procs):
+    """Mattes that wait for each other and so never start (the user, 2026-11-30 3:05 AM: "matte is not running"): video_matte.py waits
+    until every python process whose command line has the word video_matte.py and started before it has ended (its own parent and
+    children aside), and a lane waits for the matte it runs. A lane that carries the word itself (fila-salazar-primeiro.py
+    --holds-the-turn-of video_matte.py) is older than every matte another lane starts while it lives: its next matte then waits for that
+    one, which waits for the lane. Returns the circle, each process once, or []."""
+    word = [p for p in procs if p["name"].lower() == "python.exe" and p.get("start") and "video_matte.py" in (p.get("cmd") or "").lower()]
+    real = {p["pid"] for p in word if re.search(r"sprites[\\/]+video_matte\.py", p.get("cmd") or "", re.I)}
+    waits = {}
+    for m in word:
+        if m["pid"] in real:
+            waits[m["pid"]] = [e["pid"] for e in word if e is not m and e["pid"] != m["ppid"] and e["ppid"] != m["pid"]
+                               and (e["start"], e["pid"]) < (m["start"], m["pid"])]
+        else:
+            waits[m["pid"]] = [e["pid"] for e in word if e["ppid"] == m["pid"]]
+    state, path = {}, []
+
+    def visit(pid):
+        state[pid] = 1
+        path.append(pid)
+        for nxt in waits.get(pid, ()):
+            if state.get(nxt) == 1:
+                return path[path.index(nxt):]
+            if not state.get(nxt):
+                found = visit(nxt)
+                if found:
+                    return found
+        state[pid] = 2
+        path.pop()
+        return None
+
+    for pid in waits:
+        if not state.get(pid):
+            found = visit(pid)
+            if found:
+                return [next(p for p in word if p["pid"] == x) for x in found]
+    return []
+
+
+def cut_turn_block(procs, act):
+    """After-matte steps held behind one that only waits (the user, 2026-11-30 10:50 AM: "no cuts running"): every after-matte step
+    waits at its start for each after-matte step started before it (animals-after-matte.py, one cut step at a time), so a step that sits
+    in its own wait for mattes hours away (isolde-v2-after-matte.py all, 4:40 AM) holds every cut started after it. Only when nothing of
+    the cut side moves (no cut, apply, sizes or cook, no after-matte step using the processor). Returns (since when, [the waiting steps])
+    or None."""
+    py = [p for p in procs if p["name"].lower() == "python.exe" and p.get("start")]
+    if any(p["name"].lower() == "cooker.exe" for p in procs) or any(
+            re.search(r"video_sprite\.py|apply_sprite|cook-once|cook-now|frame_scale", p.get("cmd") or "", re.I) for p in py):
+        return None
+    steps = sorted([p for p in py if re.search(r"-after-matte\.py", p.get("cmd") or "", re.I)], key=lambda p: (p["start"], p["pid"]))
+    if not steps or any(act.get(p["pid"], 0) > 0.05 for p in steps):
+        _cut_idle.clear()
+        return None
+    # since 2026-11-30 5 PM a step no longer waits for the older ones (animals-after-matte.py); what holds a step now is its own wait
+    # (Isolde V2's probe counted itself and saw a cut forever, 11:30 PM, the user: "always a mess in this line"): steps that wait while
+    # no cut, apply or cook runs, for 3 minutes or more (a gap between two cuts is not a stall), each with its log's last line
+    t0 = _cut_idle.setdefault("since", time.time())
+    if time.time() - t0 < 180:
+        return None
+    return t0, steps
+
+
+_cut_idle = {}
+
+
+_cpu = {}       # process id -> (start, processor seconds, when read): how busy each job is between two readings
+
+
+def busy_now(procs, now):
+    """{process id: processor cores in use since the reading at least 5 s before} for the processes read before; a job that sleeps
+    while it waits its turn uses ~0 (the user, 2026-11-29: "diz que tem 5 trabalhos em andamento mas nenhum deles se move")."""
+    out, alive = {}, set()
+    for p in procs:
+        if p.get("cpu") is None or not p.get("start"):
+            continue
+        alive.add(p["pid"])
+        prev = _cpu.get(p["pid"])
+        if prev and abs(prev[0] - p["start"]) < 1 and now - prev[2] >= 5:
+            out[p["pid"]] = max(0.0, p["cpu"] - prev[1]) / (now - prev[2])
+        if not prev or abs(prev[0] - p["start"]) >= 1 or now - prev[2] >= 5:
+            _cpu[p["pid"]] = (p["start"], p["cpu"], now)
+    for pid in [k for k in _cpu if k not in alive]:
+        del _cpu[pid]
+    for pid in [k for k in _cutwrites if k not in alive]:
+        del _cutwrites[pid]
     return out
 
 
@@ -791,8 +904,159 @@ def scan(t, env, funcs, depth=0):
 _plans = {}
 
 
+# Python queues (the matte lanes, fila-recortes*.py, 2026-11-29): a script in build/video-cut that runs video_matte.py itself, one video
+# after another, from its own matte("unit", video, "out", first, last) lines, from_list("unit", "x-after-matte.py") (that script's VIDEOS
+# rows and D folder) and a json.load(...) list of {out, first, last}. Read with ast and regexes; nothing in it is ever run.
+RX_PQ_FROM = re.compile(r'^\s*from_list\(\s*"[^"\n]*"\s*,\s*"([^"\n]+\.py)"\s*\)')
+RX_PQ_MATTE = re.compile(r'^\s*matte\(\s*"[^"\n]*"\s*,\s*[^,\n]+,\s*"([^"\n]+)"\s*,\s*(\d+)\s*,\s*(\d+)')
+RX_PQ_JSON = re.compile(r'json\.load\(\s*open\(\s*os\.path\.join\(\s*\w+\s*,\s*"([^"\n]+\.json)"')
+RX_PQ_LOG = re.compile(r'(?m)^LOG\s*=\s*os\.path\.join\(\s*\w+\s*,\s*"([^"\n]+)"\s*\)')
+RX_PQ_SUB = re.compile(r'subprocess\.run\(.*os\.path\.join\(\s*V\s*,\s*"([\w\-]+\.py)"\s*\)')   # a lane that runs another lane at its end
+_pyconsts, _pyq = {}, {}
+
+
+def py_consts(path):
+    """The literal top-level constants of a Python script (VIDEOS, D, ...), read with ast, cached until the file changes."""
+    try:
+        mt = os.stat(path).st_mtime_ns
+    except OSError:
+        return {}
+    c = _pyconsts.get(path)
+    if c and c[0] == mt:
+        return c[1]
+    out = {}
+    try:
+        tree = ast.parse(open(path, encoding="utf-8", errors="replace").read())
+        for node in tree.body:
+            if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+                try:
+                    out[node.targets[0].id] = ast.literal_eval(node.value)
+                except (ValueError, TypeError, SyntaxError, RecursionError):
+                    pass
+    except (OSError, SyntaxError, ValueError):
+        pass
+    _pyconsts[path] = (mt, out)
+    return out
+
+
+def py_queue_text(path):
+    """The text of a Python script in build/video-cut that runs mattes itself (a matte lane), else None. Cached until it changes."""
+    if not path.lower().endswith(".py") or NC(os.path.dirname(path)) != NC(VC) or "after-matte" in os.path.basename(path).lower():
+        return None
+    try:
+        mt = os.stat(path).st_mtime_ns
+    except OSError:
+        return None
+    c = _pyq.get(path)
+    if c and c[0] == mt:
+        return c[1]
+    try:
+        t = open(path, "rb").read().decode("utf-8-sig", "replace").replace("\r", "")
+    except OSError:
+        t = ""
+    lane = os.path.exists(os.path.splitext(path)[0] + ".status.json")      # a lane that writes its own list and states (fila-cortes-mc2.py)
+    t = t if (lane or ("video_matte.py" in t and "subprocess" in t and (RX_PQ_JSON.search(t) or "def matte(" in t))) else None
+    _pyq[path] = (mt, t)
+    return t
+
+
+def parse_py_queue(path, depth=0):
+    """The plan of a matte lane, read fresh each time (the lists it reads live in other files)."""
+    text = py_queue_text(path)
+    if text is None:
+        return None
+    items = []
+
+    def add(out, first, last, pos):
+        items.append({"kind": "matte", "out": norm(out), "first": first, "last": last, "pos": pos, "group": -1})
+
+    # <lane>.status.json beside it (fila-cortes-mc2.py): its own list with each job's state (it runs the first READY job, not the next)
+    sj = load_json(os.path.splitext(path)[0] + ".status.json")
+    if isinstance(sj, list):
+        for i, it in enumerate(sj):
+            if isinstance(it, dict) and it.get("script"):
+                items.append({"kind": "step", "script": it["script"], "args": [str(a) for a in it.get("args") or []], "pos": i, "group": -1,
+                              "lane_state": it.get("state") or "waiting"})
+        lm = RX_PQ_LOG.search(text)
+        return {"items": items, "groups": [], "log": norm(os.path.join(VC, lm.group(1))) if lm else None, "path": path}
+    # <lane>.plan.json beside it (fila-mc.py: its whole list in order, Salazar's loop included): the list, not the lines; rebuilt by a
+    # dry run of the lane (lane_plan.py) every 2 minutes, so what the lane reads from other files is never missed
+    pfile = os.path.splitext(path)[0] + ".plan.json"
+    if os.path.exists(pfile) and time.time() - os.path.getmtime(pfile) > 120:
+        try:
+            import subprocess
+            subprocess.run([sys.executable, "-I", os.path.join(HERE, "lane_plan.py"), path, pfile], cwd=ROOT, timeout=30,
+                           capture_output=True, creationflags=0x08000000)
+        except Exception:
+            pass
+        if time.time() - os.path.getmtime(pfile) > 120:
+            os.utime(pfile)                     # a failed dry run waits 2 minutes before the next try, the old list stays
+    pj = load_json(pfile)
+    if isinstance(pj, list):
+        for i, it in enumerate(pj):
+            if isinstance(it, dict) and it.get("out") and isinstance(it.get("first"), int) and isinstance(it.get("last"), int):
+                add(it["out"], it["first"], it["last"], i)
+    for pos, line in enumerate(text.split("\n")):
+        if isinstance(pj, list) and not RX_PQ_SUB.search(line):
+            continue
+        m = RX_PQ_FROM.match(line)
+        if m:
+            c = py_consts(os.path.join(VC, m.group(1)))
+            d = c.get("D")
+            for row in c.get("VIDEOS") or []:
+                if isinstance(d, str) and isinstance(row, (list, tuple)) and len(row) >= 3 and isinstance(row[2], int):
+                    add(f"{d}/{row[1]}", 0, row[2], pos)
+            continue
+        m = RX_PQ_MATTE.match(line)
+        if m:
+            add(m.group(1), int(m.group(2)), int(m.group(3)), pos)
+            continue
+        m = RX_PQ_SUB.search(line)
+        if m and depth < 2:                 # fila-metades.py ends by running fila-recortes.py: its list follows, the mattes not in ours
+            sub = parse_py_queue(norm(os.path.join(VC, m.group(1))), depth + 1)
+            for it in (sub or {}).get("items", []):
+                if not any(same(it, x) for x in items):
+                    items.append(dict(it, pos=pos))
+            continue
+        m = RX_PQ_JSON.search(line)
+        if m:
+            lst = load_json(os.path.join(VC, m.group(1)))
+            for it in lst if isinstance(lst, list) else []:
+                if isinstance(it, dict) and not it.get("dup") and it.get("out") and isinstance(it.get("first"), int) \
+                        and isinstance(it.get("last"), int):
+                    add(it["out"], it["first"], it["last"], pos)
+    lm = RX_PQ_LOG.search(text)
+    return {"items": items, "groups": [], "log": norm(os.path.join(VC, lm.group(1))) if lm else None, "path": path}
+
+
+def step_mattes(it):
+    """The mattes a unit's finishing script makes itself when a queue runs it whole ("all", "matte" or no word): its MATTES rows
+    (name, first, last, ...) or VIDEOS rows (video, folder, last, ...) under its D folder, read with ast. The Radiant's step 24 of
+    run_all.ps1 mattes its hover, walk up/down and recoil itself; they are listed before the step, so they are seen and saved."""
+    if it["kind"] != "step" or not it["script"].lower().endswith("after-matte.py"):
+        return []
+    words = [a.lower() for a in it.get("args") or []]
+    if words and not ({"all", "matte"} & set(words)):
+        return []
+    c = py_consts(os.path.join(VC, it["script"]))
+    d = c.get("D")
+    if not isinstance(d, str):
+        return []
+    out = []
+    for row in c.get("MATTES") or []:
+        if isinstance(row, (list, tuple)) and len(row) >= 3 and isinstance(row[0], str) and isinstance(row[1], int) and isinstance(row[2], int):
+            out.append({"kind": "matte", "out": norm(f"{d}/{row[0]}"), "first": row[1], "last": row[2], "pos": it["pos"], "inside": it["script"]})
+    if not out:
+        for row in c.get("VIDEOS") or []:
+            if isinstance(row, (list, tuple)) and len(row) >= 3 and isinstance(row[1], str) and isinstance(row[2], int):
+                out.append({"kind": "matte", "out": norm(f"{d}/{row[1]}"), "first": 0, "last": row[2], "pos": it["pos"], "inside": it["script"]})
+    return out
+
+
 def parse_queue(path):
     """{'items': [...], 'groups': [(position, title)], 'log': path or None} of a queue script, cached until the file changes."""
+    if path.lower().endswith(".py"):
+        return parse_py_queue(path)
     try:
         mt = os.stat(path).st_mtime_ns
     except OSError:
@@ -846,6 +1110,7 @@ def parse_queue(path):
     for pos, its in scan(top, env, funcs):
         for it in its:
             it["pos"] = pos
+            items += step_mattes(it)
             items.append(it)
     groups = [(m.start(), val(m.group(1), env)) for m in RX_NAME.finditer(top)]
     for it in items:   # run_all.ps1: the step (@{ Name = ... }) each command belongs to, for -From N
@@ -880,6 +1145,65 @@ def under_root(p):
     return p.startswith(NC(ROOT) + os.sep)
 
 
+SCRATCH = os.path.join(os.environ.get("LOCALAPPDATA", r"C:\Users\evari\AppData\Local"), "Temp", "claude")
+_found = {}
+
+
+def find_script(rel):
+    """Where a script named in a command line really is: the EmberEngineB folder, build/video-cut, or a Claude conversation's scratch
+    folder (an agent's own script run from there, like garam_seams.py at 9:23 PM). Looked up once per name, again after 10 minutes."""
+    if os.path.isabs(rel) and os.path.isfile(rel):
+        return norm(rel)
+    for c in (os.path.join(ROOT, rel), os.path.join(VC, rel)):
+        if os.path.isfile(c):
+            return norm(c)
+    hit = _found.get(rel)
+    if hit and time.time() - hit[1] < 600:
+        return hit[0]
+    import glob
+    paths = glob.glob(os.path.join(SCRATCH, "*", "*", "scratchpad", os.path.basename(rel)))
+    best = max(paths, key=os.path.getmtime) if paths else None
+    _found[rel] = (norm(best) if best else None, time.time())
+    return _found[rel][0]
+
+
+_about = {}
+
+
+def script_about(path):
+    """What a script says it does: its docstring's first paragraph (Python) or its first comment lines (PowerShell), in its author's words."""
+    if not path:
+        return None
+    try:
+        mt = os.path.getmtime(path)
+    except OSError:
+        return None
+    c = _about.get(path)
+    if c and c[0] == mt:
+        return c[1]
+    text = None
+    try:
+        src = open(path, encoding="utf-8", errors="replace").read()
+        if path.lower().endswith(".py"):
+            doc = ast.get_docstring(ast.parse(src))
+            text = doc.split("\n\n")[0] if doc else None
+        else:
+            lines = []
+            for line in src.splitlines():
+                if line.startswith("#"):
+                    lines.append(line.lstrip("# ").rstrip())
+                elif lines:
+                    break
+            text = " ".join(lines) or None
+    except (OSError, SyntaxError, ValueError):
+        text = None
+    if text:
+        text = re.sub(r"\s+", " ", text).strip()
+        text = text if len(text) <= 300 else text[:297].rsplit(" ", 1)[0] + "…"
+    _about[path] = (mt, text)
+    return text
+
+
 def classify(p):
     name, cmd = p["name"].lower(), p["cmd"] or ""
     if name == "cooker.exe":
@@ -905,13 +1229,21 @@ def classify(p):
             p["job"] = {"kind": "cut", "spec": norm(m.group(1)), "only": o.group(1).strip('"') if o else ""}
             return
         m = RX_P_PY.search(cmd)
-        if m and under_root(norm(m.group(1))):
+        if m and under_root(norm(m.group(1))) and py_queue_text(norm(m.group(1))) is not None:
+            p["queue"] = norm(m.group(1))                     # a matte lane: a queue, its mattes are its jobs
+            return
+        if m:
+            raw = m.group(1).strip('"')
+            path = find_script(raw)
+            if not (under_root(norm(raw)) or path):
+                return
             args = []
             for a in m.group(2).split():
                 if a.startswith("-") or ">" in a or not re.fullmatch(r"[\w][\w\-]*", a):
                     break
                 args.append(a)
-            p["job"] = {"kind": "step", "script": os.path.basename(norm(m.group(1))), "args": args}
+            p["job"] = {"kind": "step", "script": os.path.basename(norm(raw)), "args": args, "path": path,
+                        "outside": not (path and under_root(path))}
         return
     if name in ("powershell.exe", "pwsh.exe"):
         m = RX_P_PS1.search(cmd)
@@ -1007,6 +1339,9 @@ def matte_job(p, all_mattes, logs, now):
     return card
 
 
+_cutwrites = {}   # running cut process id -> {output folder: the distinct times its newest frame was written since the cut started}
+
+
 def cut_job(p, now):
     j = p["job"]
     spec = load_json(j["spec"]) or {}
@@ -1014,14 +1349,31 @@ def cut_job(p, now):
     clips = [c for c in spec.get("clips", []) if isinstance(c, dict) and (not only or c.get("clip") in only)]
     here = os.path.dirname(j["spec"])
     start = p["start"] or 0
-    parts, done_t = [], []
-    for c in clips:
-        od = os.path.join(here, f"{c.get('clip')}-{c.get('version', spec.get('version', ''))}")
-        t = newest_png(od)
-        ok = t is not None and t >= start - 1
-        parts.append((c.get("clip"), ok))
-        if ok:
-            done_t.append(t)
+    # a clip listed twice in a spec (Vespera's cut.json: special2, hit2, hit3, death2) is cut twice into the same folder, so "its folder was
+    # written" cannot say how far the cut is (the user, 2026-11-29: "Vespera is done and the lane stoped" when it was not). A cut goes
+    # through its list in order: how many parts are done is the largest count whose folders were all written since the cut started, with
+    # each folder's last write in the same order as its last place in the list.
+    occ = [os.path.join(here, f"{c.get('clip')}-{c.get('version', spec.get('version', ''))}") for c in clips]
+    writes = {}
+    for od in occ:
+        if od not in writes:
+            t = newest_png(od)
+            writes[od] = t if t is not None and t >= start - 1 else None
+    written = {od for od, t in writes.items() if t is not None}
+    best, best_t = 0, []
+    for n in range(len(occ), 0, -1):
+        seen = occ[:n]
+        if any(writes[od] is None for od in seen) or not written <= set(seen):
+            continue
+        last = {}
+        for i, od in enumerate(seen):
+            last[od] = i
+        times = [writes[od] for od, _ in sorted(last.items(), key=lambda kv: kv[1])]
+        if all(times[i] <= times[i + 1] + 1 for i in range(len(times) - 1)):
+            best, best_t = n, times
+            break
+    parts = [(c.get("clip"), i < best) for i, c in enumerate(clips)]
+    done_t = best_t
     done = sum(1 for _, ok in parts if ok)
     total = len(parts)
     cur = next((name for name, ok in parts if not ok), None)
@@ -1031,7 +1383,10 @@ def cut_job(p, now):
             "started": clock(p["start"], now), "warn": None}
     if cur:
         part = CLIPS.get(cur, titled(cur).lower())
-        card["now"] = f"Part {done + 1} of {total}: {part}"
+        # a part writes all its frames at once when it ends (Neera's idle, 2026-11-29: ~5 min of work, then its 64-144 frames in
+        # 10 s), so the time on the part is what moves meanwhile
+        since = max(done_t) if done_t else start
+        card["now"] = f"Part {done + 1} of {total}: {part}, on it for {span(now - since)} (its frames are written all at once when it ends)"
         card["short"] = f"cutting the {v} version, part {done + 1} of {total} ({part})"
     elif total:
         card["now"] = "Every part is cut; writing the results"
@@ -1045,11 +1400,122 @@ def cut_job(p, now):
     return card
 
 
+def cut_with_copy(p, jobs, now):
+    """A cut job's card; a High (Alta) cut whose parts are all done goes on to its Cinematic copy as a job under it (video_sprite.py runs
+    quality_copies.py, then itself on cut-cine-media.json): that copy's parts, pace and finish time, not "every part is cut" (the user,
+    2026-11-29: "done and stuck", and Vespera's card frozen on it while its copy cut part after part)."""
+    card = cut_job(p, now)
+    kids = [k for k in jobs if k.get("jobparent") is p]
+    if not (kids and card.get("total") and card.get("done") == card.get("total")):
+        return card
+    mv = version_of(p["job"]["spec"])
+    head = f"{mv} version done ({card['total']} parts). "
+    subcut = [kd for kd in kids if kd["job"]["kind"] == "cut"]
+    if subcut:
+        sub = cut_job(subcut[-1], now)
+        sv = version_of(subcut[-1]["job"]["spec"])
+        card["what"] = f"Cutting the {mv} version, then its {sv} copy"
+        card["now"] = head + f"Now the {sv} copy: " + (sub.get("now") or "starting")
+        card.update({x: sub[x] for x in ("done", "total", "label", "pct") if x in sub})
+        card["facts"] = sub["facts"]
+        card["short"] = f"{mv} version done; {sv} copy, " + (sub.get("short") or "writing the results").replace(f"cutting the {sv} version, ", "")
+        card.pop("finish", None)
+        if sub.get("finish"):
+            card["finish"] = sub["finish"]
+    else:
+        card["now"] = head + "Now " + describe_item(kids[-1]["job"], now_words=True)[1]
+        card["short"] = f"{mv} version done; preparing its copies"
+    return card
+
+
+LOG_WORDS = [(r"(?i)esperando:? outro corte", "waiting while another cut runs"), (r"(?i)esperando:? outro recorte", "waiting while another matte runs"),
+             (r"(?i)esperando", "waiting"), (r"(?i)^start\b", "started"), (r"(?i)^done\b", "finished")]
+
+
+def step_log(script, now):
+    """The last line of a step's own log (build/video-cut/<name>.log or <name>-log.txt), in plain words where it says a known thing."""
+    stem = os.path.splitext(os.path.basename(script))[0]
+    for c in (os.path.join(VC, stem + ".log"), os.path.join(VC, stem + "-log.txt")):
+        text, mt = tail(c, 4096)
+        if mt is None:
+            continue
+        line = last_line(text)
+        if not line:
+            return None
+        body = re.sub(r"^\d{1,2}:\d\d(:\d\d)?\s*[AP]M\s*", "", line)
+        for rx, w in LOG_WORDS:
+            if re.search(rx, body):
+                body = f"{w} ({body})" if w not in body else body
+                break
+        return {"at": clock(mt, now), "text": body[:200]}
+    return None
+
+
+def lane_tries(plan, job, now):
+    """A lane step tried again after a failure (fila-cortes-mc2.py: up to 5 tries a minute apart, each from the step's start): which try
+    this is and when the last one failed, read from the lane's own list and log (Salazar V2, 2026-11-30: its 4 cuts were done at 3:00 PM,
+    the next step failed, and the second try cut them all again while the card said only "Cutting the sprites")."""
+    if not plan or not plan.get("log") or not plan.get("path"):
+        return None
+    rows = load_json(os.path.splitext(plan["path"])[0] + ".status.json")
+    name = next((r.get("name") for r in rows or [] if isinstance(r, dict) and r.get("script") == job.get("script")
+                 and [str(a) for a in r.get("args") or []] == [str(a) for a in job.get("args") or []]), None)
+    if not name:
+        return None
+    text, _ = tail(plan["log"], 200000)
+    lines = (text or "").split("\n")
+    starts = [i for i, l in enumerate(lines) if f" start {name}: " in l]
+    if not starts:
+        return None
+    fails = [l for l in lines[starts[-1]:] if f" failed {name} (" in l]
+    if not fails:
+        return None
+    m = re.match(r"\s*0?(\d{1,2}:\d\d)(?::\d\d)?\s*([AP]M)", fails[-1])
+    code = re.search(r"\(exit (-?\d+)\)", fails[-1])
+    return ["Try", f"{len(fails) + 1} of 5",
+            f"the last try failed at {m.group(1) + ' ' + m.group(2) if m else '?'}" + (f" (exit {code.group(1)})" if code else "")
+            + "; the lane started the step again from its beginning"]
+
+
+def step_cuts_words(kid_specs, start, now):
+    """The versions a step already cut while it runs: each spec of the set whose result file was written after the step started (each
+    cut writes its result when it ends). A one-part cut shows "0 of 1" until it ends, so these are what visibly moves (the user,
+    2026-11-29: "that fucking horse is still on zero since forever")."""
+    if not kid_specs or not start:
+        return None
+    d = os.path.dirname(kid_specs[0])
+    rows = []
+    for f in VERSIONS:                  # the set's own versions: cut.json, cut-64-media.json, cut-36-media.json, cut-cine-media.json
+        sp = norm(os.path.join(d, f))
+        spec = load_json(sp)
+        if sp in kid_specs or not isinstance(spec, dict):
+            continue
+        try:
+            mt = os.path.getmtime(os.path.join(d, spec.get("result", "cut-result.json")))
+        except OSError:
+            continue
+        if mt >= start:
+            rows.append((mt, sp))
+    if not rows:
+        return None
+    rows.sort()
+    return "Done so far: " + ", ".join(f"{version_of(sp)} at {clock(mt, now)}" for mt, sp in rows)
+
+
 def simple_job(p, now):
     unit, what = describe_item(p["job"], now_words=True)
-    return {"kind": p["job"]["kind"], "unit": unit or "Sprites", "what": cap(what),
+    card = {"kind": p["job"]["kind"], "unit": unit or "Sprites", "what": cap(what),
             "action": "Cook: packing the game" if p["job"]["kind"] == "cook" else "Step", "facts": [],
             "started": clock(p["start"], now), "warn": None}
+    if p["job"]["kind"] == "step":
+        card["log"] = step_log(p["job"]["script"], now)
+        card["about"] = script_about(p["job"].get("path"))
+        if p["job"].get("outside"):
+            card["action"] = "A conversation's own script"
+            if not card["about"]:
+                card["about"] = ("Its script is in no folder this page can read (another agent's own folder), so it can't say what it "
+                                 "does; it is shown so nothing running is hidden.")
+    return card
 
 
 # ------------------------------------------------------------------------------------------------------------------- plans, live
@@ -1086,13 +1552,16 @@ def steps_log(path):
                 s["current"] = int(m.group(1))
                 if "PRONTO" in m.group(2):
                     s["done"].add(int(m.group(1)))
+                elif int(m.group(1)) == 1:                         # a new run from the start: an old run's error is over
+                    s.update(failed=None, all=False, done=set(), **{"from": None})
                 continue
             m = re.match(r"\s*FALHOU: passo (\d+)\.", line)
             if m:
                 s["failed"] = int(m.group(1))
                 continue
             m = re.match(r"\s*Recome\S* no passo (\d+)", line)
-            if m:
+            if m:                                                 # a new run from step N: an old run's error is over
+                s.update(failed=None, all=False, done=set(), current=None)
                 s["from"] = int(m.group(1))
             if re.match(r"\s*TUDO PRONTO", line):
                 s["all"] = True
@@ -1117,6 +1586,12 @@ def apply_steps(items, sts, sl, running):
         elif g > upto:
             sts[i] = "waiting"
     return sts
+
+
+def lane_states(items, sts):
+    """A lane that writes its own states (fila-cortes-mc2.py's status.json): those, not the order guessed from the list."""
+    m = {"running": "now", "done": "done", "failed": "failed", "waiting": "waiting"}
+    return [m.get(it["lane_state"], "waiting") if "lane_state" in it else st for it, st in zip(items, sts)]
 
 
 def exit_names(text):
@@ -1246,7 +1721,10 @@ def queue_name(plan):
     units = unit_list(plan["items"])
     if not units:
         units = [unit_of_script(plan["path"])]
-    return (" and ".join(units[:2]) + (" and more" if len(units) > 2 else "")) + " queue"
+    names = " and ".join(units[:2]) + (" and more" if len(units) > 2 else "")
+    if plan["path"].lower().endswith(".py"):
+        return f"{'Matte' if any(it['kind'] == 'matte' for it in plan['items']) else 'Cut'} lane ({names})"
+    return names + " queue"
 
 
 def line_time(line):
@@ -1331,7 +1809,300 @@ def log_words(line, now, text=""):
     return (s[:120] + "…") if len(s) > 120 else s
 
 
+# ------------------------------------------------------------------------------------------------------------------- the saved list
+# The user, 2026-11-29: "eu criei esse app de lista para SALVAR tudo"; "cada dia perde tudo e fica só o que estiver no cache atual do
+# chat"; "é para salvar tudo sempre nunca perder o tracking de nenhum trabalho programado essa lista so vai aumentar mais e mais"; and on
+# the "stopped, work left" tile: "this should never be a thing nothing gets stoped at all".
+# Every piece of work any queue script puts in line (any age, running or not) and every job seen running is kept in
+# build/status-app/saved-list.json for good: an entry is never removed, it only moves between running, in line, still to do and done.
+# The reader records every 30 s while it runs, page open or not. It writes only that file and its backup; it never starts, stops or
+# changes a job.
+SAVED_DIR = os.path.join(ROOT, "build", "status-app")
+SAVED = os.path.join(SAVED_DIR, "saved-list.json")
+RECORD_EVERY = 30.0
+PAK = os.path.join(ROOT, "build", "sprites", "battle.pak")
+_book = {"items": None, "dirty": False, "backup": 0.0, "path": SAVED}
+
+
+def rel(p):
+    try:
+        return os.path.relpath(p, NC(ROOT))
+    except ValueError:
+        return p
+
+
+def word_args(args):
+    out = []
+    for a in args or []:
+        if a.startswith("-") or not re.fullmatch(r"[\w][\w\-]*", a):
+            break
+        out.append(a.lower())
+    return out
+
+
+def work_key(it, qfile=None, n=0, start=None):
+    """One piece of work, the same whichever queue lists it: a matte by its folder and frames, a cut by its spec, a step by its script
+    and words, a cook by its queue and place in it (or by when it ran, when no queue ran it)."""
+    k = it["kind"]
+    if k == "matte":
+        return f"matte|{rel(it['out'])}|{it['first']}-{it['last']}"
+    if k == "cut":
+        return f"cut|{rel(it['spec'])}|{(it.get('only') or '').lower()}"
+    if k == "step":
+        return f"step|{it['script'].lower()}|{' '.join(word_args(it.get('args')))}"
+    return f"cook|{rel(qfile)}|{n}" if qfile else f"cook|own|{int(start or 0)}"
+
+
+def work_fields(it):
+    """What an entry keeps of its work, to look for its traces on disk later."""
+    k = it["kind"]
+    if k == "matte":
+        return {"kind": k, "out": it["out"], "first": it["first"], "last": it["last"]}
+    if k == "cut":
+        return {"kind": k, "spec": it["spec"], "only": it.get("only") or ""}
+    if k == "step":
+        return {"kind": k, "script": it["script"], "args": list(it.get("args") or [])}
+    return {"kind": k}
+
+
+def traces(w, after):
+    """(done, when, frames done, frames in all) from what the work leaves on disk: every frame of a matte in its folder; a cut's result
+    file written after `after`; the game's sprite pack written after `after` (a cook). A step leaves nothing this page can read."""
+    k = w.get("kind")
+    if k == "matte":
+        total = w["last"] - w["first"] + 1
+        c, times = frames_in(w["out"], w["first"], w["last"])
+        return (total > 0 and c >= total), (times[-1] if times else None), c, total
+    if k in ("cut", "cook"):
+        if k == "cut":
+            spec = load_json(w["spec"])
+            name = spec.get("result", "cut-result.json") if isinstance(spec, dict) else "cut-result.json"
+            res = os.path.join(os.path.dirname(w["spec"]), name)
+        else:
+            res = PAK
+        try:
+            mt = os.path.getmtime(res)
+        except OSError:
+            return False, None, None, None
+        return (after is not None and mt > after), mt, None, None
+    return False, None, None, None
+
+
+def observe(obs, it, state, plan=None, n=0, why=None, added=None, start=None, t=None):
+    """One sighting of a piece of work in this round: running, inline, done or todo."""
+    key = work_key(it, plan["path"] if (plan and it["kind"] == "cook") else None, n, start)
+    unit, what = describe_item(it)
+    g = it.get("group", -1)
+    label = flat(plan["groups"][g][1]) if plan and plan.get("groups") and 0 <= g < len(plan["groups"]) else None
+    o = {"state": state, "t": t, "why": why, "queue": queue_name(plan) if plan else None, "file": rel(plan["path"]) if plan else None,
+         "unit": unit, "what": cap(what), "w": work_fields(it), "start": start, "added": added,
+         "label": label if isinstance(label, str) and label.strip() else None}    # the queue's own name for the step (run_all.ps1)
+    if it["kind"] == "matte" and it.get("total"):
+        o["count"], o["total"] = it.get("count"), it["total"]
+    obs.setdefault(key, []).append(o)
+
+
+def book_load():
+    if _book["items"] is not None:
+        return
+    items = {}
+    for p in (_book["path"], _book["path"][:-5] + "-backup.json"):
+        try:
+            with open(p, encoding="utf-8") as f:
+                d = json.load(f)
+            items = {e["key"]: e for e in d.get("items", []) if isinstance(e, dict) and e.get("key")}
+            break
+        except (OSError, ValueError, AttributeError):
+            continue
+    _book["items"] = items
+
+
+def book_save(now):
+    """Write the list when it changed: merged with the file first (an entry another copy of the reader saved is kept, never dropped),
+    then a new file put in place in one move, so a crash never leaves half a list. A copy of the last list is kept as the backup, hourly."""
+    if not _book["dirty"]:
+        return
+    path = _book["path"]
+    items = _book["items"]
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        if os.path.exists(path) and os.path.getsize(path) > 0:
+            try:
+                with open(path, encoding="utf-8") as f:
+                    disk = json.load(f)
+            except (OSError, ValueError):
+                return                                       # the file can't be read right now: write nothing, try again next round
+            for e in disk.get("items", []) if isinstance(disk, dict) else []:
+                if isinstance(e, dict) and e.get("key") and e["key"] not in items:
+                    items[e["key"]] = e
+            if now - _book["backup"] >= 3600:
+                shutil.copyfile(path, path[:-5] + "-backup.json")
+                _book["backup"] = now
+        rows = sorted(items.values(), key=lambda e: (e.get("added") or 0, e["key"]))
+        head = {"about": "EmberEngineB background work: every job ever put in line or seen running, kept for good (tools/status-app).",
+                "saved": datetime.fromtimestamp(now).strftime("%Y-%m-%d %I:%M:%S %p"), "count": len(rows)}
+        body = json.dumps(head, ensure_ascii=False)[:-1] + ', "items": [\n' + \
+            ",\n".join(json.dumps(e, ensure_ascii=False, sort_keys=True) for e in rows) + "\n]}\n"
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as f:
+            f.write(body)
+        os.replace(tmp, path)
+        _book["dirty"] = False
+    except OSError:
+        traceback.print_exc()                                # kept as changed: written on the next round
+
+
+def book_update(obs, now, boot):
+    """Fold this round's sightings into the saved list. Running or in line anywhere wins; then done, when something shows it was done
+    after it was last put in line (a queue that got past it, every matte frame on disk, a newer cut result or sprite pack); else it is
+    still to do. Nothing ever leaves the list."""
+    book_load()
+    items = _book["items"]
+    for key in set(obs) | set(items):
+        o = obs.get(key, [])
+        e = items.get(key)
+        before = json.dumps(e, sort_keys=True) if e else None
+        if e is None:
+            e = {"key": key, "kind": o[0]["w"]["kind"], "w": o[0]["w"], "added": min((x["added"] or now) for x in o),
+                 "state": None, "history": []}
+            items[key] = e
+        prev = e.get("state")
+        if o:
+            e["unit"] = next((x["unit"] for x in o if x["unit"]), e.get("unit"))
+            e["what"] = o[0]["what"]
+            e["w"] = o[0]["w"]
+            e["added"] = min([e.get("added") or now] + [x["added"] for x in o if x["added"]])
+            for field, name in (("queues", "queue"), ("files", "file"), ("labels", "label")):
+                have = e.setdefault(field, [])
+                for x in o:
+                    if x[name] and x[name] not in have:
+                        have.append(x[name])
+            cnt = next((x for x in o if x.get("total")), None)
+            if cnt:
+                e["count"], e["total"] = cnt["count"], cnt["total"]
+        states = {x["state"] for x in o}
+        new, why, where = prev, e.get("why"), None
+        if "running" in states:
+            x = next(x for x in o if x["state"] == "running")
+            new, why, where = "running", None, x["queue"]
+            if prev != "running":
+                e["runStart"] = x["start"] or now
+            e["lastRun"] = now
+            e["own"] = not any(y["queue"] for y in o if y["state"] == "running")
+        elif "inline" in states:
+            new, why, where = "inline", None, next(x["queue"] for x in o if x["state"] == "inline")
+        else:
+            todo = [x for x in o if x["state"] == "todo"]
+            done = [x for x in o if x["state"] == "done"]
+            after = max((x["added"] for x in todo if x["added"]), default=None)
+            since = after if after is not None else (e.get("runStart") if prev == "running" else e.get("added"))
+            ok, when, c, tot = traces(e.get("w") or {}, since)
+            if c is not None:
+                e["count"], e["total"] = c, tot
+            cands = [x["t"] for x in done if x["t"]]       # a finished queue's last word: done by then
+            if prev == "done" and e.get("doneAt"):
+                cands.append(e["doneAt"])
+            if ok and when:
+                cands.append(when)
+            live_done = False
+            if not cands and any(x["t"] is None for x in done):   # done in a queue open now, with no time on disk
+                if prev in ("running", "inline"):
+                    cands.append(now)                        # seen finishing now
+                else:
+                    live_done = True                         # already done when first seen: when is not known
+            best = max(cands) if cands else None
+            if ok and when and e["kind"] == "matte":         # every frame is there: done when the last one was written, and a queue
+                best, after = when, None                     # written later skips it
+            unknown_time = prev == "done" and not e.get("doneAt") and e.get("doneSeen") and not (ok and e["kind"] == "matte")
+            if unknown_time and (after is None or e["doneSeen"] >= after):
+                new, why = "done", None                      # done, when not known: a later log time is not its time
+            elif best and (after is None or best >= after):
+                new, why = "done", None
+                e["doneAt"] = best
+            elif live_done:
+                new, why = "done", None
+                e["doneAt"] = None
+                e["doneSeen"] = e.get("doneSeen") or now
+            # not running, not in line in any open queue, nothing shows it done: its queue ended (the user, 2026-11-29: "atualiza essa
+            # merda" on the stale "Still to do" lines): kept in the list as ended, with why, never as work still waiting
+            elif todo:
+                new, why = "ended", max(todo, key=lambda x: x["added"] or 0)["why"]
+            elif prev == "running":                          # seen running, gone now, and no queue tells how it ended
+                ran = {"from": e.get("runStart"), "to": e.get("lastRun")}
+                new, why = "ended", dict(ran, code="ranUnfinished" if e["kind"] in ("matte", "cut") else "ended", own=e.get("own", False))
+            elif prev == "inline":
+                new, why = "ended", {"code": "queueGone"}
+            elif prev in (None, "todo"):
+                new, why = "ended", why if prev == "todo" and why else {"code": "noWord"}
+        e["state"], e["why"], e["where"] = new, why, where
+        if new != prev:
+            e.setdefault("history", []).append([round(now), new])
+            del e["history"][:-40]
+            e["since"] = now
+        if before != json.dumps(e, sort_keys=True):
+            _book["dirty"] = True
+
+
+def why_words(e, now, boot):
+    w = e.get("why") or {}
+    code = w.get("code")
+    if code == "queueEnded":
+        s = f"its queue ended before this, {clock(w.get('at'), now)}" if w.get("at") else "its queue ended before this"
+        if boot and w.get("at") and boot - 12 * 3600 < w["at"] < boot:
+            s += f" (the PC restarted after that, at {clock(boot, now)})"
+        return s
+    if code == "listEnded":
+        return f"the {w.get('queue') or 'queue'}'s list ended before this; its own window says why"
+    if code == "error":
+        return f"its step hit an error in the {w.get('queue') or 'queue'}"
+    if code == "unfinished":
+        return "it didn't finish, and nothing is running it"
+    if code == "noLog":
+        return "its queue's log isn't there, so nothing shows it ran"
+    if code == "ranUnfinished":
+        return f"it ran {clock(w.get('from'), now)} to {clock(w.get('to'), now)} and didn't finish"
+    if code == "ended":
+        return f"ran {clock(w.get('from'), now)} to {clock(w.get('to'), now)}" + (", started on its own (not from a queue)" if w.get("own") else "")
+    if code == "queueGone":
+        return "its queue's file is gone, and nothing shows it was done"
+    return "nothing shows it was done"
+
+
+def saved_view(now, boot):
+    out, counts = [], {"running": 0, "inline": 0, "done": 0}
+    for e in (_book["items"] or {}).values():
+        st = e.get("state") or "ended"
+        st = "ended" if st == "todo" else st
+        group = "done" if st in ("done", "ended") else st if st in counts else "done"
+        counts[group] += 1
+        if st == "running":
+            side, ts = "Running now" + (f" in the {e['where']}" if e.get("where") else ""), e.get("runStart") or e.get("added")
+        elif st == "inline":
+            side, ts = f"In line in the {e['where']}" if e.get("where") else "In line", e.get("added")
+        elif st == "done":
+            side, ts = f"Done {clock(e.get('doneAt'), now)}" if e.get("doneAt") else "Done", \
+                e.get("doneAt") or e.get("added")             # done at a time not known: sorted by when it was put in line
+        elif st == "ended":
+            side, ts = cap(why_words(e, now, boot)), (e.get("why") or {}).get("to") or e.get("added")
+        else:
+            side, ts = "Ended", e.get("added")
+        out.append({"key": e["key"], "unit": e.get("unit") or "Sprites", "what": e.get("what") or "", "state": st, "group": group,
+                    "side": side, "why": None,
+                    "added": clock(e.get("added"), now), "queues": (e.get("queues") or [])[-3:], "labels": (e.get("labels") or [])[-2:],
+                    "done": e.get("count"), "total": e.get("total"), "ts": ts or 0})
+    out.sort(key=lambda v: -v["ts"])
+    return {"counts": counts, "total": len(out), "items": out}
+
+
 # ------------------------------------------------------------------------------------------------------------------- the snapshot
+def page_version():
+    """When index.html last changed: an open page that sees a new one reloads itself, so nobody looks at an old page."""
+    try:
+        return os.stat(os.path.join(HERE, "index.html")).st_mtime_ns
+    except OSError:
+        return None
+
+
 def snapshot():
     now = time.time()
     try:
@@ -1366,8 +2137,18 @@ def snapshot():
         j["jobparent"] = next((a for a in anc if a.get("job")), None)
         j["queueproc"] = next((a for a in anc if a.get("queue")), None)
         j["redirect"] = next((a["redirect"] for a in anc if a.get("redirect")), None)
+    # busy or only waiting its turn: the processor a job and the jobs under it used since the last reading
+    act = busy_now(procs, now)
+    for j in jobs:
+        j["busy"] = act.get(j["pid"])
+    for j in jobs:
+        for a in ancestors(j):
+            if a.get("job") and j["busy"] is not None:
+                a["treebusy"] = (a.get("treebusy") or 0.0) + j["busy"]
+    for j in jobs:
+        j["idle"] = j["busy"] is not None and j["busy"] + (j.get("treebusy") or 0.0) < 0.01
     mattes = [j for j in jobs if j["job"]["kind"] == "matte"]
-    unreadable = [p for p in procs if p.get("unreadable") and p["name"].lower() in ("python.exe", "cooker.exe")]
+    unreadable =[p for p in procs if p.get("unreadable") and p["name"].lower() in ("python.exe", "cooker.exe")]
 
     # the queues running now, and their plans
     plans = {}
@@ -1385,8 +2166,16 @@ def snapshot():
     # job cards: one per top job (a job with no job above it); a job below (the cut a finishing step runs) is its "now"
     cards, speed_now = [], None
     tops = [j for j in jobs if not j["jobparent"]]
+    def expand(k, n=0):
+        """a step that runs a step (the cut lane's corte-unidade.py -> salazar-v2-after-matte.py cut -> video_sprite.py): the cut or matte
+        under it, not "Cutting the sprites" (the user, 2026-11-30 4:15 PM: "its doesnt tell me anything of whats going on in that cut")"""
+        sub = [x for x in jobs if x["jobparent"] is k]
+        if k["job"]["kind"] == "step" and sub and n < 4:
+            return [d for x in sub for d in expand(x, n + 1)]
+        return [k]
+
     for j in sorted(tops, key=lambda x: x["start"] or 0):
-        kids = [k for k in jobs if k["jobparent"] is j]
+        kids = [d for k in jobs if k["jobparent"] is j for d in expand(k)]
         logs = [j.get("redirect")]
         qp = j["queueproc"]
         if qp and plans.get(qp["queue"]):
@@ -1401,15 +2190,21 @@ def snapshot():
             if card.get("speed") and card.get("state") != "waiting" and speed_now is None:
                 speed_now = card["speed"]
         elif k == "cut":
-            card = cut_job(j, now)
+            card = cut_with_copy(j, jobs, now)
         else:
             card = simple_job(j, now)
-            if k == "step":
+            if k == "step" and not j["job"].get("outside"):
                 card["action"] = "Finishing for the game" if "after-matte" in j["job"]["script"].lower() else "Step"
+                so_far = step_cuts_words([kd["job"]["spec"] for kd in kids if kd["job"]["kind"] == "cut"], j["start"], now)
+                if so_far:
+                    card["soFar"] = so_far
+                tries = lane_tries(plans.get(qp["queue"]) if qp else None, j["job"], now)
+                if tries:
+                    card["facts"].append(tries)
             for kid in kids:
                 kk = kid["job"]["kind"]
                 if kk == "cut":
-                    sub = cut_job(kid, now)
+                    sub = cut_with_copy(kid, jobs, now)      # Vespera's step -> its Alta cut -> that cut's Cinematic copy
                     card.update({x: sub[x] for x in ("done", "total", "label", "pct") if x in sub})
                     card["facts"] += sub["facts"]
                     card["now"] = sub["what"] + (" — " + sub["now"] if sub.get("now") else "")
@@ -1421,15 +2216,32 @@ def snapshot():
                     sub = matte_job(kid, mattes, logs, now)
                     card.update({x: sub[x] for x in ("done", "total", "label", "pct") if x in sub})
                     card["facts"] += sub["facts"]
-                    card["now"] = f"Matte: {sub['what'].lower()}"
+                    # a finishing step that finds a video not cut out yet mattes it first, then cuts (the Skeleton Warrior, 9:02 PM)
+                    card["now"] = f"Cutting the figure out of its {sub['what'].lower()} video first (matte), then it cuts"
+                    card["short"] = f"matte of its {sub['what'].lower()} first, {sub.get('pct', 0)}%, then the cut"
+                    if sub.get("finish"):
+                        card["finish"] = sub["finish"]
                     if sub.get("speed") and speed_now is None:
                         speed_now = sub["speed"]
                 else:
                     card["now"] = cap(describe_item(kid["job"], now_words=True)[1])
+        if j["idle"]:                 # it sleeps until the jobs ahead of it end: in line, not working
+            card["state"], card["action"] = "waiting", "Waiting its turn"
+            card["now"] = "Not using the PC right now: it starts its work when the jobs ahead of it end"
+            card.pop("finish", None)
+            card.pop("short", None)
+            card["facts"] = [f for f in card.get("facts", []) if f[0] not in ("Done at about", "Pace", "Speed")]
         card["id"] = f"job-{j['pid']}"
         card["running"] = span(now - j["start"]) if j["start"] else None
         if card.get("started"):
-            card["facts"].append(["Started", card["started"], "running " + card["running"] if card["running"] else ""])
+            if j["idle"]:
+                card["facts"].append(["In line since", card["started"], "waiting " + card["running"] if card["running"] else ""])
+            else:
+                card["facts"].append(["Started", card["started"], "running " + card["running"] if card["running"] else ""])
+        if not j["idle"] and j["busy"] is not None:     # what it is doing to the PC right now, so even a job with no steps shows it is alive
+            use = j["busy"] + (j.get("treebusy") or 0.0)
+            card["facts"].append(["Using the PC now", f"{use:.1f} processor threads" if use >= 0.1 else "almost nothing",
+                                  "measured over the last seconds"])
         card["queue"] = queue_name(plans[qp["queue"]]) if qp and plans.get(qp["queue"]) else None
         card["queueId"] = f"q-{qp['pid']}" if qp else None
         card["pid"] = j["pid"]
@@ -1443,14 +2255,19 @@ def snapshot():
         boot = now - k32.GetTickCount64() / 1000.0
     except Exception:
         pass
-    queues, live_items = [], []
+    queues, live_plans = [], []
+    log_users = {}      # a log several running lanes write (vespera-v3-mattes2..5.ps1 and vespera-v3-depois-salazar.py): its last word is not each one's
+    for q in qprocs:
+        if plans.get(q["queue"]):
+            lg = q.get("qlog") or plans[q["queue"]]["log"]
+            log_users[lg] = log_users.get(lg, 0) + 1
     for q in qprocs:
         plan = plans.get(q["queue"])
         if not plan:
             continue
         counted(plan)
         mine = [j for j in jobs if j["queueproc"] is q]
-        working = any(not j["jobparent"] for j in mine)
+        working = any(not j["jobparent"] and not j["idle"] for j in mine)
         if working:
             _quiet.pop(q["pid"], None)
         else:
@@ -1468,13 +2285,14 @@ def snapshot():
         sl = steps_log(qlog)
         if sl:
             sts = apply_steps(plan["items"], sts, sl, not idle)
+        sts = lane_states(plan["items"], sts)
         rows = build_rows(plan, sts)
         left = sum(it["total"] - it["count"] for it, st in zip(plan["items"], sts) if it["kind"] == "matte" and st != "done")
         if working:
             state, stext = "working", "Working"
         elif idle:
-            state, stext = "idle", ("Its window is open, but nothing is running in it: its list reached its end (it finished, or it "
-                                    "stopped at an error). Its own window says which.")
+            state, stext = "idle", ("Its window is open, but nothing is running in it: its list reached its end (it finished, or an "
+                                    "error ended it). Its own window says which.")
         elif noexit:
             state, stext = "waiting", "Between two steps"
         else:
@@ -1497,22 +2315,109 @@ def snapshot():
             entry["lastWord"] = log_words(last, now, text)
             if line_time(last):     # a log still held open by its queue keeps an old file time: only a time the line itself says
                 entry["lastWordAt"] = clock(line_time(last), now)
-        if sl and sl["failed"]:
-            entry["state"], entry["stateText"] = "failed", f"Stopped at an error in step {sl['failed']}. Its log says which command failed."
+            # a lane whose last word says what it waits for (vespera-v3-depois-salazar.py: "waiting for the whole Salazar V2 set ..."):
+            # that, not a generic "waiting for its turn"
+            said = re.sub(r"\s*\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\s*$", "", last.strip())
+            said = re.sub(r"^\d{1,2}:\d\d(:\d\d)?\s*[AP]M\s+", "", said)
+            if not working and said.lower().startswith("waiting for") and log_users.get(qlog, 0) <= 1:
+                entry["stateText"] = said[:1].upper() + said[1:]
+        # a lane that first waits for another one's end (vespera-v3-mattes3.ps1: "... CommandLine -match 'vespera-v3-mattes2\.ps1' ...
+        # Wait-Process"): which one
+        if not working and not mine:
+            try:
+                with open(plan["path"], encoding="utf-8-sig", errors="replace") as f:
+                    src = f.read(65536)
+            except OSError:
+                src = ""
+            for wm in re.finditer(r"CommandLine\s+-match[\s\"]*'([^']+)'", src):
+                other = wm.group(1).replace("\\", "")
+                if "video_matte" in other or not re.search(r"\.(py|ps1)$", other) and not re.search(r"^[\w\-]+$", other):
+                    continue
+                if re.search(r"Wait-Process|WaitForSingleObject", src[wm.end():wm.end() + 900]):
+                    entry["stateText"] = f"Waiting for {other} to end: it starts the moment that one ends"
+                    break
+        if sl and sl["failed"] and not working:
+            entry["state"], entry["stateText"] = "failed", f"An error ended it in step {sl['failed']}. Its log says which command failed."
+        # a lane that says what it waits for (<lane>.note.txt, fila-cortes-mc2.py): that, not a generic "waiting for its turn"
+        nf = os.path.splitext(plan["path"])[0] + ".note.txt"
+        if os.path.exists(nf):
+            ntext, _ = tail(nf, 2048)
+            if ntext.strip():
+                entry["note"] = ntext.strip()
+                if not working:
+                    entry["stateText"] = entry["note"]
+        # a lane whose own status file says a job of it runs now (one it adopted after a restart is not its child process): working
+        if entry["state"] == "waiting" and any(r.get("status") == "now" for r in rows):
+            entry["state"] = "working"
         queues.append(entry)
-        live_items += [(entry, it, st) for it, st in zip(plan["items"], sts)]
+        live_plans.append((plan, sts, entry, idle, mine))
     for card in cards:
         qe = next((e for e in queues if e["id"] == card.get("queueId")), None)
         if qe:
             card["next"] = qe["next"]
+    # a waiting job: what is working ahead of it right now, each with its measured finish time, so its card moves while it waits
+    ahead = []
+    for c in cards:
+        if c.get("state") != "waiting":
+            if c["kind"] == "matte":
+                words = f"{c['what'][:1].lower() + c['what'][1:]} matte, {c.get('pct', 0)}%"
+            else:
+                words = c.get("short") or (c.get("now") or c["what"])
+                words = words[:1].lower() + words[1:]
+            ahead.append(f"{c['unit']}: {words}" + (f", done about {clock(c['finish'], now)}" if c.get("finish") and
+                                                    "done about" not in words else ""))
+    for c in cards:
+        if c.get("state") == "waiting":
+            c["ahead"] = ahead
 
+    # the saved list: what the open queues say of each piece of their work, the jobs running now, and every queue script on disk
+    # (any age): nothing seen once is ever dropped
+    obs = {}
+    for plan, sts, entry, idle, mine in live_plans:
+        try:
+            smt = os.path.getmtime(plan["path"])
+        except OSError:
+            smt = None
+        ended = idle or entry["state"] == "failed"
+        n = 0
+        for it, st in zip(plan["items"], sts):
+            start = None
+            if st == "now":
+                jn = next((j for j in mine if same(it, j["job"])), None)
+                state, why = ("inline" if jn and jn["idle"] else "running"), None
+                start = (jn and jn["start"]) or now
+            elif st == "done":
+                state, why = "done", None
+            elif st == "waiting" and not ended:
+                state, why = "inline", None
+            elif st == "failed":
+                state, why = "todo", {"code": "error", "queue": entry["name"]}
+            elif st == "stopped":
+                state, why = "todo", {"code": "unfinished"}
+            else:
+                state, why = "todo", {"code": "listEnded", "queue": entry["name"]}
+            observe(obs, it, state, plan, n, why, added=smt, start=start)
+            if it["kind"] == "cook":
+                n += 1
+    for j in jobs:                    # a job no open queue's list shows as its current step: seen running on its own account
+        qp = j["queueproc"]
+        lp = next((x for x in live_plans if qp and x[0]["path"] == qp["queue"]), None)
+        if lp and any(st == "now" and same(it, j["job"]) for it, st in zip(lp[0]["items"], lp[1])):
+            continue
+        jb = dict(j["job"])
+        if jb["kind"] == "matte":
+            jb["total"] = jb["last"] - jb["first"] + 1
+            jb["count"] = frames_in(jb["out"], jb["first"], jb["last"])[0]
+        observe(obs, jb, "inline" if j["idle"] else "running", None, 0, None, added=j["start"] or now, start=j["start"] or now)
+        if lp:
+            obs[work_key(jb, None, 0, j["start"] or now)][-1]["queue"] = lp[2]["name"]
     running_paths = {q["queue"] for q in qprocs}
     running_logs = {plans[p]["log"] for p in plans if plans[p] and plans[p]["log"]} | {q["qlog"] for q in qprocs if q.get("qlog")}
-    stopped, finished, seen_logs = [], [], set()
     try:
-        names = [os.path.join(VC, f) for f in os.listdir(VC) if f.lower().endswith(".ps1") and not f.lower().startswith(QUEUE_SKIP)]
+        names = [os.path.join(VC, f) for f in os.listdir(VC) if f.lower().endswith((".ps1", ".py")) and not f.lower().startswith(QUEUE_SKIP)]
     except OSError:
         names = []
+    names = [f for f in names if f.lower().endswith(".ps1") or py_queue_text(norm(f)) is not None]
     names.append(os.path.join(ROOT, "run_all.ps1"))
     cands = []
     for f in names:
@@ -1520,72 +2425,98 @@ def snapshot():
         if path in running_paths:
             continue
         plan = parse_queue(path)
-        if not plan or not plan["items"] or not plan["log"]:
+        if not plan or not plan["items"]:
             continue
         try:
-            lmt = os.path.getmtime(plan["log"])
             smt = os.path.getmtime(path)
         except OSError:
             continue
-        if now - lmt > STOPPED_HOURS * 3600:
-            continue
-        cands.append((plan, lmt, smt))
-    for plan, lmt, smt in sorted(cands, key=lambda x: -x[2]):
-        if plan["log"] in seen_logs or plan["log"] in running_logs:
-            continue                                          # one log shared by an older script: the newest script speaks for it
-        seen_logs.add(plan["log"])
-        text, _ = tail(plan["log"], 32768)
-        last = last_line(text)
-        lt = line_time(last) or lmt
+        cands.append((plan, smt))
+    seen_logs = set()
+    for plan, smt in sorted(cands, key=lambda x: -x[1]):
         counted(plan)
-        sl = steps_log(plan["log"])
-        done_all = "all done" in last.lower() or bool(sl and sl["all"])
-        sts, _ = row_status(plan["items"], "finished" if done_all else "stopped", (), 0, exit_names(text))
-        if sl and not done_all:
-            sts = apply_steps(plan["items"], sts, sl, False)
-        if done_all:
-            if now - lt < FINISHED_HOURS * 3600:
-                finished.append({"name": queue_name(plan), "file": os.path.relpath(plan["path"], ROOT), "at": clock(lt, now), "atTs": lt})
-            continue
-        open_items = [(it, st) for it, st in zip(plan["items"], sts) if st != "done"]
-        if not open_items:
-            continue
-        rows, elsewhere = [], 0
-        for it, st in open_items:
-            v = item_view(it, st)
-            hits = [(e, s) for e, li, s in live_items if same(li, it)]
-            hit = next((h for h in hits if h[1] != "done"), None) or (hits[0] if hits else None)
-            if hit:
-                elsewhere += 1
-                status = "doneElsewhere" if hit[1] == "done" else "moved"
-            else:
-                status = "stopped" if st == "stopped" else "left"
-            rows.append({"title": v["unit"] or "Sprites", "sub": v["what"], "status": status, "done": v.get("done"),
-                         "total": v.get("total"), "where": hit[0]["name"] if hit else None})
-        entry = {"id": "s-" + re.sub(r"\W+", "-", os.path.basename(plan["path"]).lower()), "name": queue_name(plan),
-                 "file": os.path.relpath(plan["path"], ROOT), "state": "stopped", "lastWord": log_words(last, now, text),
-                 "lastWordAt": clock(lt, now), "lastTs": lt, "rows": rows, "doneCount": sts.count("done"), "count": len(sts),
-                 "allMoved": elsewhere == len(rows), "recent": now - lt < 24 * 3600,
-                 "summary": None if plan["groups"] else group_title(plan["items"])[1]}
-        where = next((r["where"] for r in rows if r["where"]), None)
-        if entry["allMoved"]:
-            entry["stateText"] = f"Not running. Everything it had left is done or in line in the {where}."
-        elif elsewhere:
-            entry["stateText"] = f"Not running. Part of what it had left is in the {where}'s list; nothing else is doing the rest."
+        log, lmt = plan["log"], None
+        if log:
+            try:
+                lmt = os.path.getmtime(log)
+            except OSError:
+                lmt = None
+        if lmt is None:               # no log: only the frames on disk tell anything
+            sts = ["done" if it["kind"] == "matte" and it["count"] >= it["total"] else "nolog" for it in plan["items"]]
+            lt = None
         else:
-            entry["stateText"] = "Not running, and nothing else is doing what it had left."
-        if sl and sl["failed"]:
-            entry["stateText"] = f"Stopped at an error in step {sl['failed']}. " + entry["stateText"]
-        if boot and lt < boot:
-            entry["restart"] = f"Its last word came before the PC restarted at {clock(boot, now)}."
-        stopped.append(entry)
-    stopped.sort(key=lambda e: -e["lastTs"])
-    finished.sort(key=lambda e: -e["atTs"])
+            shared = log in seen_logs or log in running_logs       # a log another (newer or running) script writes: its end is not ours
+            seen_logs.add(log)
+            text, _ = tail(log, 32768)
+            last = last_line(text)
+            lt = line_time(last) or lmt
+            sl = None if shared else steps_log(log)
+            done_all = not shared and ("all done" in last.lower() or bool(sl and sl["all"]))
+            sts, _ = row_status(plan["items"], "finished" if done_all else "stopped", (), 0, exit_names(text))
+            if sl and not done_all:
+                sts = apply_steps(plan["items"], sts, sl, False)
+            sts = lane_states(plan["items"], sts)
+        n = 0
+        for it, st in zip(plan["items"], sts):
+            if st == "done":
+                observe(obs, it, "done", plan, n, None, added=smt, t=lt or smt)
+            else:
+                why = {"code": "noLog"} if st == "nolog" else {"code": "error", "queue": queue_name(plan)} if st == "failed" \
+                    else {"code": "queueEnded", "at": lt}
+                observe(obs, it, "todo", plan, n, why, added=smt)
+            if it["kind"] == "cook":
+                n += 1
+    book_update(obs, now, boot)
+    book_save(now)
+    saved = saved_view(now, boot)
+    # a lane that stopped at an error says so at the top of the page, never in silence (the user, 2026-11-29 11:28 PM: "cutting not running
+    # again": the cut lane had stopped at 11:05 PM on a failed write and nothing on the page said it)
+    problems = []
+    try:
+        lane_states_files = [f for f in os.listdir(VC) if f.endswith(".status.json")]
+    except OSError:
+        lane_states_files = []
+    for f in lane_states_files:
+        lane = norm(os.path.join(VC, f[:-len(".status.json")] + ".py"))
+        if lane in running_paths:
+            continue
+        rows = load_json(os.path.join(VC, f)) or []
+        bad = [r for r in rows if isinstance(r, dict) and r.get("state") == "failed"]
+        if bad:
+            b = bad[0]
+            when = clock(os.path.getmtime(os.path.join(VC, f)), now)
+            problems.append(f"The cut lane stopped at an error at {when}: “{b.get('name')}” ({b.get('script')} {' '.join(map(str, b.get('args') or []))}) "
+                            f"failed. Nothing after it runs until that step is fixed and the lane is started again.")
+    lock = matte_lock(procs)
+    if lock:
+        def who(p):
+            if p.get("job") and p["job"].get("kind") == "matte":
+                unit, anim = matte_names(p["job"]["out"])
+                return f"{unit} {anim or ''} matte (started {clock(p['start'], now)})".replace("  ", " ")
+            s = re.search(r"([\w\-]+\.py)", (p.get("cmd") or "").split(".exe", 1)[-1])
+            return f"the lane {s.group(1) if s else p['pid']} (started {clock(p['start'], now)})"
+        names = [who(p) for p in lock]
+        chain = "; ".join(f"{a} waits for {b}" for a, b in zip(names, names[1:] + names[:1]))
+        problems.append(f"No matte can start: they wait for each other ({chain}). It never ends by itself: one of them has to be ended "
+                        f"and started again after the others.")
+    held = cut_turn_block(procs, act)
+    if held:
+        def step_name(p):
+            s = re.search(r"([\w\-]+-after-matte\.py)((?:\s+[\w\-]+)*)", p.get("cmd") or "", re.I)
+            return f"{s.group(1)}{s.group(2)}" if s else str(p["pid"])
+        since, ys = held
+
+        def says(p):
+            lg = step_log(step_name(p).split()[0], now)
+            return f"its log: “{lg['text']}”" if lg else "its log says nothing"
+        problems.append(f"No cut has run since {clock(since, now)}, yet {len(ys)} cut step{'s' if len(ys) != 1 else ''} "
+                        f"{'wait' if len(ys) != 1 else 'waits'}: " + "; ".join(f"{step_name(y)} (started {clock(y['start'], now)}), {says(y)}"
+                                                                          for y in ys) + ".")
 
     # the headline
     bits = []
-    for c in cards:
-        if c["kind"] == "matte" and c.get("state") != "waiting":
+    for c in [c for c in cards if c.get("state") != "waiting"]:    # only what works: the waiting ones are listed apart on the page
+        if c["kind"] == "matte":
             b = f"{c['unit']}: {c['what'].lower()} matte, {c.get('pct', 0)}%"
             if c.get("finish"):
                 b += f", done about {clock(c['finish'], now)}"
@@ -1611,13 +2542,13 @@ def snapshot():
         pass
     return {
         "now": clock(now, now), "nowFull": datetime.fromtimestamp(now).strftime("%I:%M:%S %p").lstrip("0"), "ts": now,
-        "headline": bits, "jobs": cards, "queues": queues, "stopped": stopped, "finished": finished, "notes": notes,
+        "headline": bits, "jobs": cards, "queues": queues, "saved": saved, "notes": notes, "page": page_version(), "problems": problems,
+        "laneNotes": [f"{q['name']}: {q['note']}" for q in queues if q.get("note") and q["state"] != "working"],
         "unreadable": len(unreadable), "source": source, "boot": clock(boot, now) if boot else None,
-        "counts": {"working": len(cards), "queues": len(queues), "waiting": sum(1 for q in queues if q["state"] == "waiting"),
+        "counts": {"working": sum(1 for c in cards if c.get("state") != "waiting"),
+                   "waitingJobs": sum(1 for c in cards if c.get("state") == "waiting"), "queues": len(queues), "waiting": sum(1 for q in queues if q["state"] == "waiting"),
                    "idle": sum(1 for q in queues if q["state"] == "idle"),
-                   "stopped": sum(1 for s in stopped if s["recent"] and not s["allMoved"]),
-                   "elsewhere": sum(1 for s in stopped if s["recent"] and s["allMoved"]),
-                   "older": sum(1 for s in stopped if not s["recent"])},
+                   "inline": saved["counts"]["inline"], "saved": saved["total"]},
     }
 
 
@@ -1680,12 +2611,25 @@ class Server(ThreadingHTTPServer):
         super().server_bind()
 
 
+def recorder():
+    """Keeps the saved list up to date while the reader runs, whether or not a page is open."""
+    while True:
+        try:
+            status_body()
+        except Exception:
+            traceback.print_exc()
+        time.sleep(RECORD_EVERY)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8737)
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--open", action="store_true", help="open the page in the default browser")
+    ap.add_argument("--saved-list", help="the saved list's file (build/status-app/saved-list.json unless another is named)")
     a = ap.parse_args()
+    if a.saved_list:
+        _book["path"] = os.path.abspath(a.saved_list)
     if a.once:
         sys.stdout.reconfigure(encoding="utf-8")
         print(json.dumps(snapshot(), ensure_ascii=False, indent=1))
@@ -1698,7 +2642,14 @@ def main():
             webbrowser.open(url)
             return
         raise
-    print(f"status page on {url} (read-only)", flush=True)
+    print(f"status page on {url} (it starts, stops or changes no job; it saves only its own list, {_book['path']})", flush=True)
+    # one processor reading before the first page: without it the first page after a start showed every waiting job as working
+    try:
+        busy_now(list_processes(), time.time())
+        time.sleep(5.5)
+    except Exception:
+        traceback.print_exc()
+    threading.Thread(target=recorder, daemon=True).start()
     if a.open:
         threading.Timer(0.3, webbrowser.open, args=(url,)).start()
     srv.serve_forever()

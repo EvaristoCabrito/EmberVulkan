@@ -600,7 +600,14 @@ float3 sunDisc002(MeshFrame f, AtmosphereFrame a, float3 dir, float pixelAngle) 
   const float3 heart = float3(1.0, 0.90, 0.58), limb = float3(1.0, 0.60, 0.18);
   float3 radiance = lerp(limb * 2.2, heart * 4.5, mu) * sunTint002(a) * white * disc;
   const float mieDepth = dot(a.mieScattering, 1.0 / 3.0) * a.mieScaleHeight / max(dir.y, 0.08);
-  radiance += a.sunIlluminance * transmittanceToTop(a, a.viewHeight, dir.y) * mieDepth * phaseMie(c, 0.96) * 0.2 * (1.0 - disc);
+  // The aureole is "kept low" by a ceiling against the display's white, like the disc and the glare (2026-12-01; the user: "Good
+  // Looking is Gone", the sun a white ball a quarter of the screen wide with no rays). It was the one physical term of this sun:
+  // on a bright low sun through the weather's haze it came to several times white at the rim and burned out the gold glow and the
+  // rays around it. Below the ceiling it is what it always was.
+  float3 aureole = a.sunIlluminance * transmittanceToTop(a, a.viewHeight, dir.y) * mieDepth * phaseMie(c, 0.96) * 0.2 * (1.0 - disc);
+  const float aureoleLuma = dot(aureole, float3(0.2126, 0.7152, 0.0722)), aureoleCeiling = 0.30 * white;
+  aureole *= aureoleCeiling / (aureoleLuma + aureoleCeiling);
+  radiance += aureole;
   return radiance;
 }
 float3 sunGlare002(MeshFrame f, AtmosphereFrame a, float3 dir) {

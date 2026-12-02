@@ -3,74 +3,71 @@
   "base": {
    "video": "Attachments/Monsters/EmbredVanguard/EmberVanguardIdleATT.mp4",
    "first": 0,
-   "last": 36,
+   "last": 96,
+   "colorMatch": "build/video-cut/redo-sonnet/embered-vanguard__ima 0:36 + the set's grade (match_set_light.py)",
    "bootRow": 693,
    "bootRows": [
     693,
     693
    ],
-   "frameCountFrom": 37,
+   "frameCountFrom": 97,
    "figurePx": 651.0,
-   "scaledTo": 610.1,
+   "bodyAt": 0.4903,
+   "scaledTo": 610.4,
    "frames": 36,
-   "frameMs": 42.82407407407407,
+   "frameMs": 112.26851851851852,
    "nat": [
-    485,
-    627
+    754,
+    632
    ],
    "crop": [
-    4,
+    139,
     5,
-    477,
-    618
+    607,
+    623
    ],
    "box": {
-    "w": 2.22796,
-    "h": 2.88027,
-    "foot": 0.04721
+    "w": 3.46237,
+    "h": 2.90214,
+    "foot": 0.06875
    },
-   "pattern": "content/sprites/embered-vanguard/base-media36-r01/base-{}.png"
+   "pattern": "content/sprites/embered-vanguard/base-media36-r02/base-{}.png"
   },
   "atk": {
-   "video": "Attachments/Monsters/EmbredVanguard/EmberVanguardIdleATT.mp4",
-   "first": 40,
-   "last": 78,
-   "bootRow": 693,
+   "video": "Attachments/Monsters/EmbredVanguard/Emebred Vanguard MainATT.mp4",
+   "first": 9,
+   "last": 76,
+   "colorMatch": "build/video-cut/redo-sonnet/embered-vanguard__ima 0:36 + the set's grade (match_set_light.py)",
+   "bootRow": 716,
    "bootRows": [
-    693,
-    693
+    700,
+    717
    ],
-   "frameCountFrom": 39,
-   "figurePx": 651.0,
-   "scaledTo": 609.6,
+   "frameCountFrom": 68,
+   "figurePx": 669.0,
+   "bodyAt": 0.4897,
+   "scaledTo": 610.2,
    "frames": 36,
-   "frameMs": 45.138888888888886,
+   "frameMs": 78.7037037037037,
    "nat": [
-    608,
-    618
+    1145,
+    623
    ],
    "crop": [
+    245,
     5,
-    4,
-    598,
-    610
+    895,
+    618
    ],
    "box": {
-    "w": 2.7914,
-    "h": 2.83731,
-    "foot": 0.02135
+    "w": 5.2568,
+    "h": 2.86025,
+    "foot": 0.01236
    },
-   "pattern": "content/sprites/embered-vanguard/atk-media36-r01/atk-{}.png",
-   "impact": 0.4615
+   "pattern": "content/sprites/embered-vanguard/atk-media36-r02/atk-{}.png",
+   "impact": 0.3676
   },
   "move": {
-   "video": "Attachments/Monsters/EmbredVanguard/EmberedVanguardWalk.mp4",
-   "first": 0,
-   "last": 71,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/embered-vanguard/ima 0:36",
-   "loopFirst": 5,
-   "loopLast": 67,
-   "seamSteps": 1.66,
    "bootRow": 1225,
    "bodyDrift": [
     0,
@@ -80,60 +77,62 @@
    "figurePx": 1178.0,
    "scaledTo": 609.8,
    "frames": 36,
-   "frameMs": 72.91666666666667,
+   "frameMs": 164.35185185185185,
    "nat": [
-    334,
-    629
+    336,
+    630
    ],
    "crop": [
-    2,
-    3,
-    332,
-    623
+    0,
+    0,
+    336,
+    630
    ],
    "box": {
     "w": 1.53311,
     "h": 2.8872,
     "foot": 0.02266
    },
-   "pattern": "content/sprites/embered-vanguard/move-media36-r01/move-{}.png"
+   "pattern": "content/sprites/embered-vanguard/move-media36-r02/move-{}.png",
+   "restoredFrom": "the 2026-11-27 long walk (r02), put back 2026-11-28 (the user: \"ontem funcionava hoje n\u00e3o\")"
   },
   "hit": {
    "video": "Attachments/Monsters/EmbredVanguard/EmberVanguardHitReactFall.mp4",
    "first": 106,
    "last": 136,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/embered-vanguard/ima 0:36",
+   "colorMatch": "build/video-cut/redo-sonnet/embered-vanguard__ima 0:36 + the set's grade (match_set_light.py)",
    "bootRow": 698,
    "bootRows": [
     698,
     698
    ],
    "figurePx": 657.0,
+   "bodyAt": 0.4901,
    "scaledTo": 610.4,
    "frames": 31,
    "frameMs": 41.666666666666664,
    "nat": [
-    605,
+    636,
     629
    ],
    "crop": [
     5,
     5,
-    595,
+    596,
     620
    ],
    "box": {
-    "w": 2.77869,
-    "h": 2.88892,
-    "foot": 0.02544
+    "w": 2.91933,
+    "h": 2.8872,
+    "foot": 0.02543
    },
-   "pattern": "content/sprites/embered-vanguard/hit-media36-r01/hit-{}.png"
+   "pattern": "content/sprites/embered-vanguard/hit-media36-r02/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Monsters/EmbredVanguard/EmberVanguardHitReactFall.mp4",
    "first": 148,
    "last": 214,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/embered-vanguard/ima 0:36",
+   "colorMatch": "build/video-cut/redo-sonnet/embered-vanguard__ima 0:36 + the set's grade (match_set_light.py)",
    "bootRow": 697,
    "bootRows": [
     697,
@@ -141,34 +140,28 @@
    ],
    "frameCountFrom": 67,
    "figurePx": 657.0,
+   "bodyAt": 0.4901,
    "scaledTo": 609.8,
    "frames": 36,
    "frameMs": 77.54629629629629,
    "nat": [
-    690,
+    1020,
     633
    ],
    "crop": [
-    4,
+    334,
     5,
     681,
     628
    ],
    "box": {
-    "w": 3.16651,
-    "h": 2.90493,
-    "foot": 0.09354
+    "w": 4.68371,
+    "h": 2.90666,
+    "foot": 0.0936
    },
-   "pattern": "content/sprites/embered-vanguard/death-media36-r01/death-{}.png"
+   "pattern": "content/sprites/embered-vanguard/death-media36-r02/death-{}.png"
   },
   "move-up": {
-   "video": "Attachments/Monsters/EmbredVanguard/Embered Vanguard Commander_walking_in_place_09bf3edb.mp4",
-   "first": 0,
-   "last": 119,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/embered-vanguard/ima 0:36",
-   "loopFirst": 21,
-   "loopLast": 57,
-   "seamSteps": 0.9,
    "bootRow": 1187,
    "bodyDrift": [
     0,
@@ -178,32 +171,26 @@
    "figurePx": 1079.5,
    "scaledTo": 610.2,
    "frames": 36,
-   "frameMs": 42.82407407407407,
+   "frameMs": 93.75,
    "nat": [
-    280,
+    284,
     628
    ],
    "crop": [
-    3,
-    3,
-    274,
-    622
+    0,
+    0,
+    284,
+    628
    ],
    "box": {
     "w": 1.28652,
     "h": 2.88548,
     "foot": 0.03276
    },
-   "pattern": "content/sprites/embered-vanguard/move-up-media36-r01/move-up-{}.png"
+   "pattern": "content/sprites/embered-vanguard/move-up-media36-r02/move-up-{}.png",
+   "restoredFrom": "the 2026-11-27 long walk (r02), put back 2026-11-28 (the user: \"ontem funcionava hoje n\u00e3o\")"
   },
   "move-down": {
-   "video": "Attachments/Monsters/EmbredVanguard/Embered Vanguard Commander_walking_in_place_09bf3edb.mp4",
-   "first": 120,
-   "last": 239,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/embered-vanguard/ima 0:36",
-   "loopFirst": 142,
-   "loopLast": 186,
-   "seamSteps": 0.91,
    "bootRow": 1206,
    "bodyDrift": [
     0,
@@ -213,23 +200,59 @@
    "figurePx": 1107.5,
    "scaledTo": 610.3,
    "frames": 36,
-   "frameMs": 52.083333333333336,
+   "frameMs": 108.79629629629629,
    "nat": [
-    295,
-    631
+    296,
+    636
    ],
    "crop": [
-    2,
-    4,
-    291,
-    623
+    0,
+    0,
+    296,
+    636
    ],
    "box": {
     "w": 1.35512,
     "h": 2.89859,
     "foot": 0.03188
    },
-   "pattern": "content/sprites/embered-vanguard/move-down-media36-r01/move-down-{}.png"
+   "pattern": "content/sprites/embered-vanguard/move-down-media36-r02/move-down-{}.png",
+   "restoredFrom": "the 2026-11-27 long walk (r02), put back 2026-11-28 (the user: \"ontem funcionava hoje n\u00e3o\")"
+  },
+  "move-left": {
+   "video": "Attachments/Monsters/EmbredVanguard/EmberedVanguardWalkLeft.mp4",
+   "first": 51,
+   "last": 141,
+   "colorMatch": "build/video-cut/redo-sonnet/embered-vanguard__ima 0:36 + the set's grade (match_set_light.py)",
+   "loopFirst": 51,
+   "loopLast": 141,
+   "seamSteps": NaN,
+   "bootRow": 691,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 91,
+   "figurePx": 651.0,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 105.32407407407408,
+   "nat": [
+    510,
+    640
+   ],
+   "crop": [
+    6,
+    5,
+    499,
+    629
+   ],
+   "box": {
+    "w": 2.33978,
+    "h": 2.9362,
+    "foot": 0.03855
+   },
+   "pattern": "content/sprites/embered-vanguard/move-left-media36-r02/move-left-{}.png"
   }
  }
 }

@@ -1,83 +1,87 @@
 {
-  "about": "swamp-blue-deer's Personagens Média (tools/scripts/sprites/quality_copies.py, the rule of 2026-10-25): every clip of cut.json from the same matted frames, at most 64 frames picked evenly (no blend, the clip's timing kept), the figure ~916 px tall (a clip already shorter keeps its own size).",
-  "set": "swamp-blue-deer-64-media",
-  "version": "media64-v02",
-  "figureUnits": 2.95,
-  "figureNote": "antler tips to hooves as tall as the old Cobalt Blue Deer's card (2.95 units); a first value, the user judges",
-  "clips": [
-    {
-      "clip": "base",
-      "pose": "idle",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/idleatk",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
-      "first": 0,
-      "last": 95,
-      "mode": "pingpong",
-      "scaleTo": 916,
-      "maxLoop": "REGRA MÁXIMA (2026-11-26): the whole idle stretch of the video, measured on the video's contact sheet (max-loops-idle.py)"
-    },
-    {
-      "clip": "atk",
-      "pose": "attack",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/idleatk",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
-      "first": 96,
-      "last": 166,
-      "impactFrame": 142,
-      "mode": "once",
-      "scaleTo": 916
-    },
-    {
-      "clip": "move",
-      "pose": "walk",
-      "kind": "walk",
-      "src": "build/video-cut/swamp-blue-deer/move",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerWalking.mp4",
-      "first": 2,
-      "last": 191,
-      "mode": "loop",
-      "scaleTo": 916,
-      "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax"
-    },
-    {
-      "clip": "cast",
-      "pose": "cast",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/cast",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerCasting.mp4",
-      "first": 16,
-      "last": 112,
-      "impactFrame": 68,
-      "mode": "once",
-      "scaleTo": 916
-    },
-    {
-      "clip": "hit",
-      "pose": "hit",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/hit",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDeerHitReact1.mp4",
-      "first": 28,
-      "last": 95,
-      "pingPongFromLast": true,
-      "mode": "once",
-      "scaleTo": 916
-    },
-    {
-      "clip": "death",
-      "pose": "death",
-      "kind": "stand",
-      "src": "build/video-cut/swamp-blue-deer/death",
-      "video": "Attachments/SwampBlueDeer/SwampBlueDearFall.mp4",
-      "first": 15,
-      "last": 95,
-      "standUntil": 30,
-      "mode": "once",
-      "scaleTo": 916
-    }
-  ],
-  "result": "cut-result-64-media.json",
-  "frameCount": 64
+ "about": "swamp-blue-deer's Personagens Média (tools/scripts/sprites/quality_copies.py, the rule of 2026-10-25): every clip of cut.json from the same matted frames, at most 64 frames picked evenly (no blend, the clip's timing kept), the figure ~916 px tall (a clip already shorter keeps its own size).",
+ "set": "swamp-blue-deer-64-media",
+ "version": "media64-v02",
+ "figureUnits": 2.95,
+ "figureNote": "antler tips to hooves as tall as the old Cobalt Blue Deer's card (2.95 units); a first value, the user judges",
+ "clips": [
+  {
+   "clip": "base",
+   "pose": "idle",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/idleatk",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
+   "first": 0,
+   "last": 95,
+   "mode": "pingpong",
+   "scaleTo": 916,
+   "maxLoop": "REGRA MÁXIMA (2026-11-26): the whole idle stretch of the video, measured on the video's contact sheet (max-loops-idle.py)"
+  },
+  {
+   "clip": "atk",
+   "pose": "attack",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/idleatk",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
+   "first": 87,
+   "last": 160,
+   "impactFrame": 142,
+   "mode": "once",
+   "scaleTo": 916,
+   "why": "turns and rears from 87, lands ~142-144 with the antlers lit, standing again by 160",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
+  },
+  {
+   "clip": "move",
+   "pose": "walk",
+   "kind": "walk",
+   "src": "build/video-cut/swamp-blue-deer/move",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerWalking.mp4",
+   "first": 18,
+   "last": 164,
+   "mode": "loop",
+   "scaleTo": 916,
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
+  },
+  {
+   "clip": "cast",
+   "pose": "cast",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/cast",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerCasting.mp4",
+   "first": 19,
+   "last": 117,
+   "impactFrame": 68,
+   "mode": "once",
+   "scaleTo": 916,
+   "why": "the head lifts from 19, rears with the antlers lit 60-76, lands ~80, standing again by 117",
+   "whyRead": "read on the video's numbered sheet by eye, 2026-11-27 (summons-fix-after-matte.py)"
+  },
+  {
+   "clip": "hit",
+   "pose": "hit",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/hit",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDeerHitReact1.mp4",
+   "first": 28,
+   "last": 95,
+   "pingPongFromLast": true,
+   "mode": "once",
+   "scaleTo": 916
+  },
+  {
+   "clip": "death",
+   "pose": "death",
+   "kind": "stand",
+   "src": "build/video-cut/swamp-blue-deer/death",
+   "video": "Attachments/SwampBlueDeer/SwampBlueDearFall.mp4",
+   "first": 15,
+   "last": 95,
+   "standUntil": 30,
+   "mode": "once",
+   "scaleTo": 916
+  }
+ ],
+ "result": "cut-result-64-media.json",
+ "frameCount": 64
 }

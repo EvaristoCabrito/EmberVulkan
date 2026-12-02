@@ -2231,8 +2231,8 @@
    "kind": "walk",
    "src": "build/video-cut/kael-v3d/walk",
    "video": "Attachments/KaelV3/supersize/WalkRight.mp4",
-   "first": 0,
-   "last": 239,
+   "first": 16,
+   "last": 110,
    "mode": "loop",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -2592,7 +2592,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\", \"o walk dele é uma bosta\"): the biggest loop of one take, the longest stretch that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
    "scaleTo": 610,
    "version": "cine-v1121"
   },
@@ -2603,7 +2603,7 @@
    "src": "build/video-cut/kael-v3d/walk-left",
    "video": "Attachments/KaelV3/supersize/WalkLeft.mp4",
    "first": 0,
-   "last": 142,
+   "last": 117,
    "mode": "loop",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -2943,7 +2943,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610,
    "version": "cine-v1121"
   },
@@ -5117,8 +5117,8 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/kael-v3d__walk-up",
    "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 35,
+   "last": 116,
    "mode": "loop",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -5474,7 +5474,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\", \"o walk dele é uma bosta\"): the biggest loop of one take, the longest stretch that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
    "scaleTo": 610,
    "version": "cine-v1121"
   },
@@ -5484,8 +5484,8 @@
    "kind": "walk",
    "src": "build/video-cut/redo-sonnet/kael-v3d__walk-up",
    "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
-   "first": 121,
-   "last": 239,
+   "first": 138,
+   "last": 213,
    "mode": "loop",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -5841,7 +5841,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\", \"o walk dele é uma bosta\"): the biggest loop of one take, the longest stretch that joins without a jump (seamless-loops.py's measure, 2026-11-27)",
    "scaleTo": 610,
    "version": "cine-v1121"
   },
@@ -7339,6 +7339,344 @@
    },
    "scaleTo": 610,
    "version": "cine-v1121"
+  },
+  {
+   "clip": "move-down-left",
+   "pose": "walkDownLeft",
+   "src": "build/video-cut/kael-v3d/walk-34",
+   "video": "Attachments/KaelV3/Kael34ignoreheadtilt.mp4",
+   "first": 44,
+   "last": 123,
+   "mode": "loop",
+   "kind": "walk",
+   "colorMatch": {
+    "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+    "frames": "44:123",
+    "r": [
+     [
+      0.0,
+      0.000169
+     ],
+     [
+      0.000304,
+      0.000499
+     ],
+     [
+      0.000607,
+      0.000825
+     ],
+     [
+      0.000911,
+      0.001216
+     ],
+     [
+      0.001518,
+      0.001691
+     ],
+     [
+      0.002732,
+      0.003029
+     ],
+     [
+      0.003677,
+      0.004998
+     ],
+     [
+      0.005182,
+      0.006968
+     ],
+     [
+      0.006512,
+      0.009419
+     ],
+     [
+      0.008568,
+      0.011344
+     ],
+     [
+      0.01033,
+      0.014702
+     ],
+     [
+      0.012286,
+      0.01727
+     ],
+     [
+      0.014444,
+      0.020115
+     ],
+     [
+      0.017642,
+      0.024922
+     ],
+     [
+      0.020289,
+      0.028498
+     ],
+     [
+      0.024158,
+      0.034439
+     ],
+     [
+      0.028426,
+      0.04109
+     ],
+     [
+      0.033105,
+      0.051093
+     ],
+     [
+      0.039546,
+      0.065469
+     ],
+     [
+      0.049707,
+      0.092913
+     ],
+     [
+      0.064803,
+      0.135105
+     ],
+     [
+      0.0865,
+      0.197592
+     ],
+     [
+      0.111932,
+      0.280242
+     ],
+     [
+      0.155926,
+      0.429897
+     ],
+     [
+      0.194618,
+      0.522852
+     ],
+     [
+      0.309469,
+      0.658783
+     ],
+     [
+      0.434154,
+      0.805087
+     ],
+     [
+      0.814847,
+      0.954076
+     ]
+    ],
+    "g": [
+     [
+      0.0,
+      8.8e-05
+     ],
+     [
+      0.000304,
+      0.000375
+     ],
+     [
+      0.000607,
+      0.000677
+     ],
+     [
+      0.000911,
+      0.001049
+     ],
+     [
+      0.001518,
+      0.002043
+     ],
+     [
+      0.002732,
+      0.003134
+     ],
+     [
+      0.003347,
+      0.004591
+     ],
+     [
+      0.004391,
+      0.006471
+     ],
+     [
+      0.005605,
+      0.007986
+     ],
+     [
+      0.006512,
+      0.009728
+     ],
+     [
+      0.008023,
+      0.011712
+     ],
+     [
+      0.009134,
+      0.013951
+     ],
+     [
+      0.01096,
+      0.016457
+     ],
+     [
+      0.012983,
+      0.02074
+     ],
+     [
+      0.014444,
+      0.02396
+     ],
+     [
+      0.017642,
+      0.029357
+     ],
+     [
+      0.020289,
+      0.037653
+     ],
+     [
+      0.025187,
+      0.052548
+     ],
+     [
+      0.031896,
+      0.077164
+     ],
+     [
+      0.045186,
+      0.115847
+     ],
+     [
+      0.064803,
+      0.168835
+     ],
+     [
+      0.088656,
+      0.23942
+     ],
+     [
+      0.132868,
+      0.371026
+     ],
+     [
+      0.165132,
+      0.476445
+     ],
+     [
+      0.246201,
+      0.617902
+     ],
+     [
+      0.371238,
+      0.778133
+     ],
+     [
+      0.783538,
+      0.946854
+     ]
+    ],
+    "b": [
+     [
+      0.0,
+      2.3e-05
+     ],
+     [
+      0.000607,
+      0.000915
+     ],
+     [
+      0.001518,
+      0.001593
+     ],
+     [
+      0.002125,
+      0.002533
+     ],
+     [
+      0.003035,
+      0.003348
+     ],
+     [
+      0.004025,
+      0.004335
+     ],
+     [
+      0.004777,
+      0.005512
+     ],
+     [
+      0.006049,
+      0.006897
+     ],
+     [
+      0.006995,
+      0.008506
+     ],
+     [
+      0.008568,
+      0.011374
+     ],
+     [
+      0.01033,
+      0.013609
+     ],
+     [
+      0.012286,
+      0.016118
+     ],
+     [
+      0.014444,
+      0.020421
+     ],
+     [
+      0.016807,
+      0.02722
+     ],
+     [
+      0.021219,
+      0.037518
+     ],
+     [
+      0.027321,
+      0.058392
+     ],
+     [
+      0.039546,
+      0.092463
+     ],
+     [
+      0.056128,
+      0.14056
+     ],
+     [
+      0.078187,
+      0.200088
+     ],
+     [
+      0.116971,
+      0.322872
+     ],
+     [
+      0.147027,
+      0.413866
+     ],
+     [
+      0.223228,
+      0.558113
+     ],
+     [
+      0.346704,
+      0.714377
+     ],
+     [
+      0.752942,
+      0.932472
+     ]
+    ]
+   },
+   "scaleTo": 610,
+   "version": "cine-v1121"
   }
  ],
  "edgeKey": true,
@@ -7376,7 +7714,8 @@
    "build/video-cut/redo-sonnet/kael-v3d__emote06": "0:239",
    "build/video-cut/kael-1080/turn": "0:8",
    "build/video-cut/redo-sonnet/kael-1080__special": "0:4,62:93",
-   "build/video-cut/redo-sonnet/kael-1080__turnfinal": "24:30"
+   "build/video-cut/redo-sonnet/kael-1080__turnfinal": "24:30",
+   "build/video-cut/kael-v3d/walk-34": "44:123"
   },
   "gradeBefore20261121": {
    "gain": [

@@ -39,6 +39,10 @@ game. His loop: guard an ally, take part of the hit, punish the foe responsible.
 | T9 · 21 | Assumir o Peso (`takeTheWeight`) | 6 | 3 | aliado ao lado: no primeiro golpe de arma de alvo único que ele levar, ainda ao lado, 30 → 45 % do dano (depois da mitigação) vai para Garam, direto |
 | T10 · 23 | Acerto de Contas (`reckoning`) | 9 | 3 | 125 → 155 %; +35 → +50 pontos se Cerrar Fileiras ou Assumir o Peso protegeu um aliado desse inimigo desde o início do turno anterior; máx. 205 % |
 
+Also the Guerreiro's basic **Golpe de Escudo** (`shieldBash`; the user, 2026-11-29: "make sure his class also learns the basic shiled
+Bash Skill"): from level 4, as the Guerreiro learns it (battle-rules.json swordsman), the same skill (needs a shield in the off hand),
+added in `grantClassSpells`; it plays his own `shieldBash` pose (GaramShieldBash), never the axe special.
+
 ## How a pick works on screen
 
 - Passo de Flanco: the hex first, then the foe beside it. Golpe Seguido: the first foe, then the second.

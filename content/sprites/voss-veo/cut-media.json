@@ -13,11 +13,12 @@
    "src": "build/video-cut/voss-veo/idle",
    "video": "Attachments/VeoVoss/Idle/VossV2Idle.mp4",
    "first": 16,
-   "last": 120,
+   "last": 107,
    "loopMin": 48,
    "loopMax": 100,
    "mode": "loop",
-   "scaleTo": 610
+   "scaleTo": 610,
+   "whyEnd": "the user, 2026-11-27: ends before the head starts turning again (108)"
   },
   {
    "clip": "move",
@@ -25,12 +26,13 @@
    "kind": "walk",
    "src": "build/video-cut/voss-veo/walk-right",
    "video": "Attachments/VeoVoss/WalkRight/Voss_walking_to_the_right_20261017230249.mp4",
-   "first": 40,
-   "last": 130,
+   "first": 75,
+   "last": 134,
    "loopMin": 40,
    "loopMax": 86,
    "mode": "loop",
-   "scaleTo": 610
+   "scaleTo": 610,
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "move-left",
@@ -38,12 +40,13 @@
    "kind": "walk",
    "src": "build/video-cut/voss-veo/walk-left",
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
-   "first": 30,
-   "last": 170,
+   "first": 39,
+   "last": 147,
    "loopMin": 40,
    "loopMax": 110,
    "mode": "loop",
-   "scaleTo": 610
+   "scaleTo": 610,
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
   },
   {
    "clip": "atk",

@@ -97,6 +97,13 @@ IceSpell::Spec IceSpell::specOf(Style style) {
     case Style::Lance: return {4, 1.9f, 1.2f, 0.0f, 1.25f, 1.0f, 1.6f};
     case Style::AbsoluteZero: return {8, 5.0f, 3.4f, 0.0f, 1.75f, 0.8f, 2.8f};
     case Style::Gale: return {5, 1.6f, 1.2f, 0.0f, 1.5f, 0.4f, 2.0f};
+    // (Shard, Hail and Era do Gelo stand Frost's cluster with these counts and lengths; the others build their own body)
+    case Style::Shard: return {3, 1.1f, 0.7f, 0.25f, 0.9f, 0.5f, 0.9f};
+    case Style::Shackle: return {6, 1.5f, 1.5f, 0.0f, 1.2f, 0.6f, 2.2f};
+    case Style::Hail: return {4, 0.9f, 0.6f, 0.0f, 1.2f, 0.4f, 1.4f};
+    case Style::Shatter: return {1, 3.2f, 3.2f, 0.0f, 1.3f, 1.0f, 0.45f};
+    case Style::IceAge: return {7, 3.2f, 1.9f, 0.0f, 1.6f, 0.9f, 3.0f};
+    case Style::Nova: return {3, 1.6f, 1.0f, 0.0f, 1.3f, 0.6f, 1.3f};
     case Style::Frost: break;
   }
   return {6, 2.1f, 1.15f, 0.1f, 1.4f, 0.8f, 1.1f};
@@ -134,6 +141,12 @@ IceSpell::IceSpell(Style style, glm::vec3 casterFeet, float casterHeight, std::v
       case Style::Lance: d = std::max(0.0f, flat(hexes_[i], feet_) - 0.6f) / kLanceSpeed; break;
       case Style::AbsoluteZero: d = 0.05f * flat(hexes_[i], centre_) / 1.732f; break;
       case Style::Gale: d = 0.07f * flat(hexes_[i], feet_) / 1.732f; break;
+      case Style::Shard:
+      case Style::Shackle:
+      case Style::Shatter: d = 0.0f; break;
+      case Style::Hail: d = 0.4f * hash01(seed_, static_cast<uint32_t>(i) + 950); break;  // scattered: the hail comes down for a while
+      case Style::IceAge: d = 0.09f * flat(hexes_[i], centre_) / 1.732f; break;
+      case Style::Nova: d = 0.06f * flat(hexes_[i], centre_) / 1.732f; break;
     }
     d += 0.02f * hash01(seed_, static_cast<uint32_t>(i) + 900);  // no two hexes on the very same beat
     delay_.push_back(d);
@@ -155,7 +168,7 @@ void IceSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vect
 
   // ---- the ground, first: frost grown out from each hex's middle behind its bright edge, a crack mark struck into it; melted back
   // (the growth in reverse) at the exit. The Zero Absoluto freezes its whole area as one sheet, racing out from its middle.
-  if (style_ == Style::AbsoluteZero && since > 0.0f) {
+  if ((style_ == Style::AbsoluteZero || style_ == Style::IceAge) && since > 0.0f) {
     const float hold = exitAt + 0.25f;
     draw(frame, since, kGround, discFirst, discGeometry().size(), glm::translate(glm::mat4(1.0f), centre_ + glm::vec3(0, 0.03f, 0)) * glm::scale(glm::mat4(1.0f), glm::vec3(radius_ + 1.6f)),
          ease(0.0f, 0.06f, since), {0.05f + 1.2f * easeOut(0.0f, 0.4f, since), ease(hold, hold + kExit, since), 1.0f, hash01(seed_, 5)}, centre_, nullptr);
@@ -332,10 +345,63 @@ void IceSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vect
     lights.push_back({feet_ + direction_ * std::min(front, reach_ * 0.6f) + glm::vec3(0, 0.6f, 0), kIceLight, 9.0f * fade, 6.0f});
   }
 
+  // ==== ESTILHAÇO DE GELO: the one shard, thrown from the hand to the foe over the cast's last fifth of a second, a thin wake behind it.
+  if (style_ == Style::Shard && !hexes_.empty() && since >= -0.2f && since < 0.0f) {
+    const float s = (since + 0.2f) / 0.2f;
+    const glm::vec3 from = hand_ + kUp * 0.2f, to = hexes_.front() + kUp * 0.9f;
+    const glm::vec3 axis = glm::normalize(to - from), at = glm::mix(from, to, s);
+    ice.push_back(chip(at, axis, 1.0f, 0.13f, since * 20.0f, 1.0f, hash01(seed_, 1170), 0.0f, 1.0f));
+    streak(streaks, at - axis * std::min(1.6f, glm::length(at - from)), at + axis * 0.4f, 0.3f, camera.position);
+    for (uint32_t i = 0; i < 4; ++i)
+      glints.push_back(card(at - axis * (0.3f * static_cast<float>(i)) + kUp * (0.08f * std::sin(since * 40.0f + static_cast<float>(i))), 0.0f, 0.0f, 1.0f - 0.2f * static_cast<float>(i),
+                            glm::vec2(0.16f + 0.1f * hash01(seed_, i + 1180)), hash01(seed_, i + 1190)));
+    lights.push_back({at, kIceLight, 6.0f, 3.5f});
+  }
+  // ==== GRILHÃO DE GELO: before it closes, the cold circles the foe's feet (glints running round them, lower and tighter as it comes).
+  if (style_ == Style::Shackle && !hexes_.empty() && since < 0.0f) {
+    const float pull = ease(0.0f, 1.0f, age / gather);
+    for (uint32_t i = 0; i < 8; ++i) {
+      const float a = static_cast<float>(i) * kTau / 8.0f + age * (3.0f + 4.0f * pull), r = 1.1f - 0.5f * pull;
+      glints.push_back(card(hexes_.front() + glm::vec3(std::cos(a) * r, 0.15f + 0.5f * (1.0f - pull) * hash01(seed_, i + 1200), std::sin(a) * r), 0.0f, 0.0f, pull,
+                            glm::vec2(0.18f + 0.14f * hash01(seed_, i + 1210)), hash01(seed_, i + 1220)));
+    }
+    mist.push_back(card(hexes_.front() + glm::vec3(0, 0.2f, 0), age, 0.4f, 0.6f * pull, glm::vec2(1.6f, 0.8f), hash01(seed_, 1230) * 13.0f));
+    lights.push_back({hexes_.front() + glm::vec3(0, 0.5f, 0), kIceLight, 4.0f * pull * pull, 3.0f});
+  }
+  // ==== GRANIZO: a cold cloud gathers over the area; from the hit, hailstones fall out of it on every hex (five a hex, one after
+  // another from that hex's own beat), slanted, each gone where it lands (the low ice it leaves is built below, hex by hex).
+  if (style_ == Style::Hail) {
+    constexpr float kCloud = 5.0f, kFall = 0.3f;
+    const float there = ease(0.0f, 0.8f, age / gather) * (1.0f - ease(0.9f, 1.4f, since));
+    if (there > 0.01f) {
+      for (uint32_t i = 0; i < 9; ++i) {
+        const float a = hash01(seed_, i + 1300) * kTau + age * 0.3f, r = radius_ * (0.2f + 0.8f * hash01(seed_, i + 1310));
+        mist.push_back(card(centre_ + glm::vec3(std::cos(a) * r, kCloud + 0.4f * std::sin(age + static_cast<float>(i)), std::sin(a) * r), a, 0.35f, 0.85f * there,
+                            glm::vec2(2.6f + 1.2f * hash01(seed_, i + 1320), 1.3f), hash01(seed_, i + 1330) * 13.0f));
+      }
+      lights.push_back({centre_ + glm::vec3(0, kCloud - 1.0f, 0), kIceLight, 5.0f * there, radius_ + 4.0f});
+    }
+    const glm::vec3 slant = glm::normalize(glm::vec3(0.18f, -1.0f, 0.1f));
+    for (size_t i = 0; i < hexes_.size(); ++i)
+      for (uint32_t k = 0; k < 5; ++k) {
+        const uint32_t n = static_cast<uint32_t>(i) * 31u + k;
+        const float lands = delay_[i] + 0.1f * static_cast<float>(k) + 0.08f * hash01(seed_, n + 1400), s = (since - (lands - kFall)) / kFall;
+        if (s < 0.0f || s >= 1.0f) continue;
+        const float a = hash01(seed_, n + 1410) * kTau, r = 0.7f * std::sqrt(hash01(seed_, n + 1420));
+        const glm::vec3 land = hexes_[i] + glm::vec3(std::cos(a) * r, 0.1f, std::sin(a) * r);
+        const glm::vec3 at = land - slant * (kCloud * (1.0f - s));
+        ice.push_back(chip(at, slant, 0.42f + 0.2f * hash01(seed_, n + 1430), 0.1f, since * 12.0f + static_cast<float>(n), 1.0f, hash01(seed_, n + 1440), 0.0f, 0.6f));
+        streak(streaks, at - slant * 0.9f, at, 0.14f, camera.position);
+      }
+  }
+
   // ==== ZERO ABSOLUTO: the cold of the whole area falls in on its middle, and all of it freezes at once into one great body of ice:
   // a monolith at the middle and a crown of slabs opening outward over every hex round it (built below, hex by hex); the cold pours
-  // off it over the ground for as long as it stands.
-  if (style_ == Style::AbsoluteZero) {
+  // off it over the ground for as long as it stands. (Estilhaçar, the Era do Gelo and the Explosão Gélida gather the cold the same way
+  // before they hit; the two areas have the one great flash and the cold pouring off too.)
+  const bool gathers = style_ == Style::AbsoluteZero || style_ == Style::Shatter || style_ == Style::IceAge || style_ == Style::Nova;
+  const bool pours = style_ == Style::AbsoluteZero || style_ == Style::IceAge || style_ == Style::Nova;
+  if (gathers && (pours || since < 0.0f)) {
     if (since < 0.0f) {
       const float pull = ease(0.0f, 1.0f, age / gather);
       for (uint32_t i = 0; i < 14; ++i) {
@@ -383,8 +449,8 @@ void IceSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vect
     const glm::vec3 away = glm::dot(awayFlat, awayFlat) > 1e-6f ? glm::normalize(awayFlat) : direction_;  // from the caster to this hex
     float top = 1.0f;  // how high this hex's ice stands (its glints, its splinters)
 
-    if (style_ == Style::Frost) {
-      // FROST: a cluster of spikes snapped up out of the ground (each a beat after the tall one), fanned all round; a last shiver,
+    if (style_ == Style::Frost || style_ == Style::Shard || style_ == Style::Hail || style_ == Style::IceAge) {
+      // FROST (and the Estilhaço's few low spikes, the Granizo's low ice, the Era do Gelo's tall field): a cluster of spikes snapped up out of the ground (each a beat after the tall one), fanned all round; a last shiver,
       // then dissolved through the noise while it sinks a little.
       top = spec_.tall;
       for (int k = 0; k < spec_.shards; ++k) {
@@ -453,6 +519,72 @@ void IceSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vect
                               0.4f * swell, hash01(salt, 61 + static_cast<uint32_t>(k)) * kTau, 1.0f, hash01(salt, 71 + static_cast<uint32_t>(k)), through, 0.7f * (1.0f - exit)));
         }
       }
+    } else if (style_ == Style::Shackle) {
+      // GRILHÃO: a ring of spikes snapped up round the foe's legs, every one leaning in over them (a cage, not a cluster); it stands
+      // long, shivers, and goes through the noise.
+      top = spec_.tall;
+      for (int k = 0; k < spec_.shards; ++k) {
+        const uint32_t n = static_cast<uint32_t>(k);
+        const float a = (static_cast<float>(k) + 0.3f * hash01(salt, n)) * kTau / static_cast<float>(spec_.shards);
+        const float length = spec_.tall * (0.8f + 0.4f * hash01(salt, n + 30));
+        const float grow = easeBack((t - 0.025f * static_cast<float>(k)) / 0.16f);
+        if (grow <= 0.0f) continue;
+        const glm::vec3 radial{std::cos(a), 0.0f, std::sin(a)};
+        const float shiver = ease(exitAt - 0.18f, exitAt, t) * (1.0f - exit) * 0.02f * std::sin(t * 95.0f + static_cast<float>(k) * 2.0f);
+        const glm::vec3 base = hex + radial * 0.58f + glm::vec3(shiver, -0.1f * exit * length, -shiver);
+        ice.push_back(shard(base, glm::normalize(kUp - radial * 0.42f), length * grow, 0.22f * (0.55f + 0.45f * std::min(grow, 1.0f)), hash01(salt, n + 60) * kTau, 1.0f,
+                            hash01(salt, n + 70), exit, 0.8f * (1.0f - exit)));
+      }
+    } else if (style_ == Style::Shatter) {
+      // ESTILHAÇAR: one great crystal snaps up over the foe, stands a breath, and bursts (gone through the noise in a fifth of a
+      // second, its pieces thrown out below: flung).
+      top = spec_.tall;
+      const float grow = easeBack(t / 0.14f), through = ease(exitAt - 0.05f, exitAt + 0.18f, t);
+      const float shiver = ease(0.2f, exitAt, t) * (1.0f - through) * 0.04f * std::sin(t * 110.0f);
+      if (grow > 0.0f && through < 1.0f) {
+        ice.push_back(shard(hex + glm::vec3(shiver, 0, -shiver), kUp, spec_.tall * grow, 0.78f * (0.55f + 0.45f * std::min(grow, 1.0f)), hash01(salt, 60) * kTau, 1.0f, hash01(salt, 70),
+                            through, 1.0f * (1.0f - through)));
+        for (int k = 0; k < 4; ++k) {  // its shoulders
+          const uint32_t n = static_cast<uint32_t>(k);
+          const float a = (static_cast<float>(k) + 0.5f * hash01(salt, n + 80)) * kTau / 4.0f;
+          ice.push_back(shard(hex + glm::vec3(std::cos(a), 0, std::sin(a)) * 0.45f, glm::normalize(kUp + glm::vec3(std::cos(a), 0, std::sin(a)) * 0.3f),
+                              (1.5f + 0.6f * hash01(salt, n + 90)) * grow, 0.36f, a, 1.0f, hash01(salt, n + 100), through, 0.8f * (1.0f - through)));
+        }
+      }
+      if (t > exitAt && t < exitAt + 0.16f) {
+        const float k = (t - exitAt) / 0.16f;
+        flashes.push_back(card(hex + glm::vec3(0, 1.4f, 0), 0.0f, 0.0f, (1.0f - k) * (1.0f - k), glm::vec2(2.4f + 3.0f * k), 0.0f));
+      }
+    } else if (style_ == Style::Nova) {
+      // EXPLOSÃO GÉLIDA: a low cluster at the middle; on every hex round it one blade thrown up leaning hard outward, two smaller beside it.
+      glm::vec3 outFlat = hex - hexes_[middle];
+      outFlat.y = 0.0f;
+      const float outLen = glm::length(outFlat);
+      const glm::vec3 out = outLen > 1e-4f ? outFlat / outLen : direction_;
+      const float grow = easeBack(t / 0.16f);
+      if (grow > 0.0f) {
+        if (i == middle) {
+          top = spec_.small;
+          for (int k = 0; k < 5; ++k) {
+            const uint32_t n = static_cast<uint32_t>(k);
+            const float a = (static_cast<float>(k) + 0.5f * hash01(salt, n)) * kTau / 5.0f;
+            const glm::vec3 radial{std::cos(a), 0.0f, std::sin(a)};
+            ice.push_back(shard(hex + radial * 0.3f - kUp * (0.1f * exit), glm::normalize(kUp + radial * 0.7f), spec_.small * (0.8f + 0.4f * hash01(salt, n + 30)) * grow, 0.22f,
+                                hash01(salt, n + 60) * kTau, 1.0f, hash01(salt, n + 70), exit, 0.75f * (1.0f - exit)));
+          }
+        } else {
+          top = spec_.tall * 0.7f;
+          const glm::vec3 across = glm::normalize(glm::cross(out, kUp));
+          const glm::vec3 base = hex - out * 0.5f - kUp * (0.1f * exit);
+          ice.push_back(shard(base, glm::normalize(kUp * 0.75f + out), spec_.tall * (0.85f + 0.3f * hash01(salt, 30)) * grow, 0.3f, hash01(salt, 60) * kTau, 1.0f, hash01(salt, 70), exit,
+                              0.8f * (1.0f - exit)));
+          for (int k = 0; k < 2; ++k) {
+            const float sgn = k == 0 ? 1.0f : -1.0f;
+            ice.push_back(shard(base + across * (sgn * 0.45f), glm::normalize(kUp * 0.6f + out + across * (sgn * 0.35f)), spec_.small * (0.8f + 0.3f * hash01(salt, 31 + static_cast<uint32_t>(k))) * grow,
+                                0.2f, hash01(salt, 61 + static_cast<uint32_t>(k)) * kTau, 1.0f, hash01(salt, 71 + static_cast<uint32_t>(k)), exit, 0.7f * (1.0f - exit)));
+          }
+        }
+      }
     } else {
       // VENDAVAL: no ice stands in a gale: what freezes on the ground is combed flat by the wind, long low blades all pointing away
       // from the caster, the snow driven off them.
@@ -503,9 +635,12 @@ void IceSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vect
                            (0.2f + 0.16f * hash01(salt, channel + j + 60)) * size, 0.045f * size, a * 3.0f + s * 10.0f, 1.0f - ease(0.6f, 1.0f, s / life), hash01(salt, channel + j + 70)));
       }
     };
-    const float size = style_ == Style::AbsoluteZero ? 2.2f : style_ == Style::Frost ? 1.0f : 0.7f;
+    const bool shatters = style_ == Style::Shatter;  // (its crystal goes all at once, in big pieces thrown hard)
+    const float size = style_ == Style::AbsoluteZero ? 2.2f : shatters ? 2.0f : style_ == Style::IceAge ? 1.5f
+                       : style_ == Style::Frost || style_ == Style::Shackle || style_ == Style::Nova ? 1.0f : 0.7f;
     if (style_ != Style::AbsoluteZero) flung(0.0f, lance ? 2u : 4u, 100, 0.2f, lance ? 1.0f : 1.6f, 0.65f, size);
-    flung(exitAt + 0.05f, style_ == Style::AbsoluteZero ? 9u : lance ? 3u : 6u, 200, top * 0.7f, style_ == Style::AbsoluteZero ? 1.6f : 0.4f, 0.8f, size);
+    flung(shatters ? exitAt : exitAt + 0.05f, style_ == Style::AbsoluteZero ? 9u : shatters ? 18u : lance ? 3u : 6u, 200, top * 0.7f,
+          style_ == Style::AbsoluteZero ? 1.6f : shatters ? 2.6f : 0.4f, shatters ? 1.0f : 0.8f, size);
 
     // The white flash of the impact (the Zero Absoluto has its one great flash instead; the Lança's only a spark as it passes).
     if (style_ != Style::AbsoluteZero && t < 0.14f) {

@@ -13,12 +13,19 @@ death from it, as the Nekomata's, the Telesm's and the Sahagin's).
   (the Ember Mushroom, the user 2026-11-17: its hit / fall video's sound not to be used, the Mush's instead).
 
     python -I tools/scripts/sprites/video_sounds.py <cut.json> <Name> [--attack-from cast] [--borrow sprite:kind,kind]
+
+The standard (2026-11-28): `--fill <rosterKey> ...` gives a unit every pose's sound it still lacks, from the roster's own set / clip
+(the frames the game shows). build/video-cut/kael-v3c/after-matte.py apply() runs it for every unit it applies, so every cut comes with
+its sounds. `--redo walk` cuts that kind again.
+
+    python -I tools/scripts/sprites/video_sounds.py --fill ashesCrawler --redo walk
 """
 import argparse
 import json
 import os
 import re
 import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 SFX = os.path.join(ROOT, "content", "assets", "game", "SoundFX")
@@ -66,7 +73,104 @@ def set_monster(sprite, sounds):
     print(f"battle-rules: {sprite} {sorted(sounds)}")
 
 
+ROSTER = os.path.join(ROOT, "build", "scenes", "roster.json")
+# the roster's poses whose sound the fight plays (engine/world/BattleExport.cpp Cues: attack, attack2, cast, walk, hit, death)
+POSE_KIND = {"attack": "attack", "attack2": "attack2", "cast": "cast", "walk": "walk", "hit": "hit", "death": "death"}
+TAG = dict(KINDS, attack2="ATT2", specialAttack="Special")
+# a pose whose sound only some units' skills play: the Hipóstase's Swipe plays its specialAttack (BattleExport.cpp spell "swipe")
+POSE_KIND_FOR = {"hypostasis": {"specialAttack": "specialAttack"}}
+# kinds the game plays from his own picks (BattleExport.cpp / MapStage.h): Kael's blade (his attack row stays empty on purpose), Neera's bow
+HAND_PICKED = {"kaelFinal": {"attack"}, "neera": {"attack", "attack2"}}
+
+
+def video_fps(video):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=r_frame_rate", "-of", "csv=p=0", video],
+                       capture_output=True, text=True)
+    try:
+        a, b = r.stdout.strip().split("/")
+        return float(a) / float(b)
+    except ValueError:
+        return FPS
+
+
+def sound_key(hero, rules):
+    """The sprite name the fight keys its sounds by (BattleExport.cpp: heroSprites[name], else the class's sprite); None when that
+    unit only borrows its class's sprite (Garam / Selene: the hero's class plays on a shared stand-in), so no other unit's sound is
+    ever changed."""
+    hs = {k.lower(): v for k, v in rules.get("heroSprites", {}).items()}
+    if hero.lower() in hs:
+        return hs[hero.lower()]
+    ember = json.load(open(os.path.join(ROOT, "content", "ember-classes.json"), encoding="utf-8"))
+    for classes in (rules.get("classes", {}), ember.get("classes", {})):
+        if isinstance(classes.get(hero), dict) and classes[hero].get("sprite"):
+            return classes[hero]["sprite"]
+    return None
+
+
+def fill(heroes, redo=()):
+    """The standard (the user, 2026-11-28: "isso já deveria ser o padrão", "make sure all these new cuts come with sounds"): every unit
+    the apply puts in the game gets each of its poses' sound from the very frames of the video that pose was cut from. Only what the
+    unit has no sound for: a sound already there (his own picks: Selene's, Salazar's, a borrowed one) is never replaced; `redo` kinds
+    are cut again (the Ashes Crawler's walk after its loop changed)."""
+    rules_t = open(RULES, encoding="utf-8", newline="").read()
+    rules = json.loads(rules_t)
+    roster = json.load(open(ROSTER, encoding="utf-8"))["heroes"]
+    table = rules["sounds"]["monster"]
+    changed = False
+    for hero in heroes:
+        h = next((x for x in roster if x.get("key") == hero), None)
+        key = sound_key(hero, rules)
+        if h is None or key is None:
+            print(f"sons {hero}: {'not in the roster' if h is None else 'its battle sprite is shared with other units'}, skipped", flush=True)
+            continue
+        row = dict(table.get(key, {}))
+        for p in h["poses"]:
+            kind = POSE_KIND.get(p.get("pose")) or POSE_KIND_FOR.get(key, {}).get(p.get("pose"))
+            if kind is None or (kind in row and kind not in redo) or kind in HAND_PICKED.get(key, ()):
+                continue
+            spec_p = os.path.join(ROOT, "content", "sprites", p.get("set", ""), "cut.json")
+            if not os.path.exists(spec_p):
+                continue
+            spec = json.load(open(spec_p, encoding="utf-8"))
+            c = next((c for c in spec["clips"] if c["clip"] == p.get("clip")), None)
+            if c is None or not c.get("video"):
+                continue
+            res_p = os.path.join(os.path.dirname(spec_p), spec.get("result", "cut-result.json"))
+            res = json.loads(open(res_p, encoding="utf-8").read().replace("NaN", "null"))["clips"].get(c["clip"], {}) if os.path.exists(res_p) else {}
+            first, last = (res["loopFirst"], res["loopLast"]) if kind == "walk" and "loopFirst" in res else (res.get("first", c["first"]), res.get("last", c["last"]))
+            video = os.path.join(ROOT, c["video"])
+            if not os.path.exists(video):  # the file kept under Attachments/<unit>/ while the spec names Attachments/ (the Hypostasis)
+                base = os.path.basename(c["video"].split(" (")[0])  # "Minor Special.mp4 (the user's Downloads)"
+                video = next((os.path.join(d, base) for d, _, fs in os.walk(os.path.join(ROOT, "Attachments")) if base in fs), video)
+            if not os.path.exists(video):
+                print(f"sons {hero} {kind}: {c['video']} not found, skipped", flush=True)
+                continue
+            fps = video_fps(video)
+            t0, dur = (first - 1) / fps, (last - first + 1) / fps
+            db = mean_db(video, t0, dur)
+            if db < -55.0:
+                print(f"sons {hero} {kind}: frames {first}-{last} silent ({db:.0f} dB), skipped", flush=True)
+                continue
+            name = hero[0].upper() + hero[1:]
+            fname = free_name(name, TAG[kind])
+            cut(video, t0, dur, os.path.join(SFX, fname))
+            row[kind] = [{"file": fname, "volume": 0.45 if kind == "walk" else 0.55, "offset": 0, "delay": 0, "exclusive": True}]
+            changed = True
+            print(f"sons {hero} {kind}: {fname} ({os.path.basename(c['video'])} frames {first}-{last}, {dur:.2f} s)", flush=True)
+        table[key] = row
+    if changed:
+        text = json.dumps(rules, indent=2, ensure_ascii=False)
+        if "\r\n" in rules_t:
+            text = text.replace("\n", "\r\n")
+        open(RULES, "w", encoding="utf-8", newline="").write(text)
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "--fill":
+        args = sys.argv[2:]
+        redo = tuple(args[args.index("--redo") + 1].split(",")) if "--redo" in args else ()
+        fill([a for a in args if a != "--redo" and a not in (",".join(redo),)], redo)
+        return
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("name")

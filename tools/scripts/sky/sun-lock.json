@@ -1,0 +1,10 @@
+{
+  "shader: Sol 002 block": "c865cf85a31de7c23b65a27a729d335614b5d03f00a43bb5fbb03ee91cf15e4d",
+  "shader: where the sun is drawn": "aeccd9f06c0f78738040f82035dabba9ab265548f9008b23455d2ac093499ff3",
+  "MapStage.h: options default": "229c763656c9033a48f5d63074050ba131a6e8b8ac708ad7d648b48f7ea9975f",
+  "MapStage.h: panel default": "98b70b67af7f92a1f875df2c80882d500d4eb9d923fc23ca7b180eeaa14021a9",
+  "MapStage.h: clamp": "02b8afe59e12c6d724704f8cb5a94bf4ef4869aef557d161fe68cbbd699000db",
+  "MapStage.h: disc size": "c545e04fb7343d8c3da29c2fd7f0130e06131ebae6af82b2371470ccb4fe3689",
+  "MapStage.h: look": "7f8b3fedc46e941c9be1ee57c80702976bd81760be505b1452df4c2a6f11a9cc",
+  "main.cpp: default": "229c763656c9033a48f5d63074050ba131a6e8b8ac708ad7d648b48f7ea9975f"
+}

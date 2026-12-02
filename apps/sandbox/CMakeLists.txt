@@ -1,5 +1,10 @@
 add_executable(Sandbox main.cpp)
 target_link_libraries(Sandbox PRIVATE EmberEngine nlohmann_json)
+# THE SUN IS LOCKED (the user, 2026-12-01: "make sure there is a lock to never change it again"): every build of the game checks
+# the sun's shader block and its default against tools/scripts/sky/sun-lock.json and stops when they differ. Nobody removes this.
+add_custom_target(SunLock COMMAND python -I ${CMAKE_SOURCE_DIR}/tools/scripts/sky/check_sun_lock.py ${CMAKE_SOURCE_DIR}
+                  COMMENT "Sun lock (tools/scripts/sky/check_sun_lock.py)" VERBATIM)
+add_dependencies(Sandbox SunLock)
 if(MSVC)
   # The link map (bin/Sandbox.map): the names behind the addresses the stall watch writes to the log (core/StallWatch.h).
   target_link_options(Sandbox PRIVATE /MAP)

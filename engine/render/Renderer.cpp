@@ -707,11 +707,9 @@ Renderer::Renderer(VulkanContext& context, Swapchain* swapchain, VkExtent2D size
   cullTraversePipeline_ = createComputePipeline(context, layout, "cull.CSTraverse");
   cullPrepareDrawPipeline_ = createComputePipeline(context, layout, "cull.CSPrepareDraw");
   resolvePipeline_ = createComputePipeline(context, layout, "resolve.CSResolve");
-  skyPipeline_ = createComputePipeline(context, layout, "resolve.CSSky");
   // resolve_panorama.hlsl: resolve.hlsl with the painting's edge rows clamped (the seam across the sky), for every map but the Inn's
   // floors, so resolve.hlsl stays byte for byte the Inn's (the user, 2026-10-23).
   panoramaResolvePipeline_ = createComputePipeline(context, layout, "resolve_panorama.CSResolve");
-  panoramaSkyPipeline_ = createComputePipeline(context, layout, "resolve_panorama.CSSky");
   lightsPipeline_ = createComputePipeline(context, layout, "lights.CSClusters");
   volumeInjectPipeline_ = createComputePipeline(context, layout, "volume.CSInject");
   {
@@ -849,8 +847,7 @@ Renderer::~Renderer() {
   for (VkPipeline p : vfxPipelines_) vkDestroyPipeline(context_.device, p, nullptr);
   vkDestroyPipeline(context_.device, vfxSolidPipeline_, nullptr);
   for (VkPipeline p : {cullInstancesPipeline_, cullInstancesLatePipeline_, hizPipeline_, bloomDownPipeline_, bloomUpPipeline_, cullPreparePipeline_,
-                       cullTraversePipeline_, cullPrepareDrawPipeline_, meshletPipeline_, resolvePipeline_, skyPipeline_, panoramaResolvePipeline_,
-                       panoramaSkyPipeline_})
+                       cullTraversePipeline_, cullPrepareDrawPipeline_, meshletPipeline_, resolvePipeline_, panoramaResolvePipeline_})
     vkDestroyPipeline(context_.device, p, nullptr);
   vkDestroySampler(context_.device, minSampler_, nullptr);
   bindless_.removeStorageBuffer(instanceVisibilityIndex_);
@@ -942,7 +939,8 @@ void Renderer::createTargets(VkExtent2D size) {
   output_ = createImage(context_, {kOutputFormat, size,
                                    VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_TRANSFER_SRC_BIT |
                                        VK_IMAGE_USAGE_SAMPLED_BIT});
-  visibility_ = createImage(context_, {kVisibilityFormat, size, VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_STORAGE_BIT});
+  visibility_ = createImage(context_, {kVisibilityFormat, size, VK_IMAGE_USAGE_COLOR_ATTACHMENT_BIT | VK_IMAGE_USAGE_STORAGE_BIT |
+                                                        VK_IMAGE_USAGE_TRANSFER_DST_BIT});
   // The fog bank's half-resolution march result.
   bankMarch_ = createImage(context_, {VK_FORMAT_R16G16B16A16_SFLOAT, {(size.width + 1) / 2, (size.height + 1) / 2},
                                       VK_IMAGE_USAGE_STORAGE_BIT | VK_IMAGE_USAGE_SAMPLED_BIT});
@@ -2303,14 +2301,27 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
                {VK_IMAGE_LAYOUT_GENERAL, VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT,
                 VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT, VK_PIPELINE_STAGE_2_COLOR_ATTACHMENT_OUTPUT_BIT,
                 VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT});
-  } else if (hasScene_ && (atmoThisFrame_ || background_ != kNoTextureIndex)) {
+  } else if (hasScene_ && (atmoThisFrame_ || (background_ != kNoTextureIndex && background_ != kBlackBackground))) {
     // --- No 3D meshes, so no resolve: the sky alone, then the ground and cards over it -------------------------
+    // CSResolve uses the same backgroundAt() as CSSky for an empty visibility pixel. Clear the
+    // visibility image and use the pipeline already built at startup; the huge CSSky variant
+    // otherwise blocks the AMD driver during the first loading screen.
+    transition(cmd, visibility_.image, visibility_.aspect,
+               {VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_PIPELINE_STAGE_2_NONE, VK_ACCESS_2_NONE,
+                VK_PIPELINE_STAGE_2_TRANSFER_BIT, VK_ACCESS_2_TRANSFER_WRITE_BIT});
+    VkClearColorValue emptyVisibility{};
+    emptyVisibility.uint32[0] = 0xFFFFFFFFu;
+    const VkImageSubresourceRange visibilityRange{VK_IMAGE_ASPECT_COLOR_BIT, 0, 1, 0, 1};
+    vkCmdClearColorImage(cmd, visibility_.image, VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, &emptyVisibility, 1, &visibilityRange);
+    transition(cmd, visibility_.image, visibility_.aspect,
+               {VK_IMAGE_LAYOUT_TRANSFER_DST_OPTIMAL, VK_IMAGE_LAYOUT_GENERAL, VK_PIPELINE_STAGE_2_TRANSFER_BIT,
+                VK_ACCESS_2_TRANSFER_WRITE_BIT, VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_READ_BIT});
     // The previous frame may still be sampling scene colour in its tonemap pass.
     transition(cmd, sceneColor_.image, sceneColor_.aspect,
                {VK_IMAGE_LAYOUT_UNDEFINED, VK_IMAGE_LAYOUT_GENERAL, VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, VK_ACCESS_2_NONE,
                 VK_PIPELINE_STAGE_2_COMPUTE_SHADER_BIT, VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT});
     const uint32_t skyScope = gpuTimer_.begin(cmd, "sky");
-    vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, panoramaShader_ ? panoramaSkyPipeline_ : skyPipeline_);
+    vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_COMPUTE, panoramaShader_ ? panoramaResolvePipeline_ : resolvePipeline_);
     const ResolvePush skyPush{bufferAddress(context_, frame.meshFrame), visibilityIndex_, sceneColorStorageIndex_, kClearColor, background_,
                               backgroundMode_, backdropPlane_.y, backdropFitA_, backdropFitB_,
                                 backdropPlane_.texture, backdropPlane_.tile, backdropPlane_.far, backdropPlane_.from,
@@ -2347,7 +2358,8 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
   VkRenderingAttachmentInfo color{VK_STRUCTURE_TYPE_RENDERING_ATTACHMENT_INFO};
   color.imageView = sceneColor_.view;
   color.imageLayout = VK_IMAGE_LAYOUT_COLOR_ATTACHMENT_OPTIMAL;
-  const bool skyAlone = !meshes && hasScene_ && (atmoThisFrame_ || background_ != kNoTextureIndex);
+  const bool skyAlone = !meshes && hasScene_ &&
+                        (atmoThisFrame_ || (background_ != kNoTextureIndex && background_ != kBlackBackground));
   color.loadOp = meshes || skyAlone ? VK_ATTACHMENT_LOAD_OP_LOAD : VK_ATTACHMENT_LOAD_OP_CLEAR;  // keep the resolved 3D / sky
   color.storeOp = VK_ATTACHMENT_STORE_OP_STORE;
   const glm::vec4 background = fogOn_ ? kNeverSeenColor : kClearColor;
@@ -2370,6 +2382,7 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
   // Spell effects this frame: they draw over every unit's card (the units' depth is written after them, below).
   const bool effects = hasScene_ && (!effects_.empty() || !vfxDraws_.empty() || !frontCards_.empty());
   bool solidDrawn = false;  // the effects' opaque models went with the cards (else the effects pass draws them, depth read-only)
+  std::vector<bool> vfxDrawn(vfxDraws_.size(), false);
   if (hasScene_) {
     const glm::mat4 viewProjection = camera_.viewProjection();
     if (terrain_) {
@@ -2493,9 +2506,16 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
       auto groundKey = [&](glm::vec3 p) {
         return glm::dot(glm::vec2(p.x - camera_.position.x, p.z - camera_.position.z), viewDir);
       };
-      auto findCardSplit = [&](glm::vec3 cardAt) -> uint32_t {
+      auto effectPos = [](const VfxDraw& d) -> glm::vec3 {
+        if (glm::dot(d.cardAt, d.cardAt) > 1e-4f) return d.cardAt;
+        if (glm::dot(d.gpu.sightAt, d.gpu.sightAt) > 1e-4f) return d.gpu.sightAt;
+        const glm::vec3 modelPos = glm::vec3(d.gpu.model[3]);
+        if (glm::dot(modelPos, modelPos) > 1e-4f) return modelPos;
+        return glm::vec3(0.0f);
+      };
+      auto findCardSplit = [&](glm::vec3 cardAt, bool behind) -> uint32_t {
         int bestIdx = -1;
-        float bestDistSq = 2.5f * 2.5f;
+        float bestDistSq = 2.0f * 2.0f;
         for (uint32_t i = 0; i < sprites_.size(); ++i) {
           if ((sprites_[i].flags & kSpriteFront) == 0) continue;
           const float dx = sprites_[i].origin.x - cardAt.x;
@@ -2506,17 +2526,25 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
             bestIdx = static_cast<int>(i);
           }
         }
-        if (bestIdx >= 0) return static_cast<uint32_t>(bestIdx);
+        if (bestIdx >= 0) {
+          return behind ? static_cast<uint32_t>(bestIdx) : static_cast<uint32_t>(bestIdx + 1);
+        }
         const float targetKey = groundKey(cardAt);
         for (uint32_t i = 0; i < sprites_.size(); ++i) {
           if (groundKey(sprites_[i].origin) <= targetKey) return i;
         }
         return static_cast<uint32_t>(sprites_.size());
       };
-      std::vector<std::pair<uint32_t, uint32_t>> behind;
-      for (uint32_t i = 0; i < vfxDraws_.size(); ++i)
-        if (vfxDraws_[i].behindCard) behind.push_back({findCardSplit(vfxDraws_[i].cardAt), i});
-      std::stable_sort(behind.begin(), behind.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
+      std::vector<std::pair<uint32_t, uint32_t>> cardVfx;
+      for (uint32_t i = 0; i < vfxDraws_.size(); ++i) {
+        const VfxDraw& d = vfxDraws_[i];
+        if (d.underCards) continue;
+        const glm::vec3 pos = effectPos(d);
+        if (glm::dot(pos, pos) < 1e-4f && !d.behindCard) continue;
+        cardVfx.push_back({findCardSplit(pos, d.behindCard), i});
+        vfxDrawn[i] = true;
+      }
+      std::stable_sort(cardVfx.begin(), cardVfx.end(), [](const auto& a, const auto& b) { return a.first < b.first; });
       auto drawCards = [&](uint32_t from, uint32_t to) {
         if (to <= from) return;
         vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, cardPipeline());
@@ -2526,17 +2554,18 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
         vkCmdDraw(cmd, 6, to - from, 0, 0);
       };
       uint32_t from = 0;
-      for (size_t g = 0; g < behind.size();) {
-        const uint32_t split = behind[g].first;
+      for (size_t g = 0; g < cardVfx.size();) {
+        const uint32_t split = cardVfx[g].first;
         drawCards(from, split);
         from = split;
         VkPipeline bound = VK_NULL_HANDLE;
-        for (; g < behind.size() && behind[g].first == split; ++g) {
-          const VfxDraw& d = vfxDraws_[behind[g].second];
+        for (; g < cardVfx.size() && cardVfx[g].first == split; ++g) {
+          const uint32_t idx = cardVfx[g].second;
+          const VfxDraw& d = vfxDraws_[idx];
           const VkPipeline pipeline = d.solid ? vfxSolidPipeline_ : vfxPipelines_[d.depthTest ? 1 : 0];
           if (pipeline != bound) vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, bound = pipeline);
           const VfxPush push{bufferAddress(context_, frame.vfxVertices), bufferAddress(context_, frame.vfxInstances), bufferAddress(context_, frame.vfxDraws),
-                             bufferAddress(context_, frame.meshFrame), behind[g].second, effectBrightness_, spriteSamplerIndex_, vfxScreenIndices()};
+                             bufferAddress(context_, frame.meshFrame), idx, effectBrightness_, spriteSamplerIndex_, vfxScreenIndices()};
           vkCmdPushConstants(cmd, bindless_.pipelineLayout(), kPushStages, 0, sizeof(push), &push);
           vkCmdDraw(cmd, d.gpu.vertexCount, d.gpu.firstInstance == 0xFFFFFFFFu ? 1u : d.instances, 0, 0);
         }
@@ -2548,7 +2577,7 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
         VkPipeline bound = VK_NULL_HANDLE;
         for (uint32_t i = 0; i < vfxDraws_.size(); ++i) {
           const VfxDraw& d = vfxDraws_[i];
-          if (!d.solid || d.behindCard || d.underCards) continue;
+          if (!d.solid || d.behindCard || d.underCards || (i < vfxDrawn.size() && vfxDrawn[i])) continue;
           if (bound != vfxSolidPipeline_) vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, bound = vfxSolidPipeline_);
           const VfxPush push{bufferAddress(context_, frame.vfxVertices), bufferAddress(context_, frame.vfxInstances), bufferAddress(context_, frame.vfxDraws),
                              bufferAddress(context_, frame.meshFrame), i, effectBrightness_, spriteSamplerIndex_, vfxScreenIndices()};
@@ -2617,7 +2646,7 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
     for (uint32_t i = 0; i < vfxDraws_.size(); ++i) {
       const VfxDraw& d = vfxDraws_[i];
       // drawn with the ground / among the cards (with no card on the map there is no cards' pass: what stands among them is drawn here)
-      if (d.underCards || (d.behindCard && !sprites_.empty()) || (d.solid && solidDrawn)) continue;
+      if (d.underCards || (i < vfxDrawn.size() && vfxDrawn[i]) || (d.behindCard && !sprites_.empty()) || (d.solid && solidDrawn)) continue;
       const VkPipeline pipeline = vfxPipelines_[d.depthTest ? 1 : 0];
       if (pipeline != bound) vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, bound = pipeline);
       const VfxPush push{bufferAddress(context_, frame.vfxVertices), bufferAddress(context_, frame.vfxInstances), bufferAddress(context_, frame.vfxDraws),

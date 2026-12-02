@@ -32,17 +32,17 @@
   },
   "atk": {
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerIdleATT.mp4",
-   "first": 96,
-   "last": 166,
+   "first": 87,
+   "last": 160,
    "bootRow": 644,
    "bootRows": [
     641,
     674
    ],
-   "frameCountFrom": 71,
-   "figurePx": 570.0,
+   "frameCountFrom": 74,
+   "figurePx": 571.0,
    "frames": 36,
-   "frameMs": 82.17592592592592,
+   "frameMs": 85.64814814814814,
    "nat": [
     668,
     675
@@ -50,45 +50,45 @@
    "crop": [
     10,
     0,
-    654,
+    653,
     670
    ],
    "box": {
-    "w": 3.45719,
-    "h": 3.49342,
-    "foot": 0.15526
+    "w": 3.45114,
+    "h": 3.4873,
+    "foot": 0.15499
    },
    "pattern": "content/sprites/swamp-blue-deer/atk-media36-v02/atk-{}.png",
-   "impact": 0.6479
+   "impact": 0.7432
   },
   "move": {
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerWalking.mp4",
-   "first": 2,
-   "last": 191,
-   "loopFirst": 2,
-   "loopLast": 191,
+   "first": 18,
+   "last": 164,
+   "loopFirst": 18,
+   "loopLast": 164,
    "seamSteps": NaN,
    "bootRow": 677,
    "bodyDrift": [
-    -30,
+    -17,
     0
    ],
-   "frameCountFrom": 190,
+   "frameCountFrom": 147,
    "figurePx": 601.0,
    "frames": 36,
-   "frameMs": 219.9074074074074,
+   "frameMs": 170.13888888888889,
    "nat": [
-    669,
+    661,
     719
    ],
    "crop": [
     11,
-    7,
-    652,
-    697
+    5,
+    645,
+    709
    ],
    "box": {
-    "w": 3.28378,
+    "w": 3.24451,
     "h": 3.5292,
     "foot": 0.20616
    },
@@ -96,17 +96,17 @@
   },
   "cast": {
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerCasting.mp4",
-   "first": 16,
-   "last": 112,
+   "first": 19,
+   "last": 117,
    "bootRow": 683,
    "bootRows": [
     648,
     686
    ],
-   "frameCountFrom": 97,
+   "frameCountFrom": 99,
    "figurePx": 592.0,
    "frames": 36,
-   "frameMs": 112.26851851851852,
+   "frameMs": 114.58333333333333,
    "nat": [
     683,
     716
@@ -123,7 +123,7 @@
     "foot": 0.17939
    },
    "pattern": "content/sprites/swamp-blue-deer/cast-media36-v02/cast-{}.png",
-   "impact": 0.5361
+   "impact": 0.4949
   },
   "hit": {
    "video": "Attachments/SwampBlueDeer/SwampBlueDeerHitReact1.mp4",

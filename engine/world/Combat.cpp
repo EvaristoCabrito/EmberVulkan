@@ -98,8 +98,6 @@ bool clearShot(const Battle& b, BattleHex from, BattleHex to, bool arrow, bool d
   return true;
 }
 
-namespace {
-
 // pathfinding.ts canHitFrom for a unit with these ranges and magic, standing at `from`, against a foe standing at `at`.
 bool hitFrom(const Battle& b, const BattleUnit& u, int minRange, int maxRange, double mag, BattleHex from, const BattleUnit& foe, BattleHex at,
              bool decorations, bool fullFootprint) {
@@ -125,6 +123,8 @@ bool hitFrom(const Battle& b, const BattleUnit& u, int minRange, int maxRange, d
   if (maxRange <= 1) return true;  // shotKind: no shot
   return clearShot(b, from, at, mag == 0, decorations);  // a ranged weapon's arrow, else a bolt
 }
+
+namespace {
 
 const BattleCell::Terrain& tileAt(const Battle& b, int x, int y) { return b.cell(x, y).raw; }
 
@@ -232,6 +232,7 @@ Preview previewDamage(const Battle& b, const Fighter& a, const Fighter& d, const
   double weapon = 0;
   if (offHand) {
     if (p.offHandWeapon) weapon = p.offDice * (p.offFaces + 1.0) / 2 * damageMul + p.offBonus;
+    else if (b.units()[a.unit].name == "Neera" || b.units()[a.unit].sprite == "neera") weapon = 1 * (4 + 1.0) / 2 * damageMul;
   } else if (p.hasWeapon) {
     weapon = p.dice * (p.faces + 1.0) / 2 * damageMul + p.bonus + p.enh;
   }
@@ -313,8 +314,11 @@ bool canHitFrom(const Battle& b, size_t unit, BattleHex from, size_t foe, bool w
 bool canOffHandHit(const Battle& b, size_t unit, BattleHex from, size_t foe, bool withDecorations) {
   const BattleUnit& u = b.units()[unit];
   const BattleUnit& f = b.units()[foe];
-  if (!u.combat.offHandWeapon || u.combat.offHandShield) return false;
-  return hitFrom(b, u, u.combat.offMinRange, u.combat.offMaxRange, u.atkBlows ? 0 : u.mag, from, f, {f.x, f.y}, withDecorations, false);
+  const bool isNeera = u.name == "Neera" || u.sprite == "neera";
+  if ((!u.combat.offHandWeapon && !isNeera) || u.combat.offHandShield) return false;
+  const int minRange = u.combat.offHandWeapon ? u.combat.offMinRange : 1;
+  const int maxRange = u.combat.offHandWeapon ? u.combat.offMaxRange : 1;
+  return hitFrom(b, u, minRange, maxRange, u.atkBlows ? 0 : u.mag, from, f, {f.x, f.y}, withDecorations, false);
 }
 
 bool canOffHandAct(const Battle& b, size_t unit, BattleHex from, size_t foe, bool withDecorations) {
@@ -331,8 +335,11 @@ bool canCounter(const Battle& b, const Fighter& attacker, BattleHex from, const 
   // Counters are judged on the bare tiles (Ember passes no decoration overlay here) and from the whole body.
   const double magic = defender.magicBlows() ? defender.mag : 0;
   if (hitFrom(b, d, d.minRange, d.maxRange, magic, at, a, from, false, true)) return true;
-  if (!d.combat.offHandWeapon) return false;
-  return hitFrom(b, d, d.combat.offMinRange, d.combat.offMaxRange, magic, at, a, from, false, true);
+  const bool hasOffHand = d.combat.offHandWeapon || d.name == "Neera" || d.sprite == "neera";
+  if (!hasOffHand) return false;
+  const int minRange = d.combat.offHandWeapon ? d.combat.offMinRange : 1;
+  const int maxRange = d.combat.offHandWeapon ? d.combat.offMaxRange : 1;
+  return hitFrom(b, d, minRange, maxRange, magic, at, a, from, false, true);
 }
 
 Forecast forecast(const Battle& b, size_t attacker, BattleHex from, size_t defender, bool offHand, bool useSkill) {
@@ -345,7 +352,11 @@ Forecast forecast(const Battle& b, size_t attacker, BattleHex from, size_t defen
   f.dmgOut = out.dmg, f.hitOut = out.hitChance;
   // NO AP, NO COUNTER (world/ActionPoints.h): the defender must hold the AP of the counter it would make
   f.canCounter = canCounter(b, att, from, def) && apCanCounter(b, du, b.units()[attacker], from);
-  const bool daggerCounter = du.combat.offHandWeapon && Battle::distance({du.x, du.y}, from) <= du.combat.offMaxRange;
+  const bool isNeera = du.name == "Neera" || du.sprite == "neera";
+  const int offMin = du.combat.offHandWeapon ? du.combat.offMinRange : 1;
+  const int offMax = du.combat.offHandWeapon ? du.combat.offMaxRange : (isNeera ? 1 : 0);
+  const bool daggerCounter = (du.combat.offHandWeapon || isNeera) &&
+                             hitFrom(b, du, offMin, offMax, du.atkBlows ? 0 : du.mag, {du.x, du.y}, b.units()[attacker], from, false, true);
   if (f.canCounter) {
     // The counter is struck at an attacker facing it (never from behind).
     Fighter facing = att;
@@ -353,6 +364,7 @@ Forecast forecast(const Battle& b, size_t attacker, BattleHex from, size_t defen
     facing.faceDy = (def.y - att.y) * kSqrt3 / 2;
     const Preview back = previewDamage(b, def, facing, defTile, attTile, daggerCounter);
     f.dmgBack = back.dmg, f.hitBack = back.hitChance;
+    if (daggerCounter && isNeera) f.dmgBack *= 2;
   }
   f.kill = out.dmg >= du.hp;
   return f;

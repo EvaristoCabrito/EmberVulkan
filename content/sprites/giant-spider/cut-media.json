@@ -13,11 +13,12 @@
    "src": "build/video-cut/giant-spider/idlecast",
    "video": "Attachments/Monsters/Giant_spider_performing IdleandCasting.mp4",
    "first": 0,
-   "last": 90,
+   "last": 80,
    "loopMin": 40,
    "loopMax": 90,
-   "mode": "loop",
-   "scaleBy": 0.555
+   "mode": "pingpong",
+   "scaleBy": 0.555,
+   "why": "the user, 2026-11-27: an idle never carries its spell's start (read on the video's frames)"
   },
   {
    "clip": "cast",
@@ -25,11 +26,11 @@
    "kind": "stand",
    "src": "build/video-cut/giant-spider/idlecast",
    "video": "Attachments/Monsters/Giant_spider_performing IdleandCasting.mp4",
-   "first": 90,
+   "first": 81,
    "last": 216,
    "impactFrame": 162,
    "mode": "once",
-   "why": "rears up from 96, the spray leaves the fangs at 162, settled again by 216",
+   "why": "the user, 2026-11-27: an idle never carries its spell's start (read on the video's frames)",
    "scaleBy": 0.555
   },
   {
@@ -38,13 +39,12 @@
    "kind": "walk",
    "src": "build/video-cut/giant-spider/moveatk",
    "video": "Attachments/Monsters/Giant_spider_animation_movementandATT.mp4",
-   "first": 30,
-   "last": 116,
-   "loopMin": 36,
-   "loopMax": 110,
+   "first": 11,
+   "last": 118,
    "mode": "loop",
    "why": "turned to the right and walking from ~30, back to the camera by ~120",
-   "scaleBy": 0.555
+   "scaleBy": 0.555,
+   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\"): the biggest loop of the stretch, the longest run of its frames that joins without a jump (seamless-loops.py's measure, 2026-11-27)"
   },
   {
    "clip": "atk",

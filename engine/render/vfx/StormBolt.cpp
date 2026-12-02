@@ -513,6 +513,18 @@ StormBolt::StormBolt(Style style, glm::vec3 casterFeet, float casterHeight, cons
   }
 }
 
+// The same trees grown again from the caster's own body (its mouth), each as wide as its shorter run allows.
+void StormBolt::fromBody(glm::vec3 at) {
+  if (style_ != Style::Bolt && style_ != Style::Shock) return;
+  for (Strike& s : strikes_) {
+    const float run = std::clamp(glm::length(s.head - at) / 8.0f, 0.25f, 1.0f);  // the sky's bolts fall about 8 units
+    s.top = at;
+    s.limbs.clear();
+    if (style_ == Style::Shock) growTree(s.limbs, s.top, s.head, 6, 0, 0.0f, 0.0f, s.seed, 1.6f * scale_ * run, 2, 0.07f);
+    else growTree(s.limbs, s.top, s.head, 6, 0, 0.0f, 0.0f, s.seed, 4.5f * scale_ * run);
+  }
+}
+
 // Nothing on the caster: no charge in the hand, nothing thrown up to the sky (the user, 2026-11-27: "tirar o lighting do caster de
 // todas as magias de lighting menos chain lighting"); only Cadeia de Raios (ChainBolt) gathers in the hand.
 void StormBolt::build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {

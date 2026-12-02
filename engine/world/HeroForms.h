@@ -17,6 +17,7 @@ struct BattleUnit;
 struct HeroForm {
   std::string id, name, nameEn, art;  // art: the catalog key drawn in this form ("" = the hero's own)
   int hpPct = 0, atkPct = 0, defPct = 0, mov = 0;  // over the class's stats at every level; mov: hexes more
+  int bodySize = 0;  // occupied hexes; 0 keeps the class's body size
   int guardPct = 100;  // his guards' share (Firmar o Pé, Cerrar Fileiras, Assumir o Peso) x this %
   std::string about, aboutEn;  // the Party screen's line
 };

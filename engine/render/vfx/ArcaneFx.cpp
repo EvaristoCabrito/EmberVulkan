@@ -51,6 +51,7 @@ struct Painter {
     }
     d.gpu.material = static_cast<uint32_t>(VfxMaterial::Arcane);
     d.gpu.sightAt = sight;
+    d.cardAt = sight;
     d.blend = VfxBlend::Alpha;
     d.depthTest = true;
     frame.draws.push_back(d);
@@ -89,6 +90,7 @@ struct Painter {
     d.gpu.firstInstance = 0xFFFFFFFFu;
     d.gpu.material = static_cast<uint32_t>(VfxMaterial::Holy);
     d.gpu.sightAt = sight;
+    d.cardAt = sight;
     d.blend = VfxBlend::Additive;
     d.depthTest = true;
     frame.draws.push_back(d);
@@ -156,7 +158,17 @@ void ArcaneSpell::asCharge(float start, float release, float palmUntil, float pa
 
 void ArcaneSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
   if (now < start_ || done(now)) return;
-  const Painter p{frame, camera, now - start_, feet_, frame.addVertices(quadGeometry()), frame.addVertices(sigil::ringGeometry()), frame.addVertices(sigil::starGeometry())};
+  glm::vec3 currentAt = feet_;
+  if (style_ == Style::Missile) {
+    if (now < release_) currentAt = hand_;
+    else if (!chargeOnly_ && now < impact_) {
+      const float q = std::clamp((now - release_) / std::max(impact_ - release_, 1e-4f), 0.0f, 1.0f);
+      currentAt = glm::mix(hand_, chest_, q);
+    } else {
+      currentAt = chest_;
+    }
+  }
+  const Painter p{frame, camera, now - start_, currentAt, frame.addVertices(quadGeometry()), frame.addVertices(sigil::ringGeometry()), frame.addVertices(sigil::starGeometry())};
   const float age = now - start_, since = now - impact_;
   const float s0 = hash01(seed_, 1) * 30.0f, S = scale_;
   const size_t firstDraw = frame.draws.size();

@@ -4,7 +4,7 @@
    "video": "Attachments/Vespera/VesperIdle3.mp4",
    "first": 12,
    "last": 143,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r\\att 0:20",
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
    "bootRow": 1153,
    "bootRows": [
     1153,
@@ -34,44 +34,44 @@
    "pattern": "content/sprites/vespera/base-media64-r01/base-{}.png"
   },
   "atk": {
-   "video": "Attachments/Vespera/VesperaATTSpecial.mp4",
-   "first": 20,
-   "last": 92,
-   "colorMatch": "build/video-cut/vespera-r/att 0:20 (the reference itself)",
-   "bootRow": 1029,
+   "video": "Attachments/Vespera/Vespera_maceSpecial2attackV2.mp4",
+   "first": 120,
+   "last": 239,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "bootRow": 1038,
    "bootRows": [
-    1028,
-    1035
+    1037,
+    1038
    ],
-   "frameCountFrom": 73,
-   "figurePx": 892.0,
-   "bodyAt": 0.0522,
-   "scaledTo": 609.7,
+   "frameCountFrom": 120,
+   "figurePx": 944.0,
+   "bodyAt": 0.0521,
+   "scaledTo": 609.8,
    "frames": 64,
-   "frameMs": 47.526041666666664,
+   "frameMs": 78.125,
    "nat": [
-    664,
-    635
+    702,
+    624
    ],
    "crop": [
-    43,
+    6,
     4,
-    615,
-    628
+    624,
+    617
    ],
    "box": {
-    "w": 2.89558,
-    "h": 2.76912,
-    "foot": 0.04402
+    "w": 3.06013,
+    "h": 2.72011,
+    "foot": 0.01612
    },
    "pattern": "content/sprites/vespera/atk-media64-r01/atk-{}.png",
-   "impact": 0.6575
+   "impact": 0.25
   },
   "special": {
    "video": "Attachments/Vespera/VesperaATTSpecial.mp4",
    "first": 120,
    "last": 239,
-   "colorMatch": "build/video-cut/vespera-r/att 0:20 (the reference itself)",
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
    "bootRow": 1030,
    "bootRows": [
     843,
@@ -103,141 +103,141 @@
   },
   "move": {
    "video": "Attachments/Vespera/VesperaLeftandRight.mp4",
-   "first": 120,
-   "last": 239,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
-   "loopFirst": 120,
-   "loopLast": 239,
+   "first": 123,
+   "last": 235,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "loopFirst": 123,
+   "loopLast": 235,
    "seamSteps": NaN,
    "bootRow": 1774,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 1507.5,
-   "scaledTo": 610.3,
+   "frameCountFrom": 113,
+   "figurePx": 1508.0,
+   "scaledTo": 609.5,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 73.56770833333333,
    "nat": [
     352,
-    636
+    635
    ],
    "crop": [
-    5,
     2,
-    345,
-    630
+    2,
+    346,
+    631
    ],
    "box": {
-    "w": 1.53689,
-    "h": 2.77688,
-    "foot": 0.02698
+    "w": 1.53638,
+    "h": 2.77159,
+    "foot": 0.02693
    },
    "pattern": "content/sprites/vespera/move-media64-r01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/Vespera/VesperaLeftandRight.mp4",
-   "first": 0,
-   "last": 119,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "first": 14,
+   "last": 112,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "loopFirst": 14,
+   "loopLast": 112,
    "seamSteps": NaN,
    "bootRow": 1767,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 1510.0,
-   "scaledTo": 609.8,
+   "frameCountFrom": 99,
+   "figurePx": 1511.0,
+   "scaledTo": 609.6,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 64.453125,
    "nat": [
-    364,
-    634
+    359,
+    633
    ],
    "crop": [
     2,
     2,
-    360,
+    355,
     628
    ],
    "box": {
-    "w": 1.58543,
-    "h": 2.76144,
-    "foot": 0.02508
+    "w": 1.56678,
+    "h": 2.76259,
+    "foot": 0.02335
    },
    "pattern": "content/sprites/vespera/move-left-media64-r01/move-left-{}.png"
   },
   "move-up": {
-   "video": "Attachments/Vespera/VesperaUpandDown.mp4",
-   "first": 0,
-   "last": 119,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "video": "Attachments/Vespera/Armoured_female_warrior_walking_\u2026_fd35b8ad_1080p.mp4",
+   "first": 30,
+   "last": 102,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "loopFirst": 30,
+   "loopLast": 102,
    "seamSteps": NaN,
-   "bootRow": 1678,
+   "bootRow": 1040,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
-   "figurePx": 1345.0,
-   "scaledTo": 610.1,
+   "frameCountFrom": 73,
+   "figurePx": 967.0,
+   "scaledTo": 609.9,
    "frames": 64,
-   "frameMs": 78.125,
+   "frameMs": 47.526041666666664,
    "nat": [
-    329,
-    635
-   ],
-   "crop": [
-    2,
-    2,
-    325,
-    630
-   ],
-   "box": {
-    "w": 1.43383,
-    "h": 2.76742,
-    "foot": 0.02451
-   },
-   "pattern": "content/sprites/vespera/move-up-media64-r01/move-up-{}.png"
-  },
-  "move-down": {
-   "video": "Attachments/Vespera/VesperaUpandDown.mp4",
-   "first": 120,
-   "last": 239,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
-   "loopFirst": 120,
-   "loopLast": 239,
-   "seamSteps": NaN,
-   "bootRow": 1719,
-   "bodyDrift": [
-    0,
-    0
-   ],
-   "frameCountFrom": 120,
-   "figurePx": 1415.0,
-   "scaledTo": 610.0,
-   "frames": 64,
-   "frameMs": 78.125,
-   "nat": [
-    313,
-    641
+    312,
+    637
    ],
    "crop": [
     2,
     3,
-    309,
-    635
+    307,
+    631
    ],
    "box": {
-    "w": 1.36666,
-    "h": 2.79881,
-    "foot": 0.03828
+    "w": 1.35888,
+    "h": 2.77439,
+    "foot": 0.0404
+   },
+   "pattern": "content/sprites/vespera/move-up-media64-r01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Vespera/Armoured_female_warrior_walking_\u2026_fd35b8ad_1080p.mp4",
+   "first": 158,
+   "last": 238,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "loopFirst": 158,
+   "loopLast": 238,
+   "seamSteps": NaN,
+   "bootRow": 1046,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 81,
+   "figurePx": 989.0,
+   "scaledTo": 610.5,
+   "frames": 64,
+   "frameMs": 52.734375,
+   "nat": [
+    334,
+    637
+   ],
+   "crop": [
+    3,
+    4,
+    328,
+    630
+   ],
+   "box": {
+    "w": 1.45507,
+    "h": 2.77508,
+    "foot": 0.03143
    },
    "pattern": "content/sprites/vespera/move-down-media64-r01/move-down-{}.png"
   },
@@ -245,7 +245,7 @@
    "video": "Attachments/Vespera/VesperaHitReact.mp4",
    "first": 6,
    "last": 54,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
    "bootRow": 1730,
    "bootRows": [
     1730,
@@ -277,7 +277,7 @@
    "video": "Attachments/Vespera/VesperaFall.mp4",
    "first": 28,
    "last": 110,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
    "bootRow": 995,
    "bootRows": [
     995,
@@ -310,7 +310,7 @@
    "video": "Attachments/Vespera/VesperaTurnAround.mp4",
    "first": 30,
    "last": 90,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/vespera-r/att 0:20",
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
    "bootRow": 1725,
    "bootRows": [
     1711,
@@ -337,6 +337,138 @@
     "foot": 0.05225
    },
    "pattern": "content/sprites/vespera/turn-back-media64-r01/turn-back-{}.png"
+  },
+  "special2": {
+   "video": "Attachments/Vespera/Vespera_maceSpecial2attackV2.mp4",
+   "first": 0,
+   "last": 119,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "bootRow": 1037,
+   "bootRows": [
+    1037,
+    1038
+   ],
+   "frameCountFrom": 120,
+   "figurePx": 939.5,
+   "bodyAt": 0.0524,
+   "scaledTo": 610.3,
+   "frames": 64,
+   "frameMs": 78.125,
+   "nat": [
+    658,
+    660
+   ],
+   "crop": [
+    6,
+    3,
+    517,
+    654
+   ],
+   "box": {
+    "w": 2.8681,
+    "h": 2.87682,
+    "foot": 0.01623
+   },
+   "pattern": "content/sprites/vespera/special2-media64-r01/special2-{}.png",
+   "impact": 0.7333
+  },
+  "hit2": {
+   "video": "Attachments/Vespera/Vesperahitreact2.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "bootRow": 1062,
+   "bootRows": [
+    1062,
+    1067
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 1029.0,
+   "bodyAt": 0.0517,
+   "scaledTo": 610.0,
+   "frames": 64,
+   "frameMs": 61.197916666666664,
+   "nat": [
+    496,
+    629
+   ],
+   "crop": [
+    4,
+    4,
+    444,
+    622
+   ],
+   "box": {
+    "w": 2.16367,
+    "h": 2.74385,
+    "foot": 0.01721
+   },
+   "pattern": "content/sprites/vespera/hit2-media64-r01/hit2-{}.png"
+  },
+  "hit3": {
+   "video": "Attachments/Vespera/VesperaHitsparkfirst5.mp4",
+   "first": 0,
+   "last": 99,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "bootRow": 1019,
+   "bootRows": [
+    1004,
+    1030
+   ],
+   "frameCountFrom": 100,
+   "figurePx": 903.0,
+   "bodyAt": 0.0516,
+   "scaledTo": 609.6,
+   "frames": 64,
+   "frameMs": 65.10416666666666,
+   "nat": [
+    603,
+    640
+   ],
+   "crop": [
+    4,
+    4,
+    575,
+    631
+   ],
+   "box": {
+    "w": 2.6276,
+    "h": 2.78883,
+    "foot": 0.03459
+   },
+   "pattern": "content/sprites/vespera/hit3-media64-r01/hit3-{}.png"
+  },
+  "death2": {
+   "video": "Attachments/Vespera/VesperaHitsparkfirst5.mp4",
+   "first": 100,
+   "last": 150,
+   "colorMatch": "build/video-cut/vespera-r/fall 20:28 + the set's grade (match_set_light.py)",
+   "bootRow": 1004,
+   "bootRows": [
+    1004,
+    1004
+   ],
+   "figurePx": 821.0,
+   "bodyAt": 0.0518,
+   "scaledTo": 609.6,
+   "frames": 51,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    979,
+    672
+   ],
+   "crop": [
+    3,
+    4,
+    942,
+    665
+   ],
+   "box": {
+    "w": 4.27026,
+    "h": 2.93117,
+    "foot": 0.18081
+   },
+   "pattern": "content/sprites/vespera/death2-media64-r01/death2-{}.png"
   }
  }
 }

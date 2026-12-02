@@ -912,7 +912,7 @@ bool aimE2(const Battle& b, size_t caster, const std::string& kind, BattleHex ce
     if (!(f.alive && f.side == "enemy" && targetable(b, here))) return no("Esse alvo não pode ser atingido por esta habilidade.");
     return d <= provokePower(u.level).range ? yes() : no(targetRangeMsg(provokePower(u.level).range));
   }
-  if (kind == "cleave" || kind == "shoulderSmash") {
+  if (cleaveLike(kind) || kind == "shoulderSmash") {
     const std::vector<BattleHex> ring = Battle::neighbors(u.x, u.y);
     return std::any_of(ring.begin(), ring.end(), [&](const BattleHex& p) { return p == cell; }) ? yes() : no("Escolha um hex vizinho ao personagem.");
   }
@@ -1140,7 +1140,7 @@ std::optional<std::vector<BattleStep>> castE2(Battle& b, size_t caster, const st
     s.dmgMul = skillMul(kind, u.level);
     if (kind == "shieldBash" && hasTalent(kind, u.level)) s.push = 1;  // Empurrão de Escudo
     steps.push_back(s);
-  } else if (kind == "cleave" || kind == "shoulderSmash") {
+  } else if (cleaveLike(kind) || kind == "shoulderSmash") {
     const bool smash = kind == "shoulderSmash";
     if (checkUses && smash && u.combat.offHandShield) return fail("Requer as mãos livres (sem escudo).");
     const SmashP sp = shoulderSmashPower(u.level);
@@ -1406,7 +1406,7 @@ std::optional<std::vector<BattleStep>> castE2(Battle& b, size_t caster, const st
 }
 
 bool e2Kind(const std::string& k) {
-  static const char* const kinds[] = {"bloodyShot", "multiShot",  "trip",       "executionerStrike", "shieldBash", "cleave",         "shoulderSmash",
+  static const char* const kinds[] = {"bloodyShot", "multiShot",  "trip",       "executionerStrike", "shieldBash", "cleave", "swipe", "shoulderSmash",
                                       "sweep",      "divineWrath", "stampede",   "burningHands",      "poisonBreath", "fireball",     "causticVenom",
                                       "divineBolt", "minorVenom", "iceStorm",   "turnUndead",        "lightningTier3", "familiarLifeDrain",  "phantasmalForce",
                                       "provoke",    "bullRush",     "bless",     "webOfDreams", "auraOfProtection", "intimidatingPresence", "warp",
@@ -1422,7 +1422,7 @@ bool e2Kind(const std::string& k) {
 std::vector<BattleHex> areaE2(const Battle& b, size_t caster, const std::string& kind, BattleHex cell) {
   const BattleUnit& u = b.units()[caster];
   const BattleHex from{u.x, u.y};
-  if (kind == "cleave") return cleaveHexes(b, from, cell, kCleaveHexes);
+  if (cleaveLike(kind)) return cleaveHexes(b, from, cell, kCleaveHexes);
   if (kind == "shoulderSmash") return cleaveHexes(b, from, cell, shoulderSmashPower(u.level).hexes);
   if (kind == "sweep") {
     std::vector<BattleHex> t = hexAreaTiles(b, from, kSweepRadius);

@@ -95,8 +95,10 @@ class Overworld {
   // Every hero who can be in the party: the six, then EmberEngine's own (content/ember-classes.json heroes).
   // Garam, the Guardião da Lua (docs/SKILLS_MOONWARDEN.md, the user 2026-11-13: "coloca na party para eu escolher")
   // Vespera, the Guerreira with mace and shield (the user, 2026-11-20: "Vespera new Warrior MC", Attachments/Vespera)
-  static constexpr const char* kPartyHeroes[10] = {"Kael",   "Neera",  "Voss",        "Salazar", "Aldric",
-                                                   "Malrec", "Isolde", "Selene", "Garam", "Vespera"};
+  // Isolde V1, the original Isolde beside the main slot's Isolde V2 (the user, 2026-12-01: "save her as V1 and add the V2 to the game as
+  // soon as possible in the main Isolde Slot"); never recruited in the campaign, so only Modo teste seats her
+  static constexpr const char* kPartyHeroes[11] = {"Kael",   "Neera",  "Voss",   "Salazar", "Aldric",  "Malrec",
+                                                   "Isolde", "Selene", "Garam", "Vespera", "Isolde V1"};
   bool heroRecruited(const std::string& hero, const Json& save) const;
   // In the party (active or reserve): recruited, or anyone in Modo teste (`test`). Every screen asks here.
   bool inParty(const std::string& hero, const Json& save, bool test) const;

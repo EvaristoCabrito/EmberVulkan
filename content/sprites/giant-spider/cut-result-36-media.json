@@ -3,92 +3,92 @@
   "base": {
    "video": "Attachments/Monsters/Giant_spider_performing IdleandCasting.mp4",
    "first": 0,
-   "last": 90,
+   "last": 80,
    "bootRow": 584,
    "bootRows": [
-    572,
+    574,
     586
    ],
-   "frameCountFrom": 91,
+   "frameCountFrom": 81,
    "figurePx": 417.0,
    "frames": 36,
-   "frameMs": 105.32407407407408,
+   "frameMs": 93.75,
    "nat": [
-    879,
-    506
+    876,
+    489
    ],
    "crop": [
     4,
     5,
-    870,
-    496
+    867,
+    479
    ],
    "box": {
-    "w": 3.58071,
-    "h": 2.06125,
-    "foot": 0.2159
+    "w": 3.56849,
+    "h": 1.992,
+    "foot": 0.21183
    },
    "pattern": "content/sprites/giant-spider/base-media36-v01/base-{}.png"
   },
   "cast": {
-   "video": "Attachments/Giant Spider/Giant_spider_performing IdleandCasting.mp4",
-   "first": 90,
+   "video": "Attachments/Monsters/Giant_spider_performing IdleandCasting.mp4",
+   "first": 81,
    "last": 216,
    "bootRow": 582,
    "bootRows": [
-    577,
+    572,
     586
    ],
-   "frameCountFrom": 127,
+   "frameCountFrom": 136,
    "figurePx": 419.0,
    "frames": 36,
-   "frameMs": 146.99074074074073,
+   "frameMs": 157.4074074074074,
    "nat": [
     871,
-    631
+    638
    ],
    "crop": [
     5,
-    8,
+    15,
     861,
     619
    ],
    "box": {
     "w": 3.53119,
-    "h": 2.55819,
+    "h": 2.58656,
     "foot": 0.22298
    },
    "pattern": "content/sprites/giant-spider/cast-media36-v01/cast-{}.png",
-   "impact": 0.5669
+   "impact": 0.5956
   },
   "move": {
    "video": "Attachments/Monsters/Giant_spider_animation_movementandATT.mp4",
-   "first": 7,
-   "last": 119,
-   "loopFirst": 7,
-   "loopLast": 119,
+   "first": 30,
+   "last": 105,
+   "loopFirst": 30,
+   "loopLast": 105,
    "seamSteps": NaN,
-   "bootRow": 565,
+   "bootRow": 568,
    "bodyDrift": [
-    0,
-    70
+    -15,
+    19
    ],
-   "frameCountFrom": 113,
+   "frameCountFrom": 76,
    "figurePx": 401.0,
    "frames": 36,
-   "frameMs": 130.78703703703704,
+   "frameMs": 87.96296296296296,
    "nat": [
-    932,
+    916,
     488
    ],
    "crop": [
-    5,
-    8,
-    922,
-    475
+    7,
+    7,
+    902,
+    477
    ],
    "box": {
-    "w": 3.9481,
+    "w": 3.88032,
     "h": 2.06725,
     "foot": 0.27535
    },

@@ -222,22 +222,22 @@
   },
   "move-up": {
    "video": "Attachments/Birolho/Birolho_walkingUP_in_place_43a1078e_1080p.mp4",
-   "first": 0,
-   "last": 93,
+   "first": 8,
+   "last": 83,
    "colorMatch": "build/video-cut/redo-sonnet/birolho-1__main 0:26 + the set's grade (match_set_light.py)",
-   "loopFirst": 0,
-   "loopLast": 93,
+   "loopFirst": 8,
+   "loopLast": 83,
    "seamSteps": NaN,
-   "bootRow": 1027,
+   "bootRow": 1029,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 873.9,
-   "frames": 94,
+   "frames": 76,
    "frameMs": 41.666666666666664,
    "nat": [
-    962,
+    961,
     962
    ],
    "crop": [
@@ -247,7 +247,7 @@
     954
    ],
    "box": {
-    "w": 5.43361,
+    "w": 5.42796,
     "h": 5.43361,
     "foot": 0.08472
    },

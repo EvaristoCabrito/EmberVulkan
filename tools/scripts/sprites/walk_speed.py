@@ -87,12 +87,66 @@ def slide(prof, w, width=480):
     return float(np.median(np.abs(moving))) if len(moving) >= len(sh) * 0.4 else None
 
 
+def foot_slide(paths):
+    """The planted foot followed frame to frame (the user, 2026-11-27: "o ox desliza"): in the bottom strip of each frame, the solid
+    pieces touching the ground (a boot, a hoof); a piece that is still there in the next frame, both its edges moved by the same
+    amount and its width kept, is a foot standing on the ground, and that shift is how far the ground slid under it. The median
+    over the clip, source pixels a frame; None when fewer than a third of the frames show a planted foot (then the strip reading).
+    The whole strip's shift (slide) mixes both feet, a tail, a staff's tip and the robe's hem, and read the Ox 15 % and Voss's
+    right walk 55 % short: their bodies went less far than their legs stepped, and the feet slid."""
+    al = [np.asarray(Image.open(x).convert("RGBA"))[..., 3] > 64 for x in paths]
+    rows = [np.where(a.any(axis=1))[0] for a in al]
+    if any(len(r) == 0 for r in rows):
+        return None
+    ground = int(np.median([r.max() for r in rows]))
+    fig = ground - int(np.median([r.min() for r in rows]))
+    band = max(3, int(fig * 0.025))
+
+    def pieces(row):
+        out, start = [], None
+        for x, v in enumerate(row):
+            if v and start is None:
+                start = x
+            if not v and start is not None:
+                if x - start >= 6:
+                    out.append((start, x - 1))
+                start = None
+        if start is not None:
+            out.append((start, len(row) - 1))
+        return out
+
+    bl = [pieces(a[max(0, ground - band):ground + 2].any(axis=0)) for a in al]
+    shifts = []
+    for k in range(len(al) - 1):
+        best = None
+        for a0, a1 in bl[k]:
+            for b0, b1 in bl[k + 1]:
+                if min(a1, b1) - max(a0, b0) <= 0:
+                    continue
+                dl, dr = b0 - a0, b1 - a1
+                if abs(dl - dr) <= 2 and abs((a1 - a0) - (b1 - b0)) <= 2:
+                    if best is None or a1 - a0 > best[1]:
+                        best = ((dl + dr) / 2.0, a1 - a0)
+        if best is not None:
+            shifts.append(best[0])
+    if len(shifts) < max(4, (len(al) - 1) / 3):
+        return None
+    sh = np.array(shifts)
+    sign = np.sign(np.median(sh)) or 1.0
+    moving = np.abs(sh[np.sign(sh) == sign])
+    return float(np.median(moving)) if len(moving) >= len(sh) * 0.4 else None
+
+
 def main():
     show = "--show" in sys.argv
     man = {s["name"]: {c["name"]: c for c in s["clips"]} for s in
            json.load(open(os.path.join(ROOT, "build", "sprites", "battle.sprites.json"), encoding="utf-8"))["sets"]}
     roster = json.load(open(os.path.join(ROOT, "build", "scenes", "roster.json"), encoding="utf-8"))["heroes"]
-    out, done = {}, {}
+    out, done, kept = {}, {}, set()
+    try:
+        before = json.load(open(os.path.join(ROOT, "content", "data", "walk-speeds.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        before = {}
     for h in roster:
         side_speed = None
         poses = [p for p in h.get("poses", []) if p.get("pose") in SIDE + UPDOWN]
@@ -107,11 +161,31 @@ def main():
             if not clip or not pace:
                 continue
             n = p.get("frames", clip["frames"]["count"])
-            seconds_a_frame = len(pace) / 240.0 / max(1, n)
+            # the time the game really holds a frame (the pace's runs): many 36-frame walks play at 24 a second and repeat 4 times
+            # in the 6 s sample; read as sample / frames they came out 4 times too slow and the body crawled under the legs
+            runs, run = [], 1
+            for a, b in zip(pace, pace[1:]):
+                if a == b:
+                    run += 1
+                else:
+                    runs.append(run)
+                    run = 1
+            runs.append(run)
+            seconds_a_frame = float(np.median(runs)) / 240.0
             if p["pose"] in SIDE:
                 paths = frames_of(clip)
-                prof, w = strip_profiles(paths)
-                px = slide(prof, w) if prof is not None else None
+                if not all(os.path.exists(x) for x in paths):
+                    # frames not on disk (a set being cut again right now): the clip keeps the speed it had
+                    if key in before:
+                        done[key] = before[key]
+                        side_speed = side_speed or before[key]
+                        kept.add(p["set"])
+                    continue
+                w = Image.open(paths[0]).size[0]
+                px = foot_slide(paths)
+                if px is None:
+                    prof, w = strip_profiles(paths)
+                    px = slide(prof, w) if prof is not None else None
                 if px is None:
                     done[key] = None
                     if show:
@@ -129,17 +203,27 @@ def main():
                 done[key] = side_speed
                 if show:
                     print(f"{h['key']:<22} {p['pose']:<9} {key:<44} the side walk's {side_speed:5.2f} units/s")
-    # One speed a unit, every direction (the same gait): the fastest of its side walks (a strip read short where both feet stand
-    # still reads slow, never fast); a unit read under 0.15 units/s (a still strip: placeholders drawn at 1-2 fps) is left out.
+    # Each side walk at its own video's speed (the user, 2026-11-27: "fazer deslocar igual OLD Neera em todo mundo": her body
+    # covers exactly the ground her feet cover in each video; one speed a unit, the fastest side's, gave her right walk the left
+    # video's speed, 3 times her feet). A side with no reading takes the unit's other side; the up / down walks, whose feet slide
+    # toward or away from the camera, take the mean of the unit's sides (the same gait). A reading under 0.15 units/s (a still
+    # strip: placeholders drawn at 1-2 fps) is left out.
     by_unit = {}
     for h in roster:
-        keys = [f"{p['set']}/{p['clip']}" for p in h.get("poses", []) if p.get("pose") in SIDE + UPDOWN]
-        side = [done.get(f"{p['set']}/{p['clip']}") for p in h.get("poses", []) if p.get("pose") in SIDE]
-        side = [v for v in side if v]
-        if side and max(side) >= 0.15:
-            for k in keys:
-                by_unit[k] = round(max(side), 4)
+        poses = [p for p in h.get("poses", []) if p.get("pose") in SIDE + UPDOWN]
+        side = {f"{p['set']}/{p['clip']}": done.get(f"{p['set']}/{p['clip']}") for p in poses if p["pose"] in SIDE}
+        good = [v for v in side.values() if v and v >= 0.15]
+        if not good:
+            continue
+        mean = sum(good) / len(good)
+        for p in poses:
+            k = f"{p['set']}/{p['clip']}"
+            own = side.get(k) if p["pose"] in SIDE else None
+            by_unit.setdefault(k, round(own if own and own >= 0.15 else mean, 4))
     out = by_unit
+    for k, v in before.items():  # a set whose frames were not on disk keeps every speed it had
+        if k.split("/")[0] in kept:
+            out[k] = v
     for path in (os.path.join(ROOT, "content", "data", "walk-speeds.json"), os.path.join(ROOT, "build", "scenes", "walk-speeds.json")):
         json.dump(dict(sorted(out.items())), open(path, "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(len(out), "walk clips with their video's ground speed")

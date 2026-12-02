@@ -27,7 +27,8 @@
    "last": 63,
    "mode": "loop",
    "bodyAt": 0.0,
-   "scaleTo": 610
+   "scaleTo": 610,
+   "sheetWhole": "the user, 2026-11-27: a Hydra / Ludo sheet goes in whole, its JSON's frames and durations (SPRITE_STANDARD rule 0)"
   },
   {
    "clip": "move-left",
@@ -39,7 +40,8 @@
    "last": 63,
    "mode": "loop",
    "bodyAt": 0.0,
-   "scaleTo": 610
+   "scaleTo": 610,
+   "sheetWhole": "the user, 2026-11-27: a Hydra / Ludo sheet goes in whole, its JSON's frames and durations (SPRITE_STANDARD rule 0)"
   },
   {
    "clip": "atk",
@@ -78,6 +80,32 @@
    "mode": "once",
    "bodyAt": 0.0,
    "scaleTo": 610
+  },
+  {
+   "clip": "move-up",
+   "pose": "walkUp",
+   "kind": "walk",
+   "inPlace": true,
+   "sheet": "Attachments/Monsters/Embered Zombie/walkup/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "mode": "loop",
+   "bodyAt": 0.0,
+   "scaleTo": 610,
+   "why": "walking away from the camera, in place (Hydra, 2026-11-27); the whole sheet is its seamless loop"
+  },
+  {
+   "clip": "move-down",
+   "pose": "walkDown",
+   "kind": "walk",
+   "inPlace": true,
+   "sheet": "Attachments/Monsters/Embered Zombie/walkdown/sprite-max-px-frames-64-rows-8-cols-8.png",
+   "first": 0,
+   "last": 63,
+   "mode": "loop",
+   "bodyAt": 0.0,
+   "scaleTo": 610,
+   "why": "walking toward the camera, in place (Hydra, 2026-11-27); the whole sheet is its seamless loop"
   }
  ],
  "result": "cut-result-64-media.json",

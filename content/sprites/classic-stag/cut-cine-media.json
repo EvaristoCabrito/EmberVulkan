@@ -35,8 +35,8 @@
    "kind": "walk",
    "src": "build/video-cut/classic-stag/walk-fall",
    "video": "Attachments/Classic Animals/Quadruped_walking_and_collapsing_7db95ead.mp4",
-   "first": 0,
-   "last": 87,
+   "first": 21,
+   "last": 61,
    "mode": "loop",
    "colorMatch": {
     "reference": "C:\\EmberEngineB\\build/video-cut/classic-stag/idle-cast 104:150",
@@ -424,7 +424,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -1228,8 +1228,8 @@
    "kind": "walk",
    "src": "build/video-cut/updown/stag",
    "video": "Attachments/Monsters/UpDown/AlceUPDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 37,
+   "last": 84,
    "inPlace": true,
    "mode": "loop",
    "colorMatch": {
@@ -1622,7 +1622,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   },
   {
@@ -1631,7 +1631,7 @@
    "kind": "walk",
    "src": "build/video-cut/updown/stag",
    "video": "Attachments/Monsters/UpDown/AlceUPDown.mp4",
-   "first": 120,
+   "first": 152,
    "last": 239,
    "inPlace": true,
    "mode": "loop",
@@ -2025,7 +2025,7 @@
      ]
     ]
    },
-   "maxLoop": "REGRA MÁXIMA (2026-11-25): the whole stretch, every frame of the walk / hover in its video, first to last, no loopMin / loopMax",
+   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)",
    "scaleTo": 610
   }
  ],

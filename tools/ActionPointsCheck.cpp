@@ -217,6 +217,31 @@ int main() {
     fx.clear();
     resolveStrike(b, onStaffer, true, rng, fx);
     check(b.units()[hero].ap == 5 && fx.empty(), "an unaffordable counter never executes and spends nothing");
+
+    // Neera dagger counter check beside adjacent foe
+    {
+      BattleUnit& n = b.units()[1];
+      n.x = h.x; n.y = h.y;
+      n.ap = 10;
+      BattleStep onNeera;
+      onNeera.type = BattleStep::Type::Combat, onNeera.att = foe, onNeera.def = 1;
+      const std::string cType = apCounterType(b, n, f, {f.x, f.y});
+      const int cCost = apCounterCost(b, n, f, {f.x, f.y});
+      const bool sb = strikesBack(b, onNeera);
+      const Forecast fc = forecast(b, foe, {f.x, f.y}, 1);
+      check(cType == "dagger", "Neera counter type beside foe is dagger");
+      check(cCost == 5, "Neera counter cost beside foe is 5");
+      check(sb, "Neera strikes back with dagger beside foe");
+      check(fc.canCounter, "Forecast shows Neera can counter beside foe");
+      check(fc.dmgBack > 0, "Forecast shows Neera counter damage is doubled");
+      fx.clear();
+      resolveStrike(b, onNeera, true, rng, fx);
+      check(n.ap == 5, "First counter strike spends 5 AP (10 -> 5)");
+      check(onNeera.counterPaid, "Counter step is marked as counterPaid");
+      fx.clear();
+      resolveStrike(b, onNeera, true, rng, fx);
+      check(n.ap == 5, "Second counter strike does not spend AP again (5 -> 5)");
+    }
   }
 
   // --- 5, 18, 19: the shared reserve across a turn, never negative ---

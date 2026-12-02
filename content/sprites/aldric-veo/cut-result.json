@@ -95,11 +95,11 @@
   },
   "move": {
    "video": "Attachments/Aldric/Aldric_walking_left_in_place_51472b70_1080p.mp4",
-   "first": 0,
-   "last": 142,
+   "first": 31,
+   "last": 139,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/aldric/idle 0:119",
-   "loopFirst": 0,
-   "loopLast": 142,
+   "loopFirst": 31,
+   "loopLast": 139,
    "seamSteps": NaN,
    "bootRow": 1049,
    "bodyDrift": [
@@ -107,32 +107,32 @@
     0
    ],
    "figurePx": 952.0,
-   "frames": 143,
+   "frames": 109,
    "frameMs": 41.666666666666664,
    "nat": [
-    771,
-    1049
+    610,
+    1047
    ],
    "crop": [
-    4,
+    6,
     5,
-    762,
-    1038
+    599,
+    1036
    ],
    "box": {
-    "w": 2.13726,
-    "h": 2.90789,
+    "w": 1.69096,
+    "h": 2.90235,
     "foot": 0.03049
    },
    "pattern": "content/sprites/aldric-veo/move-r01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/Aldric/Aldric_walking_left_in_place_51472b70_1080p.mp4",
-   "first": 0,
-   "last": 142,
+   "first": 31,
+   "last": 139,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/aldric/idle 0:119",
-   "loopFirst": 0,
-   "loopLast": 142,
+   "loopFirst": 31,
+   "loopLast": 139,
    "seamSteps": NaN,
    "bootRow": 1049,
    "bodyDrift": [
@@ -140,21 +140,21 @@
     0
    ],
    "figurePx": 952.0,
-   "frames": 143,
+   "frames": 109,
    "frameMs": 41.666666666666664,
    "nat": [
-    771,
-    1049
+    610,
+    1047
    ],
    "crop": [
     5,
     5,
-    762,
-    1038
+    599,
+    1036
    ],
    "box": {
-    "w": 2.13726,
-    "h": 2.90789,
+    "w": 1.69096,
+    "h": 2.90235,
     "foot": 0.03049
    },
    "pattern": "content/sprites/aldric-veo/move-left-r01/move-left-{}.png"
@@ -285,44 +285,44 @@
   },
   "move-up": {
    "video": "Attachments/Aldric/AldricWalkupandDown.mp4",
-   "first": 0,
-   "last": 119,
+   "first": 30,
+   "last": 109,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/aldric/idle 0:119",
-   "loopFirst": 0,
-   "loopLast": 119,
+   "loopFirst": 30,
+   "loopLast": 109,
    "seamSteps": NaN,
-   "bootRow": 1052,
+   "bootRow": 1049,
    "bodyDrift": [
     0,
     0
    ],
    "figurePx": 1012.0,
-   "frames": 120,
+   "frames": 80,
    "frameMs": 41.666666666666664,
    "nat": [
     624,
-    1059
+    1055
    ],
    "crop": [
     5,
-    4,
+    5,
     614,
-    1051
+    1046
    ],
    "box": {
     "w": 1.62721,
-    "h": 2.76156,
+    "h": 2.75113,
     "foot": 0.02868
    },
    "pattern": "content/sprites/aldric-veo/move-up-r01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Aldric/AldricWalkupandDown.mp4",
-   "first": 120,
-   "last": 239,
+   "first": 141,
+   "last": 225,
    "colorMatch": "C:\\EmberEngineB\\build/video-cut/aldric/idle 0:119",
-   "loopFirst": 120,
-   "loopLast": 239,
+   "loopFirst": 141,
+   "loopLast": 225,
    "seamSteps": NaN,
    "bootRow": 1064,
    "bodyDrift": [
@@ -330,7 +330,7 @@
     0
    ],
    "figurePx": 1021.0,
-   "frames": 120,
+   "frames": 85,
    "frameMs": 41.666666666666664,
    "nat": [
     711,
@@ -340,7 +340,7 @@
     4,
     0,
     702,
-    1074
+    1071
    ],
    "box": {
     "w": 1.83774,

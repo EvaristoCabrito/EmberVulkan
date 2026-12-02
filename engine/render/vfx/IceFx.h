@@ -36,6 +36,13 @@ class IceSpell {
     Lance,         // a lance thrown down a line: each hex it passes is struck as it goes by
     AbsoluteZero,  // an area: the cold bursts from its middle and every hex freezes, the middle first
     Gale,          // a cone: a wind of shards from the caster, the ground freezing under it
+    // The six of 2026-11-27 (the user: "make a new 6-pack one exclusive for enemies"), on the same kit:
+    Shard,         // Estilhaço de Gelo (T1): one shard thrown from the hand to the foe, a few low spikes where it lands
+    Shackle,       // Grilhão de Gelo (T3): glints circle the foe's feet, then a ring of spikes snaps up round its legs, leaning in, and stands
+    Hail,          // Granizo (T5): a cold cloud over the area, hailstones falling on every hex for half a second, low ice left where they land
+    Shatter,       // Estilhaçar (T7): the cold falls in on the foe, one great crystal snaps up over it and at once bursts into big pieces
+    IceAge,        // Era do Gelo (T10): the whole area freezes as one sheet and a field of tall spikes rises hex by hex from its middle outward
+    Nova,          // Explosão Gélida (the enemies' T4): a low cluster at the middle, blades thrown up leaning outward on every hex round it
   };
   // The caster's feet and card height; the hexes of the area (their ground); the cast gathers from `start`, the first ice at `impact`.
   IceSpell(Style style, glm::vec3 casterFeet, float casterHeight, std::vector<glm::vec3> hexes, float start, float impact, uint32_t seed);

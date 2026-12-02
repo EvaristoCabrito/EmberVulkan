@@ -17,6 +17,7 @@
     {"id": "ember-panorama-bosque-morto-v04", "label": "Bosque Morto · Panorama V04", "file": "bosque-morto-panorama-v04-alpha-sol.png"},
     {"id": "ember-panorama-ponte-v02", "label": "Ponte · Panorama V02", "file": "bridge-panorama-v02-alpha.png"},
     {"id": "ember-panorama-campos-revisitados-v01", "label": "Campos Revisitados · Panorama V01", "file": "fields-revisited-panorama-v01.png"},
+    {"id": "ember-panorama-campos-revisitados-v02-alpha", "label": "Campos Revisitados · Panorama V02 · Céu transparente", "file": "fields-revisited-panorama-v02-alpha.png"},
     {"id": "ember-panorama-estalagem-v01", "label": "Estalagem · Panorama V01", "file": "inn-panorama-v01.jpg"},
     {"id": "ember-panorama-estalagem-andar-2-v01", "label": "Estalagem · Segundo andar V01", "file": "inn-second-floor-v01.jpg"},
     {"id": "ember-panorama-vau-v01", "label": "Vau · Panorama V01", "file": "vau-panorama-v01.png"},
@@ -25,6 +26,8 @@
     {"id": "ember-panorama-vau-tira-teima-v04", "label": "Vau · Panorama tira-teima V04", "file": "vau-panorama-tira-teima-v04.jpg"},
     {"id": "ember-panorama-vau-tira-teima-v05", "label": "Vau · Panorama tira-teima V05", "file": "vau-panorama-tira-teima-v05.png"},
     {"id": "ember-panorama-torre-vigia-v01", "label": "Torre de Vigia · Entrada V01", "file": "watchtower-entry-panorama-v01.png"},
-    {"id": "ember-panorama-torre-vigia-v02", "label": "Torre de Vigia · Entrada V02", "file": "watchtower-entry-panorama-v02.png"}
+    {"id": "ember-panorama-torre-vigia-v02", "label": "Torre de Vigia · Entrada V02", "file": "watchtower-entry-panorama-v02.png"},
+    {"id": "ember-panorama-planta-carnivora-v01", "label": "Planta Carnívora · Panorama V01", "file": "planta-carnivora-panorama-v01.png"},
+    {"id": "ember-panorama-wisp-forest-v18", "label": "Wisp Forest · Panorama V18", "file": "wisp-forest-crossing-panorama-v18-alpha.png"}
   ]
 }

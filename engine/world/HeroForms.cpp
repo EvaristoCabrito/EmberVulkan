@@ -32,6 +32,7 @@ std::vector<HeroForms> loadForms() {
         HeroForm m;
         m.id = id, m.name = v.value("name", id), m.nameEn = v.value("nameEn", m.name), m.art = v.value("art", std::string());
         m.hpPct = v.value("hpPct", 0), m.atkPct = v.value("atkPct", 0), m.defPct = v.value("defPct", 0), m.mov = v.value("mov", 0);
+        m.bodySize = v.value("bodySize", 0);
         m.guardPct = v.value("guardPct", 100);
         m.about = v.value("about", std::string()), m.aboutEn = v.value("aboutEn", m.about);
         f.forms.push_back(std::move(m));
@@ -87,9 +88,15 @@ void applyHeroForm(BattleUnit& u, std::string_view form) {
   const HeroForm* m = heroForm(u.name, form);
   if (!m) return;
   // Every change starts from the class's own rows (the first call keeps them), so going back to a form gives its stats again.
-  if (u.formBase.empty()) u.formBase = u.growth;
-  else u.growth = u.formBase;
+  if (u.formBase.empty()) {
+    u.formBase = u.growth;
+    u.formBaseSize = u.size;
+  } else {
+    u.growth = u.formBase;
+    u.size = u.formBaseSize;
+  }
   u.form = m->id;
+  if (m->bodySize > 0) u.size = m->bodySize;
   const auto scale = [](int v, int pct) { return std::max(1, static_cast<int>(std::lround(v * (100.0 + pct) / 100.0))); };
   for (std::array<int, 16>& row : u.growth) {
     row[0] = scale(row[0], m->hpPct);

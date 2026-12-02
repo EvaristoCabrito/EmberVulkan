@@ -74,6 +74,10 @@ struct GamePrefs {
   // até alguém me dar a gloriosa oportunidade de testar"): ON, the turn buttons go 30 degrees a press and a turn by hand comes to
   // rest on the nearest 30; OFF, 15 degrees a press and free by hand. ON by default (the user, 2026-11-26: "tudo entra ligado").
   bool cameraTurnStops = true;
+  // Opções > Gráficos > Normal maps (the user, 2026-11-30: "add the choice to turn normal maps on and off in the choices menu"):
+  // ON, a sprite whose art came with a normal map (its "<clip>~n" twin, e.g. the Chain-Bound Penitent) is lit pixel by pixel with
+  // it; OFF, every card lit as before, by its one tilted normal. Taken every frame (MapStage::addCard). ON by default.
+  bool normalMaps = true;
 
   // Personagens / Invocações / Inimigos, in the menu's order (EmberMenus): "cine-media" / "cine-leve" = Cinemática Média / Leve
   // (the user, 2026-11-21): every frame at ~610 px of figure, Leve that held at half (MapStage ArtTier).
@@ -123,6 +127,7 @@ struct GamePrefs {
     p.partyLight = j.value("partyLight", p.partyLight);
     p.cameraType = kCameraTypes[cameraTypeIndex(j.value("cameraType", p.cameraType))];
     p.cameraTurnStops = j.value("cameraTurnStops", p.cameraTurnStops);
+    p.normalMaps = j.value("normalMaps", p.normalMaps);
     const std::string tex = j.value("meshTextures", std::string());
     if (tex == "alta" || tex == "media" || tex == "leve" || tex == "extra") p.textures3d = tex;
     else if (j.value("textures3d", std::string()) == "leve") p.textures3d = "media";
@@ -134,7 +139,7 @@ struct GamePrefs {
                               {"dialogueLanguage", dialogueLanguage}, {"subtitleLanguage", subtitleLanguage},
                               {"subtitles", subtitles},   {"dialogueScale", dialogueScale},     {"characterArt", characters},
                               {"summonArt", summons},     {"enemyArt", enemies},                {"partyLight", partyLight}, {"meshTextures", textures3d},
-                              {"cameraType", cameraType}, {"cameraTurnStops", cameraTurnStops}};
+                              {"cameraType", cameraType}, {"cameraTurnStops", cameraTurnStops}, {"normalMaps", normalMaps}};
     std::error_code ec;
     std::filesystem::create_directories(path().parent_path(), ec);
     const std::filesystem::path tmp = path().string() + ".tmp";
@@ -144,6 +149,7 @@ struct GamePrefs {
       out << j.dump(1);
       if (!out) return false;
     }
+    std::filesystem::remove(path(), ec);
     std::filesystem::rename(tmp, path(), ec);
     return !ec;
   }

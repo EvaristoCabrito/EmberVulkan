@@ -3,14 +3,14 @@
   "base": {
    "video": "Attachments/VeoVoss/Idle/VossV2Idle.mp4",
    "first": 16,
-   "last": 120,
+   "last": 107,
    "bootRow": 1210,
    "bootRows": [
     1210,
     1210
    ],
    "figurePx": 1087.0,
-   "frames": 105,
+   "frames": 92,
    "frameMs": 41.666666666666664,
    "nat": [
     654,
@@ -30,66 +30,67 @@
    "pattern": "content/sprites/voss-veo/base-v01/base-{}.png"
   },
   "move": {
-   "video": "Attachments/VeoVoss/WalkRight/Voss_walking_to_the_right_20261017230249.mp4",
-   "first": 20,
-   "last": 191,
-   "loopFirst": 20,
-   "loopLast": 191,
+   "video": "Attachments/Voss/VossWalkRightV3.mp4",
+   "first": 14,
+   "last": 101,
+   "colorMatch": "build/video-cut/voss-veo/idle 16:120",
+   "loopFirst": 14,
+   "loopLast": 101,
    "seamSteps": NaN,
-   "bootRow": 1208,
+   "bootRow": 998,
    "bodyDrift": [
-    -19,
-    28
+    -18,
+    9
    ],
-   "figurePx": 1082.0,
-   "frames": 172,
+   "figurePx": 899.0,
+   "frames": 88,
    "frameMs": 41.666666666666664,
    "nat": [
-    651,
-    1194
+    634,
+    951
    ],
    "crop": [
     5,
     5,
-    646,
-    1184
+    623,
+    942
    ],
    "box": {
-    "w": 1.61667,
-    "h": 2.96514,
-    "foot": 0.0447
+    "w": 1.89495,
+    "h": 2.84242,
+    "foot": 0.02391
    },
-   "pattern": "content/sprites/voss-veo/move-v01/move-{}.png"
+   "pattern": "content/sprites/voss-veo/move-r03/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
-   "first": 0,
-   "last": 191,
-   "loopFirst": 0,
-   "loopLast": 191,
+   "first": 39,
+   "last": 147,
+   "loopFirst": 39,
+   "loopLast": 147,
    "seamSteps": NaN,
-   "bootRow": 1223,
+   "bootRow": 1218,
    "bodyDrift": [
-    -18,
-    29
+    -19,
+    22
    ],
-   "figurePx": 1135.0,
-   "frames": 192,
+   "figurePx": 1125.0,
+   "frames": 109,
    "frameMs": 41.666666666666664,
    "nat": [
-    720,
+    675,
     1210
    ],
    "crop": [
     0,
     6,
-    720,
+    668,
     1199
    ],
    "box": {
-    "w": 1.70453,
-    "h": 2.86456,
-    "foot": 0.05919
+    "w": 1.6122,
+    "h": 2.89002,
+    "foot": 0.05971
    },
    "pattern": "content/sprites/voss-veo/move-left-v01/move-left-{}.png"
   },
@@ -185,35 +186,35 @@
    "impact": 0.2667
   },
   "hit": {
-   "video": "Attachments/KaelV3/VossCharacter_taking_impact_jolt_3f33452d_1080p.mp4",
-   "first": 2,
-   "last": 52,
-   "colorMatch": "C:\\EmberEngineB\\build/video-cut/voss-veo/idle 16:120",
-   "bootRow": 1037,
+   "video": "Attachments/Voss/VossRecoilSeamless.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/voss-veo/idle 16:120",
+   "bootRow": 1047,
    "bootRows": [
-    1037,
-    1037
+    1047,
+    1049
    ],
-   "figurePx": 943.0,
-   "bodyAt": -0.2422,
-   "frames": 51,
+   "figurePx": 988.0,
+   "bodyAt": -0.242,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
-    743,
-    1045
+    733,
+    1053
    ],
    "crop": [
-    45,
-    0,
-    691,
-    1040
+    7,
+    6,
+    712,
+    1043
    ],
    "box": {
-    "w": 2.11712,
-    "h": 2.97764,
-    "foot": 0.01995
+    "w": 1.99349,
+    "h": 2.86378,
+    "foot": 0.01632
    },
-   "pattern": "content/sprites/voss-veo/hit-r01/hit-{}.png"
+   "pattern": "content/sprites/voss-veo/hit-r02/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Voss/Mage_hit_and_fall_animations_a0ec26d6_1080p.mp4",
@@ -337,67 +338,112 @@
   },
   "move-up": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 0,
-   "last": 119,
-   "loopFirst": 0,
-   "loopLast": 119,
+   "first": 29,
+   "last": 115,
+   "loopFirst": 29,
+   "loopLast": 115,
    "seamSteps": NaN,
    "bootRow": 1052,
    "bodyDrift": [
-    -19,
-    31
+    -47,
+    0
    ],
-   "figurePx": 966.0,
-   "frames": 120,
+   "flatLight": {
+    "before": [
+     0.01135,
+     0.01392
+    ],
+    "after": [
+     0.01252,
+     0.01252
+    ],
+    "seamAfter": 0.0,
+    "neighbourMaxAfter": 2e-06
+   },
+   "figurePx": 965.0,
+   "frames": 87,
    "frameMs": 41.666666666666664,
    "nat": [
-    564,
-    1020
+    567,
+    1012
    ],
    "crop": [
-    6,
     5,
-    552,
-    1010
+    5,
+    557,
+    1002
    ],
    "box": {
-    "w": 1.56881,
-    "h": 2.8372,
-    "foot": 0.06119
+    "w": 1.57879,
+    "h": 2.81787,
+    "foot": 0.06126
    },
    "pattern": "content/sprites/voss-veo/move-up-r01/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
-   "first": 121,
-   "last": 239,
-   "loopFirst": 121,
-   "loopLast": 239,
+   "first": 132,
+   "last": 234,
+   "loopFirst": 132,
+   "loopLast": 234,
    "seamSteps": NaN,
-   "bootRow": 1049,
+   "bootRow": 1050,
    "bodyDrift": [
-    -14,
-    38
+    -55,
+    2
    ],
    "figurePx": 978.0,
-   "frames": 119,
+   "frames": 103,
    "frameMs": 41.666666666666664,
    "nat": [
-    654,
-    1036
+    658,
+    1033
    ],
    "crop": [
     6,
-    6,
-    642,
-    1025
+    5,
+    646,
+    1023
    ],
    "box": {
-    "w": 1.79683,
-    "h": 2.84635,
+    "w": 1.80782,
+    "h": 2.83811,
     "foot": 0.03297
    },
    "pattern": "content/sprites/voss-veo/move-down-r01/move-down-{}.png"
+  },
+  "move-left2": {
+   "video": "Attachments/Voss/VossWalkLeftV3.mp4",
+   "first": 1,
+   "last": 138,
+   "colorMatch": "build/video-cut/voss-veo/idle 16:120",
+   "loopFirst": 1,
+   "loopLast": 138,
+   "seamSteps": NaN,
+   "bootRow": 988,
+   "bodyDrift": [
+    -18,
+    18
+   ],
+   "figurePx": 881.0,
+   "frames": 138,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    629,
+    938
+   ],
+   "crop": [
+    6,
+    5,
+    617,
+    928
+   ],
+   "box": {
+    "w": 1.91841,
+    "h": 2.86085,
+    "foot": 0.0427
+   },
+   "pattern": "content/sprites/voss-veo/move-left2-r02/move-left2-{}.png"
   }
  }
 }

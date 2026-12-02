@@ -185,11 +185,17 @@ void drop(Batch& out, float now, glm::vec3 from, glm::vec3 velocity, float born,
 
 float WaterSpell::lead(Style style, glm::vec3 casterFeet, glm::vec3 hand, glm::vec3 first) {
   if (style == Style::Jet) return kJetGather + glm::length(first + kUp * 0.9f - hand) / kJetSpeed;
+  // the gathering alone: the hit is where the water already is
+  if (style == Style::Geyser) return 0.75f;
+  if (style == Style::Bubble) return 0.9f;
+  if (style == Style::Deluge) return 1.1f;
+  if (style == Style::Whirlpool) return 1.2f;
   glm::vec2 d{first.x - casterFeet.x, first.z - casterFeet.z};
   return kWaveGather + std::max(glm::length(d) - kWaveFrom, 0.0f) / kWaveSpeed;
 }
 
-WaterSpell::WaterSpell(Style style, glm::vec3 casterFeet, float casterHeight, glm::vec3 hand, std::vector<Target> hexes, float start, float impact, uint32_t seed)
+WaterSpell::WaterSpell(Style style, glm::vec3 casterFeet, float casterHeight, glm::vec3 hand, std::vector<Target> hexes, float start, float impact, uint32_t seed,
+                       float scale)
     : style_(style),
       feet_(casterFeet),
       hand_(hand),
@@ -211,8 +217,25 @@ WaterSpell::WaterSpell(Style style, glm::vec3 casterFeet, float casterHeight, gl
     end_ = impact_ + 1.7f;
     return;
   }
+  if (style_ != Style::Wave) {
+    // The ones that gather where they hit: the aimed hex first, the others by their ring from it (each a little later); the Bubble
+    // holds half a second before it bursts.
+    k_ = 1.0f;
+    release_ = impact_;
+    const glm::vec3 centre = hexes_.front().feet;
+    reach_ = 0.0f;
+    for (const Target& t : hexes_) {
+      const float d = glm::length(glm::vec2(t.feet.x - centre.x, t.feet.z - centre.z));
+      reach_ = std::max(reach_, d);
+      crashAt_.push_back(impact_ + std::round(d / 1.7320508f) * 0.09f + (style_ == Style::Bubble ? 0.5f : 0.0f));
+    }
+    glm::vec2 d{centre.x - feet_.x, centre.z - feet_.z};
+    if (glm::dot(d, d) > 1e-6f) d = glm::normalize(d), direction_ = {d.x, 0.0f, d.y};
+    end_ = impact_ + (style_ == Style::Bubble ? 2.3f : 2.1f) + std::round(reach_ / 1.7320508f) * 0.09f;
+    return;
+  }
   // The wave: its way (from the caster to the middle of the cone), how far it runs, how fast the cone widens, when it crashes on each hex.
-  k_ = 1.0f;
+  k_ = std::clamp(scale, 0.5f, 2.5f);
   glm::vec3 centre(0.0f);
   for (const Target& t : hexes_) centre += t.feet;
   centre /= static_cast<float>(hexes_.size());
@@ -236,7 +259,195 @@ WaterSpell::WaterSpell(Style style, glm::vec3 casterFeet, float casterHeight, gl
 void WaterSpell::build(float now, const Camera& camera, VfxFrame& frame, std::vector<VfxLight>& lights) const {
   if (now < start_ || done(now)) return;
   if (style_ == Style::Jet) buildJet(now, camera, frame, lights);
-  else buildWave(now, camera, frame, lights);
+  else if (style_ == Style::Wave) buildWave(now, camera, frame, lights);
+  else buildArea(now, camera, frame, lights);
+}
+
+void WaterSpell::buildArea(float now, const Camera&, VfxFrame& frame, std::vector<VfxLight>& lights) const {
+  Batch out;
+  const glm::vec3 centre = hexes_.front().feet;
+  const float f = easeOut(start_, impact_, now), since = now - impact_;
+  const float t0 = now - start_;
+
+  // The caster's hands: an orb of water for the whole gesture, let go at the hit.
+  if (now < impact_ + 0.12f) {
+    const float r = (0.05f + 0.13f * f) * (1.0f - ease(impact_, impact_ + 0.12f, now)), wob = 1.0f + 0.12f * std::sin(now * 17.0f) * f;
+    out.spheres.push_back(water(flatOn(hand_, glm::vec3(r * wob, r / wob, r * wob), now * 1.6f), 0.95f, rnd(seed_, 1, 2), r * 2.0f, 0.0f, 0.12f));
+    lights.push_back({hand_, kWaterLight, 1.0f + 4.0f * f, 2.8f});
+  }
+  // What water does where it crashes on a hex: a crown, a burst over a body standing there, drops thrown up and out, ripples, a light.
+  auto crash = [&](const Target& t, float at, uint32_t h, float wide, float tall, int drops) {
+    const float a = now - at;
+    if (a < 0.0f) return;
+    if (a < 0.95f) {
+      const float rise = easeOut(0.0f, 0.2f, a);
+      out.crowns.push_back(water(flatOn(t.feet + kUp * 0.02f, glm::vec3(wide * (0.55f + 0.7f * rise), tall * rise, wide * (0.55f + 0.7f * rise)), rnd(seed_, h, 71) * kTau), 0.9f,
+                                 rnd(seed_, h, 72), 0.12f, ease(0.4f, 0.92f, a), 0.55f));
+    }
+    if (t.height > 0.0f && a < 0.55f) {
+      const glm::vec3 body = t.feet + kUp * (t.height * 0.5f);
+      out.spheres.push_back(water(flatOn(body, glm::vec3(0.3f + 0.6f * easeOut(0.0f, 0.25f, a)), a * 2.0f), 0.9f, rnd(seed_, h, 73), 0.5f, ease(0.08f, 0.5f, a), 0.5f));
+    }
+    for (int j = 0; j < drops; ++j) {
+      const uint32_t q = h + static_cast<uint32_t>(j);
+      const float ang = rnd(seed_, q, 81) * kTau;
+      const glm::vec3 v = glm::vec3(std::cos(ang), 0.0f, std::sin(ang)) * (0.9f + 1.5f * rnd(seed_, q, 82)) + kUp * (2.2f + 2.4f * rnd(seed_, q, 83));
+      drop(out, now, t.feet + kUp * 0.5f, v, at + 0.04f, t.feet.y, 0.03f + 0.03f * rnd(seed_, q, 84), rnd(seed_, q, 85));
+    }
+    for (int j = 0; j < 2; ++j) {
+      const float s = a - 0.1f - 0.18f * static_cast<float>(j);
+      if (s < 0.0f || s > 1.1f) continue;
+      const float r = 0.4f + 1.3f * easeOut(0.0f, 1.1f, s);
+      out.rings.push_back(water(flatOn(t.feet + kUp * 0.02f, glm::vec3(r, 0.4f, r)), 0.65f * (1.0f - ease(0.35f, 1.1f, s)), rnd(seed_, h, 91 + static_cast<uint32_t>(j)), 0.05f, 0.0f,
+                                0.5f));
+    }
+    if (a < 0.7f) lights.push_back({t.feet + kUp * 0.9f, kWaterLight, 5.0f * std::exp(-a * 5.0f) + 0.6f, 3.6f});
+  };
+
+  if (style_ == Style::Geyser) {
+    for (size_t i = 0; i < hexes_.size(); ++i) {
+      const Target& t = hexes_[i];
+      const uint32_t h = static_cast<uint32_t>(i) * 977u + 5u;
+      const float a = now - crashAt_[i];
+      if (a < 0.0f) {
+        // the ground bubbling: a low mound swelling and sinking, ripples running out of it, a few bubbles rising
+        const float swell = 0.5f + 0.5f * std::sin(t0 * 13.0f + rnd(seed_, h, 3) * kTau);
+        out.spheres.push_back(water(flatOn(t.feet + kUp * 0.03f, glm::vec3(0.42f * f, (0.06f + 0.1f * swell) * f, 0.42f * f), now * 0.9f), 0.9f, rnd(seed_, h, 4), 0.3f, 0.0f, 0.4f));
+        for (int j = 0; j < 2; ++j) {
+          const float s = std::fmod(t0 + 0.35f * static_cast<float>(j) + rnd(seed_, h, 6), 0.7f);
+          const float r = 0.3f + 0.7f * easeOut(0.0f, 0.7f, s);
+          out.rings.push_back(water(flatOn(t.feet + kUp * 0.02f, glm::vec3(r, 0.3f, r)), 0.55f * f * (1.0f - ease(0.3f, 0.7f, s)), rnd(seed_, h, 7), 0.04f, 0.0f, 0.5f));
+        }
+        for (uint32_t j = 0; j < 4; ++j) {
+          const float phase = rnd(seed_, h + j, 8), s = std::fmod(t0 * 2.2f + phase, 1.0f);
+          const float ang = phase * kTau;
+          out.spheres.push_back(water(flatOn(t.feet + glm::vec3(std::cos(ang) * 0.25f, 0.08f + 0.45f * s, std::sin(ang) * 0.25f), glm::vec3(0.035f * (1.0f - 0.5f * s))), 0.8f * f, phase,
+                                      0.04f, 0.0f, 0.6f));
+        }
+        continue;
+      }
+      // the column: up in a blink, standing a moment, falling back as it tears apart; foam on its head
+      const float top = std::max(t.height > 0.0f ? t.height * 1.5f : 0.0f, 2.6f);
+      if (a < 0.95f) {
+        const float rise = easeOut(0.0f, 0.16f, a), fall = ease(0.45f, 0.95f, a);
+        const float height = top * rise * (1.0f - 0.55f * fall), thick = 0.3f * (1.0f - 0.35f * fall) * (0.92f + 0.08f * std::sin(now * 23.0f));
+        out.spheres.push_back(water(flatOn(t.feet + kUp * (height * 0.5f), glm::vec3(thick, height * 0.52f, thick), now * 2.4f), 0.93f, rnd(seed_, h, 12), 0.6f, ease(0.4f, 0.95f, a),
+                                    0.3f + kCrest));
+        for (uint32_t j = 0; j < 5; ++j) {
+          const float ang = rnd(seed_, h + j, 13) * kTau + now * 3.0f;
+          out.spheres.push_back(water(flatOn(t.feet + glm::vec3(std::cos(ang) * thick * 0.8f, height * (0.95f + 0.05f * std::sin(now * 9.0f + static_cast<float>(j))), std::sin(ang) * thick * 0.8f),
+                                             glm::vec3(0.08f + 0.05f * rnd(seed_, h + j, 14))),
+                                      0.85f * (1.0f - fall), rnd(seed_, h + j, 15), 0.05f, 0.0f, 1.0f));
+        }
+      }
+      for (uint32_t j = 0; j < 8; ++j) {  // drops off its head
+        const float ang = rnd(seed_, h + j, 16) * kTau;
+        const glm::vec3 v = glm::vec3(std::cos(ang), 0.0f, std::sin(ang)) * (0.8f + 1.4f * rnd(seed_, h + j, 17)) + kUp * (2.0f + 2.5f * rnd(seed_, h + j, 18));
+        drop(out, now, t.feet + kUp * (top * 0.85f), v, crashAt_[i] + 0.12f + 0.25f * rnd(seed_, h + j, 19), t.feet.y, 0.03f + 0.03f * rnd(seed_, h + j, 20), rnd(seed_, h + j, 21));
+      }
+      crash(t, crashAt_[i], h + 100u, 0.55f, 0.9f, 6);
+    }
+  } else if (style_ == Style::Bubble) {
+    const Target& t = hexes_.front();
+    const float tall = t.height > 0.0f ? t.height : 1.8f, burstAt = crashAt_.front();
+    const glm::vec3 body = t.feet + kUp * (tall * 0.5f);
+    const float full = std::max(0.55f, tall * 0.48f);
+    if (now < impact_) {  // drops streaming from the hands to the foe
+      for (uint32_t j = 0; j < 16; ++j) {
+        const float phase = rnd(seed_, j, 11), s = std::fmod(t0 * 1.5f + phase, 1.0f);
+        const float ang = phase * kTau + s * 4.0f;
+        const glm::vec3 at = glm::mix(hand_, body, s) + glm::vec3(std::cos(ang), 0.6f * std::sin(ang * 1.3f), std::sin(ang)) * (0.28f * std::sin(kPi * s));
+        out.spheres.push_back(water(blob(at, body - hand_, 0.035f * (0.6f + 0.6f * s), 1.8f), 0.85f * f, phase, 0.06f, 0.0f, 0.1f));
+      }
+    }
+    if (now < burstAt + 0.4f) {
+      // the ball: growing round the body, closed at the hit, shuddering harder until it bursts
+      const float held = ease(impact_, burstAt, now), gone = ease(burstAt, burstAt + 0.4f, now);
+      const float r = full * (0.15f + 0.85f * f) * (1.0f + 0.5f * easeOut(burstAt, burstAt + 0.3f, now));
+      const float wob = 1.0f + (0.05f + 0.1f * held) * std::sin(now * (11.0f + 14.0f * held));
+      out.spheres.push_back(water(flatOn(body, glm::vec3(r * wob, r * 1.15f / wob, r * wob), now * 0.9f), 0.9f, rnd(seed_, 3, 4), 0.8f, gone, 0.25f + 0.3f * held));
+      lights.push_back({body, kWaterLight, 2.0f + 5.0f * f * (1.0f - gone), 3.4f});
+    }
+    if (now >= burstAt) {
+      for (uint32_t j = 0; j < 26; ++j) {  // the water thrown open all round
+        const float ang = rnd(seed_, j, 31) * kTau, up = rnd(seed_, j, 32);
+        const glm::vec3 v = glm::vec3(std::cos(ang), 0.0f, std::sin(ang)) * (1.4f + 2.2f * rnd(seed_, j, 33)) + kUp * (0.6f + 3.0f * up);
+        drop(out, now, body + glm::vec3(std::cos(ang), up - 0.3f, std::sin(ang)) * (full * 0.6f), v, burstAt, t.feet.y, 0.03f + 0.035f * rnd(seed_, j, 34), rnd(seed_, j, 35));
+      }
+      crash(Target{t.feet, 0.0f}, burstAt, 300u, 0.6f, 0.8f, 0);
+    }
+  } else if (style_ == Style::Deluge) {
+    constexpr float kHigh = 4.4f, kFall = 0.3f;
+    const float wide = reach_ + 1.0f;
+    // the slab over the area: spreading as it gathers, sagging, torn open as it lets go
+    if (now < impact_ + 0.25f) {
+      const float sag = 1.0f + 0.1f * std::sin(now * 7.0f), gone = ease(impact_ - kFall, impact_ + 0.25f, now);
+      out.spheres.push_back(water(flatOn(centre + kUp * kHigh, glm::vec3(wide * (0.2f + 0.8f * f), 0.34f * f * sag, wide * (0.2f + 0.8f * f)), now * 0.5f), 0.92f, rnd(seed_, 3, 4), 0.8f,
+                                  gone, 0.3f));
+      lights.push_back({centre + kUp * (kHigh - 0.8f), kWaterLight, (2.0f + 6.0f * f) * (1.0f - gone), wide + 3.5f});
+    }
+    for (size_t i = 0; i < hexes_.size(); ++i) {
+      const Target& t = hexes_[i];
+      const uint32_t h = static_cast<uint32_t>(i) * 977u + 9u;
+      for (uint32_t j = 0; j < 3; ++j) {  // it drips while it gathers
+        const float born = start_ + (impact_ - start_) * (0.25f + 0.6f * rnd(seed_, h + j, 41));
+        drop(out, now, t.feet + glm::vec3((rnd(seed_, h + j, 42) - 0.5f) * 1.2f, kHigh - 0.2f, (rnd(seed_, h + j, 43) - 0.5f) * 1.2f), glm::vec3(0.0f), born, t.feet.y,
+             0.03f + 0.02f * rnd(seed_, h + j, 44), rnd(seed_, h + j, 45));
+      }
+      // the mass that falls on this hex, stretched by its fall
+      const float a = now - (crashAt_[i] - kFall);
+      if (a >= 0.0f && a < kFall) {
+        const float s = a / kFall, y = glm::mix(kHigh, 0.5f, s * s);
+        out.spheres.push_back(water(blob(t.feet + kUp * y, -kUp, 0.42f, 1.6f + 1.4f * s), 0.93f, rnd(seed_, h, 46), 0.7f, 0.0f, 0.3f));
+      }
+      crash(t, crashAt_[i], h + 100u, 0.7f, 1.3f, 9);
+    }
+  } else {  // Whirlpool
+    const float wide = reach_ + 1.0f, fade = 1.0f - ease(impact_ + 0.15f, impact_ + 0.7f, now);
+    const float spin = t0 * (2.0f + 3.0f * f);
+    if (fade > 0.01f) {
+      // rings closing on the middle, one after another; drops riding the spiral inward and upward, stretched along their way
+      for (int j = 0; j < 4; ++j) {
+        const float s = std::fmod(t0 * 0.9f + 0.25f * static_cast<float>(j), 1.0f);
+        const float r = wide * (1.0f - 0.85f * s);
+        out.rings.push_back(water(flatOn(centre + kUp * 0.03f, glm::vec3(r, 0.45f, r), spin), 0.7f * f * fade * std::sin(kPi * s), rnd(seed_, 5 + static_cast<uint32_t>(j), 6), 0.05f, 0.0f,
+                                  0.5f));
+      }
+      for (uint32_t j = 0; j < 30; ++j) {
+        const float phase = rnd(seed_, j, 51), s = std::fmod(t0 * 0.7f + phase, 1.0f);
+        const float ang = phase * kTau + spin + s * 5.0f, r = wide * (1.0f - 0.9f * s);
+        const glm::vec3 at = centre + glm::vec3(std::cos(ang) * r, 0.1f + 0.7f * s * s, std::sin(ang) * r);
+        const glm::vec3 way{-std::sin(ang), 0.15f, std::cos(ang)};
+        out.spheres.push_back(water(blob(at, way, 0.05f + 0.04f * rnd(seed_, j, 52), 2.6f), 0.85f * f * fade, phase, 0.08f, 0.0f, 0.25f));
+      }
+      // the water piled in its middle
+      out.spheres.push_back(water(flatOn(centre + kUp * 0.05f, glm::vec3(0.7f * f, 0.22f * f, 0.7f * f), spin * 1.5f), 0.9f, rnd(seed_, 7, 8), 0.5f, 1.0f - fade, 0.4f));
+      lights.push_back({centre + kUp * 0.9f, kWaterLight, (2.0f + 6.0f * f) * fade, wide + 3.0f});
+    }
+    if (since >= 0.0f) {
+      // the spout in the middle: a column, a great crown, the drops flung out along the turn
+      if (since < 1.0f) {
+        const float rise = easeOut(0.0f, 0.18f, since), fall = ease(0.45f, 1.0f, since);
+        const float height = 3.4f * rise * (1.0f - 0.55f * fall), thick = 0.5f * (1.0f - 0.35f * fall);
+        out.spheres.push_back(water(flatOn(centre + kUp * (height * 0.5f), glm::vec3(thick, height * 0.52f, thick), spin * 2.0f), 0.93f, rnd(seed_, 9, 10), 0.7f, ease(0.4f, 1.0f, since),
+                                    0.3f + kCrest));
+        out.crowns.push_back(water(flatOn(centre + kUp * 0.02f, glm::vec3(wide * 0.6f * (0.5f + 0.7f * rise), 1.7f * rise, wide * 0.6f * (0.5f + 0.7f * rise)), spin), 0.9f, rnd(seed_, 11, 12),
+                                   0.14f, ease(0.4f, 0.98f, since), 0.55f));
+      }
+      for (uint32_t j = 0; j < 30; ++j) {
+        const float ang = rnd(seed_, j, 61) * kTau, r = wide * (0.2f + 0.7f * rnd(seed_, j, 62));
+        const glm::vec3 radial{std::cos(ang), 0.0f, std::sin(ang)}, turn{-std::sin(ang), 0.0f, std::cos(ang)};
+        drop(out, now, centre + radial * r + kUp * 0.5f, radial * (1.0f + 1.6f * rnd(seed_, j, 63)) + turn * 2.2f + kUp * (2.0f + 2.8f * rnd(seed_, j, 64)), impact_ + 0.03f, centre.y,
+             0.03f + 0.035f * rnd(seed_, j, 65), rnd(seed_, j, 66));
+      }
+      for (size_t i = 0; i < hexes_.size(); ++i)
+        if (hexes_[i].height > 0.0f) crash(hexes_[i], crashAt_[i], static_cast<uint32_t>(i) * 977u + 400u, 0.5f, 0.9f, 4);
+    }
+  }
+  const uint32_t sphere = frame.addVertices(sphereGeometry()), ring = frame.addVertices(torusGeometry()), crown = frame.addVertices(crownGeometry());
+  draw(frame, now, ring, torusGeometry().size(), out.rings, centre);
+  draw(frame, now, crown, crownGeometry().size(), out.crowns, centre);
+  draw(frame, now, sphere, sphereGeometry().size(), out.spheres, centre);
 }
 
 void WaterSpell::buildJet(float now, const Camera&, VfxFrame& frame, std::vector<VfxLight>& lights) const {
@@ -358,7 +569,7 @@ void WaterSpell::buildWave(float now, const Camera&, VfxFrame& frame, std::vecto
     const float front = kWaveFrom + std::min(now - release_, runFor) * kWaveSpeed;
     const float half = 0.9f + front * spread_;
     const float collapse = 1.0f - ease(runEnd - 0.05f, runEnd + 0.5f, now);
-    const float tall = 1.65f * easeOut(release_, release_ + 0.3f, now) * (0.35f + 0.65f * collapse);
+    const float tall = 1.65f * k_ * easeOut(release_, release_ + 0.3f, now) * (0.35f + 0.65f * collapse);  // (k_: the Tsunami's is taller)
     glm::vec3 at = feet_ + direction_ * front;
     at.y = groundNear(at);
     glm::mat4 m(1.0f);

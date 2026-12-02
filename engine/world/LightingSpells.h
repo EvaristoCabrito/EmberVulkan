@@ -44,60 +44,69 @@ enum class LightBindType : uint32_t {
   CasterEntity = 2          // Priest halo: moves with caster entity across floors
 };
 
-// Power metrics for a given power tier (1..10)
+// Power metrics for a given power tier (1..15)
 struct LightSpellMetrics {
   int power = 1;
   int durationMinutes = 60;
-  float coneLengthHex = 6.0f;
-  float coneLengthWorld = 6.0f * kHexToWorldUnits;
-  float coneAngleDegrees = 60.0f;
-  float conjurerRadiusHex = 4.0f;
-  float conjurerRadiusWorld = 4.0f * kHexToWorldUnits;
+  float coneLengthHex = 9.0f;
+  float coneLengthWorld = 9.0f * kHexToWorldUnits;
+  float coneAngleDegrees = 65.0f;
+  float conjurerRadiusHex = 6.5f;
+  float conjurerRadiusWorld = 6.5f * kHexToWorldUnits;
   float conjurerRangeHex = 6.0f;
   float conjurerRangeWorld = 6.0f * kHexToWorldUnits;
-  float healerRadiusHex = 3.0f;
-  float healerRadiusWorld = 3.0f * kHexToWorldUnits;
+  float healerRadiusHex = 6.0f;
+  float healerRadiusWorld = 6.0f * kHexToWorldUnits;
 };
 
-// Calculate effective power / level (1..30)
-inline int effectiveLightPower(int level) {
-  return std::clamp(level, 1, 30);
+inline constexpr int kLightingScaleSteps = 15;
+
+// Tier assignment: Feixe de Luz is Tier 2; Luz Ancorada and Halo Luminoso are Tier 3.
+inline int lightingSpellTier(const std::string& kind) {
+  if (kind == kSpellArcaneBeam) return 2;
+  if (kind == kSpellAnchoredLight || kind == kSpellLuminousHalo) return 3;
+  return 0;
 }
 
-// Compute metrics from level / power (1..30)
-// Progresses every level from level 1 up through the next 15 levels and on to level 30
+// First level the caster family unlocks that tier (battle-rules.json: T2 at level 3, T3 at level 6 across mage/conjurer/healer).
+inline int lightingSpellLearnLevel(const std::string& kind) {
+  if (kind == kSpellArcaneBeam) return 3;
+  if (kind == kSpellAnchoredLight || kind == kSpellLuminousHalo) return 6;
+  return 1;
+}
+
+// Progressive scaling rank (1..15) anchored at the spell's learn level: T2 scales levels 3..17; T3 scales levels 6..20.
+inline int effectiveLightPower(const std::string& kind, int casterLevel) {
+  const int learn = lightingSpellLearnLevel(kind);
+  return std::clamp(casterLevel - learn + 1, 1, kLightingScaleSteps);
+}
+
+// Compute metrics across the 15-rank progressive scale (ranks 1..15 from learn level through learn + 14: T2 Lv 3..17, T3 Lv 6..20)
 inline LightSpellMetrics lightMetricsForPower(int power) {
-  power = std::clamp(power, 1, 30);
+  power = std::clamp(power, 1, kLightingScaleSteps);
   LightSpellMetrics m;
   m.power = power;
-  const float t = static_cast<float>(power - 1) / 29.0f;
 
-  // Feixe de Luz (Mage cone):
-  // Level 1: 8 hexes, 65°
-  // Level 15: 19 hexes, ~87°
-  // Level 30: 30 hexes, 110°
-  m.coneLengthHex = std::round(8.0f + 22.0f * t);
+  // Feixe de Luz (Mage cone, Tier 2, levels 3..17):
+  // Rank 1 (Lv 3): 9 hexes, 65° -> +1 hex / +2.5° per level -> Rank 15 (Lv 17): 23 hexes, 100°
+  m.coneLengthHex = 8.0f + static_cast<float>(power);
   m.coneLengthWorld = m.coneLengthHex * kHexToWorldUnits;
-  m.coneAngleDegrees = 65.0f + 45.0f * t;
+  m.coneAngleDegrees = 65.0f + 2.5f * static_cast<float>(power - 1);
 
-  // Luz Ancorada (Conjurer sphere & reach):
-  // Level 1: radius 5.0 hexes, range 8.0 hexes
-  // Level 15: radius 11.3 hexes, range 16.7 hexes
-  // Level 30: radius 18.0 hexes, range 26.0 hexes
-  m.conjurerRadiusHex = 5.0f + 13.0f * t;
+  // Luz Ancorada (Conjurer sphere & reach, Tier 3, levels 6..20):
+  // Rank 1 (Lv 6): radius 6.5 hexes, reach 6.0 hexes -> +0.5 hex per level -> Rank 15 (Lv 20): radius 13.5 hexes, reach 13.0 hexes
+  m.conjurerRadiusHex = 6.0f + 0.5f * static_cast<float>(power);
   m.conjurerRadiusWorld = m.conjurerRadiusHex * kHexToWorldUnits;
-  m.conjurerRangeHex = 8.0f + 18.0f * t;
+  m.conjurerRangeHex = 5.5f + 0.5f * static_cast<float>(power);
   m.conjurerRangeWorld = m.conjurerRangeHex * kHexToWorldUnits;
 
-  // Halo Luminoso (Healer radiant aura):
-  // Level 1: radius 4.0 hexes
-  // Level 15: radius 9.8 hexes
-  // Level 30: radius 16.0 hexes
-  m.healerRadiusHex = 4.0f + 12.0f * t;
+  // Halo Luminoso (Healer radiant aura, Tier 3, levels 6..20):
+  // Rank 1 (Lv 6): radius 6.0 hexes -> +0.5 hex per level -> Rank 15 (Lv 20): radius 13.0 hexes
+  m.healerRadiusHex = 5.5f + 0.5f * static_cast<float>(power);
   m.healerRadiusWorld = m.healerRadiusHex * kHexToWorldUnits;
 
-  // Duration: scales smoothly from 60 min (level 1) to 378 min (~6.3h at level 15) to 720 min (12h at level 30)
-  m.durationMinutes = static_cast<int>(std::round(60.0f + 660.0f * t));
+  // Duration: 60 min (1h) at rank 1 -> +30 min per level -> 480 min (8h) at rank 15
+  m.durationMinutes = 30 + 30 * power;
 
   return m;
 }

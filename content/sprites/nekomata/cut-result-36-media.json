@@ -63,67 +63,69 @@
   },
   "move": {
    "video": "Attachments/Nekomata/Animal_walking_in_place_side_6c43c5a0.mp4",
-   "first": 40,
-   "last": 143,
-   "loopFirst": 40,
-   "loopLast": 143,
+   "first": 93,
+   "last": 142,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
+   "loopFirst": 93,
+   "loopLast": 142,
    "seamSteps": NaN,
    "bootRow": 254,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 104,
+   "frameCountFrom": 50,
    "figurePx": 119.0,
    "frames": 36,
-   "frameMs": 120.37037037037037,
+   "frameMs": 57.87037037037036,
    "nat": [
-    331,
-    154
+    330,
+    152
    ],
    "crop": [
     4,
     5,
-    323,
-    145
+    322,
+    143
    ],
    "box": {
-    "w": 4.72857,
-    "h": 2.2,
-    "foot": 0.08571
+    "w": 4.71429,
+    "h": 2.17143,
+    "foot": 0.07143
    },
    "pattern": "content/sprites/nekomata/move-media36-v01/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/Nekomata/Animal_walking_in_place_side_6c43c5a0.mp4",
-   "first": 40,
-   "last": 143,
-   "loopFirst": 40,
-   "loopLast": 143,
+   "first": 93,
+   "last": 142,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
+   "loopFirst": 93,
+   "loopLast": 142,
    "seamSteps": NaN,
    "bootRow": 254,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 104,
+   "frameCountFrom": 50,
    "figurePx": 119.0,
    "frames": 36,
-   "frameMs": 120.37037037037037,
+   "frameMs": 57.87037037037036,
    "nat": [
-    331,
-    154
+    330,
+    152
    ],
    "crop": [
     4,
     5,
-    323,
-    145
+    322,
+    143
    ],
    "box": {
-    "w": 4.72857,
-    "h": 2.2,
-    "foot": 0.08571
+    "w": 4.71429,
+    "h": 2.17143,
+    "foot": 0.07143
    },
    "pattern": "content/sprites/nekomata/move-left-media36-v01/move-left-{}.png"
   },
@@ -131,6 +133,7 @@
    "video": "Attachments/Nekomata/SpecialATTandCasting.mp4",
    "first": 120,
    "last": 239,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
    "bootRow": 254,
    "bootRows": [
     254,
@@ -138,22 +141,23 @@
    ],
    "frameCountFrom": 120,
    "figurePx": 119.0,
+   "bodyAt": -0.6071,
    "frames": 36,
    "frameMs": 138.88888888888889,
    "nat": [
-    389,
-    192
+    749,
+    284
    ],
    "crop": [
-    4,
-    7,
-    335,
-    181
+    274,
+    0,
+    475,
+    275
    ],
    "box": {
-    "w": 5.55714,
-    "h": 2.74286,
-    "foot": 0.22857
+    "w": 10.7,
+    "h": 4.05714,
+    "foot": 0.41429
    },
    "pattern": "content/sprites/nekomata/cast-media36-v01/cast-{}.png",
    "impact": 0.5
@@ -162,6 +166,7 @@
    "video": "Attachments/Nekomata/SpecialATTandCasting.mp4",
    "first": 24,
    "last": 96,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
    "bootRow": 254,
    "bootRows": [
     254,
@@ -193,6 +198,7 @@
    "video": "Attachments/Nekomata/Animal_reaction_and_fall_choreog\u2026_e238f4bc.mp4",
    "first": 4,
    "last": 48,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
    "bootRow": 253,
    "bootRows": [
     253,
@@ -223,6 +229,7 @@
    "video": "Attachments/Nekomata/Animal_reaction_and_fall_choreog\u2026_e238f4bc.mp4",
    "first": 136,
    "last": 215,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
    "bootRow": 253,
    "bootRows": [
     253,
@@ -251,69 +258,70 @@
   },
   "move-down": {
    "video": "Attachments/Monsters/Nekomata/Nekomata720UpandDown.mp4",
-   "first": 0,
-   "last": 119,
-   "loopFirst": 0,
-   "loopLast": 119,
+   "first": 70,
+   "last": 99,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
+   "loopFirst": 70,
+   "loopLast": 99,
    "seamSteps": NaN,
    "bootRow": 581,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
    "figurePx": 319.3,
-   "frames": 36,
-   "frameMs": 138.88888888888889,
+   "frames": 30,
+   "frameMs": 41.666666666666664,
    "nat": [
-    542,
-    409
+    455,
+    403
    ],
    "crop": [
+    4,
     5,
-    8,
-    532,
-    395
+    446,
+    393
    ],
    "box": {
-    "w": 2.88569,
-    "h": 2.17758,
-    "foot": 0.10116
+    "w": 2.42249,
+    "h": 2.14563,
+    "foot": 0.08519
    },
-   "pattern": "content/sprites/nekomata/move-down-media36-r01/move-down-{}.png"
+   "pattern": "content/sprites/nekomata/move-down-media36-v01/move-down-{}.png"
   },
   "move-up": {
    "video": "Attachments/Monsters/Nekomata/Nekomata720UpandDown.mp4",
-   "first": 120,
-   "last": 239,
-   "loopFirst": 120,
-   "loopLast": 239,
+   "first": 163,
+   "last": 199,
+   "colorMatch": "C:\\EmberEngineB\\build/video-cut/nekomata/idleatk 0:112",
+   "loopFirst": 163,
+   "loopLast": 199,
    "seamSteps": NaN,
    "bootRow": 571,
    "bodyDrift": [
     0,
     0
    ],
-   "frameCountFrom": 120,
+   "frameCountFrom": 37,
    "figurePx": 301.4,
    "frames": 36,
-   "frameMs": 138.88888888888889,
+   "frameMs": 42.82407407407407,
    "nat": [
-    242,
-    397
+    221,
+    372
    ],
    "crop": [
-    4,
     5,
-    233,
-    387
+    4,
+    211,
+    364
    ],
    "box": {
-    "w": 1.36496,
-    "h": 2.23922,
-    "foot": 0.14665
+    "w": 1.24652,
+    "h": 2.09821,
+    "foot": 0.0564
    },
-   "pattern": "content/sprites/nekomata/move-up-media36-r01/move-up-{}.png"
+   "pattern": "content/sprites/nekomata/move-up-media36-v01/move-up-{}.png"
   }
  }
 }
