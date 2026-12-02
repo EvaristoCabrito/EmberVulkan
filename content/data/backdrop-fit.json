@@ -109,13 +109,13 @@
       "watchtower-entry-panorama-v03-alpha.png#gate-floor"
     ],
     "watchtower-barracks": [
-      "watchtower-entry-panorama-v03-alpha.png#barracks"
+      "watchtower-upper-levels-panorama-v01-alpha.png#barracks"
     ],
     "watchtower-command": [
-      "watchtower-entry-panorama-v03-alpha.png#command"
+      "watchtower-upper-levels-panorama-v01-alpha.png#command"
     ],
     "watchtower-beacon": [
-      "watchtower-entry-panorama-v03-alpha.png#beacon"
+      "watchtower-upper-levels-panorama-v01-alpha.png#beacon"
     ],
     "watchtower-undercroft": [
       "watchtower-upper-bg.jpg#foundations",
@@ -861,6 +861,51 @@
       "groundFar": 360.0,
       "groundFromDegrees": 3.0
     },
+    "watchtower-upper-levels-panorama-v01-alpha.png#barracks": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-barracks-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 360.0,
+      "groundFromDegrees": 3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#command": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-command-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 450.0,
+      "groundFromDegrees": 3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#beacon": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-beacon-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 540.0,
+      "groundFromDegrees": 3.0
+    },
     "watchtower-upper-bg.jpg#foundations": {
       "horizon": 0.43,
       "bottom": 1.0,
@@ -876,7 +921,7 @@
       "groundFar": 300.0,
       "groundFromDegrees": 3.0,
       "ceilingImage": "watchtower-foundations-ceiling-v02.png",
-      "ceilingHeight": 16.0,
+      "ceilingHeight": 32.0,
       "ceilingTile": 80.0
     },
     "watchtower-dungeon-bg.jpg#prison": {
@@ -894,7 +939,7 @@
       "groundFar": 300.0,
       "groundFromDegrees": 3.0,
       "ceilingImage": "watchtower-prison-ceiling-v02.png",
-      "ceilingHeight": 16.0,
+      "ceilingHeight": 32.0,
       "ceilingTile": 48.0
     },
     "watchtower-foundations-panorama-v01.png#foundations": {
@@ -912,7 +957,7 @@
       "groundFar": 300.0,
       "groundFromDegrees": 3.0,
       "ceilingImage": "watchtower-foundations-ceiling-v02.png",
-      "ceilingHeight": 16.0,
+      "ceilingHeight": 32.0,
       "ceilingTile": 80.0
     },
     "watchtower-prison-panorama-v01.png#prison": {
@@ -930,7 +975,7 @@
       "groundFar": 300.0,
       "groundFromDegrees": 3.0,
       "ceilingImage": "watchtower-prison-ceiling-v02.png",
-      "ceilingHeight": 16.0,
+      "ceilingHeight": 32.0,
       "ceilingTile": 48.0
     },
     "wisp-forest-crossing-panorama-v10-alpha.png": {
@@ -1171,6 +1216,36 @@
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
       "horizonDegrees": -5.0
+    },
+    "cemiterio-esquecidos-panorama-v03-alpha.png": {
+      "horizon": 0.55,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -5.0,
+      "alphaSky": true,
+      "ground": "cemiterio-esquecidos-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "cemiterio-esquecidos-panorama-v03-alpha.png": {
+      "horizon": 0.55,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -5.0,
+      "alphaSky": true,
+      "ground": "cemiterio-esquecidos-ground-v01.png",
+      "groundTile": 180.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
     },
     "farol-panorama-v02-alpha.png": {
       "horizon": 0.5,

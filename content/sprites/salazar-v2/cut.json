@@ -1,10 +1,10 @@
 {
  "about": "Salazar V2, the whole set from the user's Veo videos (the user, 2026-11-28: \"get started in testing this new version without erasing the current character\"; \"I need you to back up Salazar OG before inserting the new Unit\"; then \"complete Salazar Set ... C:\\Users\\evari\\Desktop\\Characters\\Salazar\\VeoSalazar\"). Salazar OG is backed up in content/sprites/salazar-og-backup-20261128 (the salazar-v3 set, its overrides entry and the overrides file before V2); salazar-v3 itself is not touched.",
  "set": "salazar-v2",
- "version": "r01",
+ "version": "r02",
  "figureUnits": 2.594,
  "edgeKey": true,
- "scaleNote": "idle: floor row 976, standing 888 px (rest 0-142); idle-att: floor row 976, standing 890 px (rest 0-119); casting: floor row 975, standing 886 px (rest 0-12); heal-holy: floor row 975, standing 887 px (rest 0-12); hit-fall: floor row 975, standing 888 px (rest 0-12); updown: floor row 1037, standing 955 px (rest 0-239); right-34: floor row 989, standing 906 px (rest 0-239); left: floor row 982, standing 909 px (rest 0-142); turn: floor row 1010, standing 926 px (rest 0-12); atk: still frames trimmed, 120-239 -> 127-198; cast: still frames trimmed, 0-142 -> 12-128; heal: still frames trimmed, 0-119 -> 27-30; holy-bolt: still frames trimmed, 120-239 -> 125-216; emote01: still frames trimmed, 0-119 -> 41-70; hit: still frames trimmed, 0-95 -> 12-95; death: still frames trimmed, 96-239 -> 96-189; turn-back: still frames trimmed, 0-142 -> 23-30",
+ "scaleNote": "idle: floor row 976, standing 888 px (rest 0-142); idle-att: floor row 976, standing 890 px (rest 0-119); casting: floor row 975, standing 886 px (rest 0-12); heal-holy: floor row 975, standing 887 px (rest 0-12); hit-fall: floor row 975, standing 888 px (rest 0-12); updown: floor row 1037, standing 955 px (rest 0-239); right-34: floor row 989, standing 906 px (rest 0-239); left: floor row 982, standing 909 px (rest 0-142); turn: floor row 1010, standing 926 px (rest 0-12); atk: still frames trimmed, 120-239 -> 127-198; cast: still frames trimmed, 0-142 -> 12-128; heal: whole 0-119 (2026-12-01); holy-bolt: still frames trimmed, 120-239 -> 125-216; emote01: still frames trimmed, 0-119 -> 41-70; hit: still frames trimmed, 0-95 -> 12-95; death: still frames trimmed, 96-239 -> 96-189; turn-back: whole 0-142 (2026-12-01)",
  "light": {
   "why": "docs/SPRITE_STANDARD.md: every video to the idle's light; a creature, so the grade is the identity",
   "reference": "build/video-cut/salazar-v2/idle 0:142",
@@ -637,8 +637,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/idle-att",
    "video": "Attachments/Salazar V2/SalazarVeoIdleandATT.mp4",
-   "first": 127,
-   "last": 198,
+   "first": 120,
+   "last": 239,
    "mode": "once",
    "floorRow": 976,
    "figurePx": 890.0,
@@ -978,7 +978,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
   },
   {
    "clip": "cast",
@@ -986,8 +987,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/casting",
    "video": "Attachments/Salazar V2/SalazarCasting.mp4",
-   "first": 12,
-   "last": 128,
+   "first": 0,
+   "last": 142,
    "mode": "once",
    "floorRow": 975,
    "figurePx": 886.0,
@@ -1315,7 +1316,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
   },
   {
    "clip": "heal",
@@ -1323,8 +1325,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/heal-holy",
    "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
-   "first": 27,
-   "last": 30,
+   "first": 0,
+   "last": 119,
    "mode": "once",
    "floorRow": 975,
    "figurePx": 887.0,
@@ -1651,7 +1653,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "wholeWhy": "the user, 2026-12-01: \"his image is really bad ... his staff in particular is awful\": the heal was cut to 27-30 (4 still frames, the healing sparkles left out); he moves the whole half, so the whole Healing half 0-119"
   },
   {
    "clip": "holy-bolt",
@@ -1659,8 +1662,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/heal-holy",
    "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
-   "first": 125,
-   "last": 216,
+   "first": 120,
+   "last": 239,
    "mode": "once",
    "floorRow": 975,
    "figurePx": 887.0,
@@ -1988,7 +1991,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
   },
   {
    "clip": "emote01",
@@ -1996,8 +2000,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/idle-att",
    "video": "Attachments/Salazar V2/SalazarVeoIdleandATT.mp4",
-   "first": 41,
-   "last": 70,
+   "first": 0,
+   "last": 119,
    "mode": "once",
    "floorRow": 976,
    "figurePx": 890.0,
@@ -2336,7 +2340,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
   },
   {
    "clip": "hit",
@@ -2344,7 +2349,7 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/hit-fall",
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
-   "first": 12,
+   "first": 0,
    "last": 95,
    "mode": "once",
    "floorRow": 975,
@@ -2664,7 +2669,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
   },
   {
    "clip": "death",
@@ -2673,7 +2679,7 @@
    "src": "build/video-cut/salazar-v2/hit-fall",
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
    "first": 96,
-   "last": 189,
+   "last": 239,
    "mode": "once",
    "floorRow": 975,
    "figurePx": 888.0,
@@ -2993,7 +2999,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "move-up",
@@ -4881,8 +4888,8 @@
    "kind": "stand",
    "src": "build/video-cut/salazar-v2/turn",
    "video": "Attachments/Salazar V2/SalazarTurnCast.mp4",
-   "first": 23,
-   "last": 30,
+   "first": 0,
+   "last": 142,
    "mode": "once",
    "floorRow": 1010,
    "figurePx": 926.0,
@@ -5245,7 +5252,8 @@
       0.987889
      ]
     ]
-   }
+   },
+   "wholeWhy": "was cut to 23-30 (8 frames); he moves the whole video: Turn Around for Casting whole, 0-142"
   },
   {
    "clip": "cast-back",
@@ -5619,5 +5627,7 @@
     ]
    }
   }
- ]
+ ],
+ "edgeDefringe": true,
+ "edgeDefringeWhy": "the user, 2026-12-01: \"just look at all the white all over the edges\": the outer px of the matte carried the grey wall (video_sprite.edge_defringe)"
 }

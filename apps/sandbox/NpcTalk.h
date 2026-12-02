@@ -22,7 +22,7 @@
 #include "BattleTalk.h"
 #include "DialogScreen.h"
 #include "InnScreen.h"
-#include "MapStage.h"
+#include "MapStage-target-area-terrain-v01.h"
 #include "Portraits.h"
 #include "world/Campaign.h"
 #include "world/Inn.h"

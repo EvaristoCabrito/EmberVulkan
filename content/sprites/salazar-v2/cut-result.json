@@ -20,21 +20,21 @@
    ],
    "crop": [
     4,
-    4,
+    5,
     514,
-    917
+    916
    ],
    "box": {
     "w": 1.53654,
     "h": 2.70208,
     "foot": 0.01168
    },
-   "pattern": "content/sprites/salazar-v2/base-r01/base-{}.png"
+   "pattern": "content/sprites/salazar-v2/base-r02/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Salazar V2/SalazarVeoIdleandATT.mp4",
-   "first": 127,
-   "last": 198,
+   "first": 120,
+   "last": 239,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 976,
    "bootRows": [
@@ -43,10 +43,10 @@
    ],
    "figurePx": 890.0,
    "bodyAt": -0.1545,
-   "frames": 72,
+   "frames": 120,
    "frameMs": 41.666666666666664,
    "nat": [
-    1201,
+    1187,
     1003
    ],
    "crop": [
@@ -56,17 +56,17 @@
     993
    ],
    "box": {
-    "w": 3.50044,
+    "w": 3.45964,
     "h": 2.92335,
     "foot": 0.13116
    },
-   "pattern": "content/sprites/salazar-v2/atk-r01/atk-{}.png",
-   "impact": 0.375
+   "pattern": "content/sprites/salazar-v2/atk-r02/atk-{}.png",
+   "impact": 0.2833
   },
   "cast": {
    "video": "Attachments/Salazar V2/SalazarCasting.mp4",
-   "first": 12,
-   "last": 128,
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
    "bootRows": [
@@ -75,30 +75,30 @@
    ],
    "figurePx": 886.0,
    "bodyAt": -0.1552,
-   "frames": 117,
+   "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    1003,
+    983,
     985
    ],
    "crop": [
-    89,
+    78,
     0,
-    903,
+    851,
     980
    ],
    "box": {
-    "w": 2.93655,
+    "w": 2.87799,
     "h": 2.88385,
     "foot": 0.02635
    },
-   "pattern": "content/sprites/salazar-v2/cast-r01/cast-{}.png",
-   "impact": 0.7436
+   "pattern": "content/sprites/salazar-v2/cast-r02/cast-{}.png",
+   "impact": 0.6923
   },
   "heal": {
    "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
-   "first": 27,
-   "last": 30,
+   "first": 0,
+   "last": 119,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
    "bootRows": [
@@ -107,29 +107,29 @@
    ],
    "figurePx": 887.0,
    "bodyAt": -0.155,
-   "frames": 4,
+   "frames": 120,
    "frameMs": 41.666666666666664,
    "nat": [
-    453,
-    903
+    499,
+    906
    ],
    "crop": [
-    25,
+    21,
     5,
-    420,
-    894
+    472,
+    897
    ],
    "box": {
-    "w": 1.32478,
-    "h": 2.64079,
+    "w": 1.45931,
+    "h": 2.64956,
     "foot": 0.01755
    },
-   "pattern": "content/sprites/salazar-v2/heal-r01/heal-{}.png"
+   "pattern": "content/sprites/salazar-v2/heal-r02/heal-{}.png"
   },
   "holy-bolt": {
    "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
-   "first": 125,
-   "last": 216,
+   "first": 120,
+   "last": 239,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
    "bootRows": [
@@ -138,30 +138,30 @@
    ],
    "figurePx": 887.0,
    "bodyAt": -0.155,
-   "frames": 92,
+   "frames": 120,
    "frameMs": 41.666666666666664,
    "nat": [
-    832,
+    853,
     958
    ],
    "crop": [
-    104,
+    126,
     5,
-    722,
+    721,
     949
    ],
    "box": {
-    "w": 2.43315,
+    "w": 2.49457,
     "h": 2.80164,
     "foot": 0.02632
    },
-   "pattern": "content/sprites/salazar-v2/holy-bolt-r01/holy-bolt-{}.png",
-   "impact": 0.3478
+   "pattern": "content/sprites/salazar-v2/holy-bolt-r02/holy-bolt-{}.png",
+   "impact": 0.3083
   },
   "emote01": {
    "video": "Attachments/Salazar V2/SalazarVeoIdleandATT.mp4",
-   "first": 41,
-   "last": 70,
+   "first": 0,
+   "last": 119,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 976,
    "bootRows": [
@@ -170,28 +170,28 @@
    ],
    "figurePx": 890.0,
    "bodyAt": -0.1545,
-   "frames": 30,
+   "frames": 120,
    "frameMs": 41.666666666666664,
    "nat": [
-    623,
-    916
+    635,
+    935
    ],
    "crop": [
-    92,
+    99,
     5,
-    524,
-    907
+    529,
+    926
    ],
    "box": {
-    "w": 1.8158,
-    "h": 2.66978,
+    "w": 1.85078,
+    "h": 2.72516,
     "foot": 0.01166
    },
-   "pattern": "content/sprites/salazar-v2/emote01-r01/emote01-{}.png"
+   "pattern": "content/sprites/salazar-v2/emote01-r02/emote01-{}.png"
   },
   "hit": {
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
-   "first": 12,
+   "first": 0,
    "last": 95,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
@@ -201,24 +201,24 @@
    ],
    "figurePx": 888.0,
    "bodyAt": -0.1548,
-   "frames": 84,
+   "frames": 96,
    "frameMs": 41.666666666666664,
    "nat": [
-    488,
-    914
+    480,
+    915
    ],
    "crop": [
-    19,
+    12,
     4,
     463,
     906
    ],
    "box": {
-    "w": 1.42553,
-    "h": 2.66995,
-    "foot": 0.01168
+    "w": 1.40216,
+    "h": 2.67287,
+    "foot": 0.01461
    },
-   "pattern": "content/sprites/salazar-v2/hit-r01/hit-{}.png"
+   "pattern": "content/sprites/salazar-v2/hit-r02/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
@@ -249,7 +249,7 @@
     "h": 2.87151,
     "foot": 0.22201
    },
-   "pattern": "content/sprites/salazar-v2/death-r01/death-{}.png"
+   "pattern": "content/sprites/salazar-v2/death-r02/death-{}.png"
   },
   "move-up": {
    "video": "Attachments/Salazar V2/SalazarUpandDown.mp4",
@@ -282,7 +282,7 @@
     "h": 2.7271,
     "foot": 0.04346
    },
-   "pattern": "content/sprites/salazar-v2/move-up-r01/move-up-{}.png"
+   "pattern": "content/sprites/salazar-v2/move-up-r02/move-up-{}.png"
   },
   "move-down": {
    "video": "Attachments/Salazar V2/SalazarUpandDown.mp4",
@@ -315,7 +315,7 @@
     "h": 2.7108,
     "foot": 0.01086
    },
-   "pattern": "content/sprites/salazar-v2/move-down-r01/move-down-{}.png"
+   "pattern": "content/sprites/salazar-v2/move-down-r02/move-down-{}.png"
   },
   "move": {
    "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
@@ -348,7 +348,7 @@
     "h": 2.6713,
     "foot": 0.01432
    },
-   "pattern": "content/sprites/salazar-v2/move-r01/move-{}.png"
+   "pattern": "content/sprites/salazar-v2/move-r02/move-{}.png"
   },
   "move-down-left": {
    "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
@@ -367,21 +367,21 @@
    "frames": 120,
    "frameMs": 41.666666666666664,
    "nat": [
-    687,
+    686,
     934
    ],
    "crop": [
     4,
     5,
-    678,
+    677,
     922
    ],
    "box": {
-    "w": 1.96697,
+    "w": 1.96411,
     "h": 2.67417,
     "foot": 0.01145
    },
-   "pattern": "content/sprites/salazar-v2/move-down-left-r01/move-down-left-{}.png"
+   "pattern": "content/sprites/salazar-v2/move-down-left-r02/move-down-left-{}.png"
   },
   "move-left": {
    "video": "Attachments/Salazar V2/SalazarWalkleft.mp4",
@@ -400,26 +400,26 @@
    "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    706,
+    705,
     935
    ],
    "crop": [
     5,
     4,
-    697,
+    696,
     926
    ],
    "box": {
-    "w": 2.0147,
+    "w": 2.01185,
     "h": 2.6682,
     "foot": 0.01998
    },
-   "pattern": "content/sprites/salazar-v2/move-left-r01/move-left-{}.png"
+   "pattern": "content/sprites/salazar-v2/move-left-r02/move-left-{}.png"
   },
   "turn-back": {
    "video": "Attachments/Salazar V2/SalazarTurnCast.mp4",
-   "first": 23,
-   "last": 30,
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 1010,
    "bootRows": [
@@ -428,24 +428,24 @@
    ],
    "figurePx": 926.0,
    "bodyAt": -0.1555,
-   "frames": 8,
+   "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    516,
-    956
+    642,
+    966
    ],
    "crop": [
-    20,
+    9,
     5,
-    482,
-    946
+    585,
+    957
    ],
    "box": {
-    "w": 1.44547,
-    "h": 2.67804,
+    "w": 1.79843,
+    "h": 2.70605,
     "foot": 0.02521
    },
-   "pattern": "content/sprites/salazar-v2/turn-back-r01/turn-back-{}.png"
+   "pattern": "content/sprites/salazar-v2/turn-back-r02/turn-back-{}.png"
   },
   "cast-back": {
    "video": "Attachments/Salazar V2/SalazarTurnCast.mp4",
@@ -476,7 +476,7 @@
     "h": 2.68084,
     "foot": 0.01121
    },
-   "pattern": "content/sprites/salazar-v2/cast-back-r01/cast-back-{}.png"
+   "pattern": "content/sprites/salazar-v2/cast-back-r02/cast-back-{}.png"
   }
  }
 }

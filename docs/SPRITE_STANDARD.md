@@ -35,6 +35,14 @@ se está certo se você não é formado em jogos? o Hydra é", "como é que aind
   attachments"); uma sessão que alcança o Desktop / Downloads lê de lá, e a que não alcança pede no app que a pasta seja acrescentada à
   sessão, nunca que ele mova o vídeo.
 - Um matte por vídeo inteiro, `--crop` no lugar onde a figura fica (a caixa dela + margem), 12 núcleos, CPU, um por vez.
+  **Sem `--crop`, o `video_matte.py` acha o lugar sozinho** (2026-12-01, o andar 3/4 da Isolde V2 recortado no quadro inteiro: borda
+  mole, halo cinza, o cajado sumindo; o usuário: "deveriam", valendo para toda fila): a caixa da figura em 12 quadros do trecho, unidas,
+  mais 8% da altura do quadro de cada lado (`<saída>/autocrop.txt`). **Não existe recorte com o quadro inteiro** (o usuário,
+  2026-12-01: um jeito só, sempre igual). O crop é só a área da imagem que o modelo olha; não decide quais quadros entram (isso é de cada
+  vídeo: o usuário, 2026-12-01, "cada video é um video alguns estão bugados cada um é unico"). Um trecho começado sem crop termina sem
+  crop (um clipe nunca mistura dois recortes).
+- **O gancho do Claude Code** (`tools/hooks/sprite_guard.py`, em `.claude/settings.local.json`): nenhum passo de sprite (matte, corte,
+  luz, cópias, aplicar, cozinha, scripts de `build/video-cut`) roda num chat antes deste arquivo ser lido inteiro naquele chat.
 - Antes do corte, medir e **dizer ao usuário** quais quadros encostam na borda do vídeo (figura cortada).
 - **Escanear e montar o vídeo inteiro** (o usuário, 2026-11-27: "não foi escaneada nem montada como eu pedi", "está tudo pela metade"):
   antes do spec, uma folha de cada vídeo do primeiro ao último quadro (um a cada 5) e a lista escrita de cada trecho com o que ele é.
@@ -129,8 +137,12 @@ roster; hoje todo MC menos o Kael, e os dois lobos do Garam). Os prompts: `docs/
   (Garam, 2026-11-29: IdleV2 0,46x; Emote 0,49x / 0,37x; GreatSlash 0,77x / 0,39x; ShieldBashV2 1,26x / 0,35x). Os números vão ao
   usuário antes de qualquer corte. Vídeos de outro enquadramento (outra leva, outra distância): a comparação pelo recorte (a figura
   recortada, na mesma altura, pés no centro).
-- **O corte** de um vídeo feito assim é o vídeo inteiro, do primeiro ao último quadro: ele já foi feito para emendar; nada aparado para
-  "achar" uma emenda. O idle também inteiro (o idle é a cena inteira).
+- **Não é regra para todos** (o usuário, 2026-12-01: "frame zero não funciona em todas unidades, não vou refazer monstros, e não
+  funciona para os andares precisa de visão mais ampla"; "vale para os monstros novos não vou refazer antigos"): vale para as unidades
+  novas, monstros novos também; os monstros antigos não são refeitos por ele; os andares ficam fora. **Todos os MCs têm quadro zero,
+  sem exceção** (o usuário, 2026-12-01: "todos MCs precisam de frame zero sem excessão").
+- **O corte** de cada vídeo é o maior trecho que funciona, sem bugs nem erros (o usuário, 2026-12-01: "não é inteiro nem pela metade é
+  para procurar o maior trecho que funciona em todos"); cada vídeo é único.
 - **Um movimento por vídeo**: um vídeo combo de ações não volta ao quadro 0 no meio; os andares em combo (esquerda e direita, costas e
   frente) seguem como estão.
 - **Mesma luz**: os vídeos da mesma leva (o mesmo quadro de referência) já saem com a mesma luz e o mesmo enquadramento; o
@@ -149,6 +161,11 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
   procedimento de 2026-11-29, "Laços seamless" acima; o `seamless-loops.py` antigo lia só a silhueta das pernas e punha o quadro da
   emenda dentro do laço) e posto em `first`/`last`; nunca
   `loopMin`/`loopMax`, nunca a tomada inteira sem medir, nunca um laço mais curto que o maior que emenda.
+- **Nenhum quadro repetido num laço** (o usuário, 2026-12-01: "lets try to avoid reapting frame when building the loops"): o
+  `video_sprite.py` faz sozinho em todo clipe `mode: loop`: (a) o último quadro que é cópia do primeiro (um vídeo feito para fechar, "first
+  and last frame matched": a volta muda menos que metade da mediana entre vizinhos) fica de fora, senão aquela imagem aparece duas vezes
+  a cada volta (`repeatDropped` no `cut-result`); (b) as cópias 64 / 36 de todo laço são tiradas em círculo, o fim exclusivo, nunca
+  incluindo o primeiro e o último juntos. Pingpong, `zeroFrame` e ida-e-volta não mudam (viram nas pontas de propósito).
 - **Tamanho igual em toda pose**: uma escala por tomada de câmera (um vídeo sem corte = uma tomada; um vídeo montado tem uma por tomada),
   medida numa parte do corpo que não muda de forma entre as poses (o tronco, o casco, a bola do corpo), nunca a altura de uma pose
   (pernas dobradas, cabeça baixa, membros recolhidos mudam a altura sem mudar o tamanho). Toda pose sai com essa parte do mesmo tamanho
@@ -230,6 +247,12 @@ cor de cada clipe nos quadros do jogo com a da parada (`build/video-cut/color_ch
   opacos; pose, lugar, tamanho, alfa e número de quadros não mudam, e as cópias recebem a mesma correção. Conferir: a emenda (último ->
   primeiro) menor ou igual ao maior passo entre dois vizinhos. Se ainda piscar: `"flatLight": {"smooth": 5}` (média móvel circular de 5
   quadros do multiplicador). Só no clipe que ele apontar.
+
+- **Luz que muda só no cabelo (`flatHair`)** (o usuário, 2026-12-02, os andares da Isolde: "make sure you fix light changes on her
+  hair"; medido: o brilho do cabelo variava 8-17% ao longo do andar e a roupa 2-4%): `"flatHair": true` no clipe (nos specs Alta, 64, 36):
+  o `video_sprite.py` leva só o cabelo (os pixels ruivos da figura) de cada quadro ao brilho médio dele no clipe, por canal, em luz
+  linear, com a máscara suavizada 2 px; o resto do quadro não muda. No IsoldeLeftAgain: a variação nos mesmos pixels caiu de 22,2 para 7,0
+  níveis, o maior salto entre vizinhos de 6,6 para 2,6.
 
 ## 4. O corte e o jogo
 - Sempre Alta (o tamanho do vídeo) + Média 64 + Leve 36 (~610 px) + Cinemática (feita pelo `video_sprite.py`).

@@ -140,7 +140,7 @@
     "idle": "field"
    }
   },
-  {"centerIdle": true, "set": "salazar-v2", "idleFromZero": true, "idleFromZeroWhy": "the user, 2026-11-29: \"can we activate the return to frame zero rule for all MCs ? but Kael\"", "version": "r01", "hero": "salazar", "cut": "content/sprites/salazar-v2/cut.json", "why": "the user, 2026-11-28: Salazar V2 from his Veo videos (Attachments/Salazar V2, file names = the moves); Salazar OG backed up in content/sprites/salazar-og-backup-20261128; Holy Bolt = his holy damage spells (castHoly), Casting = the other spells, Healing = heals, cures, food; the IdleandATT idle half = emote01", "poses": {"idle": "base", "attack": "atk", "cast": "cast", "heal": "heal", "castHoly": "holy-bolt", "emote01": "emote01", "hit": "hit", "death": "death", "walkUp": "move-up", "walkDown": "move-down", "walk": "move", "walkDownLeft": "move-down-left", "walkLeft": "move-left", "turnBack": "turn-back", "castBack": "cast-back"}, "labels": {"idle": "Parado", "attack": "Atacar", "cast": "Conjurar", "heal": "Curar", "castHoly": "Conjurar (sagrado)", "emote01": "SalazarEmote01", "hit": "Dano", "death": "Morte", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)", "walk": "Andar", "walkDownLeft": "Andar (diagonal esquerda)", "walkLeft": "Andar (esquerda)", "turnBack": "Virar de costas", "castBack": "Conjurar de costas"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-down-left": "field", "move-up": "field", "move-down": "field"}},
+  {"turnRate": 3.26, "centerIdle": true, "set": "salazar-v2", "idleFromZero": true, "idleFromZeroWhy": "the user, 2026-11-29: \"can we activate the return to frame zero rule for all MCs ? but Kael\"", "version": "r01", "hero": "salazar", "cut": "content/sprites/salazar-v2/cut.json", "why": "the user, 2026-11-28: Salazar V2 from his Veo videos (Attachments/Salazar V2, file names = the moves); Salazar OG backed up in content/sprites/salazar-og-backup-20261128; Holy Bolt = his holy damage spells (castHoly), Casting = the other spells, Healing = heals, cures, food; the IdleandATT idle half = emote01", "poses": {"idle": "base", "attack": "atk", "cast": "cast", "heal": "heal", "castHoly": "holy-bolt", "emote01": "emote01", "hit": "hit", "death": "death", "walkUp": "move-up", "walkDown": "move-down", "walk": "move", "walkDownLeft": "move-down-left", "walkLeft": "move-left", "turnBack": "turn-back", "castBack": "cast-back"}, "labels": {"idle": "Parado", "attack": "Atacar", "cast": "Conjurar", "heal": "Curar", "castHoly": "Conjurar (sagrado)", "emote01": "SalazarEmote01", "hit": "Dano", "death": "Morte", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)", "walk": "Andar", "walkDownLeft": "Andar (diagonal esquerda)", "walkLeft": "Andar (esquerda)", "turnBack": "Virar de costas", "castBack": "Conjurar de costas"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-down-left": "field", "move-up": "field", "move-down": "field"}},
   {"set": "salazar-v2-64-media", "version": "media64-r01", "cut": "content/sprites/salazar-v2/cut-64-media.json", "why": "Salazar V2's Personagens Média: 64 frames at ~610 px", "mediumOf": {"hero": "salazar", "set": "salazar-v2"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-down-left": "field", "move-up": "field", "move-down": "field"}},
   {"set": "salazar-v2-cine-media", "version": "cine-r01", "cinemaOf": {"hero": "salazar", "set": "salazar-v2"}, "cut": "content/sprites/salazar-v2/cut-cine-media.json", "why": "Cinemática Média / Leve: every frame of the clips at ~610 px of figure (quality_copies.py cine-media)", "packs": {"base": "field", "move": "field", "move-left": "field", "move-down-left": "field", "move-up": "field", "move-down": "field"}},
   {"set": "salazar-v2-36-media", "version": "media36-r01", "cut": "content/sprites/salazar-v2/cut-36-media.json", "why": "Salazar V2's Personagens Leve: 36 frames at ~610 px", "lightOf": {"hero": "salazar", "set": "salazar-v2"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-down-left": "field", "move-up": "field", "move-down": "field"}},
@@ -300,7 +300,7 @@
    },
    "unusedWhy": "the user, 2026-11-28: his Leve walk was a few frames a second, two steps; every unit's Leve is its 36-media copy"
   },
-  {
+  {"centreEachFrame": ["hit"], 
    "centerIdle": true,
    "set": "isolde-veo",
    "version": "v01",
@@ -358,7 +358,7 @@
    "strides": {
     "move": 3.5,
     "move-left": 3.5,
-    "move-up": 3.5,
+    "move-up": 0.92,
     "move-down": 2.0
    }
   },
@@ -422,6 +422,10 @@
     "emote01": "cutscene"
    }
   },
+  {"strides": {"move": 3.5, "move-left": 3.5, "move-up": 0.92, "move-down": 2.0, "move-down-left": 3.27}, "centerIdle": true, "set": "isolde-v2", "version": "r01", "hero": "isolde", "idleFromZero": true, "cut": "content/sprites/isolde-v2/cut.json", "why": "the user, 2026-11-30: \"save these as Isolde V2 for me to compare in game\": IsoldeV2idle and IsoldeV2Casting (her frame zero set), every other pose her isolde-veo clip cut again in this set; shown as: swap", "poses": {"idle": "base", "walk": "move", "walkLeft": "move-left", "walkUp": "move-up", "walkDown": "move-down", "turnBack": "turn-back", "castBack": "cast-back", "cast": "cast", "attack": "counter-staff", "counterStaff": "counter-staff", "hit": "hit", "death": "fall", "emote01": "emote01", "walkDownLeft": "move-down-left"}, "labels": {"idle": "Parado", "walk": "Andar", "walkLeft": "Andar (esquerda)", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)", "turnBack": "De costas", "castBack": "De costas (parado)", "cast": "Conjurar", "attack": "Atacar (cajado)", "counterStaff": "Contra-ataque (cajado)", "hit": "Dano", "death": "Queda", "emote01": "IsoldeEmoteStartled", "walkDownLeft": "Andar (diagonal esquerda)"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field", "turn-back": "field", "cast-back": "field", "emote01": "cutscene", "move-down-left": "field"}},
+  {"set": "isolde-v2-64-media", "version": "media64-r01", "cut": "content/sprites/isolde-v2/cut-64-media.json", "why": "Isolde V2's Personagens Média: 64 frames at ~610 px", "mediumOf": {"hero": "isolde", "set": "isolde-v2"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field", "turn-back": "field", "cast-back": "field", "emote01": "cutscene", "move-down-left": "field"}},
+  {"set": "isolde-v2-cine-media", "version": "cine-r01", "cinemaOf": {"hero": "isolde", "set": "isolde-v2"}, "cut": "content/sprites/isolde-v2/cut-cine-media.json", "why": "Cinemática Média / Leve: every frame of the clips at ~610 px of figure", "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field", "turn-back": "field", "cast-back": "field", "emote01": "cutscene", "move-down-left": "field"}},
+  {"set": "isolde-v2-36-media", "version": "media36-r01", "cut": "content/sprites/isolde-v2/cut-36-media.json", "why": "Isolde V2's Personagens Leve: 36 frames at ~610 px", "lightOf": {"hero": "isolde", "set": "isolde-v2"}, "packs": {"base": "field", "move": "field", "move-left": "field", "move-up": "field", "move-down": "field", "turn-back": "field", "cast-back": "field", "emote01": "cutscene", "move-down-left": "field"}},
   {
    "centerIdle": true,
    "set": "selene",
@@ -462,6 +466,9 @@
   {
    "centerIdle": true,
    "set": "kael-v3",
+   "idleFromZero": true,
+   "idleZeroFrame": 128,
+   "idleZeroFrameWhy": "the user, 2026-12-01: \"you can tag his frame zero and make it always restart from there and then ping pong the whole sequence\"; idle frame 128 (base-129.png, sword low in the right hand) is where his moves start and end",
    "version": "v05",
    "hero": "kael",
    "cut": "content/sprites/kael-v3/cut.json",
@@ -4017,7 +4024,7 @@
     "move-down": "field"
    }
   },
-  {
+  {"turnRate": 3.26, 
    "set": "neera-veo",
    "version": "v02",
    "hero": "neera",
@@ -4064,7 +4071,7 @@
     "move-down": "field",
     "turn-back": "field"
    },
-   "strides": {"move": 4.0, "move-left": 1.52, "move-up": 4.0, "move-down": 2.0},
+   "strides": {"move": 4.0, "move-left": 1.52, "move-up": 2.19, "move-down": 1.69, "move-down-left": 3.65},
    "drop": [
     "attackLeft",
     "attack2Left",
@@ -4269,7 +4276,11 @@
    "cut": "content/sprites/vespera-v3/cut-36-media.json",
    "lightOf": {"hero": "vespera", "set": "vespera-v3"},
    "packs": {"base": "field", "move-up": "field", "move-down": "field", "move-down-left": "field", "move-left": "field", "move": "field"}
-  }
+  },
+  {"set": "garam-wolf-b", "version": "r01", "hero": "garamWolfB", "newHero": {"name": "Garam (Lobo Vermelho)", "group": "hero", "sprite": "garam-wolf-b", "reversed": false}, "cut": "content/sprites/garam-wolf-b/cut.json", "why": "the user, 2026-11-28: Garam's Red Wolf from Desktop/Garan/WolfB (1080p); Alta + 64 + 36 + Cinemática", "poses": {"idle": "base", "meleeCombo": "atk", "reckoning": "clawbite", "emote01": "growl", "claw": "claw", "bite": "bite", "attack": "blood-att", "specialAttack": "bite-special", "cast": "moon-cast", "castBeam": "cast", "hit": "hit", "death": "fall", "walk": "move", "walkUp": "move-up", "walkDown": "move-down"}, "labels": {"idle": "Parado", "attack": "Atacar", "specialAttack": "Mordida especial", "reckoning": "Acerto de Contas", "emote01": "Rosnar", "claw": "Garra", "bite": "Mordida", "meleeCombo": "Combo", "castBeam": "Magia (raio)", "cast": "Magia da lua de sangue", "hit": "Dano", "death": "Queda", "walk": "Andar", "walkUp": "Andar (costas)", "walkDown": "Andar (frente)"}, "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field", "growl": "cutscene"}, "strides": {}, "idleFromZero": true},
+  {"set": "garam-wolf-b-64-media", "version": "media64-r01", "cut": "content/sprites/garam-wolf-b/cut-64-media.json", "why": "Personagens Média: 64 frames at ~610 px", "mediumOf": {"hero": "garamWolfB", "set": "garam-wolf-b"}, "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field", "growl": "cutscene"}},
+  {"set": "garam-wolf-b-cine-media", "version": "cine-r01", "cinemaOf": {"hero": "garamWolfB", "set": "garam-wolf-b"}, "cut": "content/sprites/garam-wolf-b/cut-cine-media.json", "why": "Cinemática Média / Leve: every frame of the clips at ~610 px of figure", "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field", "growl": "cutscene"}},
+  {"set": "garam-wolf-b-36-media", "version": "media36-r01", "cut": "content/sprites/garam-wolf-b/cut-36-media.json", "why": "Personagens Leve: 36 frames at ~610 px", "lightOf": {"hero": "garamWolfB", "set": "garam-wolf-b"}, "packs": {"base": "field", "move": "field", "move-up": "field", "move-down": "field", "growl": "cutscene"}}
  ],
  "clips": [
   {

@@ -244,6 +244,47 @@ def edge_key(rgb, alpha, plate, solid=0.97, reach=10, minsep=40.0):
     return np.dstack([fg, an * 255.0]).astype(np.float32)
 
 
+def edge_defringe(frame, plate, key):
+    """`edgeDefringe` (the user, 2026-12-01, Salazar V2: "just look at all the white all over the edges"; "the videos were fine"): the
+    matte gives the outer 1-3 px of the figure a high alpha where the pixel is still part the light studio wall, so a pale line runs
+    round the staff, the robe and the hair. Within `reach` px of the outside (alpha < 0.5), each pixel is read as a mix of F, the
+    figure's own colour just inside (the mean of the pixels `inside`..`inside`+6 px in, where the alpha is full) and the wall plate:
+    its wall share t (the projection of pixel - F on wall - F, only where they differ by more than `minsep`) comes out of its alpha
+    (alpha x (1 - t)) and its colour is unmixed from the wall. Everything deeper inside untouched. Off unless a set or clip asks."""
+    from scipy import ndimage
+    reach, inside, minsep = int(key.get("reach", 3)), int(key.get("inside", 3)), float(key.get("minsep", 30.0))
+    f = frame.astype(np.float32).copy()
+    a = f[..., 3] / 255.0
+    c = f[..., :3]
+    dist_out = ndimage.distance_transform_edt(a >= 0.5)
+    ring = (dist_out >= inside) & (dist_out <= inside + 6) & (a >= 0.97)
+    if not ring.any():
+        return frame
+    w = ndimage.uniform_filter(ring.astype(np.float32), 9)
+    F = np.dstack([ndimage.uniform_filter(c[..., k] * ring, 9) for k in range(3)]) / np.maximum(w, 1e-6)[..., None]
+    _, (iy, ix) = ndimage.distance_transform_edt(~ring, return_indices=True)
+    F = np.where((w > 1e-3)[..., None], F, c[iy, ix])
+    band = (a > 0) & (dist_out <= reach)
+    d = plate - F
+    sep2 = (d * d).sum(-1)
+    t = np.clip(((c - F) * d).sum(-1) / np.maximum(sep2, 1.0), 0, 1)
+    t = np.where(band & (sep2 > minsep * minsep), t, 0.0)
+    an = a * (1 - t)
+    col = np.clip((c - t[..., None] * plate) / np.maximum(1 - t, 0.05)[..., None], 0, 255)
+    col = np.where((t > 0)[..., None], col, c)
+    an = np.where(an < 0.04, 0.0, an)
+    col = np.where((an <= 0)[..., None], 0, col)
+    # `region` [x0, y0, x1, y1] in the matte's frame (the user, 2026-12-01, Kael's lightning: "just around the head dont touch the rest
+    # it was very hard to get it like this"): only the pixels inside the box are cleaned; everything outside stays exactly as cut
+    if "region" in key:
+        x0, y0, x1, y1 = key["region"]
+        m = np.zeros(a.shape, bool)
+        m[max(0, y0):y1, max(0, x0):x1] = True
+        an = np.where(m, an, a)
+        col = np.where(m[..., None], col, c)
+    return np.dstack([col, an * 255.0]).astype(np.float32)
+
+
 def solid_body(rgb, alpha, plate, key):
     """`solidBody` (the user, 2026-11-26, the Familiar Radiante: "se eu ver mais uma bolha sumir, mais uma transparência"; "tudo faded";
     the old familiar4 he prefers is 17% half-clear against 30% in the remakes): a glass-like figure drawn as the video shows it, solid.
@@ -689,6 +730,12 @@ def main():
             frames = [edge_key(rgb[i], alpha[i], plate) for i in range(len(rgb))]
         else:
             frames = [unmix(rgb[i], alpha[i], plate) for i in range(len(rgb))]
+        defringe = c.get("edgeDefringe", spec.get("edgeDefringe"))
+        if defringe and "sheet" not in c:
+            dk = defringe if isinstance(defringe, dict) else {}
+            # its `frames` [first, last] (video numbering) limits it to those frames, as the wallKey's
+            dlo, dhi = dk.get("frames", [c["first"], c["last"]])
+            frames = [edge_defringe(f, plate, dk) if dlo <= c["first"] + i <= dhi else f for i, f in enumerate(frames)]
         if "solidParts" in c and "sheet" not in c:
             frames = [solid_parts(f, c["solidParts"]) for f in frames]
         if "dropLoose" in c:
@@ -904,8 +951,85 @@ def main():
                                  "seamAfter": round(float(abs(after[-1] - after[0])), 6),
                                  "neighbourMaxAfter": round(float(np.abs(np.diff(after)).max()), 6)}
             print(f"{c['clip']}: flatLight {info['flatLight']}")
+        # `flatHair` (the user, 2026-12-02, Isolde's walks: "make sure you fix light changes on her hair"; measured: her hair's light
+        # swung 8-17% through the walk while her costume moved 2-4%): only the hair's light is levelled, frame by frame, to its mean
+        # over the whole clip, per channel in linear light. The hair = the figure's red-brown pixels (red over blue by 40+, red 70+,
+        # not near white), its mask softened 2 px so no edge shows; nothing else of the frame is touched.
+        if c.get("flatHair") and len(frames) > 1:
+            from scipy import ndimage
+
+            def lin_h(v):
+                v = v / 255.0
+                return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+            def hair_mask(f):
+                r, g_, b, al = f[..., 0], f[..., 1], f[..., 2], f[..., 3]
+                m = ((r - b) > 40) & (r > 70) & ((r + g_ + b) / 3 < 170) & (al > 128)
+                return ndimage.gaussian_filter(m.astype(np.float32), 2.0)
+
+            masks = [hair_mask(f) for f in frames]
+            means = [lin_h(f[..., :3][mk > 0.5].astype(np.float64)).mean(0) if (mk > 0.5).sum() > 50 else None
+                     for f, mk in zip(frames, masks)]
+            ok = [m for m in means if m is not None]
+            if ok:
+                target = np.mean(ok, axis=0)
+                for f, mk, mn in zip(frames, masks, means):
+                    if mn is None:
+                        continue
+                    x = lin_h(f[..., :3].astype(np.float64))
+                    y = x * (1 + (target / np.maximum(mn, 1e-6) - 1) * mk[..., None])
+                    f[..., :3] = np.where(y <= 0.0031308, y * 12.92, 1.055 * np.clip(y, 0, 1) ** (1 / 2.4) - 0.055).clip(0, 1) * 255
+                luma = np.array([0.2126, 0.7152, 0.0722])
+                before = np.array(ok) @ luma
+                info["flatHair"] = {"before": [round(float(before.min()), 5), round(float(before.max()), 5)], "after": round(float(target @ luma), 5)}
+                print(f"{c['clip']}: flatHair {info['flatHair']}")
+        # NO REPEATED FRAME IN A LOOP (the user, 2026-12-01: "lets try to avoid reapting frame when building the loops"): a loop's last
+        # frame that is a copy of its first (a video made to loop, "first and last frame matched") would show that picture twice at
+        # every seam; it is left out. A copy = the seam's change under half the clip's median change between neighbours (premultiplied
+        # colour, a quarter size). Pingpong / zeroFrame / there-and-back clips are built to turn on their ends and are not touched.
+        is_loop = c.get("mode") == "loop" and not any(k in c for k in ("zeroFrame", "pingPongFromLast", "thereAndBack"))
+        if is_loop and len(frames) > 3:
+            def small(f):
+                g = f[::4, ::4].astype(np.float32)
+                return g[..., :3] * (g[..., 3:] / 255.0)
+            neigh = [float(np.abs(small(frames[k + 1]) - small(frames[k])).mean()) for k in range(len(frames) - 1)]
+            seam = float(np.abs(small(frames[-1]) - small(frames[0])).mean())
+            med = float(np.median(neigh))
+            if med > 0 and seam < 0.5 * med:
+                frames = frames[:-1]
+                info["repeatDropped"] = {"seam": round(seam, 3), "neighbourMedian": round(med, 3)}
+                print(f"{c['clip']}: the last frame repeats the first (seam {seam:.2f} < half the neighbours' {med:.2f}): left out")
+        # NO REPEATED FRAME WHEN AN ACTION GOES BACK TO THE IDLE (the user, 2026-12-01: "the actions, when they return to idle position
+        # might leave a dupe frame"): the game restarts the idle at its frame 0 after an action (idleFromZero); an action played once
+        # whose last frame is a copy of the idle's frame 0 (a frame zero video coming back to its stance) would show that picture
+        # twice at the switch, so it is left out. Read on the mattes, both from the video frames as filmed (premultiplied grey, a
+        # quarter size): the change from the action's last frame to the idle's frame 0 under half the action's median change
+        # between neighbours. Only when both come from videos (a sheet has no matte) and the clip is not the idle itself.
+        idle_spec = next((x for x in spec["clips"] if x.get("pose") == "idle"), None)
+        if (c.get("mode") == "once" and idle_spec is not None and idle_spec is not c and "src" in c and "src" in idle_spec
+                and "sheet" not in c and len(frames) > 3):
+            def raw(src, i):
+                g = np.asarray(Image.open(os.path.join(ROOT, src, f"src-{i:04d}.png")).convert("L"))[::4, ::4].astype(np.float32)
+                a = np.asarray(Image.open(os.path.join(ROOT, src, f"alpha-{i:04d}.png")).convert("L"))[::4, ::4].astype(np.float32)
+                return g * a / 255.0
+            zero_i = idle_spec.get("zeroFrame", idle_spec["first"])
+            try:
+                zero = raw(idle_spec["src"], zero_i)
+                last_i = c["first"] + len(frames) - 1
+                tail = [raw(c["src"], k) for k in range(max(c["first"], last_i - 24), last_i + 1)]
+                if zero.shape == tail[-1].shape:
+                    med = float(np.median([np.abs(tail[k + 1] - tail[k]).mean() for k in range(len(tail) - 1)]))
+                    gap = float(np.abs(tail[-1] - zero).mean())
+                    if med > 0 and gap < 0.5 * med:
+                        frames = frames[:-1]
+                        info["idleZeroDropped"] = {"gap": round(gap, 3), "neighbourMedian": round(med, 3)}
+                        print(f"{c['clip']}: its last frame repeats the idle's frame 0 (gap {gap:.2f} < half the neighbours' {med:.2f}): left out")
+            except FileNotFoundError:
+                pass
         # `frameCount` (a clip's or the spec's; the user, 2026-10-22, "Slime36 with 36 frames per animation"): that many of the
-        # clip's frames, picked evenly from its first to its last, each kept as it is (no blend); the clip keeps its duration
+        # clip's frames, picked evenly from its first to its last, each kept as it is (no blend); the clip keeps its duration. A loop
+        # is picked round its circle with the end left out (its first frame is what follows its last), so a copy never shows the
+        # seam's picture twice (2026-12-01)
         n_full = len(frames)
         # the union box is taken over every frame of the clip, before a copy picks some of them (the user, 2026-11-25: "voss is
         # definitely stretched during casting"): the game draws every copy (Média, Leve) in the Alta pose's box, so a copy cut to the
@@ -915,9 +1039,10 @@ def main():
             m |= f[..., 3] > 0
         want_n = c.get("frameCount", spec.get("frameCount"))
         if want_n and want_n < n_full:
-            if seamless:
+            if seamless or is_loop:
                 # ETAPA 5: o laço amostrado em círculo, o fim exclusivo (o quadro que fecharia o laço é o próprio quadro 0): cada
-                # troca anda o mesmo tanto, a volta também; a duração não muda. Menor que 64 / 36: fica como está, nunca esticado
+                # troca anda o mesmo tanto, a volta também; a duração não muda. Menor que 64 / 36: fica como está, nunca esticado.
+                # Todo laço, não só o dos andares (2026-12-01: nenhum quadro repetido na volta)
                 pick = [k * n_full // want_n for k in range(want_n)]
             else:
                 pick = [round(k * (n_full - 1) / (want_n - 1)) for k in range(want_n)]
@@ -1023,6 +1148,15 @@ def main():
             info["release"] = round((c["releaseFrame"] - c["first"]) / n_full, 4)
         result["clips"][c["clip"]] = info
         print(f"{c['clip']}: {len(frames)} frames {nat[0]} x {nat[1]}, box {info['box']}")
+    # the result file read again just before writing, and only this run's clips replaced in it (2026-12-01: two cuts of the same set ran
+    # together, Voss's emote 2 and his walks; the one that ended last wrote its old copy of the file over the other's walk right, so the
+    # game kept the old walk's Média / Leve / Cinemática beside the new Alta)
+    done = {k: v for k, v in result["clips"].items() if not only or k in only}
+    try:
+        result = json.load(open(result_path, encoding="utf-8")) if os.path.exists(result_path) else {"clips": {}}
+    except ValueError:
+        pass
+    result.setdefault("clips", {}).update(done)
     text = json.dumps(result, indent=1) + "\n"  # whole before the file is touched
     with open(result_path + ".tmp", "w", encoding="utf-8") as f:
         f.write(text)

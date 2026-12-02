@@ -53,7 +53,7 @@
 #include "CampaignUi.h"
 #include "DialogEditorUi.h"
 #include "MapExport.h"
-#include "MapStage.h"
+#include "MapStage-target-area-terrain-v01.h"
 #include "Portraits.h"
 #include "Stage.h"
 #include "core/Log.h"

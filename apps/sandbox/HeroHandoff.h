@@ -9,7 +9,7 @@
 #include <string>
 #include <vector>
 
-#include "MapStage.h"
+#include "MapStage-target-area-terrain-v01.h"
 #include "world/Overworld.h"
 
 namespace ember {

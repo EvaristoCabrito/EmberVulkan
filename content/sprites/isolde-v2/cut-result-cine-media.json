@@ -393,6 +393,40 @@
     "foot": 0.04221
    },
    "pattern": "content/sprites/isolde-v2/emote01-cine-r01/emote01-{}.png"
+  },
+  "move-down-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Isolde/IsoldeV2/Isolde34Walk.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/isolde-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1024,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 972.0,
+   "scaledTo": 609.8,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    392,
+    638
+   ],
+   "crop": [
+    3,
+    4,
+    386,
+    631
+   ],
+   "box": {
+    "w": 1.71039,
+    "h": 2.78375,
+    "foot": 0.04846
+   },
+   "pattern": "content/sprites/isolde-v2/move-down-left-cine-r01/move-down-left-{}.png"
   }
  }
 }

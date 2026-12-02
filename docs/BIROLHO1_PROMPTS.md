@@ -57,3 +57,21 @@ underside of the round body, until it is the plain floating ball with no legs an
 floating pose, still and calm, held for the last second.
 ```
 Por quê: é o contrário do "abrir os membros"; hoje a volta é um corte seco. Ele fica flutuando no mesmo lugar, só fecha os membros.
+
+## Walk 3/4 Left — os dois Birolhos (6 s; o usuário, 2026-12-02: "make me a walk 3/4 to the left prompt")
+O mesmo prompt para o Birolho e o Birolho Legs (a imagem de referência decide qual): o modelo do andar 3/4 do dia
+(docs/GARAM_WEREWOLF_PROMPTS.md 8), uma direção só, sem virar, sem frame zero (VEO_PROMPTS frame zero ponto 4); fundo pela regra 12
+(personagem escuro: cinza claro).
+```
+LOOP Birolho Walk 3/4 Left — 6 seconds: from the very first frame it is already seen in three-quarter view, facing toward the camera and the lower left of the picture, and it walks in place in that direction, as if on a treadmill: its body stays in the center of the picture while its legs and arms move in a steady, heavy, natural walking rhythm at a constant pace. It does not turn around at any moment. It is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. It occupies no more than 45% of the frame height, centered, with generous empty space on all four sides. Its whole body, every leg and arm included, stays fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only its own sound effects (heavy footsteps on the floor, wet and fleshy sounds). No music, soundtrack, narration, or dialogue.
+```

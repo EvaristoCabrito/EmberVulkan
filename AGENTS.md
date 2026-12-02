@@ -1,5 +1,11 @@
 # EmberEngineB project safeguards
 
+## REGRA PERMANENTE: fazer somente o que foi pedido
+- Não inventar tarefas, requisitos, detalhes, mudanças ou escopo que o usuário não pediu.
+- Alterar somente os arquivos, dados e etapas autorizados pelo pedido. Se uma melhoria ou passo extra parecer útil, sugerir ao usuário e aguardar instrução antes de fazer.
+- Se faltar informação indispensável, continuar o trabalho independente e perguntar de forma curta; não preencher lacunas com suposições.
+- Aplicar esta regra em todos os chats e projetos do usuário.
+
 ## O SOL ESTÁ TRAVADO (todo agente, todo chat)
 O usuário, 2026-12-01: "make sure there is a lock to never change it again"; "it was the same sun for over a month"; "that session
 changed the code poisoned the game". Em 2026-11-30 um agente trocou o sol padrão sem ordem e ele perdeu a noite para ter o sol de volta.

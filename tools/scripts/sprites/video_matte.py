@@ -5,7 +5,10 @@ release) downloads to ~/.rembg/models/birefnet-general/. Writes <out>/src-NNNN.p
 <out>/alpha-NNNN.png (8-bit) for frames first..last (0-based, the video's own numbering). Resumable: frames already
 written are skipped, so a run cut short (power) carries on where it stopped.
 
-    python -I tools/scripts/sprites/video_matte.py <video.mp4> <out dir> <first> <last> [--threads N] [--model lite]
+    python -I tools/scripts/sprites/video_matte.py <video.mp4> <out dir> <first> <last> [--threads N] [--model lite] [--crop x0,y0,x1,y1]
+
+Without --crop the figure's place is found first (autocrop, 2026-12-01) and the model sees only it, never the whole 16:9 frame squeezed
+into 1024 x 1024. There is no way to matte on the whole frame.
 
 --model lite = BiRefNet general lite (rembg's birefnet-general-lite, same input size, a quarter of the weights; the user, 2026-10-22,
 for the Giant Spider: "try again on light mode").
@@ -107,6 +110,52 @@ def gpu_run(cmd):
     return code == 0
 
 
+def model_alpha(sess, name, part):
+    x = np.asarray(part.resize((1024, 1024), Image.BICUBIC), np.float32) / 255
+    x = ((x - MEAN) / STD).transpose(2, 0, 1)[None]
+    y = sess.run(None, {name: x})[0][0, 0]
+    return 1 / (1 + np.exp(-np.clip(y, -40, 40)))
+
+
+AUTOCROP_SAMPLES = 12
+AUTOCROP_MARGIN = 0.08  # of the frame's height, on every side
+
+
+def autocrop(a, sess, name):
+    """The crop when none is given (the user, 2026-12-01: the sprites came out soft, haloed, the staff fading, because the whole 16:9
+    frame was squeezed into the model's 1024 x 1024; docs/SPRITE_STANDARD.md 1: "--crop no lugar onde a figura fica (a caixa dela +
+    margem)"; then "deveriam": every queue too). The figure's box over AUTOCROP_SAMPLES frames spread over the stretch, found by the model
+    on the whole frame, joined, plus AUTOCROP_MARGIN of the frame's height on every side, inside the frame. Written to <out>/autocrop.txt
+    and read back from there, so a run carried on after a stop keeps the same crop."""
+    saved = os.path.join(a.out, "autocrop.txt")
+    if os.path.exists(saved):
+        return open(saved).read().strip()
+    if any(f.startswith("alpha-") for f in os.listdir(a.out)):
+        # a stretch begun on the whole frame (before the autocrop) ends on the whole frame: one clip never mixes two kinds of matte
+        print(f"{a.out}: begun without a crop; carried on without one", flush=True)
+        return ""
+    want = set(int(round(v)) for v in np.linspace(a.first, a.last, AUTOCROP_SAMPLES))
+    box = None
+    w = h = 0
+    for i, rgb in read_frames(a.video, a.first, a.last):
+        if i not in want:
+            continue
+        im = Image.fromarray(rgb)
+        w, h = im.size
+        m = np.asarray(Image.fromarray((model_alpha(sess, name, im) * 255).astype(np.uint8)).resize(im.size, Image.BILINEAR)) > 26
+        ys, xs = np.nonzero(m)
+        if len(ys):
+            b = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+            box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]), max(box[2], b[2]), max(box[3], b[3]))
+    if box is None:
+        return ""
+    pad = int(AUTOCROP_MARGIN * h)
+    crop = f"{max(0, box[0] - pad)},{max(0, box[1] - pad)},{min(w, box[2] + pad)},{min(h, box[3] + pad)}"
+    open(saved, "w").write(crop + "\n")
+    print(f"{a.out}: autocrop {crop} (the figure's box over {len(want)} frames + {pad} px)", flush=True)
+    return crop
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
@@ -164,6 +213,8 @@ def main():
     if sess is None:
         sess = ort.InferenceSession(MODELS[a.model], so, providers=["CPUExecutionProvider"])
     name = sess.get_inputs()[0].name
+    if not a.crop:
+        a.crop = autocrop(a, sess, name)
     t0 = time.time()
     done = 0
     for i, rgb in read_frames(a.video, a.first, a.last):

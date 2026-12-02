@@ -414,7 +414,7 @@ class SlotScreen {
     const ImVec2 a{0, 0}, b = size;
     dl->AddRectFilled(a, b, IM_COL32(8, 10, 13, 255));
     if (const UiImage* board = uiImage(artRoot / "game/ui/old-ember-save-board.png")) imageCover(dl, *board, a, b, 0.5f, 0.5f);
-    dl->AddRectFilled(a, b, IM_COL32(0, 0, 0, 51));
+    // (no wash over the board: no darkening over background art, the user 2026-12-01)
     const float title = std::clamp(size.x * 0.04f, 1.45f * rem, 1.9f * rem);
     const float headerH = 0.75f * rem + 0.65f * rem * 1.2f + 0.25f * rem + title + 0.3f * rem + 0.78f * rem * 1.35f + 0.75f * rem;
     dl->AddRectFilled(a, {b.x, headerH}, IM_COL32(0, 0, 0, 51));
@@ -570,8 +570,7 @@ inline int drawBriefing(ImVec2 size, float rem, const MissionEntry& m, const std
   dl->AddRectFilled(a, b, IM_COL32(28, 28, 28, 255));
   if (const std::filesystem::path art = briefArtFile(m.draftId, artRoot); !art.empty())
     if (const UiImage* image = uiImage(art)) {
-      imageCover(dl, *image, a, b, 0.5f, 0.5f);
-      verticalGradient(dl, a, b, {{0.0f, IM_COL32(17, 17, 17, 0)}, {0.5f, IM_COL32(17, 17, 17, 115)}, {1.0f, IM_COL32(17, 17, 17, 230)}});
+      imageCover(dl, *image, a, b, 0.5f, 0.5f);  // no darkening over it (the user, 2026-12-01)
     }
   const float pad = size.x >= 640.0f ? 1.5f * rem : rem;
   ImGui::SetCursorScreenPos({pad, rem});

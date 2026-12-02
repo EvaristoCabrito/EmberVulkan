@@ -2227,7 +2227,13 @@ def snapshot():
                     card["now"] = cap(describe_item(kid["job"], now_words=True)[1])
         if j["idle"]:                 # it sleeps until the jobs ahead of it end: in line, not working
             card["state"], card["action"] = "waiting", "Waiting its turn"
-            card["now"] = "Not using the PC right now: it starts its work when the jobs ahead of it end"
+            # what it waits for, when its own log says (Vespera V3 waited 4 h for free memory, 2026-12-01, and the card said only "the
+            # jobs ahead of it"; the user: "ela me parece travada")
+            lg = card.get("log")
+            if lg and re.search(r"(?i)\bwaiting\b|esperando", lg.get("text") or ""):
+                card["now"] = f"Not using the PC right now. Its log ({lg['at']}): {lg['text']}"
+            else:
+                card["now"] = "Not using the PC right now: it starts its work when the jobs ahead of it end"
             card.pop("finish", None)
             card.pop("short", None)
             card["facts"] = [f for f in card.get("facts", []) if f[0] not in ("Done at about", "Pace", "Speed")]

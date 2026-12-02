@@ -19,7 +19,7 @@
 
 #include "CutsceneScreen.h"
 #include "DialogScreen.h"
-#include "MapStage.h"
+#include "MapStage-target-area-terrain-v01.h"
 #include "world/Campaign.h"
 #include "world/Overworld.h"
 

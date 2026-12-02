@@ -93,6 +93,7 @@ class TestModeStage : public Stage {
   struct Callbacks {
     std::function<void()> title;                    // Voltar from the menu: the title screen (the session ends)
     std::function<void()> rpgMap;                   // the RPG map with the session's save
+    std::function<void()> party;                    // the Party menu (the RPG map's, alone), back to this map when it closes
     std::function<void(const MissionEntry&)> play;  // a mission's test battle
     std::function<void()> editor;                   // Map Editor
     std::function<void()> spells;                   // Teste de Magias (ours, user 2026-10-16): the spells test battle
@@ -357,7 +358,7 @@ class TestModeStage : public Stage {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->AddRectFilled({0, 0}, size, IM_COL32(8, 10, 13, 255));
     if (const UiImage* board = uiImage(paths_.artRoot / "game/ui/travel-board.png")) imageCover(dl, *board, {0, 0}, size, 0.5f, 0.5f);
-    verticalGradient(dl, {0, 0}, size, {{0.0f, IM_COL32(0, 0, 0, 77)}, {0.5f, IM_COL32(0, 0, 0, 13)}, {1.0f, IM_COL32(0, 0, 0, 89)}});
+    // (no darkening over the board: the user, 2026-12-01)
     const float headerH = 16 + 40 + 16;
     dl->AddRectFilled({0, 0}, {size.x, headerH}, IM_COL32(0, 0, 0, 26));
     dl->AddLine({0, headerH}, {size.x, headerH}, IM_COL32(255, 255, 255, 26));
@@ -443,6 +444,7 @@ class TestModeStage : public Stage {
     drawMapViewport({0, headerH}, size);
     drawZoom(size);
     if (open_) drawLocationPanel(size);
+    if (party_) drawPartySetup(size);
     if (options_) drawOptions(size);
   }
 
@@ -485,6 +487,16 @@ class TestModeStage : public Stage {
     place(h);
     if (emberPlate("##options", {h, h}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32 ink) { iconGear(d, {(a.x + b.x) * 0.5f, (a.y + b.y) * 0.5f}, 16, ink); }))
       options_ = true;
+    const float partyW = spacedTextWidth(ui, 12.0f, "PARTY", 0.14f) + 24.0f;
+    place(partyW);
+    if (emberPlate("##party", {partyW, h}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32 ink) {
+          spacedText(d, ui, 12.0f, {a.x + 12, (a.y + b.y) * 0.5f - 7}, ink, "PARTY", 0.14f, false);
+        })) {
+      // The whole Party menu, as on the RPG map (the user, 2026-12-01: "eu preciso de um party menu no mapa classic"):
+      // Grupo, Skills, Conversas, the formation and the forms, on the same test save.
+      if (callbacks_.party) callbacks_.party();
+      else party_ = true;
+    }
     place(h);  // WorldMapScreen's sound button
     soundButton("##sound", {h, h}, 16);
     {
@@ -514,6 +526,42 @@ class TestModeStage : public Stage {
       underCentred_ = true;
     }
     recentre_ = true, open_.reset();
+  }
+
+  void drawPartySetup(ImVec2 size) {
+    ImGui::SetNextWindowPos({size.x * 0.5f, size.y * 0.5f}, ImGuiCond_Always, {0.5f, 0.5f});
+    ImGui::SetNextWindowSize({520.0f, 0.0f});
+    ImGui::Begin("Party · setup", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
+    ImGui::TextUnformatted("Grupo ativo e reserva");
+    ImGui::TextWrapped("Clique em um herói para alternar entre o grupo ativo e a reserva. O grupo ativo pode ter até seis.");
+    std::vector<std::string> active = world_.activeParty(session_.save, true), reserve;
+    for (const char* hero : ember::Overworld::kPartyHeroes)
+      if (std::ranges::find(active, hero) == active.end()) reserve.emplace_back(hero);
+    auto row = [&](const char* title, const std::vector<std::string>& heroes, bool isActive) {
+      ImGui::SeparatorText(title);
+      for (const std::string& hero : heroes) {
+        ImGui::PushID(hero.c_str());
+        if (ImGui::Button(hero.c_str())) {
+          if (isActive && active.size() > 1) std::erase(active, hero);
+          else if (!isActive && active.size() < ember::Overworld::kActivePartyMax) active.push_back(hero);
+          session_.save["partyActive"] = active;
+        }
+        ImGui::SameLine();
+        ImGui::TextUnformatted(isActive ? "No grupo" : "Na reserva");
+        ImGui::PopID();
+      }
+    };
+    row("Ativos", active, true);
+    row("Reserva", reserve, false);
+    ImGui::SeparatorText("Líder do grupo");
+    const std::string leader = session_.save.value("partyLeader", std::string("Kael"));
+    for (const std::string& hero : active) {
+      ImGui::SameLine(0, 6);
+      if (ImGui::RadioButton(hero.c_str(), leader == hero)) session_.save["partyLeader"] = hero;
+    }
+    ImGui::Spacing();
+    if (ImGui::Button("Fechar")) party_ = false;
+    ImGui::End();
   }
 
   void drawMapViewport(ImVec2 a, ImVec2 b) {
@@ -919,6 +967,7 @@ class TestModeStage : public Stage {
   const ember::Locais locais_ = ember::Locais::load("content/data/editor-catalog.json");  // the one place list (its floors)
   std::optional<std::string> open_;
   bool options_ = false;
+  bool party_ = false;
   menu::OptionsDialog optionsDialog_;  // Opções (EmberMenus.h), shown while options_
   std::string flashId_;
   float flashAt_ = -10.0f, now_ = 0.0f;

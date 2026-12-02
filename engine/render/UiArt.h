@@ -154,6 +154,10 @@ inline std::filesystem::path briefArtFile(const std::string& id, const std::file
   static const std::pair<const char*, const char*> kOwn[] = {
       {"mordavian-woods", "content/briefings/brief-mordavian-woods-v01.png"},
       {"mordavian-woods-floor-1", "content/briefings/brief-mordavian-woods-floor-1-v01.png"},
+      {"mordavian-woods-floor-2", "content/briefings/brief-mordavian-woods-floor-2-v01.png"},
+      {"mordavian-woods-floor-3", "content/briefings/brief-mordavian-woods-floor-3-v01.png"},
+      {"mordavian-woods-floor-4", "content/briefings/brief-mordavian-woods-floor-4-v01.png"},
+      {"mordavian-woods-floor-5", "content/briefings/brief-mordavian-woods-floor-5-v01.png"},
       {"misty-root-descent", "content/briefings/brief-misty-root-descent-v01.png"},
       {"farol", "content/briefings/brief-farol-v03.jpg"},  // the user's LighthouseV3 (Attachments, 2026-11-20: "a better fit"); v01, v02 kept
       {"farol-andar-2", "content/briefings/brief-farol-andar-2-v01.png"},
@@ -171,7 +175,13 @@ inline std::filesystem::path briefArtFile(const std::string& id, const std::file
       {"deep-ashen-forest", "content/briefings/ashen-forest-brief-v02.jpg"},
       {"deep-ashen-ravine", "content/briefings/ashen-forest-brief-v02.jpg"},
       {"deep-ashen-root-sanctuary", "content/briefings/ashen-forest-brief-v02.jpg"},
-      {"mosteiro", "content/briefings/brief-mosteiro-v01.jpg"},  // the user's MonasteryBrief (Attachments/Monastery, 2026-10-30)
+      {"mosteiro", "content/briefings/brief-mosteiro-v02.jpg"},
+      {"mosteiro-andar-2", "content/briefings/brief-mosteiro-andar-2-v01.jpg"},
+      {"mosteiro-andar-3", "content/briefings/brief-mosteiro-andar-2-v01.jpg"},
+      {"mosteiro-masmorras", "content/briefings/brief-mosteiro-masmorras-v01.jpg"},
+      {"mosteiro-laboratorio", "content/briefings/brief-mosteiro-laboratorio-v01.jpg"},
+      {"farmlands", "content/briefings/brief-farmlands-v02.jpg"},
+      {"farmlands-general-store", "content/briefings/brief-farmlands-general-store-v01.jpg"},
       {"random-encounter-11", "content/backdrops/merchant-road-background-001.jpg"},
       {"random-encounter-14", "content/backdrops/merchant-snow-market-background-001.jpg"},
       {"random-amanita-glade", "content/briefings/brief-random-amanita-glade-v01.jpg"},

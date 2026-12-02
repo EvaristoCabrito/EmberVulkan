@@ -389,8 +389,7 @@ class InventoryScreen {
   bool drawBackpack(ImVec2 size, Context& c, const std::vector<std::string>& heroes) {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     const ImVec2 a{8, 8}, b{size.x - 8, size.y - 8};
-    if (const UiImage* bg = uiImage(c.artRoot / "game/ui/backpack-background.jpg")) imageCover(dl, *bg, a, b);
-    verticalGradient(dl, a, b, {{0.0f, IM_COL32(6, 6, 6, 18)}, {1.0f, IM_COL32(6, 6, 6, 31)}});
+    if (const UiImage* bg = uiImage(c.artRoot / "game/ui/backpack-background.jpg")) imageCover(dl, *bg, a, b);  // no darkening over it (the user, 2026-12-01)
     dl->AddRect(a, b, kBorder);
     bool close = false;
     ImGui::SetCursorScreenPos({a.x + 8, a.y + 12});

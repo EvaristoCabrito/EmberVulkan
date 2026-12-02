@@ -147,18 +147,31 @@ void VulkanContext::loadPipelineCache() {
   logInfo("pipeline cache: {} bytes restored for this GPU/driver", bytes.size());
 }
 
-void VulkanContext::savePipelineCache() {
+void savePipelineCacheNow(VulkanContext& context);
+void VulkanContext::savePipelineCache() { savePipelineCacheNow(*this); }
+
+// Also called while the game starts, after each pipeline the driver had to compile (Pipeline.cpp): written beside and then
+// swapped in, so a game shut mid-write never leaves a broken cache.
+void savePipelineCacheNow(VulkanContext& context) {
+  if (!context.pipelineCache) return;
   size_t size = 0;
-  if (vkGetPipelineCacheData(device, pipelineCache, &size, nullptr) != VK_SUCCESS || size == 0) return;
+  if (vkGetPipelineCacheData(context.device, context.pipelineCache, &size, nullptr) != VK_SUCCESS || size == 0) return;
   std::vector<uint8_t> bytes(size);
-  if (vkGetPipelineCacheData(device, pipelineCache, &size, bytes.data()) != VK_SUCCESS) return;
-  const auto path = pipelineCachePath(gpuProperties);
+  if (vkGetPipelineCacheData(context.device, context.pipelineCache, &size, bytes.data()) != VK_SUCCESS) return;
+  const auto path = pipelineCachePath(context.gpuProperties);
   std::error_code error;
   std::filesystem::create_directories(path.parent_path(), error);
   if (error) return;
-  std::ofstream out(path, std::ios::binary | std::ios::trunc);
-  if (out) out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(size));
-  if (out) logInfo("pipeline cache: {} bytes saved", size);
+  auto partial = path;
+  partial += ".part";
+  {
+    std::ofstream out(partial, std::ios::binary | std::ios::trunc);
+    if (!out) return;
+    out.write(reinterpret_cast<const char*>(bytes.data()), static_cast<std::streamsize>(size));
+    if (!out) return;
+  }
+  std::filesystem::rename(partial, path, error);
+  if (!error) logInfo("pipeline cache: {} bytes saved", size);
 }
 
 VulkanContext::~VulkanContext() {

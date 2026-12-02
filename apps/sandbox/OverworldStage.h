@@ -26,6 +26,7 @@
 
 #include <SDL3/SDL.h>
 #include <imgui.h>
+#include <imgui_internal.h>  // BringWindowToDisplayFront
 
 #include <algorithm>
 #include <chrono>
@@ -123,6 +124,13 @@ class OverworldStage : public Stage {
   }
   // The location's mission list opened as a click on its pin would (main.cpp: back from the Interlude, the present-day Ruins).
   void openLocationPanel(const std::string& id) { open_ = id; }
+  // The Party menu by itself (Modo teste's classic map, the user 2026-12-01: "eu preciso de um party menu no mapa classic"): the same
+  // menu as this map's Party button, on the same save; `done` runs when it closes.
+  void openPartyOnly(std::function<void()> done) {
+    save_["seenOverworldIntro"] = true;  // the map's first-visit explainer is not shown over it
+    partyOnly_ = true, party_ = true, partyTab_ = 0, formationSaved_.clear(), formation_.clear();
+    partyOnlyDone_ = std::move(done);
+  }
   // A location's status as the pins show it: the world's rules; the Interlude's place (interlude.json ruinsLocation: Hablock)
   // is open or shut by the chapter's quest gate alone, the same in every mode (it holds no campaign mission of its own).
   std::string locationStatus(const ember::MapLocation& loc) const {
@@ -376,6 +384,7 @@ class OverworldStage : public Stage {
     ImGui::Begin("##overworld", nullptr,
                  ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoSavedSettings |
                      ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
     if (film_) {
       if (film_->draw(io.DisplaySize)) {
         film_.reset();
@@ -444,10 +453,11 @@ class OverworldStage : public Stage {
       }
     } else {
       drawMap(io.DisplaySize);
-      drawSheet();
     }
     ImGui::End();
     ImGui::PopStyleVar(2);
+    // The status sheet is a separate modal window. Draw it after ending the full-screen map window so the map cannot cover it.
+    drawSheet();
   }
 
  private:
@@ -685,6 +695,16 @@ class OverworldStage : public Stage {
       const float k = static_cast<float>(i) / 12.0f;
       const int v = 11 + static_cast<int>(19 * (1 - k));
       dl->AddCircleFilled({size.x * 0.3f, size.y * 0.2f}, std::max(size.x, size.y) * 0.7f * k, IM_COL32(v, v, v, 40), 64);
+    }
+    // The Party menu alone, opened from Modo teste's classic map (openPartyOnly): no RPG map under it; closed, back to that map.
+    if (partyOnly_) {
+      if (party_) drawParty(size);
+      if (!party_) {
+        partyOnly_ = false;
+        write();  // the choices go back to the session's save before the classic map reads it again
+        if (partyOnlyDone_) partyOnlyDone_();
+      }
+      return;
     }
     const float headerH = drawHeader(size);
     drawViewport({0, headerH}, {size.x, size.y});
@@ -1721,8 +1741,7 @@ class OverworldStage : public Stage {
     const float w = std::min(size.x - 96.0f, std::max(rowW, textW) + 2 * pad);
     const float h = pad + 12.0f * 1.4f + 8.0f + 48.0f + 8.0f + 8.0f + (standing ? 44.0f : 0.0f) + pad;
     const ImVec2 a{16.0f, size.y - 16.0f - h}, b{a.x + w, size.y - 16.0f};
-    if (const UiImage* bg = uiImage(paths_.artRoot / "game/ui/map-status-background.jpg")) imageCover(dl, *bg, a, b);
-    dl->AddRectFilled(a, b, IM_COL32(17, 17, 17, 64), 0);
+    if (const UiImage* bg = uiImage(paths_.artRoot / "game/ui/map-status-background.jpg")) imageCover(dl, *bg, a, b);  // no darkening over it (the user, 2026-12-01)
     dl->AddRect(a, b, kBorder, 0);
     // Block input under the panel; the portraits' buttons over it still take their clicks (without the overlap the panel's button
     // kept the hover and no portrait ever opened its status sheet).
@@ -1920,6 +1939,7 @@ class OverworldStage : public Stage {
     }
     const std::vector<std::string> heroes = partyHeroes();
     beginPanel("##partymenu", size, 768, size.y * 0.82f);
+    ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
     const float inner = 728;
     const ImVec2 head = ImGui::GetCursorScreenPos();
     kicker(std::format("Grupo · {} {} · Líder: {}", heroes.size(), heroes.size() == 1 ? "membro" : "membros", leader()), 13.0f);
@@ -3254,6 +3274,8 @@ class OverworldStage : public Stage {
   std::function<void()> afterFilm_;
   double previewFilmAt_ = 0;
   bool movementOpen_ = false, questLog_ = false, party_ = false, options_ = false;
+  bool partyOnly_ = false;                  // openPartyOnly: only the Party menu is drawn
+  std::function<void()> partyOnlyDone_;
   menu::OptionsDialog optionsDialog_;  // Opções (EmberMenus.h), shown while options_
   int partyTab_ = 0;
   bool partyScrollEnd_ = false;  // capture "party:end"

@@ -263,7 +263,7 @@ class InnScreen {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->AddRectFilled({0, 0}, size, IM_COL32(17, 17, 17, 255));
     if (const UiImage* bg = uiImage(std::filesystem::path("content/backdrops/inn-panorama-v01.jpg"))) imageCover(dl, *bg, {0, 0}, size);
-    verticalGradient(dl, {0, 0}, size, {{0.0f, IM_COL32(17, 17, 17, 26)}, {0.5f, IM_COL32(17, 17, 17, 64)}, {1.0f, IM_COL32(17, 17, 17, 204)}});
+    // (no darkening over the inn: the user, 2026-12-01)
     bool leave = false;
     header(size, c, "SAIR", "Pousada à margem da cinza", "A Estalagem do Osso Seco", leave, true);
     if (!talked_) talked_ = true, apply(c, c.rules.talkToNpc(c.save, kNpcs[npc_].id));
@@ -803,7 +803,7 @@ class InnScreen {
     ImDrawList* dl = ImGui::GetWindowDrawList();
     dl->AddRectFilled({0, 0}, size, IM_COL32(17, 17, 17, 255));
     if (const UiImage* bg = uiImage(std::filesystem::path("content/backdrops/inn-panorama-v01.jpg"))) imageCover(dl, *bg, {0, 0}, size);
-    verticalGradient(dl, {0, 0}, size, {{0.0f, IM_COL32(17, 17, 17, 64)}, {0.5f, IM_COL32(17, 17, 17, 115)}, {1.0f, IM_COL32(17, 17, 17, 217)}});
+    // (no darkening over the inn: the user, 2026-12-01)
     const bool busy = !queue_.empty() || (!healing_.empty() && now_ - lastCast_ < 0.65f);
     if (!busy) healing_.clear();
     bool back = false;

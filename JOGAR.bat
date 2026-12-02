@@ -4,6 +4,8 @@ setlocal EnableExtensions
 set "HERE=%~dp0"
 if "%HERE:~-1%"=="\" set "HERE=%HERE:~0,-1%"
 set "ART=%~dp0build"
+rem SO o Sandbox.exe, nunca outro (o usuario, 01/12/2026: "eu quero o sandbox de sempre sem porra de versoes variadas so existe
+rem uma versao"). Nenhum agente aponta o JOGAR para uma copia com outro nome.
 set "EXE=%ART%\release\bin\Sandbox.exe"
 cd /d "%HERE%"
 
@@ -12,7 +14,8 @@ if not exist "%EXE%" (
   goto :fim
 )
 
-set "GROUND=%ART%\ground\ground-v87-watchtower-floors-v01.pak"
+set "GROUND=%ART%\ground\ground-v89-cemiterio-watchtower-panoramas-v01.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v87-watchtower-floors-v01.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v86-wisp18-watchtower-ceilings.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v85-planta-carnivora-panorama-v01.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v84-elysyanground.pak"
@@ -129,7 +132,8 @@ if not exist "%MESHES%" set "MESHES=%ART%\meshes\props-v4.pak"
 if not exist "%MESHES%" set "MESHES=%ART%\meshes\props-v3.pak"
 if not exist "%MESHES%" set "MESHES=%ART%\meshes\props-v2.pak"
 if not exist "%MESHES%" set "MESHES=%ART%\meshes\props.pak"
-set "MESHES_EXTRA=%ART%\meshes\material-overhaul-v03.pak"
+set "MESHES_EXTRA=%ART%\meshes\material-overhaul-v03-with-ashen-trees-v01.pak"
+set "MESHES_TREES=%ART%\meshes\ashen-trees-v01.pak"
 rem battle.pak = o pacote de sprites atual (cada mudanca de sprite e cozinhada nele)
 rem battle-new.pak = um pacote cozinhado com o jogo aberto (o battle.pak preso): entra no lugar dele aqui e o anterior vai embora
 rem (o usuario, 2026-11-21: nada de guardar pacotes antigos; eram 54 copias, 204,6 GB)
@@ -138,7 +142,7 @@ set "SPRITES=%ART%\sprites\battle.pak"
 set "HEROES="
 if exist "%ART%\scenes\roster.json" set "HEROES=--heroes %ART%\scenes\roster.json"
 
-for %%P in ("%GROUND%" "%SPRITES%" "%MESHES%" "%MESHES_EXTRA%" "%ART%\scenes" "%HERE%\content\maps\ember" "%HERE%\content\assets" "%HERE%\content\data\battle-rules.json") do (
+for %%P in ("%GROUND%" "%SPRITES%" "%MESHES%" "%MESHES_EXTRA%" "%MESHES_TREES%" "%ART%\scenes" "%HERE%\content\maps\ember" "%HERE%\content\assets" "%HERE%\content\data\battle-rules.json") do (
   if not exist %%P (
     echo Falta %%~P
     echo Tire uma foto desta tela e mande para o Claude.
@@ -154,7 +158,9 @@ set "LOG=%HERE%\JOGAR-log.txt"
 rem TEMPORARIO (18/11/2026): o jogo anota no log o que as pecas 3D ainda esperam (Wisp Forest travada). Tirar depois.
 set "EMBER_STREAM_CHECK=1"
 echo Abrindo o Ember...
-"%EXE%" --title --ground "%GROUND%" --sprites "%SPRITES%" --meshes "%MESHES%" --meshes-extra "%MESHES_EXTRA%" --scenes "%ART%\scenes" --maps "%HERE%\content\maps\ember" --game-assets "%HERE%\content\assets" %HEROES% > "%LOG%" 2>&1
+rem Prioridade acima do normal (01/12/2026: com os cortes de sprite usando a CPU toda, o jogo ficava parado em "preparando os
+rem graficos"): o jogo passa na frente dos trabalhos de fundo enquanto esta aberto; nenhum deles para.
+start "" /B /WAIT /ABOVENORMAL "%EXE%" --title --ground "%GROUND%" --sprites "%SPRITES%" --meshes "%MESHES%" --meshes-extra "%MESHES_EXTRA%" --scenes "%ART%\scenes" --maps "%HERE%\content\maps\ember" --game-assets "%HERE%\content\assets" %HEROES% > "%LOG%" 2>&1
 set "RUNERR=%ERRORLEVEL%"
 if not "%RUNERR%"=="0" (
   echo.

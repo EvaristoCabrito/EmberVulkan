@@ -124,6 +124,23 @@ def centre_shift(st, clip, pose, r):
     return _centre_cache[key]
 
 
+def centre_each_frame(r):
+    """The pose's bodyShift with its feet (body_x) on the card's centre in every frame, a running median of 5; None when the frames
+    are not on disk."""
+    import numpy as np
+    from PIL import Image
+    pat, n = r.get("pattern"), r.get("frames", 0)
+    if not pat or n < 1:
+        return None
+    path = lambda i: os.path.join(ROOT, pat.replace("{}", str(i)))
+    if not all(os.path.exists(path(i)) for i in (1, n)):
+        return None
+    upp = r["box"]["w"] / Image.open(path(1)).width
+    xs = [body_x(path(i), upp) for i in range(1, n + 1)]
+    sm = [float(np.median(xs[max(0, i - 2):i + 3])) for i in range(n)]
+    return [round(x / r["box"]["w"], 5) for x in sm]
+
+
 # APPLY_SKIP_INCOMPLETE=1 (the user, 2026-11-26: "vai fazer tudo ao mesmo tempo"): a set or clip whose frames another cut is rewriting
 # right now is left as it was in the manifest and the roster instead of stopping the whole apply; its own apply puts it in afterwards.
 SKIP_INCOMPLETE = os.environ.get("APPLY_SKIP_INCOMPLETE") == "1"
@@ -349,14 +366,26 @@ def main():
             # the first frame each time the unit comes back to it
             if pose == "idle" and st.get("idleFromZero"):
                 fields["fromZero"] = True
+                # "idleZeroFrame" (the user, 2026-12-01, Kael): the idle's own frame zero, where it restarts instead of frame 0
+                if st.get("idleZeroFrame"):
+                    fields["zeroFrame"] = int(st["idleZeroFrame"])
+                else:
+                    p.pop("zeroFrame", None)
             else:
                 p.pop("fromZero", None)
+                p.pop("zeroFrame", None)
             # the set's "centerIdle" (the user, 2026-11-29, Neera: "ela pula toda vez"): the game draws the idle with its centring
             # shift too, so the feet stay where every other pose puts them
             if pose == "idle" and st.get("centerIdle"):
                 fields["centerIdle"] = True
             else:
                 p.pop("centerIdle", None)
+            # the set's "turnRate" (the user, 2026-12-01: Neera's and Salazar's turn "playing extra slow", slower than Kael's and
+            # Isolde's): the speed its turnBack plays at, times the video, instead of the game's turn speed for every unit
+            if pose == "turnBack" and st.get("turnRate"):
+                fields["turnRate"] = float(st["turnRate"])
+            else:
+                p.pop("turnRate", None)
             # the set's "headShift" (docs/SPRITE_STANDARD.md, "Cabeça onde o parado tem"): {clip: [first, last]}, world units the card is
             # moved toward the art's right so the head sits where the idle has it, from the first frame to the last (in between, a
             # straight line); written as the pose's per-frame bodyShift (the game moves the card by -bodyShift x its width)
@@ -366,6 +395,15 @@ def main():
             # card) in every pose, whatever a sword, a tentacle or a wing widens the frame by; a fall starts centred. Read off the cut frames (head_shift.py's
             # measure, cached by frame file); a set with "center": false keeps its own "headShift" (relative to its idle) instead.
             hs = centre_shift(st, name, pose, r) if st.get("center", True) else st.get("headShift", {}).get(name)
+            # `centreEachFrame` (a list of the set's clips; the user, 2026-12-01, Isolde's pain react: "she seems to get a bit off set
+            # during her pain react"): the feet centred on the hex in EVERY frame of that clip (its feet read frame by frame, a median of
+            # 5 so a lifted foot never shakes her), not only at its first and last frame with a straight line between, which left her
+            # sliding sideways while she staggers
+            if name in st.get("centreEachFrame", []) and st.get("center", True):
+                each = centre_each_frame(r)
+                if each:
+                    fields["bodyShift"] = each
+                    hs = None
             if hs:
                 n = r["frames"]
                 fields["bodyShift"] = [round(-(hs[0] + (hs[1] - hs[0]) * i / max(1, n - 1)) / r["box"]["w"], 5) for i in range(n)]

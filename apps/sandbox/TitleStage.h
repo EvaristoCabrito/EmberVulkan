@@ -64,6 +64,7 @@ class TitleStage : public Stage {
     dl->AddRectFilled(a, b, IM_COL32(14, 14, 14, 255));  // .title-screen #0e0e0e
     if (const std::filesystem::path art = backdropFile(); uiImageLoaded(art))
       if (const UiImage* hero = uiImage(art)) imageCover(dl, *hero, a, b, 0.5f, 0.42f);
+    // The title keeps its darkening (the user, 2026-12-01: "devolver o escuro só para a title screen"); every other background is clear.
     verticalGradient(dl, a, b, {{0.0f, IM_COL32(8, 8, 8, 69)}, {0.36f, IM_COL32(10, 10, 10, 99)}, {0.72f, IM_COL32(10, 10, 10, 219)}, {1.0f, IM_COL32(14, 14, 14, 255)}});
   }
   // #title-loader's place: the menu column's left edge and its width.
@@ -319,7 +320,7 @@ class TitleStage : public Stage {
   std::vector<std::filesystem::path> titleArt() const { return artFiles(paths_.artRoot); }
 
  public:
-  static std::filesystem::path backdropFile() { return "content/backdrops/title-bg.jpg"; }
+  static std::filesystem::path backdropFile() { return "content/backdrops/title-bg-v02.jpg"; }
   // The title's background first (the screen shows it as soon as it is in), then the rest.
   static std::vector<std::filesystem::path> artFiles(const std::filesystem::path& artRoot) {
     std::vector<std::filesystem::path> files;
@@ -361,7 +362,7 @@ class TitleStage : public Stage {
     const ImVec2 a{0, 0}, b = size;
     dl->AddRectFilled(a, b, IM_COL32(8, 10, 13, 255));
     if (const UiImage* board = uiImage(paths_.artRoot / "game/ui/old-ember-save-board.png")) imageCover(dl, *board, a, b, 0.5f, 0.5f);
-    dl->AddRectFilled(a, b, IM_COL32(0, 0, 0, 51));  // .save-slots-wash
+    // (no .save-slots-wash: no darkening over background art, the user 2026-12-01)
     // header
     const float headerH = 4.4f * rem_;
     dl->AddRectFilled(a, {b.x, headerH}, IM_COL32(0, 0, 0, 51));

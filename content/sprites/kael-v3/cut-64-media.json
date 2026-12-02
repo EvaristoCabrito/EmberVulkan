@@ -2229,10 +2229,10 @@
    "clip": "move",
    "pose": "walk",
    "kind": "walk",
-   "src": "build/video-cut/kael-v3d/walk",
-   "video": "Attachments/KaelV3/supersize/WalkRight.mp4",
-   "first": 16,
-   "last": 110,
+   "src": "build/video-cut/kael-v3e/walk",
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkRightColorMatch.mp4",
+   "first": 2,
+   "last": 141,
    "mode": "loop",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -2593,17 +2593,18 @@
     ]
    },
    "scaleTo": 610,
-   "version": "media64-v1121",
-   "maxLoop": "REGRA MÁXIMA (AGENTS.md; the user, 2026-11-27: \"não é inteiro é o maior loop possível\", \"o walk dele é uma bosta\"): the biggest loop of one take, the longest stretch that joins without a jump (seamless-loops.py's measure, 2026-11-27)"
+   "version": "media64-r1201",
+   "why": "the user, 2026-12-01: KaelWalkLeftLoop + KaelWalkRightColorMatch, KaelIsometric for the 3/4 (\"lets prepare this set of walks with priority\"); the loop by maior_loop.py",
+   "maiorLoop": "o maior loop seamless (tools/scripts/sprites/maior_loop.py, o procedimento de 2026-11-29)"
   },
   {
    "clip": "move-left",
    "pose": "walkLeft",
    "kind": "walk",
-   "src": "build/video-cut/kael-v3d/walk-left",
-   "video": "Attachments/KaelV3/supersize/WalkLeft.mp4",
-   "first": 0,
-   "last": 117,
+   "src": "build/video-cut/kael-v3e/walk-left",
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkLeftLoop.mp4",
+   "first": 2,
+   "last": 141,
    "mode": "loop",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -2944,8 +2945,9 @@
     ]
    },
    "scaleTo": 610,
-   "version": "media64-v1121",
-   "maxLoop": "the longest seamless loop of the stretch (seamless-loops.py, 2026-11-26)"
+   "version": "media64-r1201",
+   "why": "the user, 2026-12-01: KaelWalkLeftLoop + KaelWalkRightColorMatch, KaelIsometric for the 3/4 (\"lets prepare this set of walks with priority\"); the loop by maior_loop.py",
+   "maiorLoop": "o maior loop seamless (tools/scripts/sprites/maior_loop.py, o procedimento de 2026-11-29)"
   },
   {
    "clip": "special",
@@ -6963,7 +6965,7 @@
    "impactFrame": 36,
    "mode": "once",
    "bodyAt": -0.1902,
-   "version": "media64-v1121",
+   "version": "media64-r1201",
    "scaleTo": 610,
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
@@ -7338,20 +7340,33 @@
      58
     ],
     "why": "the user, 2026-11-21: \"the lightning doesnt end at his edges\": the arcs kept past his body (the matte drops them)"
+   },
+   "edgeDefringe": {
+    "region": [
+     800,
+     40,
+     1110,
+     250
+    ],
+    "frames": [
+     11,
+     58
+    ],
+    "why": "the user, 2026-12-01: \"clear the white around his head during his special\"; \"just around the head dont touch the rest\""
    }
   },
   {
    "clip": "move-down-left",
    "pose": "walkDownLeft",
-   "src": "build/video-cut/kael-v3d/walk-34",
-   "video": "Attachments/KaelV3/Kael34ignoreheadtilt.mp4",
-   "first": 44,
-   "last": 123,
+   "src": "build/video-cut/kael-v3e/walk-34",
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelIsometric.mp4",
+   "first": 9,
+   "last": 130,
    "mode": "loop",
-   "why": "his three-quarter walk to the left (Kael34ignoreheadtilt, the user 2026-11-27), the biggest seamless loop of 32-142 (44-123; 0-31 left out: the head turns, \"não pode ter head tilt\"); pose walkDownLeft",
+   "why": "the user, 2026-12-01: KaelWalkLeftLoop + KaelWalkRightColorMatch, KaelIsometric for the 3/4 (\"lets prepare this set of walks with priority\"); the loop by maior_loop.py",
    "kind": "walk",
    "scaleTo": 610,
-   "version": "media64-v1121",
+   "version": "media64-r1201",
    "colorMatch": {
     "reference": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
     "frames": "44:123",
@@ -7677,7 +7692,8 @@
       0.932472
      ]
     ]
-   }
+   },
+   "maiorLoop": "o maior loop seamless (tools/scripts/sprites/maior_loop.py, o procedimento de 2026-11-29)"
   }
  ],
  "edgeKey": true,
@@ -7715,7 +7731,10 @@
    "build/video-cut/redo-sonnet/kael-v3d__emote06": "0:239",
    "build/video-cut/kael-1080/turn": "0:8",
    "build/video-cut/redo-sonnet/kael-1080__special": "0:4,62:93",
-   "build/video-cut/redo-sonnet/kael-1080__turnfinal": "24:30"
+   "build/video-cut/redo-sonnet/kael-1080__turnfinal": "24:30",
+   "build/video-cut/kael-v3e/walk": "0:142",
+   "build/video-cut/kael-v3e/walk-left": "0:142",
+   "build/video-cut/kael-v3e/walk-34": "0:142"
   }
  },
  "result": "cut-result-64-media.json",

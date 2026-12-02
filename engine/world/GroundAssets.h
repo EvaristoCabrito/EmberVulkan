@@ -230,6 +230,12 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     // 2K colour map; ~16 boards, ~2.2 m across) on the salão's plains and the Andar II's nave, over their baked art.
     {"inn-planks-v01", "plains", "ember-inn-planks-plains-v01", "content/ground/inn-planks-037a-v01.png", 3.4f, true},
     {"inn-planks-v01", "nave", "ember-inn-planks-nave-v01", "content/ground/inn-planks-037a-v01.png", 3.4f, true},
+    // Mordavian Woods: each dungeon floor has its own seamless, photographic limestone ground on ruins cells.
+    {"mordavian-woods-floor-1-v01", "ruins", "ember-mordavian-woods-floor-1-v01-ruins", "content/ground/mordavian-woods-floor-1-v01.png", 4.0f, true},
+    {"mordavian-woods-floor-2-v01", "ruins", "ember-mordavian-woods-floor-2-v01-ruins", "content/ground/mordavian-woods-floor-2-v01.png", 4.0f, true},
+    {"mordavian-woods-floor-3-v01", "ruins", "ember-mordavian-woods-floor-3-v01-ruins", "content/ground/mordavian-woods-floor-3-v01.png", 4.0f, true},
+    {"mordavian-woods-floor-4-v01", "ruins", "ember-mordavian-woods-floor-4-v01-ruins", "content/ground/mordavian-woods-floor-4-v01.png", 4.0f, true},
+    {"mordavian-woods-floor-5-v01", "ruins", "ember-mordavian-woods-floor-5-v01-ruins", "content/ground/mordavian-woods-floor-5-v01.png", 4.0f, true},
 };
 
 inline std::string skyMoonAsset(std::string_view phase) { return "sky/moon/" + std::string(phase) + ".tex"; }

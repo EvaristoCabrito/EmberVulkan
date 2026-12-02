@@ -4,7 +4,7 @@
  "version": "cine-r01",
  "figureUnits": 2.66,
  "edgeKey": true,
- "scaleNote": "idle: floor row 1058, standing 1013 px (rest 0-142); casting: floor row 1058, standing 1012 px (rest 0-12); walk: floor row 1851, standing 1750 px (rest 37-189); hit: floor row 1888, standing 1829 px (rest 0-11); counter: floor row 1000, standing 867 px (rest 0-5); fall: floor row 1005, standing 885 px (rest 0-53); turn: floor row 1022, standing 913 px (rest 0-23); startled: floor row 1889, standing 1830 px (rest 0-24); updown: floor row 1071, standing 1000 px (rest 0-239), 5 rest frames touching top/bottom; cast: still frames trimmed, 0-93 -> 8-93; counter-staff: still frames trimmed, 6-92 -> 16-92; fall: still frames trimmed, 54-130 -> 54-106; turn-back: still frames trimmed, 24-112 -> 26-112; emote01: still frames trimmed, 0-72 -> 26-71",
+ "scaleNote": "idle: floor row 1058, standing 1013 px (rest 0-142); casting: floor row 1058, standing 1012 px (rest 0-12); walk: floor row 1851, standing 1750 px (rest 37-189); hit: floor row 1888, standing 1829 px (rest 0-11); counter: floor row 1000, standing 867 px (rest 0-5); fall: floor row 1005, standing 885 px (rest 0-53); turn: floor row 1022, standing 913 px (rest 0-23); startled: floor row 1889, standing 1830 px (rest 0-24); updown: floor row 1071, standing 1000 px (rest 0-239), 5 rest frames touching top/bottom; walk34: floor row 1024, standing 972 px (rest 0-142); cast: still frames trimmed, 0-93 -> 8-93; counter-staff: still frames trimmed, 6-92 -> 16-92; fall: still frames trimmed, 54-130 -> 54-106; turn-back: still frames trimmed, 24-112 -> 26-112; emote01: still frames trimmed, 0-72 -> 26-71",
  "light": {
   "why": "docs/SPRITE_STANDARD.md: every video to the idle's light; a creature, so the grade is the identity",
   "reference": "build/video-cut/isolde-v2/idle 0:142",
@@ -27,7 +27,8 @@
    "build/video-cut/redo-sonnet/isolde-1080__fall2": "0:53",
    "build/video-cut/redo-sonnet/isolde-1080__turnfinal": "0:23",
    "build/video-cut/redo-sonnet/isolde-1080__startled": "0:24",
-   "build/video-cut/isolde-veo/updown": "0:239"
+   "build/video-cut/isolde-veo/updown": "0:239",
+   "build/video-cut/isolde-v2/walk34": "0:142"
   }
  },
  "clips": [
@@ -637,7 +638,7 @@
    "kind": "stand",
    "src": "build/video-cut/isolde-v2/casting",
    "video": "Attachments/Isolde/V2/IsoldeV2Casting.mp4",
-   "first": 8,
+   "first": 0,
    "last": 93,
    "mode": "once",
    "floorRow": 1058,
@@ -942,7 +943,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")"
   },
   {
    "clip": "move",
@@ -4437,6 +4439,342 @@
      ],
      [
       0.973445,
+      0.994269
+     ]
+    ]
+   },
+   "scaleTo": 610
+  },
+  {
+   "clip": "move-down-left",
+   "pose": "walkDownLeft",
+   "kind": "walk",
+   "src": "build/video-cut/isolde-v2/walk34",
+   "video": "C:/Users/evari/Desktop/Characters/Isolde/IsoldeV2/Isolde34Walk.mp4",
+   "first": 0,
+   "last": 142,
+   "mode": "loop",
+   "floorRow": 1024,
+   "figurePx": 972.0,
+   "inPlace": true,
+   "colorMatch": {
+    "reference": "build/video-cut/isolde-v2/idle 0:142 + the set's grade (match_set_light.py)",
+    "frames": "0:142",
+    "r": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.000304,
+      0.0
+     ],
+     [
+      0.000607,
+      2.1e-05
+     ],
+     [
+      0.001214,
+      7.1e-05
+     ],
+     [
+      0.001518,
+      0.000147
+     ],
+     [
+      0.002732,
+      0.000362
+     ],
+     [
+      0.004025,
+      0.000654
+     ],
+     [
+      0.005182,
+      0.001216
+     ],
+     [
+      0.006995,
+      0.001974
+     ],
+     [
+      0.008568,
+      0.003029
+     ],
+     [
+      0.01096,
+      0.004998
+     ],
+     [
+      0.012983,
+      0.006968
+     ],
+     [
+      0.015209,
+      0.010352
+     ],
+     [
+      0.017642,
+      0.014702
+     ],
+     [
+      0.019382,
+      0.020115
+     ],
+     [
+      0.023153,
+      0.026672
+     ],
+     [
+      0.027321,
+      0.036576
+     ],
+     [
+      0.031896,
+      0.048469
+     ],
+     [
+      0.039546,
+      0.065469
+     ],
+     [
+      0.049707,
+      0.092913
+     ],
+     [
+      0.07036,
+      0.139815
+     ],
+     [
+      0.099899,
+      0.221347
+     ],
+     [
+      0.144128,
+      0.331334
+     ],
+     [
+      0.242281,
+      0.604457
+     ],
+     [
+      0.337164,
+      0.840937
+     ],
+     [
+      0.473532,
+      0.961872
+     ],
+     [
+      0.564712,
+      0.986809
+     ],
+     [
+      0.672443,
+      0.998024
+     ]
+    ],
+    "g": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.000304,
+      6e-06
+     ],
+     [
+      0.000607,
+      2.1e-05
+     ],
+     [
+      0.001518,
+      7.4e-05
+     ],
+     [
+      0.002428,
+      0.000253
+     ],
+     [
+      0.003035,
+      0.000517
+     ],
+     [
+      0.004025,
+      0.001049
+     ],
+     [
+      0.005182,
+      0.001489
+     ],
+     [
+      0.006512,
+      0.00237
+     ],
+     [
+      0.008023,
+      0.003576
+     ],
+     [
+      0.009134,
+      0.005168
+     ],
+     [
+      0.01096,
+      0.007201
+     ],
+     [
+      0.012983,
+      0.010689
+     ],
+     [
+      0.014444,
+      0.013951
+     ],
+     [
+      0.016807,
+      0.01924
+     ],
+     [
+      0.019382,
+      0.025682
+     ],
+     [
+      0.023153,
+      0.035459
+     ],
+     [
+      0.030713,
+      0.049856
+     ],
+     [
+      0.045186,
+      0.08419
+     ],
+     [
+      0.066626,
+      0.138561
+     ],
+     [
+      0.093059,
+      0.220506
+     ],
+     [
+      0.155926,
+      0.413202
+     ],
+     [
+      0.212231,
+      0.575422
+     ],
+     [
+      0.309469,
+      0.836184
+     ],
+     [
+      0.376262,
+      0.932475
+     ],
+     [
+      0.48515,
+      0.994854
+     ]
+    ],
+    "b": [
+     [
+      0.0,
+      0.0
+     ],
+     [
+      0.000607,
+      2.3e-05
+     ],
+     [
+      0.001214,
+      2.3e-05
+     ],
+     [
+      0.001821,
+      0.000163
+     ],
+     [
+      0.002732,
+      0.000402
+     ],
+     [
+      0.003677,
+      0.000915
+     ],
+     [
+      0.004777,
+      0.001593
+     ],
+     [
+      0.006049,
+      0.002533
+     ],
+     [
+      0.006995,
+      0.003819
+     ],
+     [
+      0.008568,
+      0.005512
+     ],
+     [
+      0.01033,
+      0.008506
+     ],
+     [
+      0.012286,
+      0.011374
+     ],
+     [
+      0.013702,
+      0.016118
+     ],
+     [
+      0.015996,
+      0.022005
+     ],
+     [
+      0.019382,
+      0.029116
+     ],
+     [
+      0.025187,
+      0.04222
+     ],
+     [
+      0.036889,
+      0.070937
+     ],
+     [
+      0.05448,
+      0.117298
+     ],
+     [
+      0.08022,
+      0.194197
+     ],
+     [
+      0.132868,
+      0.354537
+     ],
+     [
+      0.177888,
+      0.507404
+     ],
+     [
+      0.258183,
+      0.762627
+     ],
+     [
+      0.318547,
+      0.898434
+     ],
+     [
+      0.428691,
       0.994269
      ]
     ]

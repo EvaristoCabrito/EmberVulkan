@@ -31,36 +31,36 @@
   },
   "move": {
    "video": "Attachments/Voss/VossWalkRightV3.mp4",
-   "first": 14,
-   "last": 101,
+   "first": 10,
+   "last": 228,
    "colorMatch": "build/video-cut/voss-veo/idle 16:120",
-   "loopFirst": 14,
-   "loopLast": 101,
+   "loopFirst": 10,
+   "loopLast": 228,
    "seamSteps": NaN,
    "bootRow": 998,
    "bodyDrift": [
-    -18,
-    9
+    -15,
+    15
    ],
-   "figurePx": 899.0,
-   "frames": 88,
+   "figurePx": 898.0,
+   "frames": 219,
    "frameMs": 41.666666666666664,
    "nat": [
-    634,
-    951
+    648,
+    958
    ],
    "crop": [
     5,
-    5,
-    623,
-    942
+    6,
+    637,
+    947
    ],
    "box": {
-    "w": 1.89495,
-    "h": 2.84242,
-    "foot": 0.02391
+    "w": 1.93895,
+    "h": 2.86653,
+    "foot": 0.02693
    },
-   "pattern": "content/sprites/voss-veo/move-r03/move-{}.png"
+   "pattern": "content/sprites/voss-veo/move-r04/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",

@@ -94,3 +94,37 @@ Preserve the supplied reference exactly, maintaining the original design, anatom
 
 Audio: only his own sound effects (the rustle of fur and leather, a long fierce howl). No music, soundtrack, narration, or dialogue.
 ```
+
+## 8. GaramWalk34Left — andar 3/4 para a esquerda (6 s; o usuário, 2026-12-02: "make a walk 3/4 left 6 seconds that could work for both human and werewolf form")
+The same prompt for both forms (the reference picture decides which one): the walk words of 5, one direction, no turn, no frame zero
+(docs/VEO_PROMPTS.md: the 3/4 walk, frame zero point 4); the background by rule 12 (a dark character: light grey).
+```
+LOOP Garam Walk 3/4 Left — 6 seconds: from the very first frame he is already seen in three-quarter view, facing toward the camera and the lower left of the picture, and he walks in place in that direction, as if on a treadmill: his body stays in the center of the picture while his legs and arms move in a steady, heavy, natural walking rhythm at a constant pace, everything he carries held as in the reference image. He does not turn around at any moment. He is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. Everything he carries stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. He occupies no more than 45% of the frame height, centered, with generous empty space on all four sides. His whole body and everything he carries, every weapon tip included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only his own sound effects (heavy footsteps on the floor, the creak of leather, the rattle of his gear). No music, soundtrack, narration, or dialogue.
+```
+
+## 9. GaramWolfWalk34Left — andar 3/4 para a esquerda dos lobos (6 s; o usuário, 2026-12-02: "now a walk 3/4 that I could use for both wolves")
+The same prompt for the Full Wolf and the Red Wolf (the reference picture decides which one): 8 on four legs (the four-legged walk words
+of the Zombie Dog, docs/UPDOWN_WALK_PROMPTS.md), one direction, no turn, no frame zero; the background by rule 12 (dark fur: light grey).
+```
+LOOP Garam Wolf Walk 3/4 Left — 6 seconds: from the very first frame he is already seen in three-quarter view, facing toward the camera and the lower left of the picture, and he walks in place in that direction on all four legs, as if on a treadmill: his body stays in the center of the picture while his four legs move in a steady, heavy, natural walking rhythm at a constant pace, his head carried low and forward. He does not turn around at any moment. He is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. He occupies no more than 45% of the frame height, centered, with generous empty space on all four sides. His whole body, from the tip of his muzzle to the tip of his tail, stays fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only his own sound effects (heavy padding paws and claws on the floor, low growls). No music, soundtrack, narration, or dialogue.
+```

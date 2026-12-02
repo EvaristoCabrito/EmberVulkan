@@ -4,7 +4,7 @@
 // renderer read them every frame. A battle already open takes later changes through MapStage::applyGfx.
 
 #include "DevGfxSettings.h"
-#include "MapStage.h"
+#include "MapStage-target-area-terrain-v01.h"
 #include "render/Renderer.h"
 
 namespace ember {

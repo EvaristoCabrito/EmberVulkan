@@ -636,6 +636,23 @@ float3 sunGlare002(MeshFrame f, AtmosphereFrame a, float3 dir) {
   const float rays = (pow(abs(cos(phi * 6.0)), 40.0) * 0.6 + pow(abs(cos(phi * 3.0 + 0.5)), 14.0) * 0.4) * 0.16 * exp(-beyond / 3.5) * step(r, angle);
   return gold * (glow + rays) * through * low * a.skyScale / max(f.exposure, 1e-9);
 }
+// The sky round the sun held under the display's white (2026-12-01; the user, a picture of the 09:52 winter sun, a pale disc lost in
+// a sky burned white from edge to edge: "ESSE SOL ESTA UMA BOSTA E VOCE VAI MELHORAR ELE AGORA A TODO CUSTO"). With the sun low the
+// air and the clouds round it come to several times white, and on white the disc, the gold glow and the rays have nothing to show
+// against. So the clear sky round the sun (never the disc, and never the clouds: held too they went grey, and the user allows no dark
+// cloud) is soft-clipped to 0.6 x white, fully at the sun and fading with the angle from it (1 / e at 0.5 rad), its colour kept; far
+// from the sun, and wherever the sky is already darker than that, nothing changes. The disc, the clouds and the glare come after it
+// (skyBackground), so the gold and the rays read again.
+float3 sunVeil002(MeshFrame f, AtmosphereFrame a, float3 dir, float3 radiance) {
+  if (a.sunDisc == 0 || a.sunDirection.y < -0.03) return radiance;
+  const float angle = acos(clamp(dot(dir, a.sunDirection), -1.0, 1.0));
+  const float r = a.sunTanRadius > 0.0 ? atan(a.sunTanRadius) : 0.00465;
+  const float w = exp(-angle / 0.5) * smoothstep(r, r * 1.6, angle) * smoothstep(-0.03, 0.03, a.sunDirection.y);
+  const float ceiling = 0.6 * a.skyScale / max(f.exposure, 1e-9);
+  const float luma = dot(radiance, float3(0.2126, 0.7152, 0.0722));
+  const float held = ceiling * (1.0 - exp(-luma / ceiling));
+  return radiance * lerp(1.0, held / max(luma, 1e-9), w);
+}
 
 // The night sky held under the board (the user, 2026-11-10: "coloca alguma máscara nesse céu, não existe esse brilho", "o céu brilha
 // mais que um estádio e o jogo continua um breu"): the galaxy painting and the clouds over it darkened, the moon's veil and its glow
@@ -653,7 +670,7 @@ float3 skyBackground(MeshFrame f, uint2 pixel) {
     // the moon's small disc: the real one is a dot the player never finds) with a soft corona around it; or look 001.
     const float c = dot(dir, a.sunDirection);
     if (sunLook == 2u) {
-      radiance += sunDisc002(f, a, dir, pixelAngle) * a.skyScale;
+      radiance = sunVeil002(f, a, dir, radiance) + sunDisc002(f, a, dir, pixelAngle) * a.skyScale;  // the clear sky alone is held: never the clouds
     } else if (sunLook == 1u) {
       radiance += sunLook001(a, dir, pixelAngle, a.sunDisc, a.sunTanRadius, atmoMoonDirection(f.atmosphere), atmoMoonLight(f.atmosphere)) * a.skyScale;
     } else if (a.sunDisc != 0 && a.sunDirection.y > -0.02) {

@@ -6,9 +6,12 @@
 #include <chrono>
 #include <fstream>
 
+#include "core/StartupProgress.h"
 #include "rhi/VulkanContext.h"
 
 namespace ember {
+
+void savePipelineCacheNow(VulkanContext& context);  // VulkanContext.cpp
 
 VkShaderModule loadShader(VulkanContext& context, const std::string& name) {
   const std::string path = std::string(SDL_GetBasePath()) + "shaders/" + name + ".spv";
@@ -30,6 +33,11 @@ VkShaderModule loadShader(VulkanContext& context, const std::string& name) {
 
 namespace {
 std::string entryOf(const std::string& shader) { return shader.substr(shader.find('.') + 1); }
+// A pipeline the driver had to compile (a changed shader: seconds, minutes on a busy PC) goes to the disk cache at once, not only
+// when the game closes: a game shut before the end (2026-12-01, stuck on "preparando os gráficos") compiled it again every time.
+void keepSlowPipeline(VulkanContext& context, double ms) {
+  if (ms >= 500.0) savePipelineCacheNow(context);
+}
 }  // namespace
 
 VkPipeline createComputePipeline(VulkanContext& context, VkPipelineLayout layout, const std::string& shader) {
@@ -41,9 +49,12 @@ VkPipeline createComputePipeline(VulkanContext& context, VkPipelineLayout layout
   VkPipeline pipeline;
   const auto started = std::chrono::steady_clock::now();
   logInfo("pipeline compute: {} creating", shader);
+  startup::beginStep(shader);
   VK_CHECK(vkCreateComputePipelines(context.device, context.pipelineCache, 1, &info, nullptr, &pipeline));
-  logInfo("pipeline compute: {} ready in {:.0f} ms", shader,
-          std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count());
+  const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
+  startup::endStep(ms);
+  logInfo("pipeline compute: {} ready in {:.0f} ms", shader, ms);
+  keepSlowPipeline(context, ms);
   vkDestroyShaderModule(context.device, module, nullptr);
   return pipeline;
 }
@@ -138,9 +149,13 @@ VkPipeline createGraphicsPipeline(VulkanContext& context, VkPipelineLayout layou
   VkPipeline pipeline;
   const auto started = std::chrono::steady_clock::now();
   logInfo("pipeline graphics: {} + {} creating", desc.vertexShader.empty() ? desc.meshShader : desc.vertexShader, desc.fragmentShader);
+  startup::beginStep(desc.fragmentShader.empty() ? (desc.vertexShader.empty() ? desc.meshShader : desc.vertexShader) : desc.fragmentShader);
   VK_CHECK(vkCreateGraphicsPipelines(context.device, context.pipelineCache, 1, &info, nullptr, &pipeline));
+  const double ms = std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count();
+  startup::endStep(ms);
   logInfo("pipeline graphics: {} + {} ready in {:.0f} ms", desc.vertexShader.empty() ? desc.meshShader : desc.vertexShader,
-          desc.fragmentShader, std::chrono::duration<double, std::milli>(std::chrono::steady_clock::now() - started).count());
+          desc.fragmentShader, ms);
+  keepSlowPipeline(context, ms);
   for (VkShaderModule module : modules) vkDestroyShaderModule(context.device, module, nullptr);
   return pipeline;
 }

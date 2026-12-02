@@ -987,7 +987,7 @@
    "kind": "stand",
    "src": "build/video-cut/vespera-v3/pain",
    "video": "Attachments/Vespera/VesperaPainReact.mp4",
-   "first": 7,
+   "first": 0,
    "last": 93,
    "mode": "once",
    "floorRow": 1079,
@@ -1315,7 +1315,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "death",
@@ -1323,8 +1324,8 @@
    "kind": "stand",
    "src": "build/video-cut/vespera-v3/fall",
    "video": "Attachments/Vespera/VesperaFall.mp4",
-   "first": 17,
-   "last": 99,
+   "first": 0,
+   "last": 142,
    "mode": "once",
    "floorRow": 1079,
    "figurePx": 1051.0,
@@ -1648,7 +1649,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "turn-back",
@@ -1656,8 +1658,8 @@
    "kind": "stand",
    "src": "build/video-cut/vespera-v3/turnwalk",
    "video": "Attachments/Vespera/VesperaTurnAroundWalkUpandDown.mp4",
-   "first": 15,
-   "last": 36,
+   "first": 0,
+   "last": 38,
    "mode": "once",
    "floorRow": 1079,
    "figurePx": 1051.0,
@@ -2008,7 +2010,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "move-up",
@@ -3096,7 +3099,7 @@
    "kind": "stand",
    "src": "build/video-cut/vespera-v3/holy",
    "video": "Attachments/Vespera/VesperaHolyStrike.mp4",
-   "first": 11,
+   "first": 0,
    "last": 132,
    "mode": "once",
    "floorRow": 1079,
@@ -3433,7 +3436,6 @@
      ]
     ]
    },
-   "scaleTo": 610,
    "lightKey": {
     "frames": [
      30,
@@ -3442,7 +3444,9 @@
     "knee": 0.08,
     "gain": 1.0,
     "why": "the holy light (the ring on the mace, the pillar, the rays, the sparks) kept as light; the matte keeps only her body"
-   }
+   },
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "move-down-left",
@@ -3810,8 +3814,8 @@
    "kind": "stand",
    "src": "build/video-cut/vespera-v3/shield-def",
    "video": "Attachments/Vespera/VesperaShieldDEF.mp4",
-   "first": 11,
-   "last": 72,
+   "first": 0,
+   "last": 93,
    "mode": "once",
    "floorRow": 1079,
    "figurePx": 1050.0,
@@ -4154,7 +4158,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "shield-bash",
@@ -4162,7 +4167,7 @@
    "kind": "stand",
    "src": "build/video-cut/vespera-v3/shield-bash",
    "video": "Attachments/Vespera/VesperaShiledBash.mp4",
-   "first": 7,
+   "first": 0,
    "last": 93,
    "mode": "once",
    "floorRow": 1079,
@@ -4494,7 +4499,8 @@
      ]
     ]
    },
-   "scaleTo": 610
+   "scaleTo": 610,
+   "stillFramesBack": "the user, 2026-12-01: \"desfazer aquilo para todos do quadro parado não deu certo\""
   },
   {
    "clip": "move-left",

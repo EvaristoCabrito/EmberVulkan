@@ -173,3 +173,118 @@ Preserve the supplied reference exactly, maintaining the original design, anatom
 
 Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
 ```
+
+## 12. Walk Left and Right (10 s, 5 + 5; the user, 2026-12-01: "make a 5 / 5 walk left and right prompt for Isolde")
+The walk model of docs/APPARITION_PROMPTS.md 6 (no frame zero for walks, no turning, a straight cut at 5 s); the background by rule 12
+(a dark character: light grey). The staff stays in her right hand in both halves (her other videos).
+```
+LOOP Isolde Walk Left and Right — 10 seconds: from the very first frame she is already in full side profile facing the LEFT side of the picture, and for the first five seconds she walks in place toward the LEFT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a steady, natural walking rhythm at a constant pace, the staff held upright in her right hand; then the shot cuts straight to her already in full side profile facing the RIGHT side of the picture, and for the last five seconds she walks in place toward the RIGHT side with the same steady rhythm, her body staying in the center of the picture, the staff still held upright in her right hand. She does not turn around at any moment. In each half she is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, and the last step of each half is the same step as its first, so each half loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk left and right, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
+
+
+## 13. Walk Left and Walk Right, each alone, 6 s and 10 s (the user, 2026-12-01: "make them separated walk left and walk right 6 seconds and 10 seconds versions")
+Section 12's walk, one side per video: no cut, no turn, no frame zero; the staff in her right hand; light grey wall (rule 12).
+
+### 13.1 Walk Left (6 s)
+```
+LOOP Isolde Walk Left — 6 seconds: from the very first frame she is already in full side profile facing the LEFT side of the picture, and for all six seconds she walks in place toward the LEFT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a steady, natural walking rhythm at a constant pace, the staff held upright in her right hand. She does not turn around at any moment. She is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
+
+### 13.2 Walk Left (10 s)
+```
+LOOP Isolde Walk Left — 10 seconds: from the very first frame she is already in full side profile facing the LEFT side of the picture, and for all ten seconds she walks in place toward the LEFT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a steady, natural walking rhythm at a constant pace, the staff held upright in her right hand. She does not turn around at any moment. She is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
+
+### 13.3 Walk Right (6 s)
+```
+LOOP Isolde Walk Right — 6 seconds: from the very first frame she is already in full side profile facing the RIGHT side of the picture, and for all six seconds she walks in place toward the RIGHT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a steady, natural walking rhythm at a constant pace, the staff held upright in her right hand. She does not turn around at any moment. She is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
+
+### 13.4 Walk Right (10 s)
+```
+LOOP Isolde Walk Right — 10 seconds: from the very first frame she is already in full side profile facing the RIGHT side of the picture, and for all ten seconds she walks in place toward the RIGHT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a steady, natural walking rhythm at a constant pace, the staff held upright in her right hand. She does not turn around at any moment. She is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use a plain, evenly illuminated light neutral-gray background and matching floor, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns white, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
+
+
+## 14. Walk Left / Walk Right, 6 s, on a white reference (the user, 2026-12-02: "fix this prompt ... the reference is white, also she is walking to slow"; then "now do an updated walk to the right in the same way")
+Section 13's walk with only the two things he named changed: the background the reference's white (it never turns gray) and a brisker pace. IsoldeLeftAgain came from 14.1.
+
+### 14.1 Walk Left (6 s)
+```
+LOOP Isolde Walk Left — 6 seconds: from the very first frame she is already in full side profile facing the LEFT side of the picture, and for all six seconds she walks in place toward the LEFT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a brisk, natural walking rhythm at a constant, quicker pace, the staff held upright in her right hand. She does not turn around at any moment. She is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use the same plain, evenly illuminated white background and matching floor as the reference image, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns gray, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
+
+### 14.2 Walk Right (6 s)
+```
+LOOP Isolde Walk Right — 6 seconds: from the very first frame she is already in full side profile facing the RIGHT side of the picture, and for all six seconds she walks in place toward the RIGHT side, as if on a treadmill: her body stays in the center of the picture while her legs and her cloak move in a brisk, natural walking rhythm at a constant, quicker pace, the staff held upright in her right hand. She does not turn around at any moment. She is already walking at the first moment and keeps walking to the last moment, never slowing down and never stopping, walking in place the same way, with the first and last frame matched so it loops seamlessly. The staff stays rigid and keeps exactly the same shape and length the whole time, never bending, morphing or changing, and it is never lifted higher than in the reference image. One single walk, with no additional movements. LOOP
+
+Nothing else appears on screen at any moment: no attacker, no other person, no projectile, no arrow, no flash, no spark, no effect.
+
+CRITICAL FRAMING — ABSOLUTE PRIORITY: wide 16:9 landscape, an extreme wide, zoomed-out full-body shot from the first frame. She occupies no more than 45% of the frame height, centered, with generous empty space on all four sides, including above the head of the staff. Her whole body and everything she carries, the whole staff included, stay fully inside the frame in every frame, at the same size. The camera never moves: no zoom, pan, tracking, cropping, reframing, rotation, or perspective change.
+
+LIGHT AND COLOR — IDENTICAL IN EVERY VIDEO OF EVERY CHARACTER: the same fixed, soft, neutral white studio light (daylight, about 5600 K) evenly from the front and both sides; the face and body exactly as bright as in the reference; true natural colors exactly as in the reference, with no color grading, no tint, no warm or cool cast, no change in saturation or contrast; no colored, magical or glowing light on the character, no rim glow, no dramatic, moody or dark lighting, no flicker. The light and the colors never change from the first frame to the last.
+
+Preserve the supplied reference exactly, maintaining the original design, anatomy, proportions, equipment, and visual details without reinterpretation. Use the same plain, evenly illuminated white background and matching floor as the reference image, clearly lighter than the character, with clean photorealistic detail. The background keeps exactly the same brightness and color from the first frame to the last: it never turns gray, never brightens, never darkens and never changes color.
+
+Audio: only her own sound effects (her boots on the floor, the staff tapping the floor, the cloak swishing). No music, soundtrack, narration, or dialogue.
+```
