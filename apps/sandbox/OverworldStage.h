@@ -464,7 +464,7 @@ class OverworldStage : public Stage {
   static const char* ownHeroClass(const std::string& hero) {
     if (hero == "Garam") return "moonwarden";
     if (hero == "Vespera") return "swordsman";  // the Guerreira: mace and shield
-    return hero == "Isolde" || hero == "Selene" ? "conjurer" : nullptr;
+    return hero == "Isolde" || hero == "Isolde V1" || hero == "Selene" ? "conjurer" : nullptr;
   }
   int baseMaxHp(const std::string& hero) const {
     if (const int hp = world_.maxHp(save_, hero); hp > 0) return hp;
@@ -2345,6 +2345,217 @@ class OverworldStage : public Stage {
                   tr("Itens", "Items"), "identify", spells.canIdentify(save_, hero), [&, hero] { identifyHero_ = hero, fieldSpells_ = false; });
       }
     }
+    // The six of 2026-11-27 (ours, world/FieldSpells; the user: "um 6-pack de magias de campo para classes variadas, mage, conjurer e
+    // healer"): each a row like the Curandeiro's, cast at once. The icons are the user's to make (content/ui/spells/<name>.jpg);
+    // a row without one shows its text alone.
+    bool sixPack = false;
+    auto who = [&](const std::string& hero, int tier, const std::string& what) {
+      return std::format("{} ({} {}) · {} · {}x", hero, en ? "Lv" : "Nv", spells.levelOf(save_, hero), what, spells.usesLeft(save_, hero, tier));
+    };
+    for (const std::string& hero : spells.casters(save_, test(), "mage", ember::FieldSpells::kEyeUnlockLevel)) {
+      sixPack = true;
+      const int radius = ember::FieldSpells::eyeRadius(spells.levelOf(save_, hero)), hidden = spells.eyeHidden(save_, spells.levelOf(save_, hero));
+      healerRow(hero, "arcaneEye.jpg", tr("Olho Arcano", "Arcane Eye"),
+                who(hero, ember::FieldSpells::kEyeTier, en ? std::format("reveals radius {} ({} hidden)", radius, hidden) : std::format("revela raio {} ({} ocultos)", radius, hidden)),
+                tr("Revelar", "Reveal"), "eye", spells.canEye(save_, hero), [&, hero] {
+                  int revealed = 0;
+                  if (const std::optional<ember::Json> next = spells.castEye(save_, hero, &revealed)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} revealed {} hexes.", hero, revealed) : std::format("{} revelou {} hexes.", hero, revealed));
+                  } else {
+                    showHint(tr("Não foi possível lançar.", "Could not cast."));
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "mage", ember::FieldSpells::kVeilUnlockLevel)) {
+      sixPack = true;
+      const int days = ember::FieldSpells::alertDays(save_);
+      healerRow(hero, "illusoryVeil.jpg", tr("Véu Ilusório", "Illusory Veil"),
+                who(hero, ember::FieldSpells::kVeilTier,
+                    days > 0 ? (en ? std::format("ends the alert ({} days left)", days) : std::format("encerra o alerta ({} dias restantes)", days))
+                             : tr("sem alerta de emboscada agora", "no ambush alert now")),
+                tr("Ocultar", "Veil"), "veil", spells.canVeil(save_, hero), [&, hero] {
+                  if (const std::optional<ember::Json> next = spells.castVeil(save_, hero)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} veiled the party: the ambush alert is over.", hero) : std::format("{} ocultou o grupo: o alerta de emboscada acabou.", hero));
+                  } else {
+                    showHint(tr("Não foi possível lançar.", "Could not cast."));
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "conjurer", ember::FieldSpells::kForageUnlockLevel)) {
+      sixPack = true;
+      healerRow(hero, "foragerFamiliar.jpg", tr("Familiar Coletor", "Forager Familiar"),
+                who(hero, ember::FieldSpells::kForageTier,
+                    spells.potionRoom(save_, test()) ? tr("traz 1 poção para o grupo", "brings the party 1 potion") : tr("ninguém tem espaço para poções", "nobody has room for potions")),
+                tr("Coletar", "Forage"), "forage", spells.canForage(save_, hero, test()), [&, hero] {
+                  static std::mt19937 rng{std::random_device{}()};
+                  std::uniform_real_distribution<double> unit(0.0, 1.0);
+                  std::string potion, receiver;
+                  if (const std::optional<ember::Json> next = spells.castForage(save_, hero, test(), [&] { return unit(rng); }, &potion, &receiver)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{}'s familiar brought back: {} (to {}).", hero, potion, receiver)
+                                : std::format("O familiar de {} trouxe: {} (para {}).", hero, potion, receiver));
+                  } else {
+                    showHint(tr("Não foi possível lançar.", "Could not cast."));
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "conjurer", ember::FieldSpells::kLinkUnlockLevel)) {
+      sixPack = true;
+      healerRow(hero, "vitalLink.jpg", tr("Elo Vital", "Vital Link"),
+                who(hero, ember::FieldSpells::kLinkTier, tr("reparte o HP do grupo por igual", "shares the party's HP out evenly")), tr("Repartir", "Share"), "link",
+                spells.canLink(save_, hero, test()), [&, hero] {
+                  int percent = 0;
+                  if (const std::optional<ember::Json> next = spells.castLink(save_, hero, test(), &percent)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} linked the party: everyone at {}% HP.", hero, percent) : std::format("{} ligou o grupo: todos com {}% de HP.", hero, percent));
+                  } else {
+                    showHint(tr("Não foi possível lançar.", "Could not cast."));
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "healer", ember::FieldSpells::kPurifyUnlockLevel)) {
+      sixPack = true;
+      const int sick = spells.afflicted(save_, test());
+      healerRow(hero, "purify.jpg", tr("Purificar", "Purify"),
+                who(hero, ember::FieldSpells::kPurifyTier, en ? std::format("cures disease and poison ({} afflicted)", sick) : std::format("cura doença e veneno ({} afetados)", sick)),
+                tr("Purificar", "Purify"), "purify", spells.canPurify(save_, hero, test()), [&, hero] {
+                  int cured = 0;
+                  if (const std::optional<ember::Json> next = spells.castPurify(save_, hero, test(), &cured)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} purified {} of the party.", hero, cured) : std::format("{} purificou {} do grupo.", hero, cured));
+                  } else {
+                    showHint(tr("Não foi possível lançar.", "Could not cast."));
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "healer", ember::FieldSpells::kRaiseUnlockLevel)) {
+      sixPack = true;
+      const std::vector<std::string> down = spells.fallen(save_, test());
+      healerRow(hero, "raiseTheFallen.jpg", tr("Erguer o Caído", "Raise the Fallen"),
+                who(hero, ember::FieldSpells::kRaiseTier, down.empty() ? tr("ninguém caído", "nobody fallen") : (en ? std::format("{} back at 25% HP", down.front()) : std::format("{} de volta com 25% do HP", down.front()))),
+                tr("Erguer", "Raise"), "raise", spells.canRaise(save_, hero, test()), [&, hero] {
+                  std::string raised;
+                  if (const std::optional<ember::Json> next = spells.castRaise(save_, hero, test(), &raised)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} raised {}.", hero, raised) : std::format("{} ergueu {}.", hero, raised));
+                  } else {
+                    showHint(tr("Não foi possível lançar.", "Could not cast."));
+                  }
+                });
+    }
+    // The weapon classes' six of 2026-11-27 (ours, world/FieldSpells; the user: "agora um 6 pack de habilidades de campo para as
+    // outras classes"): the Vanguarda's, the Arqueiro's, the Lanceiro's, each a row cast at once.
+    auto couldNot = [&] { showHint(tr("Não foi possível usar.", "Could not use.")); };
+    for (const std::string& hero : spells.casters(save_, test(), "vanguard", ember::FieldSpells::kMarchUnlockLevel)) {
+      sixPack = true;
+      const int hexes = ember::FieldSpells::marchHexes(spells.levelOf(save_, hero)), active = ember::FieldSpells::marchLeft(save_);
+      const std::string state = active > 0 ? (en ? std::format(" · active: {} hexes", active) : std::format(" · ativa: {} hexes", active)) : std::string();
+      healerRow(hero, "forcedMarch.jpg", tr("Marcha Forçada", "Forced March"),
+                who(hero, ember::FieldSpells::kMarchTier, (en ? std::format("{} hexes at half the time", hexes) : std::format("{} hexes na metade do tempo", hexes))) + state,
+                tr("Marchar", "March"), "march", spells.canMarch(save_, hero), [&, hero] {
+                  if (const std::optional<ember::Json> next = spells.castMarch(save_, hero)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} set the pace: the next {} hexes take half the time.", hero, ember::FieldSpells::marchLeft(save_))
+                                : std::format("{} puxou a marcha: os próximos {} hexes levam metade do tempo.", hero, ember::FieldSpells::marchLeft(save_)));
+                  } else {
+                    couldNot();
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "vanguard", ember::FieldSpells::kDrillUnlockLevel)) {
+      sixPack = true;
+      const int count = spells.trainees(save_, test());
+      healerRow(hero, "fieldDrill.jpg", tr("Treino de Campo", "Field Drill"),
+                who(hero, ember::FieldSpells::kDrillTier, en ? std::format("3 training steps at once ({} training)", count) : std::format("3 passos de treino de uma vez ({} treinando)", count)),
+                tr("Treinar", "Drill"), "drill", spells.canDrill(save_, hero, test()), [&, hero] {
+                  int trained = 0;
+                  if (const std::optional<ember::Json> next = spells.castDrill(save_, hero, test(), &trained)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} drilled the party: {} trained.", hero, trained) : std::format("{} treinou o grupo: {} treinaram.", hero, trained));
+                  } else {
+                    couldNot();
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "archer", ember::FieldSpells::kHidesUnlockLevel)) {
+      sixPack = true;
+      const ember::FoodPower p = ember::FieldSpells::hidesPower(spells.levelOf(save_, hero));
+      healerRow(hero, "tanHides.jpg", tr("Curtir Peles", "Tan Hides"), who(hero, ember::FieldSpells::kHidesTier, std::format("{}D{} Gold", p.dice, p.faces)), tr("Curtir", "Tan"), "hides",
+                spells.canHides(save_, hero), [&, hero] {
+                  static std::mt19937 rng{std::random_device{}()};
+                  std::uniform_real_distribution<double> unit(0.0, 1.0);
+                  int gold = 0;
+                  if (const std::optional<ember::Json> next = spells.castHides(save_, hero, [&] { return unit(rng); }, &gold)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} sold hides: +{} Gold.", hero, gold) : std::format("{} vendeu peles: +{} Gold.", hero, gold));
+                  } else {
+                    couldNot();
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "archer", ember::FieldSpells::kTrailUnlockLevel)) {
+      sixPack = true;
+      const int hexes = ember::FieldSpells::trailHexes(spells.levelOf(save_, hero)), active = ember::FieldSpells::trailLeft(save_);
+      const std::string state = active > 0 ? (en ? std::format(" · active: {} hexes", active) : std::format(" · ativa: {} hexes", active)) : std::string();
+      healerRow(hero, "hiddenTrail.jpg", tr("Trilha Oculta", "Hidden Trail"),
+                who(hero, ember::FieldSpells::kTrailTier, (en ? std::format("{} hexes: road encounters take nothing", hexes) : std::format("{} hexes: encontros de estrada não tiram nada", hexes))) + state,
+                tr("Ocultar", "Hide"), "trail", spells.canTrail(save_, hero), [&, hero] {
+                  if (const std::optional<ember::Json> next = spells.castTrail(save_, hero)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} found a hidden trail: for {} hexes the road takes nothing from the party.", hero, ember::FieldSpells::trailLeft(save_))
+                                : std::format("{} achou uma trilha oculta: por {} hexes a estrada não tira nada do grupo.", hero, ember::FieldSpells::trailLeft(save_)));
+                  } else {
+                    couldNot();
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "lancer", ember::FieldSpells::kDressUnlockLevel)) {
+      sixPack = true;
+      const int hexes = ember::FieldSpells::dressHexes(spells.levelOf(save_, hero)), active = ember::FieldSpells::dressLeft(save_);
+      const std::string state = active > 0 ? (en ? std::format(" · active: {} hexes", active) : std::format(" · ativos: {} hexes", active)) : std::string();
+      healerRow(hero, "fieldDressing.jpg", tr("Curativos de Campo", "Field Dressing"),
+                who(hero, ember::FieldSpells::kDressTier, (en ? std::format("{} hexes with no road disease", hexes) : std::format("{} hexes sem doença de estrada", hexes))) + state,
+                tr("Tratar", "Dress"), "dress", spells.canDress(save_, hero), [&, hero] {
+                  if (const std::optional<ember::Json> next = spells.castDress(save_, hero)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} dressed the party's wounds: no road disease for {} hexes.", hero, ember::FieldSpells::dressLeft(save_))
+                                : std::format("{} tratou as feridas do grupo: sem doença de estrada por {} hexes.", hero, ember::FieldSpells::dressLeft(save_)));
+                  } else {
+                    couldNot();
+                  }
+                });
+    }
+    for (const std::string& hero : spells.casters(save_, test(), "lancer", ember::FieldSpells::kShareUnlockLevel)) {
+      sixPack = true;
+      const int tiers = ember::FieldSpells::shareTiers(spells.levelOf(save_, hero)), count = spells.weary(save_, hero, test());
+      healerRow(hero, "shareProvisions.jpg", tr("Partilhar Provisões", "Share Provisions"),
+                who(hero, ember::FieldSpells::kShareTier,
+                    en ? std::format("allies regain 1 use of tier {} ({} spent)", tiers > 1 ? "1 and 2" : "1", count)
+                       : std::format("aliados recuperam 1 uso de tier {} ({} gastaram)", tiers > 1 ? "1 e 2" : "1", count)),
+                tr("Partilhar", "Share"), "share", spells.canShare(save_, hero, test()), [&, hero] {
+                  int rested = 0;
+                  if (const std::optional<ember::Json> next = spells.castShare(save_, hero, test(), &rested)) {
+                    save_ = *next;
+                    write();
+                    showHint(en ? std::format("{} shared a hot meal: {} regained uses.", hero, rested) : std::format("{} partilhou uma refeição quente: {} recuperaram usos.", hero, rested));
+                  } else {
+                    couldNot();
+                  }
+                });
+    }
     for (const std::string& hero : mages) {
       const int level = spells.levelOf(save_, hero), left = spells.usesLeft(save_, hero, ember::FieldSpells::kWarpTier);
       const ImVec2 a = ImGui::GetCursorScreenPos();
@@ -2363,7 +2574,7 @@ class OverworldStage : public Stage {
       ImGui::Dummy({inner, 4});
     }
     if (!mages.empty() && cities.empty()) text(tr("Nenhum outro local visitado.", "No other visited locations."), 12.0f, kMuted);
-    if (healers.empty() && mages.empty() && hunters.empty() && campers.empty() && prayers.empty() && markers.empty() && recallers.empty() &&
+    if (!sixPack && healers.empty() && mages.empty() && hunters.empty() && campers.empty() && prayers.empty() && markers.empty() && recallers.empty() &&
         spells.identifiers(save_, test()).empty())
       text(tr("Nenhum feitiço de campo disponível.", "No field spells available."), 14.0f, kMuted);
     endPanel();
