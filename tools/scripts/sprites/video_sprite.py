@@ -441,22 +441,17 @@ def wall_key(rgb, alpha, plate, key):
 
 
 def local_wall_key(rgb, alpha, plate, key, base):
-    """Restore a named detail window while preserving the other edge treatment."""
+    """Restore fine detail only in the named key window; keep other edges."""
+    a, p = wall_key(rgb, alpha, plate, key)
     x0, y0, x1, y1 = key["region"]
-    if key.get("preserveMatte"):
-        # An approved original matte (Isolde V1): use the original unmix method
-        # on this detail instead of letting edgeKey erode its fine metal edges.
-        fixed = unmix(rgb[y0:y1, x0:x1], alpha[y0:y1, x0:x1], plate[y0:y1, x0:x1])
-    else:
-        a, p = wall_key(rgb, alpha, plate, key)
-        sample = rgb[y0:y1, x0:x1].astype(np.float32)
-        original = alpha[y0:y1, x0:x1].astype(np.float32)
-        baseline = base[y0:y1, x0:x1, 3]
-        difference = np.abs(sample-p[y0:y1, x0:x1]).max(-1)
-        signal = np.clip((difference-key["low"])/(key["high"]-key["low"]), 0, 1)*255
-        recovered = np.maximum(baseline, np.minimum(original, signal))
-        recovered = np.where(original >= 16, recovered, baseline)
-        fixed = unmix(rgb[y0:y1, x0:x1], recovered, p[y0:y1, x0:x1])
+    sample = rgb[y0:y1, x0:x1].astype(np.float32)
+    original = alpha[y0:y1, x0:x1].astype(np.float32)
+    baseline = base[y0:y1, x0:x1, 3]
+    difference = np.abs(sample-p[y0:y1, x0:x1]).max(-1)
+    signal = np.clip((difference-key["low"])/(key["high"]-key["low"]), 0, 1)*255
+    recovered = np.maximum(baseline, np.minimum(original, signal))
+    recovered = np.where(original >= 16, recovered, baseline)
+    fixed = unmix(rgb[y0:y1, x0:x1], recovered, p[y0:y1, x0:x1])
     out = base.copy()
     old = out[y0:y1, x0:x1]
     yy, xx = np.mgrid[y0:y1, x0:x1]
