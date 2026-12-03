@@ -182,11 +182,12 @@
     687
    ],
    "box": {
-    "w": 3.61678,
-    "h": 3.06171,
-    "foot": 0.02265
+    "w": 3.56072,
+    "h": 3.01425,
+    "foot": 0.0223
    },
-   "pattern": "content/sprites/voss-veo/emote01-cine-r01/emote01-{}.png"
+   "pattern": "content/sprites/voss-veo/emote01-cine-r01/emote01-{}.png",
+   "seamResize": 0.9845
   },
   "move-up": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
@@ -260,11 +261,12 @@
     637
    ],
    "box": {
-    "w": 1.80782,
-    "h": 2.8396,
-    "foot": 0.03216
+    "w": 1.78251,
+    "h": 2.79985,
+    "foot": 0.03171
    },
-   "pattern": "content/sprites/voss-veo/move-down-cine-r01/move-down-{}.png"
+   "pattern": "content/sprites/voss-veo/move-down-cine-r01/move-down-{}.png",
+   "seamResize": 0.986
   },
   "base": {
    "video": "Attachments/VeoVoss/Idle/VossV2Idle.mp4",
@@ -324,11 +326,12 @@
     644
    ],
    "box": {
-    "w": 1.93895,
-    "h": 2.86876,
-    "foot": 0.02624
+    "w": 1.91607,
+    "h": 2.83491,
+    "foot": 0.02593
    },
-   "pattern": "content/sprites/voss-veo/move-cine-r04/move-{}.png"
+   "pattern": "content/sprites/voss-veo/move-cine-r04/move-{}.png",
+   "seamResize": 0.9882
   },
   "move-left": {
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
@@ -357,11 +360,12 @@
     649
    ],
    "box": {
-    "w": 1.6122,
-    "h": 2.88963,
-    "foot": 0.05869
+    "w": 1.57077,
+    "h": 2.81537,
+    "foot": 0.05718
    },
-   "pattern": "content/sprites/voss-veo/move-left-cine-v01/move-left-{}.png"
+   "pattern": "content/sprites/voss-veo/move-left-cine-v01/move-left-{}.png",
+   "seamResize": 0.9743
   },
   "move-left2": {
    "video": "Attachments/Voss/VossWalkLeftV3.mp4",
@@ -391,11 +395,12 @@
     641
    ],
    "box": {
-    "w": 1.91841,
-    "h": 2.85562,
-    "foot": 0.04194
+    "w": 1.89865,
+    "h": 2.82621,
+    "foot": 0.04151
    },
-   "pattern": "content/sprites/voss-veo/move-left2-cine-r02/move-left2-{}.png"
+   "pattern": "content/sprites/voss-veo/move-left2-cine-r02/move-left2-{}.png",
+   "seamResize": 0.9897
   },
   "emote02": {
    "video": "Attachments/Voss/VossEmote.mp4",

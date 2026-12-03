@@ -54,11 +54,12 @@
     513
    ],
    "box": {
-    "w": 2.76284,
-    "h": 2.90738,
-    "foot": 0.11118
+    "w": 2.79185,
+    "h": 2.93791,
+    "foot": 0.11235
    },
-   "pattern": "content/sprites/selene/atk-v01/atk-{}.png"
+   "pattern": "content/sprites/selene/atk-v01/atk-{}.png",
+   "seamResize": 1.0105
   },
   "cast": {
    "video": "content/sprites/selene/src/casting-v02.png",
@@ -117,11 +118,12 @@
     482
    ],
    "box": {
-    "w": 2.06762,
-    "h": 2.7967,
-    "foot": 0.05696
+    "w": 2.04364,
+    "h": 2.76426,
+    "foot": 0.0563
    },
-   "pattern": "content/sprites/selene/move-v03/move-{}.png"
+   "pattern": "content/sprites/selene/move-v03/move-{}.png",
+   "seamResize": 0.9884
   }
  }
 }

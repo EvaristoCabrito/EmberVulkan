@@ -60,11 +60,12 @@
     643
    ],
    "box": {
-    "w": 1.93895,
-    "h": 2.86876,
-    "foot": 0.02624
+    "w": 1.91917,
+    "h": 2.8395,
+    "foot": 0.02597
    },
-   "pattern": "content/sprites/voss-veo/move-media36-r04/move-{}.png"
+   "pattern": "content/sprites/voss-veo/move-media36-r04/move-{}.png",
+   "seamResize": 0.9898
   },
   "move-left": {
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
@@ -94,11 +95,12 @@
     649
    ],
    "box": {
-    "w": 1.6122,
-    "h": 2.88963,
-    "foot": 0.05869
+    "w": 1.57689,
+    "h": 2.82635,
+    "foot": 0.0574
    },
-   "pattern": "content/sprites/voss-veo/move-left-media36-v01/move-left-{}.png"
+   "pattern": "content/sprites/voss-veo/move-left-media36-v01/move-left-{}.png",
+   "seamResize": 0.9781
   },
   "cast": {
    "video": "Attachments/VeoVoss/Casting/Voss_casting_purple_arcane_spell_20261017231306.mp4",
@@ -351,11 +353,12 @@
     684
    ],
    "box": {
-    "w": 3.61678,
-    "h": 3.04408,
-    "foot": 0.01973
+    "w": 3.57844,
+    "h": 3.01181,
+    "foot": 0.01952
    },
-   "pattern": "content/sprites/voss-veo/emote01-media36-r01/emote01-{}.png"
+   "pattern": "content/sprites/voss-veo/emote01-media36-r01/emote01-{}.png",
+   "seamResize": 0.9894
   },
   "move-up": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
@@ -431,11 +434,12 @@
     637
    ],
    "box": {
-    "w": 1.80782,
-    "h": 2.8396,
-    "foot": 0.03216
+    "w": 1.79426,
+    "h": 2.8183,
+    "foot": 0.03192
    },
-   "pattern": "content/sprites/voss-veo/move-down-media36-r01/move-down-{}.png"
+   "pattern": "content/sprites/voss-veo/move-down-media36-r01/move-down-{}.png",
+   "seamResize": 0.9925
   },
   "move-left2": {
    "video": "Attachments/Voss/VossWalkLeftV3.mp4",
@@ -466,11 +470,12 @@
     641
    ],
    "box": {
-    "w": 1.91841,
-    "h": 2.85562,
-    "foot": 0.04194
+    "w": 1.90805,
+    "h": 2.8402,
+    "foot": 0.04171
    },
-   "pattern": "content/sprites/voss-veo/move-left2-media36-r02/move-left2-{}.png"
+   "pattern": "content/sprites/voss-veo/move-left2-media36-r02/move-left2-{}.png",
+   "seamResize": 0.9946
   },
   "emote02": {
    "video": "Attachments/Voss/VossEmote.mp4",

@@ -56,11 +56,12 @@
     947
    ],
    "box": {
-    "w": 1.93895,
-    "h": 2.86653,
-    "foot": 0.02693
+    "w": 1.91626,
+    "h": 2.83299,
+    "foot": 0.02661
    },
-   "pattern": "content/sprites/voss-veo/move-r04/move-{}.png"
+   "pattern": "content/sprites/voss-veo/move-r04/move-{}.png",
+   "seamResize": 0.9883
   },
   "move-left": {
    "video": "Attachments/VeoVoss/Walk Left/Character_walking_left_with_staff_20261017230240.mp4",
@@ -88,11 +89,12 @@
     1199
    ],
    "box": {
-    "w": 1.6122,
-    "h": 2.89002,
-    "foot": 0.05971
+    "w": 1.57109,
+    "h": 2.81632,
+    "foot": 0.05819
    },
-   "pattern": "content/sprites/voss-veo/move-left-v01/move-left-{}.png"
+   "pattern": "content/sprites/voss-veo/move-left-v01/move-left-{}.png",
+   "seamResize": 0.9745
   },
   "cast": {
    "video": "Attachments/VeoVoss/Casting/Voss_casting_purple_arcane_spell_20261017231306.mp4",
@@ -330,11 +332,12 @@
     1035
    ],
    "box": {
-    "w": 3.61678,
-    "h": 3.06125,
-    "foot": 0.02339
+    "w": 3.56506,
+    "h": 3.01747,
+    "foot": 0.02306
    },
-   "pattern": "content/sprites/voss-veo/emote01-r01/emote01-{}.png"
+   "pattern": "content/sprites/voss-veo/emote01-r01/emote01-{}.png",
+   "seamResize": 0.9857
   },
   "move-up": {
    "video": "Attachments/TurnAround/VossWalkuUpandDown.mp4",
@@ -406,11 +409,12 @@
     1023
    ],
    "box": {
-    "w": 1.80782,
-    "h": 2.83811,
-    "foot": 0.03297
+    "w": 1.78179,
+    "h": 2.79724,
+    "foot": 0.0325
    },
-   "pattern": "content/sprites/voss-veo/move-down-r01/move-down-{}.png"
+   "pattern": "content/sprites/voss-veo/move-down-r01/move-down-{}.png",
+   "seamResize": 0.9856
   },
   "move-left2": {
    "video": "Attachments/Voss/VossWalkLeftV3.mp4",
@@ -439,11 +443,42 @@
     928
    ],
    "box": {
-    "w": 1.91841,
-    "h": 2.86085,
-    "foot": 0.0427
+    "w": 1.89366,
+    "h": 2.82395,
+    "foot": 0.04215
    },
-   "pattern": "content/sprites/voss-veo/move-left2-r02/move-left2-{}.png"
+   "pattern": "content/sprites/voss-veo/move-left2-r02/move-left2-{}.png",
+   "seamResize": 0.9871
+  },
+  "emote02": {
+   "video": "Attachments/Voss/VossEmote.mp4",
+   "first": 0,
+   "last": 142,
+   "bootRow": 1048,
+   "bootRows": [
+    1048,
+    1048
+   ],
+   "figurePx": 996.0,
+   "bodyAt": -0.2415,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    775,
+    1054
+   ],
+   "crop": [
+    58,
+    0,
+    712,
+    1050
+   ],
+   "box": {
+    "w": 2.09079,
+    "h": 2.84347,
+    "foot": 0.01349
+   },
+   "pattern": "content/sprites/voss-veo/emote02-r01/emote02-{}.png"
   }
  }
 }

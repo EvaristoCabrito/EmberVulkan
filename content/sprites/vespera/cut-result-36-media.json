@@ -130,11 +130,12 @@
     629
    ],
    "box": {
-    "w": 1.53638,
-    "h": 2.77159,
-    "foot": 0.02693
+    "w": 1.50873,
+    "h": 2.7217,
+    "foot": 0.02645
    },
-   "pattern": "content/sprites/vespera/move-media36-r01/move-{}.png"
+   "pattern": "content/sprites/vespera/move-media36-r01/move-{}.png",
+   "seamResize": 0.982
   },
   "move-left": {
    "video": "Attachments/Vespera/VesperaLeftandRight.mp4",
@@ -165,11 +166,12 @@
     628
    ],
    "box": {
-    "w": 1.56678,
-    "h": 2.76259,
-    "foot": 0.02335
+    "w": 1.54312,
+    "h": 2.72087,
+    "foot": 0.023
    },
-   "pattern": "content/sprites/vespera/move-left-media36-r01/move-left-{}.png"
+   "pattern": "content/sprites/vespera/move-left-media36-r01/move-left-{}.png",
+   "seamResize": 0.9849
   },
   "move-up": {
    "video": "Attachments/Vespera/Armoured_female_warrior_walking_\u2026_fd35b8ad_1080p.mp4",
@@ -200,11 +202,12 @@
     631
    ],
    "box": {
-    "w": 1.35888,
-    "h": 2.77439,
-    "foot": 0.0404
+    "w": 1.3476,
+    "h": 2.75136,
+    "foot": 0.04006
    },
-   "pattern": "content/sprites/vespera/move-up-media36-r01/move-up-{}.png"
+   "pattern": "content/sprites/vespera/move-up-media36-r01/move-up-{}.png",
+   "seamResize": 0.9917
   },
   "move-down": {
    "video": "Attachments/Vespera/Armoured_female_warrior_walking_\u2026_fd35b8ad_1080p.mp4",

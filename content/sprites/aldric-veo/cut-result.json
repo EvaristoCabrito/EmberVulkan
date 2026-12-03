@@ -54,12 +54,13 @@
     977
    ],
    "box": {
-    "w": 3.90619,
-    "h": 2.94683,
-    "foot": 0.02391
+    "w": 3.85424,
+    "h": 2.90764,
+    "foot": 0.02359
    },
    "pattern": "content/sprites/aldric-veo/atk-r01/atk-{}.png",
-   "impact": 0.4304
+   "impact": 0.4304,
+   "seamResize": 0.9867
   },
   "cast": {
    "video": "Attachments/Aldric/AldricSpecialAndFall.mp4",
@@ -120,11 +121,12 @@
     1036
    ],
    "box": {
-    "w": 1.69096,
-    "h": 2.90235,
-    "foot": 0.03049
+    "w": 1.67033,
+    "h": 2.86694,
+    "foot": 0.03012
    },
-   "pattern": "content/sprites/aldric-veo/move-r01/move-{}.png"
+   "pattern": "content/sprites/aldric-veo/move-r01/move-{}.png",
+   "seamResize": 0.9878
   },
   "move-left": {
    "video": "Attachments/Aldric/Aldric_walking_left_in_place_51472b70_1080p.mp4",
@@ -153,11 +155,12 @@
     1036
    ],
    "box": {
-    "w": 1.69096,
-    "h": 2.90235,
-    "foot": 0.03049
+    "w": 1.67033,
+    "h": 2.86694,
+    "foot": 0.03012
    },
-   "pattern": "content/sprites/aldric-veo/move-left-r01/move-left-{}.png"
+   "pattern": "content/sprites/aldric-veo/move-left-r01/move-left-{}.png",
+   "seamResize": 0.9878
   },
   "hit": {
    "video": "Attachments/Aldric/AldricHitReactFinal.mp4",

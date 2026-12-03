@@ -196,9 +196,9 @@
    "pattern": "content/sprites/salazar-v2/emote01-cine-r02/emote01-{}.png"
   },
   "hit": {
-   "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
-   "first": 11,
-   "last": 86,
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+   "first": 0,
+   "last": 93,
    "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
    "bootRow": 975,
    "bootRows": [
@@ -207,25 +207,25 @@
    ],
    "figurePx": 888.0,
    "bodyAt": -0.1548,
-   "scaledTo": 610.1,
-   "frames": 76,
+   "scaledTo": 610.3,
+   "frames": 94,
    "frameMs": 41.666666666666664,
    "nat": [
-    334,
-    628
-   ],
-   "crop": [
-    12,
-    3,
-    319,
+    377,
     622
    ],
+   "crop": [
+    11,
+    3,
+    363,
+    616
+   ],
    "box": {
-    "w": 1.41969,
-    "h": 2.66936,
-    "foot": 0.01102
+    "w": 1.60372,
+    "h": 2.64593,
+    "foot": 0.01395
    },
-   "pattern": "content/sprites/salazar-v2/hit-cine-r03/hit-{}.png"
+   "pattern": "content/sprites/salazar-v2/hit-cine-r04/hit-{}.png"
   },
   "death": {
    "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
