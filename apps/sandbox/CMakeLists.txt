@@ -1,4 +1,9 @@
 add_executable(Sandbox main.cpp)
+set_property(SOURCE main.cpp APPEND PROPERTY OBJECT_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/MapStage-target-area-terrain-v01.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/MapStage.h"
+  "${CMAKE_SOURCE_DIR}/engine/world/Battle.h"
+  "${CMAKE_SOURCE_DIR}/engine/world/SceneData.h")
 target_link_libraries(Sandbox PRIVATE EmberEngine nlohmann_json)
 # THE SUN IS LOCKED (the user, 2026-12-01: "make sure there is a lock to never change it again"): every build of the game checks
 # the sun's shader block and its default against tools/scripts/sky/sun-lock.json and stops when they differ. Nobody removes this.

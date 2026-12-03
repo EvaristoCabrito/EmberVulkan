@@ -1,3 +1,16 @@
+# These shared layouts must invalidate every consumer, including release builds
+# whose compiler dependency cache no longer contains the transitive headers.
+set_property(SOURCE
+  world/ActionPoints.cpp world/Battle.cpp world/BattleExport.cpp
+  world/BattleSave.cpp world/BattleTurns.cpp world/Combat.cpp
+  world/FieldSpells.cpp world/HeroForms.cpp world/Inn.cpp
+  world/Interlude.cpp world/Loadout.cpp world/MapDressing.cpp
+  world/Overworld.cpp world/Progression.cpp world/Quests.cpp
+  world/SceneBuilder.cpp world/SceneData.cpp world/Spells.cpp
+  APPEND PROPERTY OBJECT_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/world/Battle.h"
+  "${CMAKE_CURRENT_SOURCE_DIR}/world/SceneData.h")
+
 add_library(EmberEngine STATIC
   core/Jobs.cpp
   core/Log.cpp

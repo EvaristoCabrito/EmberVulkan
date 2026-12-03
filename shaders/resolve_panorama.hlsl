@@ -85,6 +85,16 @@ float3 ceilingAt(MeshFrame f, float3 dir, float pixelAngle) {
   const float width = push.roomRadius > 0.0 ? 2.0 * push.roomRadius : push.ceilingTile;
   const float2 size = float2(width, width * float(th) / max(float(tw), 1.0));
   float2 m = (hit - push.roomCentre) / size + 0.5;
+  // Negative roomEye carries ceilingPanoramaLocked without changing the push layout.
+  // Other rooms retain their planar projection.
+  if (push.roomEye < 0.0) {
+    // The panorama's exact azimuth, angular span and mirrored repeat: 1:1 yaw motion.
+    float azimuth = atan2(dir.z, dir.x) - push.fitB.x;
+    azimuth -= 2.0 * kPi * round(azimuth / (2.0 * kPi));
+    m.x = 0.5 + azimuth / radians(max(push.fitB.z, 1.0)) + push.roomEye + 1.0;
+    // Retain height/pitch perspective, independent of camera orbit position.
+    m.y = 0.5 + t * length(dir.xz) / size.y;
+  }
   m -= 2.0 * floor(m * 0.5);  // mirrored repeat: 0..2 -> 0..1..0
   m = float2(m.x <= 1.0 ? m.x : 2.0 - m.x, m.y <= 1.0 ? m.y : 2.0 - m.y);
   const float footprint = t * pixelAngle / max(dir.y, 0.05);

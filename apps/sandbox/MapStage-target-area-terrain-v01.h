@@ -1539,7 +1539,8 @@ class MapStage final : public Stage {
           // person's height (the user: the floor must meet the floor, the ceiling the ceiling, nothing squashed)
           plane.roomCentreX = boardCenter_.x, plane.roomCentreZ = boardCenter_.z;
           plane.roomRadius = boardRadius_ * fit.roomRadiusShare;
-          plane.roomEye = fit.roomEye;
+          // Negative roomEye carries the opt-in and its phase in panorama-width units.
+          plane.roomEye = fit.ceilingPanoramaLocked ? -(1.0f + fit.ceilingPanoramaOffsetDegrees / std::max(fit.spanDegrees, 1.0f)) : fit.roomEye;
         }
         // "Céu do panorama" (the user, 2026-10-19: "libera o céu para eu ver como fica"): 0 the image's own smoke sky, 1 the real sky
         // above the rooftops (everything above 30% of the image is sky; down to the ruins its sky is matted out by colour).
@@ -17170,6 +17171,8 @@ class MapStage final : public Stage {
     // ceilingHeight above the eye, ceilingTile world units across (resolve.hlsl ceilingAt); "" = the sky as before.
     std::string ceilingImage;
     float ceilingHeight = 16.0f, ceilingTile = 24.0f;
+    bool ceilingPanoramaLocked = false;
+    float ceilingPanoramaOffsetDegrees = 0.0f;
     float groundDepth = 0.0f;  // the ground image's plane this far further under the board's base (the user, 2026-10-22: "o chão mais baixo")
     float roomRadiusShare = 1.1f;  // a room's round wall: this share of the board's radius from its centre (resolve.hlsl roomProjected)
     std::optional<float> centreDegrees;  // a room's panorama: the world azimuth (degrees, x towards 0, z towards 90) its centre column faces; none = the opening camera's heading
@@ -17308,6 +17311,8 @@ class MapStage final : public Stage {
       fit.ceilingImage = e.value("ceilingImage", fit.ceilingImage);
       fit.ceilingHeight = e.value("ceilingHeight", fit.ceilingHeight);
       fit.ceilingTile = e.value("ceilingTile", fit.ceilingTile);
+      fit.ceilingPanoramaLocked = e.value("ceilingPanoramaLocked", fit.ceilingPanoramaLocked);
+      fit.ceilingPanoramaOffsetDegrees = e.value("ceilingPanoramaOffsetDegrees", fit.ceilingPanoramaOffsetDegrees);
       fit.groundDepth = e.value("groundDepth", fit.groundDepth);
       fit.roomRadiusShare = e.value("roomRadiusShare", fit.roomRadiusShare);
       if (e.contains("centreDegrees")) fit.centreDegrees = e.value("centreDegrees", 0.0f);
