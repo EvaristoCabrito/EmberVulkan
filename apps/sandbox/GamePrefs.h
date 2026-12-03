@@ -63,6 +63,7 @@ struct GamePrefs {
   //   "profundidade" it follows across the screen and lets the depth play (the unit goes away / comes nearer);
   //   "travelling"   the new one, the default ("tudo entra ligado"): it swings behind the walker's shoulder and looks down its way,
   //                  low, as the shots at range do, and gives the player's view back when the walk ends.
+  bool combatCinematicCamera = true;  // Opções > Gráficos: automatic combat framing, independent of walk style.
   std::string cameraType = "travelling";
   static constexpr const char* kCameraTypes[4] = {"original", "segue", "profundidade", "travelling"};
   static int cameraTypeIndex(const std::string& v) {
@@ -126,6 +127,7 @@ struct GamePrefs {
     else p.enemies = p.characters == "extra" ? "leve" : p.characters;
     p.partyLight = j.value("partyLight", p.partyLight);
     p.cameraType = kCameraTypes[cameraTypeIndex(j.value("cameraType", p.cameraType))];
+    p.combatCinematicCamera = j.value("combatCinematicCamera", p.combatCinematicCamera);
     p.cameraTurnStops = j.value("cameraTurnStops", p.cameraTurnStops);
     p.normalMaps = j.value("normalMaps", p.normalMaps);
     const std::string tex = j.value("meshTextures", std::string());
@@ -139,7 +141,7 @@ struct GamePrefs {
                               {"dialogueLanguage", dialogueLanguage}, {"subtitleLanguage", subtitleLanguage},
                               {"subtitles", subtitles},   {"dialogueScale", dialogueScale},     {"characterArt", characters},
                               {"summonArt", summons},     {"enemyArt", enemies},                {"partyLight", partyLight}, {"meshTextures", textures3d},
-                              {"cameraType", cameraType}, {"cameraTurnStops", cameraTurnStops}, {"normalMaps", normalMaps}};
+                              {"combatCinematicCamera", combatCinematicCamera}, {"cameraType", cameraType}, {"cameraTurnStops", cameraTurnStops}, {"normalMaps", normalMaps}};
     std::error_code ec;
     std::filesystem::create_directories(path().parent_path(), ec);
     const std::filesystem::path tmp = path().string() + ".tmp";

@@ -772,6 +772,8 @@ class OptionsDialog {
       s.rows.push_back(toggle("##gfxpartylight", tr("Luz do grupo à noite", "Party light at night"), prefs.partyLight, false, &prefsChanged));
       // Normal maps (GamePrefs::normalMaps; the user, 2026-11-30): sprites whose art has a normal map lit with it; ON by default.
       s.rows.push_back(toggle("##gfxnormalmaps", tr("Normal maps", "Normal maps"), prefs.normalMaps, false, &prefsChanged));
+      s.rows.push_back(toggle("##combatcinematiccamera", tr("Câmera cinematográfica do combate", "Cinematic combat camera"),
+                              prefs.combatCinematicCamera, false, &prefsChanged));
       // Câmera: one drop-down with every type, none of them "off" (GamePrefs::cameraType, in kCameraTypes' order).
       s.rows.push_back(select("##camtype", tr("Câmera", "Camera"), GamePrefs::cameraTypeIndex(prefs.cameraType),
                               {{tr("Original", "Original"), true}, {tr("Segue quem anda", "Follows walks"), true},

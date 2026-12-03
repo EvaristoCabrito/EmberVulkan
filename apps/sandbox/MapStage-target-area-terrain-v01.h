@@ -9406,6 +9406,10 @@ class MapStage final : public Stage {
   }
 
   void startCombatIntro(const std::vector<int>& enemyBattleUnits, bool opening) {
+    if (!gamePrefs().combatCinematicCamera) {
+      combatOpeningPending_ = false;
+      return;
+    }
     if (!scene_ || !battle_) return;
     if (!combatIntroActive_) combatIntroBack_ = distance_;  // the zoom the player had: the camera goes back to it by itself (updateCombatIntro)
     std::unordered_set<int> enemies(enemyBattleUnits.begin(), enemyBattleUnits.end());
@@ -9466,7 +9470,8 @@ class MapStage final : public Stage {
   }
 
   void updateCombatIntro() {
-    if (!(combatIntroActive_ && now_ >= combatIntroMinEnd_ && (combatCameraSettled() || now_ >= combatIntroMaxEnd_))) return;
+    if (!combatIntroActive_) return;
+    if (gamePrefs().combatCinematicCamera && !(now_ >= combatIntroMinEnd_ && (combatCameraSettled() || now_ >= combatIntroMaxEnd_))) return;
     combatIntroActive_ = false;
     // The wide view of the fight is a presentation, not where the camera stays (the user, 2026-11-30: "ela fica esperando eu dar zoom
     // não é para ser assim, ela precisa sair sozinha disso"): once it is over the camera glides back by itself to the zoom the player
@@ -13122,9 +13127,8 @@ class MapStage final : public Stage {
 
   bool actionCameraOn() const {
     if (measuring_ || !options_.battleScript.empty()) return false;
-    // No switch turns the camera off (the user, 2026-11-26: "não deveria ter opção de desligar a camera e ponto final apenas se
-    // houvesse de trocar o estilo"): the Escolhas panel's "Câmera de ação", Opções' "Câmera cinematográfica" (the two had to be on
-    // together) and --action-camera are gone; Opções > Gráficos > Câmera picks the type (GamePrefs::cameraType).
+    // The combat switch leaves the player's framing in control; roaming and dialogue keep their camera.
+    if (battle_ && !battle_->roaming() && !gamePrefs().combatCinematicCamera) return false;
     return !flat_ && scene_ && battle_ && board_;
   }
   // A unit standing on a hex the player sees (without fog of war: everyone).
