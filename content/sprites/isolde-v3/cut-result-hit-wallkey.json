@@ -29,7 +29,8 @@
     "h": 2.74876,
     "foot": 0.02328
    },
-   "pattern": "content/sprites/isolde-v3/hit-r02-wallkey/hit-{}.png"
+   "pattern": "content/sprites/isolde-v3/hit-r02-wallkey/hit-{}.png",
+   "sharedFrameZero": true
   }
  }
 }

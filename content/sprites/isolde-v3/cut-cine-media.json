@@ -34,7 +34,8 @@
     ]
    },
    "scaleTo": 610,
-   "version": "cine-r02-wallkey"
+   "version": "cine-r02-wallkey",
+   "sharedFrameZero": true
   },
   {
    "clip": "move-up",

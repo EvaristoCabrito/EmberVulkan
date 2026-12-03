@@ -34,7 +34,8 @@
      0,
      93
     ]
-   }
+   },
+   "sharedFrameZero": true
   }
  ],
  "bodyNote": "bodyAt -0.226 on every standing clip but the idle: the head where the idle has it (measured on its first frame), so she never slides sideways when a pose starts",

@@ -923,6 +923,9 @@ def main():
             frames = camera_zoomed(frames, alpha, c)
         n = len(frames)
         info = {"video": c.get("video", c.get("sheet")), "first": c["first"], "last": c["last"]}
+        for field in ("sharedFrameZero", "frameZeroIn", "frameZeroOut", "frameZeroLead", "frameZeroTail"):
+            if field in c:
+                info[field] = c[field]
         if "exposure" in c:
             info["exposure"] = float(c["exposure"])
         if "colorMatch" in c:
@@ -1176,7 +1179,8 @@ def main():
         # every seam; it is left out. A copy = the seam's change under half the clip's median change between neighbours (premultiplied
         # colour, a quarter size). Pingpong / zeroFrame / there-and-back clips are built to turn on their ends and are not touched.
         is_loop = c.get("mode") == "loop" and not any(k in c for k in ("zeroFrame", "pingPongFromLast", "thereAndBack"))
-        if is_loop and len(frames) > 3:
+        shared_zero_out = bool(c.get("sharedFrameZero") or c.get("frameZeroOut"))
+        if is_loop and not shared_zero_out and len(frames) > 3:
             def small(f):
                 g = f[::4, ::4].astype(np.float32)
                 return g[..., :3] * (g[..., 3:] / 255.0)
@@ -1194,7 +1198,7 @@ def main():
         # quarter size): the change from the action's last frame to the idle's frame 0 under half the action's median change
         # between neighbours. Only when both come from videos (a sheet has no matte) and the clip is not the idle itself.
         idle_spec = next((x for x in spec["clips"] if x.get("pose") == "idle"), None)
-        if (c.get("mode") == "once" and idle_spec is not None and idle_spec is not c and "src" in c and "src" in idle_spec
+        if (c.get("mode") == "once" and not shared_zero_out and idle_spec is not None and idle_spec is not c and "src" in c and "src" in idle_spec
                 and "sheet" not in c and len(frames) > 3):
             def raw(src, i):
                 g = np.asarray(Image.open(os.path.join(ROOT, src, f"src-{i:04d}.png")).convert("L"))[::4, ::4].astype(np.float32)

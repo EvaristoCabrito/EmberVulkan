@@ -2321,7 +2321,8 @@
    ],
    "medium": "isolde-veo-64-media",
    "cinema": "isolde-veo-cine-media",
-   "light": "isolde-veo-36-media"
+   "light": "isolde-veo-36-media",
+   "sharedFrameZero": true
   },
   {
    "pose": "walk",
@@ -8918,7 +8919,8 @@
    ],
    "medium": "isolde-v3-64-media",
    "light": "isolde-v3-36-media",
-   "cinema": "isolde-v3-cine-media"
+   "cinema": "isolde-v3-cine-media",
+   "sharedFrameZero": true
   },
   {
    "pose": "death",

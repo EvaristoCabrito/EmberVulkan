@@ -6,7 +6,7 @@ Somente o halo remanescente da parede clara foi tratado, com edgeDefringe existe
 |---|---|---|
 | 1. Clipe | Feito | Alta/Cinemática: 111 quadros subir e 120 descer, 24 fps; Média 64 e Leve 36, mesma duração. |
 | 2. Dado | Registrado pelo apply | Somente walkUp e walkDown da isoldeV3. |
-| 3. Roster | Conferido pelo apply | Outras poses e demais heróis preservados. |
+| 3. Roster | Preparado para a cozinha | O runtime conserva o r05 já empacotado até a cozinha publicar o r06; outras poses e demais heróis preservados. |
 | 4. Cozinha | NÃO FEITO | Entrada em deferred-apply.jsonl; cozinha pertence ao agente da fila. |
 | 5. Motor | Poses existentes | Mesmos nomes e durações; Shared Frame Zero está sendo desenvolvido separadamente. |
 | 6. Build | Não exigida por estes sprites | Não houve alteração de código para tratar estas bordas. |
