@@ -36,6 +36,40 @@
      93
     ]
    }
+  },
+  {
+   "clip": "move-up",
+   "pose": "walkUp",
+   "kind": "walk",
+   "src": "build/video-cut/isolde-veo/updown",
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 0,
+   "last": 110,
+   "mode": "loop",
+   "scaleTo": 610,
+   "version": "media64-r03",
+   "inPlace": true,
+   "flatLight": true,
+   "bodyAt": -0.226,
+   "why": "Isolde V3, whole down direction; up uses the longest stable-position long loop (0-110) after the complete 0-119 scan. The nine tail frames jump on wrap. V1 and V2 preserved.",
+   "edgeKey": true
+  },
+  {
+   "clip": "move-down",
+   "pose": "walkDown",
+   "kind": "walk",
+   "src": "build/video-cut/isolde-veo/updown",
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 120,
+   "last": 239,
+   "mode": "loop",
+   "scaleTo": 610,
+   "version": "media64-r03",
+   "inPlace": true,
+   "flatLight": true,
+   "bodyAt": -0.226,
+   "why": "Isolde V3, whole down direction; up uses the longest stable-position long loop (0-110) after the complete 0-119 scan. The nine tail frames jump on wrap. V1 and V2 preserved.",
+   "edgeKey": true
   }
  ],
  "bodyNote": "bodyAt -0.226 on every standing clip but the idle: the head where the idle has it (measured on its first frame), so she never slides sideways when a pose starts",

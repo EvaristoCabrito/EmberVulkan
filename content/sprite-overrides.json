@@ -82,7 +82,7 @@
     "reversed": false,
     "classId": "conjurer"
    },
-   "why": "V3 preserves the approved V1 idle and baseline. Only hit is replaced by the new complete reaction with wallKey."
+   "why": "V3 preserves the approved V1 idle and other actions. New complete hit with wallKey and long up/down walks from the two requested videos."
   }
  ],
  "speed": [
@@ -4957,9 +4957,11 @@
   {
    "set": "isolde-v3",
    "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-hit-wallkey.json",
+   "cut": "content/sprites/isolde-v3/cut-ready.json",
    "packs": {
-    "hit": "combat"
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
    },
    "hero": "isoldeV3",
    "newHero": {
@@ -4970,18 +4972,26 @@
     "classId": "conjurer"
    },
    "poses": {
-    "hit": "hit"
+    "hit": "hit",
+    "walkUp": "move-up",
+    "walkDown": "move-down"
    },
    "centreEachFrame": [
     "hit"
-   ]
+   ],
+   "strides": {
+    "move-up": 3.0,
+    "move-down": 3.0
+   }
   },
   {
    "set": "isolde-v3-64-media",
    "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-hit-wallkey-64-media.json",
+   "cut": "content/sprites/isolde-v3/cut-ready-64-media.json",
    "packs": {
-    "hit": "combat"
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
    },
    "mediumOf": {
     "hero": "isoldeV3",
@@ -4991,9 +5001,11 @@
   {
    "set": "isolde-v3-36-media",
    "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-hit-wallkey-36-media.json",
+   "cut": "content/sprites/isolde-v3/cut-ready-36-media.json",
    "packs": {
-    "hit": "combat"
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
    },
    "lightOf": {
     "hero": "isoldeV3",
@@ -5003,9 +5015,11 @@
   {
    "set": "isolde-v3-cine-media",
    "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-hit-wallkey-cine-media.json",
+   "cut": "content/sprites/isolde-v3/cut-ready-cine-media.json",
    "packs": {
-    "hit": "combat"
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
    },
    "cinemaOf": {
     "hero": "isoldeV3",

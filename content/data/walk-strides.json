@@ -202,5 +202,7 @@
  "zombie-dog/move": 1.5,
  "zombie/move": 2.0,
  "zombie2/move": 2.0,
- "zombieDog/move": 2.0
+ "zombieDog/move": 2.0,
+ "isolde-v3/move-up": 3.0,
+ "isolde-v3/move-down": 3.0
 }
