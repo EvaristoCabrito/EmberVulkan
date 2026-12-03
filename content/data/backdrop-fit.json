@@ -359,7 +359,19 @@
   },
   "paintings": {
     "planta-carnivora-panorama-v01.png": {
-      "alphaSky": true
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
     },
     "inn-panorama-v01.jpg#chao": {
       "horizon": 0.43,
