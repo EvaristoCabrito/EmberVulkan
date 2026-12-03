@@ -66942,7 +66942,8 @@
     "Vespera": "vespera",
     "Isolde V1": "isolde-veo",
     "OldNeera": "oldNeera",
-    "OldNeeraV1": "oldNeeraV1"
+    "OldNeeraV1": "oldNeeraV1",
+    "Isolde V3": "isolde-v3"
   },
   "campaignHeroClasses": {
     "Kael": "vanguard",
@@ -90089,6 +90090,53 @@
         "cast": [
           {
             "file": "GaramCast001.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ]
+      },
+      "isolde-v3": {
+        "attack": [
+          {
+            "file": "IsoldeCast001.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "cast": [
+          {
+            "file": "IsoldeCast001.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "walk": [
+          {
+            "file": "IsoldeWalk001.mp3",
+            "volume": 0.45,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "death": [
+          {
+            "file": "IsoldeDeath001.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "hit": [
+          {
+            "file": "IsoldeV3Hit001.mp3",
             "volume": 0.55,
             "offset": 0,
             "delay": 0,
