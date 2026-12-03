@@ -295,105 +295,171 @@
   },
   "move": {
    "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkRightColorMatch.mp4",
-   "first": 2,
-   "last": 141,
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 2,
-   "loopLast": 141,
+   "loopFirst": 0,
+   "loopLast": 142,
    "seamSteps": NaN,
    "bootRow": 1036,
    "bodyDrift": [
     -7,
-    44
+    46
    ],
-   "figurePx": 1002.5,
-   "scaledTo": 609.7,
-   "frames": 140,
+   "figurePx": 1002.0,
+   "scaledTo": 610.3,
+   "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
     469,
-    641
+    642
    ],
    "crop": [
     3,
     2,
     463,
-    637
+    638
    ],
    "box": {
-    "w": 1.98422,
-    "h": 2.71191,
-    "foot": 0.04291
+    "w": 1.98521,
+    "h": 2.71749,
+    "foot": 0.043
    },
-   "pattern": "content/sprites/kael-v3/move-cine-r1201/move-{}.png"
+   "pattern": "content/sprites/kael-v3/move-cine-r1202/move-{}.png"
   },
   "move-left": {
    "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkLeftLoop.mp4",
-   "first": 2,
-   "last": 141,
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 2,
-   "loopLast": 141,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
    "seamSteps": NaN,
    "bootRow": 1025,
    "bodyDrift": [
     -11,
-    9
+    8
    ],
-   "figurePx": 1002.0,
-   "scaledTo": 610.2,
-   "frames": 140,
+   "figurePx": 1015.8,
+   "scaledTo": 609.9,
+   "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    503,
-    634
+    497,
+    625
    ],
    "crop": [
+    3,
     2,
-    2,
-    498,
-    629
+    490,
+    620
    ],
    "box": {
-    "w": 2.1294,
-    "h": 2.68398,
-    "foot": 0.03785
+    "w": 2.10047,
+    "h": 2.64144,
+    "foot": 0.03722
    },
-   "pattern": "content/sprites/kael-v3/move-left-cine-r1201/move-left-{}.png"
+   "pattern": "content/sprites/kael-v3/move-left-cine-r1202/move-left-{}.png"
   },
   "move-down-left": {
    "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelIsometric.mp4",
-   "first": 9,
-   "last": 130,
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 9,
-   "loopLast": 130,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
    "seamSteps": NaN,
-   "bootRow": 971,
+   "bootRow": 973,
    "bodyDrift": [
-    -47,
-    19
+    -64,
+    8
    ],
-   "figurePx": 938.0,
+   "figurePx": 958.8,
    "scaledTo": 609.7,
-   "frames": 122,
+   "frames": 143,
    "frameMs": 41.666666666666664,
    "nat": [
-    533,
-    639
+    530,
+    627
    ],
    "crop": [
     3,
     0,
-    527,
-    636
+    524,
+    624
    ],
    "box": {
-    "w": 2.25544,
-    "h": 2.70399,
-    "foot": 0.02952
+    "w": 2.24149,
+    "h": 2.65172,
+    "foot": 0.0315
    },
-   "pattern": "content/sprites/kael-v3/move-down-left-cine-r1201/move-down-left-{}.png"
+   "pattern": "content/sprites/kael-v3/move-down-left-cine-r1202/move-down-left-{}.png"
+  },
+  "block": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelSwordGuard.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 958,
+   "bootRows": [
+    958,
+    958
+   ],
+   "figurePx": 815.0,
+   "bodyAt": -0.1899,
+   "scaledTo": 610.1,
+   "frames": 94,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1070,
+    667
+   ],
+   "crop": [
+    4,
+    3,
+    667,
+    660
+   ],
+   "box": {
+    "w": 4.52687,
+    "h": 2.82189,
+    "foot": 0.05648
+   },
+   "pattern": "content/sprites/kael-v3/block-cine-r1202/block-{}.png"
+  },
+  "emote08": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelEmoteSword.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1050,
+   "bootRows": [
+    1050,
+    1062
+   ],
+   "figurePx": 963.0,
+   "bodyAt": -0.1902,
+   "scaledTo": 610.1,
+   "frames": 94,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    407,
+    676
+   ],
+   "crop": [
+    3,
+    0,
+    341,
+    673
+   ],
+   "box": {
+    "w": 1.72,
+    "h": 2.85681,
+    "foot": 0.04206
+   },
+   "pattern": "content/sprites/kael-v3/emote08-cine-r1202/emote08-{}.png"
   }
  }
 }
