@@ -3,160 +3,160 @@
   "base": {
    "video": "Attachments/Radiant Familiar/Fantasy_creature_prompt_generation_d3875dd7_1080p.mp4",
    "first": 0,
-   "last": 46,
-   "colorMatch": "build/video-cut/radiant-familiar/main 0:46 + the set's grade (match_set_light.py)",
+   "last": 72,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
    "bootRow": 1023,
    "bootRows": [
     1023,
     1023
    ],
    "figurePx": 903.0,
-   "frames": 47,
+   "frames": 73,
    "frameMs": 41.666666666666664,
    "nat": [
-    1047,
-    935
+    1406,
+    1028
    ],
    "crop": [
-    14,
     4,
-    1018,
-    873
+    22,
+    1397,
+    949
    ],
    "box": {
-    "w": 3.09578,
-    "h": 2.76462,
+    "w": 4.15728,
+    "h": 3.0396,
     "foot": 0.01183
    },
-   "pattern": "content/sprites/radiant-familiar/base-r01/base-{}.png"
+   "pattern": "content/sprites/radiant-familiar/base-r02/base-{}.png"
   },
   "atk": {
    "video": "Attachments/Radiant Familiar/Fantasy_creature_prompt_generation_d3875dd7_1080p.mp4",
    "first": 157,
-   "last": 238,
-   "colorMatch": "build/video-cut/radiant-familiar/main 0:46 + the set's grade (match_set_light.py)",
+   "last": 239,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
    "bootRow": 1023,
    "bootRows": [
     1023,
     1023
    ],
    "figurePx": 903.0,
-   "frames": 82,
+   "frames": 83,
    "frameMs": 41.666666666666664,
    "nat": [
-    1503,
-    1033
+    1814,
+    1056
    ],
    "crop": [
-    142,
+    4,
     0,
-    1350,
-    1027
+    1806,
+    1046
    ],
    "box": {
-    "w": 4.44409,
-    "h": 3.05439,
-    "foot": 0.02661
+    "w": 5.36365,
+    "h": 3.12239,
+    "foot": 0.09462
    },
-   "pattern": "content/sprites/radiant-familiar/atk-r01/atk-{}.png",
-   "impact": 0.378
+   "pattern": "content/sprites/radiant-familiar/atk-r02/atk-{}.png",
+   "impact": 0.3735
   },
   "move": {
    "video": "Attachments/Radiant Familiar/Fantasy_creature_prompt_generation_d3875dd7_1080p.mp4",
-   "first": 141,
-   "last": 148,
-   "colorMatch": "build/video-cut/radiant-familiar/main 0:46 + the set's grade (match_set_light.py)",
-   "loopFirst": 141,
-   "loopLast": 148,
+   "first": 140,
+   "last": 169,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "loopFirst": 140,
+   "loopLast": 169,
    "seamSteps": NaN,
    "bootRow": 1023,
    "bodyDrift": [
-    -64,
+    0,
     0
    ],
    "figurePx": 903.0,
-   "frames": 8,
+   "frames": 30,
    "frameMs": 41.666666666666664,
    "nat": [
-    1401,
-    835
+    1586,
+    992
    ],
    "crop": [
     0,
-    6,
-    1393,
-    666
+    5,
+    1582,
+    983
    ],
    "box": {
-    "w": 4.14249,
-    "h": 2.46894,
-    "foot": 0.01183
+    "w": 4.6895,
+    "h": 2.93316,
+    "foot": 0.0207
    },
-   "pattern": "content/sprites/radiant-familiar/move-r01/move-{}.png"
+   "pattern": "content/sprites/radiant-familiar/move-r02/move-{}.png"
   },
   "move-left": {
    "video": "Attachments/Radiant Familiar/Fantasy_creature_prompt_generation_d3875dd7_1080p.mp4",
-   "first": 141,
-   "last": 148,
-   "colorMatch": "build/video-cut/radiant-familiar/main 0:46 + the set's grade (match_set_light.py)",
-   "loopFirst": 141,
-   "loopLast": 148,
+   "first": 140,
+   "last": 169,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "loopFirst": 140,
+   "loopLast": 169,
    "seamSteps": NaN,
    "bootRow": 1023,
    "bodyDrift": [
-    -64,
+    0,
     0
    ],
    "figurePx": 903.0,
-   "frames": 8,
+   "frames": 30,
    "frameMs": 41.666666666666664,
    "nat": [
-    1401,
-    835
+    1586,
+    992
    ],
    "crop": [
-    8,
-    6,
-    1393,
-    666
+    4,
+    5,
+    1582,
+    983
    ],
    "box": {
-    "w": 4.14249,
-    "h": 2.46894,
-    "foot": 0.01183
+    "w": 4.6895,
+    "h": 2.93316,
+    "foot": 0.0207
    },
-   "pattern": "content/sprites/radiant-familiar/move-left-r01/move-left-{}.png"
+   "pattern": "content/sprites/radiant-familiar/move-left-r02/move-left-{}.png"
   },
   "hit": {
-   "video": "Attachments/Radiant Familiar/EmoteandFallBigCreature_moving_and_landing_462eae0d_1080p.mp4",
-   "first": 122,
-   "last": 132,
-   "colorMatch": "build/video-cut/radiant-familiar/main 0:46 + the set's grade (match_set_light.py)",
-   "bootRow": 923,
+   "video": "Attachments/Radiant Familiar/Creature_recoiling_and_dropping_\u2026_a820b27b_720p (1).mp4",
+   "first": 0,
+   "last": 48,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 709,
    "bootRows": [
-    923,
-    923
+    709,
+    709
    ],
-   "thereAndBack": true,
-   "figurePx": 695.0,
-   "frames": 21,
+   "figurePx": 652.5,
+   "frames": 49,
    "frameMs": 41.666666666666664,
    "nat": [
-    883,
-    802
+    903,
+    712
    ],
    "crop": [
-    6,
-    5,
-    872,
-    768
+    4,
+    4,
+    895,
+    693
    ],
    "box": {
-    "w": 3.39224,
-    "h": 3.08106,
-    "foot": 0.01537
+    "w": 3.69503,
+    "h": 2.91347,
+    "foot": 0.01637
    },
-   "pattern": "content/sprites/radiant-familiar/hit-r01/hit-{}.png"
+   "pattern": "content/sprites/radiant-familiar/hit-r02/hit-{}.png",
+   "impact": 0.2449
   },
   "emote": {
    "video": "Attachments/Radiant Familiar/EmoteandFallBigCreature_moving_and_landing_462eae0d_1080p.mp4",
@@ -189,34 +189,342 @@
    "pattern": "content/sprites/radiant-familiar/emote-r01/emote-{}.png"
   },
   "death": {
+   "video": "Attachments/Radiant Familiar/Creature_hovering_and_dropping_fb2bc526_1080p.mp4",
+   "first": 126,
+   "last": 239,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 984,
+   "bootRows": [
+    984,
+    984
+   ],
+   "figurePx": 838.0,
+   "frames": 114,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1791,
+    1080
+   ],
+   "crop": [
+    131,
+    0,
+    1655,
+    1080
+   ],
+   "box": {
+    "w": 5.70641,
+    "h": 3.44105,
+    "foot": 0.30268
+   },
+   "pattern": "content/sprites/radiant-familiar/death-r02/death-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Radiant Familiar/Radiante_walking_loop_573842f1_1080pA.mp4",
+   "first": 15,
+   "last": 99,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "loopFirst": 15,
+   "loopLast": 99,
+   "seamSteps": NaN,
+   "bootRow": 994,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 723.3,
+   "frames": 85,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    378,
+    777
+   ],
+   "crop": [
+    4,
+    4,
+    370,
+    763
+   ],
+   "box": {
+    "w": 1.39535,
+    "h": 2.86823,
+    "foot": 0.01477
+   },
+   "pattern": "content/sprites/radiant-familiar/move-up-r02/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Radiant Familiar/Radiante_walking_loop_573842f1_1080pA.mp4",
+   "first": 176,
+   "last": 236,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "loopFirst": 176,
+   "loopLast": 236,
+   "seamSteps": NaN,
+   "bootRow": 994,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 723.3,
+   "frames": 61,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    408,
+    779
+   ],
+   "crop": [
+    5,
+    4,
+    398,
+    756
+   ],
+   "box": {
+    "w": 1.5061,
+    "h": 2.87561,
+    "foot": 0.01477
+   },
+   "pattern": "content/sprites/radiant-familiar/move-down-r02/move-down-{}.png"
+  },
+  "emote01": {
+   "video": "Attachments/Radiant Familiar/EmoteandFallBigCreature_moving_and_landing_462eae0d_1080p.mp4",
+   "first": 0,
+   "last": 62,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 993,
+   "bootRows": [
+    993,
+    993
+   ],
+   "figurePx": 794.4,
+   "frames": 63,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    984,
+    862
+   ],
+   "crop": [
+    4,
+    4,
+    974,
+    801
+   ],
+   "box": {
+    "w": 3.30725,
+    "h": 2.89721,
+    "foot": 0.01344
+   },
+   "pattern": "content/sprites/radiant-familiar/emote01-r02/emote01-{}.png"
+  },
+  "emote03": {
+   "video": "Attachments/Radiant Familiar/EmoteandFallBigCreature_moving_and_landing_462eae0d_1080p.mp4",
+   "first": 35,
+   "last": 122,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 993,
+   "bootRows": [
+    993,
+    993
+   ],
+   "figurePx": 794.4,
+   "frames": 88,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    962,
+    883
+   ],
+   "crop": [
+    4,
+    4,
+    953,
+    813
+   ],
+   "box": {
+    "w": 3.23331,
+    "h": 2.96779,
+    "foot": 0.01344
+   },
+   "pattern": "content/sprites/radiant-familiar/emote03-r02/emote03-{}.png"
+  },
+  "emote04": {
+   "video": "Attachments/Radiant Familiar/Creature_hovering_and_dropping_fb2bc526_1080p.mp4",
+   "first": 40,
+   "last": 126,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 984,
+   "bootRows": [
+    984,
+    984
+   ],
+   "figurePx": 838.0,
+   "frames": 87,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1920,
+    1028
+   ],
+   "crop": [
+    0,
+    0,
+    1920,
+    1021
+   ],
+   "box": {
+    "w": 6.11742,
+    "h": 3.27537,
+    "foot": 0.137
+   },
+   "pattern": "content/sprites/radiant-familiar/emote04-r02/emote04-{}.png"
+  },
+  "emote05": {
+   "video": "Attachments/Radiant Familiar/Creature_hovering_and_dropping_fb2bc526_1080p.mp4",
+   "first": 126,
+   "last": 162,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 984,
+   "bootRows": [
+    984,
+    984
+   ],
+   "thereAndBack": true,
+   "figurePx": 838.0,
+   "frames": 73,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1618,
+    1023
+   ],
+   "crop": [
+    5,
+    9,
+    1580,
+    988
+   ],
+   "box": {
+    "w": 5.1552,
+    "h": 3.25944,
+    "foot": 0.14975
+   },
+   "pattern": "content/sprites/radiant-familiar/emote05-r02/emote05-{}.png"
+  },
+  "emote06": {
    "video": "Attachments/Radiant Familiar/EmoteandFallBigCreature_moving_and_landing_462eae0d_1080p.mp4",
    "first": 122,
    "last": 238,
-   "colorMatch": "build/video-cut/radiant-familiar/main 0:46 + the set's grade (match_set_light.py)",
-   "bootRow": 994,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 993,
    "bootRows": [
-    994,
-    994
+    993,
+    993
    ],
-   "figurePx": 695.0,
+   "figurePx": 794.4,
    "frames": 117,
    "frameMs": 41.666666666666664,
    "nat": [
-    1660,
-    906
+    1698,
+    929
    ],
    "crop": [
-    6,
-    5,
-    1649,
-    896
+    0,
+    4,
+    1693,
+    916
    ],
    "box": {
-    "w": 6.37727,
-    "h": 3.4806,
-    "foot": 0.14214
+    "w": 5.70702,
+    "h": 3.12239,
+    "foot": 0.20502
    },
-   "pattern": "content/sprites/radiant-familiar/death-r01/death-{}.png"
+   "pattern": "content/sprites/radiant-familiar/emote06-r02/emote06-{}.png"
+  },
+  "emote07": {
+   "video": "Attachments/Radiant Familiar/Creature_recoiling_and_dropping_\u2026_a820b27b_720p (1).mp4",
+   "first": 48,
+   "last": 100,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 709,
+   "bootRows": [
+    709,
+    709
+   ],
+   "figurePx": 652.5,
+   "frames": 53,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    893,
+    714
+   ],
+   "crop": [
+    5,
+    27,
+    882,
+    660
+   ],
+   "box": {
+    "w": 3.65411,
+    "h": 2.92166,
+    "foot": 0.01637
+   },
+   "pattern": "content/sprites/radiant-familiar/emote07-r02/emote07-{}.png"
+  },
+  "emote08": {
+   "video": "Attachments/Radiant Familiar/Creature_recoiling_and_dropping_\u2026_a820b27b_720p (1).mp4",
+   "first": 126,
+   "last": 239,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 709,
+   "bootRows": [
+    709,
+    709
+   ],
+   "figurePx": 652.5,
+   "frames": 114,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1136,
+    720
+   ],
+   "crop": [
+    53,
+    0,
+    1075,
+    720
+   ],
+   "box": {
+    "w": 4.64846,
+    "h": 2.94621,
+    "foot": 0.04092
+   },
+   "pattern": "content/sprites/radiant-familiar/emote08-r02/emote08-{}.png"
+  },
+  "emote09": {
+   "video": "Attachments/Radiant Familiar/EmoteandFallBigCreature_moving_and_landing_462eae0d_1080p.mp4",
+   "first": 122,
+   "last": 132,
+   "colorMatch": "build/video-cut/radiant-r/main 0:72 + the set's grade (match_set_light.py)",
+   "bootRow": 993,
+   "bootRows": [
+    993,
+    993
+   ],
+   "thereAndBack": true,
+   "figurePx": 794.4,
+   "frames": 21,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    885,
+    872
+   ],
+   "crop": [
+    4,
+    4,
+    876,
+    770
+   ],
+   "box": {
+    "w": 2.97451,
+    "h": 2.93082,
+    "foot": 0.01344
+   },
+   "pattern": "content/sprites/radiant-familiar/emote09-r02/emote09-{}.png"
   }
  }
 }
