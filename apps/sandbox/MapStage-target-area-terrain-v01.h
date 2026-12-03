@@ -10066,14 +10066,21 @@ class MapStage final : public Stage {
     return static_cast<float>(ember::sharedZeroIdleBoundary(idle->pace, idle->zeroFrame, paceLoop(idle->pace, idle->frames).period,
                                                            unitIdleAt_[ui], at, 240.0, idle->frames, shotDrawnFrames(ui, *idle)));
   }
-  float sharedStartBoundary(size_t ui, float at, bool& share) {
+  float sharedStartBoundary(size_t ui, float at, bool& share, bool destinationIn = true) {
     sharedShotSlots(ui);
     advanceUnitShot(ui, at);
     share = false;
     if (!unitShot_[ui].pose.empty()) {
-      auto end = queuedShotEnd(ui);
-      share = end.second;
+      auto end = queuedShotEnd(ui, destinationIn);
+      share = end.second && destinationIn;
       return end.first;
+    }
+    if (!destinationIn) {
+      // An unverified successor cannot consume the outgoing F0. If the prior
+      // pose just returned this update, let its one idle zero picture appear.
+      if (unitZeroUpdate_[ui] == at && unitZeroBoundary_[ui] >= 0.0f)
+        return std::max(at, unitZeroBoundary_[ui] + shotZeroLead(ui, "idle"));
+      return at;
     }
     if (unitZeroUpdate_[ui] == at && unitZeroBoundary_[ui] >= 0.0f) {
       share = true;
@@ -10581,13 +10588,14 @@ class MapStage final : public Stage {
       }
     }
     const auto* connectionPose = striker >= 0 && !pose.empty() ? shotPose(static_cast<size_t>(striker), pose) : nullptr;
-    const bool sharedConnection = striker >= 0 && sharedZeroUnit(static_cast<size_t>(striker)) && connectionPose && connectionPose->frameZeroIn;
-    if (sharedConnection) {
+    const bool sharedActor = striker >= 0 && !pose.empty() && sharedZeroUnit(static_cast<size_t>(striker));
+    const bool sharedConnection = sharedActor && connectionPose && connectionPose->frameZeroIn;
+    if (sharedActor) {
       const size_t su = static_cast<size_t>(striker);
       preloadShot(su, pose);
       if (!x.sharedZeroReady) {
         bool share = false;
-        const float ready = sharedStartBoundary(su, now_, share);
+        const float ready = sharedStartBoundary(su, now_, share, sharedConnection);
         x.sharedSkipLead = share;
         x.sharedReadyAt = ready;
         if (ready > now_ + 1e-6f) {
@@ -10603,9 +10611,9 @@ class MapStage final : public Stage {
         return; // the current idle keeps moving while the requested frames arrive
       }
     } else x.sharedSkipLead = false;
-    const bool queuedConnection = sharedConnection && x.sharedZeroReady;
+    const bool queuedConnection = sharedActor && x.sharedZeroReady;
     const float connectionAt = queuedConnection ? x.sharedReadyAt : now_;
-    float animationAt = now_;
+    float animationAt = connectionAt;
     if (sharedConnection) {
       const size_t su = static_cast<size_t>(striker);
       const float redundant = shotZeroRedundantLead(su, pose, poseRate);
