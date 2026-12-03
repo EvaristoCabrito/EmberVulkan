@@ -134,6 +134,9 @@ float4 PSMain(VSOut i) : SV_Target0 {
     c *= smoothstep(0.0, 0.08, q.y) * smoothstep(0.0, 0.05, q.x) * smoothstep(0.0, 0.05, 1.0 - q.x);
   }
   clip(c.a - 1.0 / 255.0);
+  if ((s.flags & (4u | 16u)) == 0u && push.frame != 0u) {
+    if (ditherOccluded(i.world, i.position.xy, loadFrame(push.frame))) discard;
+  }
   float3 color = c.rgb;
   if ((s.flags & 2u) && push.frame != 0) {
     const MeshFrame f = loadFrame(push.frame);

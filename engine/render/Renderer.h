@@ -192,6 +192,17 @@ class Renderer {
   // (`base`: where its side walls end), terrain.hlsl lowers every side-wall bottom by `drop`, so the sides reach the floor.
   // 0 = nothing moves (every map whose floor image lies at the base).
   void setBoardDrop(float base, float drop) { boardBase_ = base, boardDrop_ = std::max(drop, 0.0f); }
+  // Camera occlusion cone (world focus + cone radius, 0 = off) and indoor roof/floor height clip (y threshold, active, fade range).
+  void setCameraFocus(glm::vec3 focus, float coneRadius, float roofClipY = 0.0f, bool roofClipActive = false, float roofFade = 1.5f) {
+    cameraFocus_ = {focus, coneRadius};
+    roofClip_ = {roofClipY, roofClipActive ? 1.0f : 0.0f, roofFade, 0.0f};
+  }
+  // Selective focus Depth of Field (tilt-shift): focus distance in world units, bokeh strength (0 = off), camera near plane.
+  void setDepthOfField(float focusDist, float strength, float nearPlane = 0.5f) {
+    dofFocusDist_ = focusDist;
+    dofStrength_ = std::max(strength, 0.0f);
+    dofNearPlane_ = std::max(nearPlane, 0.01f);
+  }
   // Up to kGroundHoles rectangles (x0, z0, x1, z1) where the ground is not drawn (a stairwell going down; terrain.hlsl).
   static constexpr size_t kGroundHoles = 2;
   void setGroundHoles(std::span<const glm::vec4> holes) {
@@ -545,7 +556,7 @@ class Renderer {
   glm::mat4 localShadowMatrix_{1.0f};
   bool localShadowThisFrame_ = false;
   uint64_t shadowMeshKey_ = 0;
-  alignas(16) std::array<std::byte, 768> shadowFrameStorage_{};  // one MeshFrame (Renderer.cpp asserts the size)
+  alignas(16) std::array<std::byte, 800> shadowFrameStorage_{};  // one MeshFrame (Renderer.cpp asserts the size)
   // Volumetric fog: two froxel volumes (this frame's and last frame's, swapped), the integrated one.
   VolumetricFog volumetric_;
   Image volumes_[2], volumeIntegrated_;
@@ -662,6 +673,8 @@ class Renderer {
   TerrainView terrain_;
   glm::vec4 groundClip_{-1.0e9f, -1.0e9f, 1.0e9f, 1.0e9f};
   float boardBase_ = 0.0f, boardDrop_ = 0.0f;  // setBoardDrop: the board's sides lowered to the floor image
+  glm::vec4 cameraFocus_{0.0f}, roofClip_{0.0f};
+  float dofFocusDist_ = 20.0f, dofStrength_ = 0.0f, dofNearPlane_ = 0.5f;
   std::array<glm::vec4, kGroundHoles> groundHoles_{};  // (0, 0, 0, 0) = none
   VkPipeline spritePipeline_ = VK_NULL_HANDLE;
   VkPipeline spriteDepthPipeline_ = VK_NULL_HANDLE;  // the cards' depth, after the cards

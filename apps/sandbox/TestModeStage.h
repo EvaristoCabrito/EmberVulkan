@@ -133,7 +133,8 @@ class TestModeStage : public Stage {
 
   void event(const SDL_Event& e) override {
     if (e.type != SDL_EVENT_KEY_DOWN || e.key.repeat || e.key.key != SDLK_ESCAPE) return;
-    if (options_) options_ = false;
+    if (party_) party_ = false;
+    else if (options_) options_ = false;
     else if (open_) open_.reset();
     else if (screen_ == Screen::Briefing) screen_ = briefingFrom_;
     else if (screen_ == Screen::Scenarios) screen_ = Screen::WorldMap;
@@ -169,6 +170,7 @@ class TestModeStage : public Stage {
     if (!notice_.empty()) drawNotice(io.DisplaySize);
     ImGui::End();
     ImGui::PopStyleVar(2);
+    if (screen_ == Screen::WorldMap && party_) drawPartySetup(io.DisplaySize);
   }
 
   // Captures: an open location panel on the classic map.
@@ -243,27 +245,31 @@ class TestModeStage : public Stage {
     const float headerH = 16 + 40 + 16;
     dl->AddLine({0, headerH}, {size.x, headerH}, kBorder);
     if (backButton("##menuback", {16, 16}) && callbacks_.title) callbacks_.title();
-    caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, "Modo teste", 0.18f);
-    dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, kFg, "O que abrir?");
+    caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, tr("Modo teste", "Test mode"), 0.18f);
+    dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, kFg, tr("O que abrir?", "What to open?").c_str());
     // the choices: max-w-md, centred, gap-3, p-5 (Ember's three, then ours: Teste de Magias)
     struct Choice {
-      const char* title;
-      const char* text;
+      std::string title;
+      std::string text;
       std::function<void()> go;
     };
     constexpr int kChoices = 4;
     const Choice choices[kChoices] = {
-        {"Debug", "Joga qualquer missão da campanha, sem travar progresso — o de sempre.", [this] { goToMap(); }},
-        {"Map Editor", "Pinta terreno, posiciona spawns, testa na hora e exporta pra colar no jogo.", callbacks_.editor},
-        {"Dev Controls", "Liga/desliga sombras do renderizador 3D pra comparar em combate.", [this] { screen_ = Screen::DevControls; }},
-        {"Teste de Magias", "Campo de teste com todas as magias e habilidades: escolhe a versão de cada efeito e testa na hora.",
+        {"Debug", tr("Joga qualquer missão da campanha, sem travar progresso — o de sempre.",
+                     "Play any campaign mission without locking progress — the classic debug flow."), [this] { goToMap(); }},
+        {"Map Editor", tr("Pinta terreno, posiciona spawns, testa na hora e exporta pra colar no jogo.",
+                          "Paint terrain, place spawns, test immediately and export for the game."), callbacks_.editor},
+        {"Dev Controls", tr("Liga/desliga sombras do renderizador 3D pra comparar em combate.",
+                            "Toggle 3D renderer shadows and lighting to compare in combat."), [this] { screen_ = Screen::DevControls; }},
+        {tr("Teste de Magias", "Spells Test"), tr("Campo de teste com todas as magias e habilidades: escolhe a versão de cada efeito e testa na hora.",
+                                                  "Test range with all spells and skills: choose effect versions and test immediately."),
          callbacks_.spells},
     };
     const float w = std::min(448.0f, size.x - 40.0f) - 40.0f;
     const float x = (size.x - w) * 0.5f;
     float heights[kChoices], total = 0;
     for (int i = 0; i < kChoices; ++i) {
-      heights[i] = 16 + 24 * 1.25f + 4 + sans()->CalcTextSizeA(14.0f, FLT_MAX, w - 40, choices[i].text).y + 16;
+      heights[i] = 16 + 24 * 1.25f + 4 + sans()->CalcTextSizeA(14.0f, FLT_MAX, w - 40, choices[i].text.c_str()).y + 16;
       total += heights[i] + (i ? 12 : 0);
     }
     float y = headerH + std::max(20.0f, (size.y - headerH - total) * 0.5f);
@@ -271,7 +277,7 @@ class TestModeStage : public Stage {
       ImGui::PushID(i);
       const bool clicked = cardButton("##choice", {x, y}, {w, heights[i]}, IM_COL32(17, 17, 17, 102), kBorder, !choices[i].go);
       ImGui::PopID();
-      dl->AddText(display(), 24.0f, {x + 20, y + 16}, choices[i].go ? kFg : IM_COL32(240, 240, 240, 102), choices[i].title);
+      dl->AddText(display(), 24.0f, {x + 20, y + 16}, choices[i].go ? kFg : IM_COL32(240, 240, 240, 102), choices[i].title.c_str());
       wrapped(dl, sans(), 14.0f, {x + 20, y + 16 + 24 * 1.25f + 4}, choices[i].go ? kMuted : IM_COL32(180, 180, 180, 102), choices[i].text, w - 40);
       if (clicked && choices[i].go) choices[i].go();
       y += heights[i] + 12;
@@ -363,8 +369,8 @@ class TestModeStage : public Stage {
     dl->AddRectFilled({0, 0}, {size.x, headerH}, IM_COL32(0, 0, 0, 26));
     dl->AddLine({0, headerH}, {size.x, headerH}, IM_COL32(255, 255, 255, 26));
     if (backButton("##choiceback", {16, 16}, IM_COL32(255, 255, 255, 64), IM_COL32(0, 0, 0, 115))) screen_ = Screen::Menu;  // onBack: testMenu
-    caps(dl, {16 + 40 + 12, 17}, 14.0f, IM_COL32(203, 213, 225, 255), "Mapa", 0.18f);
-    dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, IM_COL32(255, 255, 255, 255), "Como quer viajar?");
+    caps(dl, {16 + 40 + 12, 17}, 14.0f, IM_COL32(203, 213, 225, 255), tr("Mapa", "Map"), 0.18f);
+    dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, IM_COL32(255, 255, 255, 255), tr("Como quer viajar?", "How would you like to travel?").c_str());
     // two cards at the bottom: max-w-5xl, md:grid-cols-2, gap-3, p-8
     const float pad = size.x >= 640 ? 32.0f : 16.0f;
     const float listW = std::min(1024.0f, size.x - 2 * pad);
@@ -444,7 +450,6 @@ class TestModeStage : public Stage {
     drawMapViewport({0, headerH}, size);
     drawZoom(size);
     if (open_) drawLocationPanel(size);
-    if (party_) drawPartySetup(size);
     if (options_) drawOptions(size);
   }
 
@@ -492,10 +497,7 @@ class TestModeStage : public Stage {
     if (emberPlate("##party", {partyW, h}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32 ink) {
           spacedText(d, ui, 12.0f, {a.x + 12, (a.y + b.y) * 0.5f - 7}, ink, "PARTY", 0.14f, false);
         })) {
-      // The whole Party menu, as on the RPG map (the user, 2026-12-01: "eu preciso de um party menu no mapa classic"):
-      // Grupo, Skills, Conversas, the formation and the forms, on the same test save.
-      if (callbacks_.party) callbacks_.party();
-      else party_ = true;
+      party_ = true;
     }
     place(h);  // WorldMapScreen's sound button
     soundButton("##sound", {h, h}, 16);
@@ -529,9 +531,12 @@ class TestModeStage : public Stage {
   }
 
   void drawPartySetup(ImVec2 size) {
-    ImGui::SetNextWindowPos({size.x * 0.5f, size.y * 0.5f}, ImGuiCond_Always, {0.5f, 0.5f});
+    ImGui::SetNextWindowPos({size.x * 0.5f, size.y * 0.5f}, ImGuiCond_Appearing, {0.5f, 0.5f});
     ImGui::SetNextWindowSize({520.0f, 0.0f});
-    ImGui::Begin("Party · setup", nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings);
+    if (!ImGui::Begin("Party · setup", &party_, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoSavedSettings)) {
+      ImGui::End();
+      return;
+    }
     ImGui::TextUnformatted("Grupo ativo e reserva");
     ImGui::TextWrapped("Clique em um herói para alternar entre o grupo ativo e a reserva. O grupo ativo pode ter até seis.");
     std::vector<std::string> active = world_.activeParty(session_.save, true), reserve;
@@ -791,7 +796,7 @@ class TestModeStage : public Stage {
     const float headerH = 16 + 40 + 16;
     dl->AddLine({0, headerH}, {size.x, headerH}, kBorder);
     if (backButton("##devback", {16, 16})) screen_ = Screen::Menu;
-    caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, "Modo teste", 0.18f);
+    caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, tr("Modo teste", "Test mode"), 0.18f);
     dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, kFg, "Dev Controls");
     ImGui::SetCursorScreenPos({0, headerH + 1});
     ImGui::BeginChild("##devcontrols", {size.x, size.y - headerH - 1}, 0, ImGuiWindowFlags_NoBackground);
@@ -804,8 +809,10 @@ class TestModeStage : public Stage {
 
     // GraphicsQualityControl: fieldset, legend, Baixa / Média / Alta, the profile's note, "Personalizada" when edited.
     {
-      const char* note = "Baixa: sem sombras ou FX atmosféricos. Média: sombras 2048 suaves. Alta: sombras 4096.";
-      const char* note2 = "Ajusta resolução, sombras e iluminação. Mantém os modelos e as regras do jogo.";
+      const std::string note = tr("Baixa: sem sombras ou FX atmosféricos. Média: sombras 2048 suaves. Alta: sombras 4096.",
+                                  "Low: no shadows or atmospheric FX. Medium: soft 2048 shadows. High: 4096 shadows.");
+      const std::string note2 = tr("Ajusta resolução, sombras e iluminação. Mantém os modelos e as regras do jogo.",
+                                   "Adjusts resolution, shadows and lighting. Keeps models and game rules unchanged.");
       const bool custom = g.custom();
       const float h = 12 + 8 + 40 + 8 + 16 + (custom ? 24 : 0) + 8 + 16 + 12;
       dl->AddRectFilled({x, y}, {x + w, y + h}, IM_COL32(17, 17, 17, 204));
@@ -828,24 +835,31 @@ class TestModeStage : public Stage {
         dl->AddText(sans(), 14.0f, {a.x + (bw - ts.x) / 2, a.y + 12}, kFg, labels[i]);
       }
       float ty = y + 20 + 40 + 8;
-      dl->AddText(sans(), 12.0f, {x + 12, ty}, kMuted, note);
+      dl->AddText(sans(), 12.0f, {x + 12, ty}, kMuted, note.c_str());
       ty += 16;
-      if (custom) dl->AddText(sans(), 12.0f, {x + 12, ty + 8}, kFg, std::format("Personalizada · {}", g.shadowResolution).c_str()), ty += 24;
-      dl->AddText(sans(), 12.0f, {x + 12, ty + 8}, kMuted, note2);
+      if (custom) dl->AddText(sans(), 12.0f, {x + 12, ty + 8}, kFg, std::format("{} · {}", tr("Personalizada", "Custom"), g.shadowResolution).c_str()), ty += 24;
+      dl->AddText(sans(), 12.0f, {x + 12, ty + 8}, kMuted, note2.c_str());
       y += h + 12;
     }
-    caps(dl, {x, y}, 14.0f, kMuted, "Sombras", 0.14f);
+    caps(dl, {x, y}, 14.0f, kMuted, tr("Sombras", "Shadows"), 0.14f);
     y += 28;
-    if (switchRow("##realShadows", x, y, w, "Sombras reais", "Sombra projetada pelo sol (unidades e props).", g.realShadows))
+    if (switchRow("##realShadows", x, y, w, tr("Sombras reais", "Real shadows").c_str(),
+                  tr("Sombra projetada pelo sol (unidades e props).", "Sun-cast shadows (units and props).").c_str(), g.realShadows))
       g.realShadows = !g.realShadows, changed = true;
-    if (switchRow("##softShadows", x, y, w, "Sombras suaves (PCF)", "Borda da sombra suavizada em vez de serrilhada.", g.softShadows))
+    if (switchRow("##softShadows", x, y, w, tr("Sombras suaves (PCF)", "Soft shadows (PCF)").c_str(),
+                  tr("Borda da sombra suavizada em vez de serrilhada.", "Softened shadow edges instead of jagged.").c_str(), g.softShadows))
       g.softShadows = !g.softShadows, changed = true;
-    if (switchRow("##localLights", x, y, w, "Luzes do mapa",
-                  "Braseiros, fogueiras, lanternas e casas em chamas iluminam o chão, os personagens e os props perto deles.", g.localLights))
+    if (switchRow("##localLights", x, y, w, tr("Luzes do mapa", "Map lights").c_str(),
+                  tr("Braseiros, fogueiras, lanternas e casas em chamas iluminam o chão, os personagens e os props perto deles.",
+                     "Braziers, campfires, lanterns and burning houses light the ground, characters and nearby props.").c_str(), g.localLights))
       g.localLights = !g.localLights, changed = true;
-    if (switchRow("##fogOfWar", x, y, w, "Fog of war", "Névoa de guerra nos mapas que a usam. Desligado = tudo visível, pra comparar.", g.fogOfWar))
+    if (switchRow("##fogOfWar", x, y, w, "Fog of war",
+                  tr("Névoa de guerra nos mapas que a usam. Desligado = tudo visível, pra comparar.",
+                     "Fog of war on maps that use it. Off = everything visible for comparison.").c_str(), g.fogOfWar))
       g.fogOfWar = !g.fogOfWar, changed = true;
-    if (switchRow("##fogDebug", x, y, w, "Fog of war — debug", "Cores por hex: verde = visível, âmbar = explorado, vermelho = inexplorado.", g.fogDebug))
+    if (switchRow("##fogDebug", x, y, w, "Fog of war — debug",
+                  tr("Cores por hex: verde = visível, âmbar = explorado, vermelho = inexplorado.",
+                     "Per-hex colors: green = visible, amber = explored, red = unexplored.").c_str(), g.fogDebug))
       g.fogDebug = !g.fogDebug, changed = true;
     // DEV_SKY_SLIDERS (the sun's two): a fixed sun once moved; "Padrão" gives the map back its own time of day.
     auto slider = [&](const char* id, const char* label, float& value, float lo, float hi) {
@@ -853,7 +867,7 @@ class TestModeStage : public Stage {
       dl->AddRectFilled({x, y}, {x + w, y + h}, IM_COL32(17, 17, 17, 102));
       dl->AddRect({x, y}, {x + w, y + h}, kBorder);
       dl->AddText(display(), 20.0f, {x + 20, y + 16}, kFg, label);
-      const std::string v = g.sunMoved ? std::format("{}°", static_cast<int>(std::round(value))) : "hora do dia";
+      const std::string v = g.sunMoved ? std::format("{}°", static_cast<int>(std::round(value))) : tr("hora do dia", "time of day");
       const ImVec2 vs = display()->CalcTextSizeA(20.0f, FLT_MAX, 0, v.c_str());
       dl->AddText(display(), 20.0f, {x + w - 20 - vs.x, y + 16}, kMuted, v.c_str());
       ImGui::SetCursorScreenPos({x + 20, y + 16 + 25 + 8});
@@ -866,16 +880,17 @@ class TestModeStage : public Stage {
       ImGui::PopItemWidth();
       y += h + 12;
     };
-    slider("##sunAz", "Sol — direção", g.sunAzimuth, 0.0f, 359.0f);
-    slider("##sunEl", "Sol — altura", g.sunElevation, 5.0f, 85.0f);
+    slider("##sunAz", tr("Sol — direção", "Sun — azimuth").c_str(), g.sunAzimuth, 0.0f, 359.0f);
+    slider("##sunEl", tr("Sol — altura", "Sun — elevation").c_str(), g.sunElevation, 5.0f, 85.0f);
     if (g.sunMoved) {
       if (cardButton("##sunreset", {x, y}, {160, 36}, 0, kBorder)) g.sunMoved = false, g.sunAzimuth = 53.13f, g.sunElevation = 45.0f, changed = true;
       dl->AddText(sans(), 14.0f, {x + 16, y + 9}, kFg, tr("Sol padrão", "Default sun").c_str());
       y += 36 + 12;
     }
-    wrapped(dl, sans(), 12.0f, {x, y + 4}, kMuted, "Salvo neste computador. Vale em qualquer combate aberto depois.", w);
+    wrapped(dl, sans(), 12.0f, {x, y + 4}, kMuted, tr("Salvo neste computador. Vale em qualquer combate aberto depois.",
+                                                     "Saved on this computer. Applies to any battle opened afterward."), w);
     y += 32;
-    caps(dl, {x, y}, 14.0f, kMuted, "Efeitos elementais", 0.14f);
+    caps(dl, {x, y}, 14.0f, kMuted, tr("Efeitos elementais", "Elemental effects"), 0.14f);
     y += 28;
     for (int i = 0; i < 8; ++i) {
       const auto element = static_cast<VfxElement>(i);
@@ -890,7 +905,7 @@ class TestModeStage : public Stage {
         ImGui::EndCombo();
       }
       ImGui::SetCursorScreenPos({x + w - 120, y});
-      if (ImGui::Button("Visualizar", {120, 0}) && callbacks_.previewElement) callbacks_.previewElement(element, version);
+      if (ImGui::Button(tr("Visualizar", "Preview").c_str(), {120, 0}) && callbacks_.previewElement) callbacks_.previewElement(element, version);
       ImGui::PopID();
       y += 38;
     }
@@ -898,7 +913,7 @@ class TestModeStage : public Stage {
     ImGui::SetCursorScreenPos({x, y});
     ImGui::Dummy({1, 20});
     ImGui::EndChild();
-    if (changed && !g.save()) notice_ = "Não foi possível gravar " + DevGfx::path().string() + ".";
+    if (changed && !g.save()) notice_ = tr("Não foi possível gravar ", "Could not write ") + DevGfx::path().string() + ".";
   }
 
   // --- CampaignScreen ("Cenários", the map's Lista) ------------------------------------------------------------------
@@ -909,7 +924,7 @@ class TestModeStage : public Stage {
     const float headerH = 16 + 40 + 16;
     dl->AddLine({0, headerH}, {size.x, headerH}, kBorder);
     if (backButton("##scenback", {16, 16})) screen_ = Screen::WorldMap;
-    caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, "Modo teste", 0.18f);
+    caps(dl, {16 + 40 + 12, 17}, 14.0f, kMuted, tr("Modo teste", "Test mode"), 0.18f);
     dl->AddText(display(), 30.0f, {16 + 40 + 12, 17 + 20}, kFg, tr("Cenários", "Scenarios").c_str());
     {
       const std::string gold = std::format("{} Gold", static_cast<long long>(session_.save.value("ember", kTestEmber)));
@@ -941,7 +956,8 @@ class TestModeStage : public Stage {
       }
       if (cardButton("##scen", {16, y}, {w, h}, kSurface, border)) pick = m.id;
       ImGui::PopID();
-      caps(cl, {32, y + 12}, 14.0f, kMuted, std::format("{:02} · {}{}", i + 1, m.place, hub ? " · aberta" : finished ? " · feito" : ""), 0.16f);
+      caps(cl, {32, y + 12}, 14.0f, kMuted,
+           std::format("{:02} · {}{}", i + 1, m.place, hub ? tr(" · aberta", " · open") : finished ? tr(" · feito", " · done") : ""), 0.16f);
       cl->AddText(display(), 24.0f, {32, y + 12 + 20}, kFg, m.title.c_str());
       wrapped(cl, sans(), 16.0f, {32, y + 12 + 20 + 32}, kMuted, m.objective, w - 32);
       y += h + 8;

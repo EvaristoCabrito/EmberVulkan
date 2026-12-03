@@ -42,6 +42,10 @@ struct TonemapPush {
   float bloom;
   uint32_t bloomTexture;
   uint32_t glareTexture;  // shaders/sunglare.hlsl's image; kNoTextureIndex = none
+  uint32_t depthTexture;  // reversed-Z scene depth for DoF; kNoTextureIndex = off
+  float dofFocusDist;
+  float dofStrength;
+  float dofNearPlane;
 };
 
 struct CloudVolPush {  // shaders/cloudsvol.hlsl
@@ -255,8 +259,9 @@ struct MeshFrame {
   // boardBase by boardDrop, so the board stands on a floor image laid further under its base (0 = nothing moves).
   float boardBase, boardDrop;
   uint32_t pad10c;
+  glm::vec4 cameraFocus, roofClip;
 };
-static_assert(sizeof(MeshFrame) == 768 && offsetof(MeshFrame, meshes) == 200 && offsetof(MeshFrame, previousView) == 384 && offsetof(MeshFrame, probes) == 632 &&
+static_assert(sizeof(MeshFrame) == 800 && offsetof(MeshFrame, meshes) == 200 && offsetof(MeshFrame, previousView) == 384 && offsetof(MeshFrame, probes) == 632 &&
               offsetof(MeshFrame, shadowMatrix) == 480 && offsetof(MeshFrame, localShadowMatrix) == 672);
 
 // Matches VolumeFrame in shaders/volume.hlsl.
@@ -1257,6 +1262,8 @@ void Renderer::writeFrame(Frame& frame, VkCommandBuffer cmd, float time) {
   f.time = time;
   f.boardBase = boardBase_;
   f.boardDrop = boardDrop_;
+  f.cameraFocus = cameraFocus_;
+  f.roofClip = roofClip_;
   f.lights = bufferAddress(context_, frame.lights);
   f.clusterBuffer = clusterBufferIndex_;
   // The slices follow the near plane: the 2D view's long lens stands far above the board (MapStage).
@@ -2782,12 +2789,20 @@ void Renderer::record(Frame& frame, float time, VkImage swapImage, const Buffer*
   display.layerCount = 1;
   display.colorAttachmentCount = 1;
   display.pColorAttachments = &out;
+  if (hasScene_ && dofStrength_ > 0.001f && !bank && !depthReadOnly) {
+    transition(cmd, depth_.image, depth_.aspect,
+               {VK_IMAGE_LAYOUT_DEPTH_ATTACHMENT_OPTIMAL, VK_IMAGE_LAYOUT_DEPTH_READ_ONLY_OPTIMAL,
+                VK_PIPELINE_STAGE_2_EARLY_FRAGMENT_TESTS_BIT | VK_PIPELINE_STAGE_2_LATE_FRAGMENT_TESTS_BIT,
+                VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT, VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, VK_ACCESS_2_SHADER_SAMPLED_READ_BIT});
+  }
   const uint32_t tonemapScope = gpuTimer_.begin(cmd, "tonemap");
   vkCmdBeginRendering(cmd, &display);
   setViewport(cmd, size_);
   vkCmdBindPipeline(cmd, VK_PIPELINE_BIND_POINT_GRAPHICS, tonemapPipeline_);
   const TonemapPush tonemapPush{sceneColorIndex_, linearClampIndex_, debugView_ != 0 ? -1.0f : 1.0f, debugView_ != 0 ? 0.0f : bloom_, bloomSampledIndex_,
-                                glareThisFrame_ ? glareSampled_ : kNoTextureIndex};
+                                glareThisFrame_ ? glareSampled_ : kNoTextureIndex,
+                                (hasScene_ && debugView_ == 0 && dofStrength_ > 0.001f) ? depthIndex_ : kNoTextureIndex,
+                                dofFocusDist_, dofStrength_, dofNearPlane_};
   vkCmdPushConstants(cmd, bindless_.pipelineLayout(), kPushStages, 0,
                      sizeof(tonemapPush), &tonemapPush);
   vkCmdDraw(cmd, 3, 1, 0, 0);

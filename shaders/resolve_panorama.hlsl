@@ -48,8 +48,8 @@ static const uint kBlackBackground = 0xFFFFFFFEu;
 // f.litCap is how far the camera holds the picture under the meter (about 1.2 by day, 0.25-0.35 on a moonlit night): by day the
 // paintings as they are, at night darkened to the moonlit board's level and cooled. Rooms (no sky, or probes) are left alone.
 float3 backdropLight(MeshFrame f) {
-  if (f.atmosphere == 0 || probesAddress(f) != 0) return 1.0;
-  return lerp(float3(0.20, 0.23, 0.33), float3(1.0, 1.0, 1.0), smoothstep(0.4, 1.0, saturate(f.litCap / 1.19)));
+  // Preserve the authored brightness of panorama and ground images.
+  return 1.0;
 }
 
 // The real sky with the volumetric air over it only near the horizon: the air's haze fades out over the first few degrees of elevation, so it
@@ -154,7 +154,12 @@ float4 roomBackground(MeshFrame f, uint2 pixel) {
   const float footprint = t * pixelAngle / max(-dir.y, 0.05);
   const float lod = max(log2(footprint / (size.x / float(max(tw, 1u)))), 0.0);
   const float3 ground = tile.SampleLevel(s, m, lod).rgb * backdropLight(f);
-  return float4(lerp(ground, painting, smoothstep(push.planeFar * 0.55, push.planeFar, t)), 1.0);
+  // A negative planeFrom opts this room into an opaque, world-anchored handover.
+  // Its perimeter does not move when the camera moves or zooms.
+  const float paintingShare = push.planeFrom < 0.0 && push.roomRadius > 0.0
+    ? step(push.roomRadius, length(hit - push.roomCentre))
+    : smoothstep(push.planeFar * 0.55, push.planeFar, t);
+  return float4(lerp(ground, painting, paintingShare), 1.0);
 }
 
 // What shows where nothing was drawn: the painted backdrop (fitted to cover the screen, like a photo behind a
@@ -347,7 +352,7 @@ float4 backgroundAt(MeshFrame f, uint2 pixel) {
       // the single ceiling image covers the painting's own ceiling from its row skyTop up ONLY where the image lies (the user,
       // 2026-10-23: "escondendo o teto do panorama"); everywhere else the panorama stays whole (skyTop 0 = as before)
       if (push.backgroundMode == 3 && push.ceilingTexture != kNoTexture && skyTop > 0.0 && ceilingHit(f, dir)) scene = smoothstep(skyTop - 0.015, skyTop + 0.015, v);
-      if (push.backgroundMode == 4) scene = paintSample.a;                         // its own alpha: clear sky = the real sky
+      if (push.backgroundMode == 4) scene = push.planeFrom < 0.0 ? step(0.5, paintSample.a) : paintSample.a;
       float3 color = lerp(sky, paint * backdropLight(f), scene);
       // Below the kept band: the bottom row fades into the sky's own horizon colour; a thin haze on the seam.
       // (a painting kept whole ends at its last row and stays there; a cut one fades into the horizon colour)
@@ -378,7 +383,11 @@ float4 backgroundAt(MeshFrame f, uint2 pixel) {
           if (push.planeFar < 1.0e8) ground = lerp(ground, skyHorizon, airShare * 0.55 * (1.0 - exp(-t / 1200.0)));
           // Only where the view looks clearly down (10-25 deg): the low views the user approved, whose rays below the horizon
           // stay within a few degrees of it, keep the painting exactly as it was.
-          const float far = max(smoothstep(push.planeFar * 0.55, push.planeFar, t), 1.0 - smoothstep(radians(push.planeFrom), radians(push.planeFrom * 2.5), -realElevation));
+          // Negative planeFrom requests an opaque ground/panorama handover, at the same angular and distance limits.
+          const float from = abs(push.planeFrom);
+          const float far = push.planeFrom < 0.0
+              ? max(step(push.planeFar, t), 1.0 - step(radians(from), -realElevation))
+              : max(smoothstep(push.planeFar * 0.55, push.planeFar, t), 1.0 - smoothstep(radians(from), radians(from * 2.5), -realElevation));
           color = lerp(ground, color, far);
         }
       }

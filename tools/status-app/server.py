@@ -199,6 +199,8 @@ def matte_names(out):
         return unit_of_folder(parts[0]), ""
     if len(parts) == 2 and parts[0].lower() in ANIMS:      # updown\sickrat: the move first, the unit second
         return unit_of_folder(parts[1]), anim_of(parts[0])
+    if len(parts) == 2 and re.fullmatch(r"(novos|mc)-34", parts[0].lower()):   # novos-34\birolho-legs: a 3/4 walk of that unit
+        return unit_of_folder(parts[1]), "3/4 walk"
     return unit_of_folder(parts[0]), anim_of(parts[-1])
 
 
@@ -960,11 +962,73 @@ def py_queue_text(path):
     return t
 
 
+_autoq = {}
+_lane_scripts_now = set()   # the scripts running as queues at the last reading (a step record of one of them is not "ended")
+
+
+def auto_lane_text(path):
+    """A Python script in build/video-cut that calls video_matte.py itself (a list of videos and a loop: novos-34-fila.py, mc-34-fila.py,
+    birolho-legs-r03.py, 2026-12-02) in a shape the line reader above can't read, else None. Only a real call counts (a string with
+    video_matte.py inside a call), never a word in a comment or a docstring. Used for running scripts only (the user, 2026-12-02: "none of
+    the newly added jobs appear in the list, it must auto update"): their list comes from a dry run (auto_lane_plan)."""
+    if not path.lower().endswith(".py") or NC(os.path.dirname(path)) != NC(VC) or "after-matte" in os.path.basename(path).lower():
+        return None
+    try:
+        mt = os.stat(path).st_mtime_ns
+    except OSError:
+        return None
+    c = _autoq.get(path)
+    if c and c[0] == mt:
+        return c[1]
+    t = None
+    try:
+        import ast
+        src = open(path, "rb").read().decode("utf-8-sig", "replace")
+        for node in ast.walk(ast.parse(src)):
+            if isinstance(node, ast.Call) and any(isinstance(s, ast.Constant) and isinstance(s.value, str) and "video_matte" in s.value
+                                                  for a in list(node.args) + [k.value for k in node.keywords] for s in ast.walk(a)):
+                t = src.replace("\r", "")
+                break
+    except (OSError, SyntaxError, ValueError):
+        t = None
+    _autoq[path] = (mt, t)
+    return t
+
+
+AUTO_PLANS_DIR = os.path.join(ROOT, "build", "status-app", "plans")
+
+
+def auto_lane_plan(path):
+    """The mattes a running auto lane will make, in order, from a dry run of it (lane_plan.py, nothing run or changed), refreshed every 2
+    minutes into build/status-app/plans/<lane>.plan.json; the lane's log from its LOG line."""
+    text = auto_lane_text(path)
+    if text is None:
+        return None
+    os.makedirs(AUTO_PLANS_DIR, exist_ok=True)
+    pfile = os.path.join(AUTO_PLANS_DIR, os.path.splitext(os.path.basename(path))[0] + ".plan.json")
+    if not os.path.exists(pfile) or time.time() - os.path.getmtime(pfile) > 120 or os.path.getmtime(pfile) < os.path.getmtime(path):
+        try:
+            import subprocess
+            subprocess.run([sys.executable, "-I", os.path.join(HERE, "lane_plan.py"), path, pfile], cwd=ROOT, timeout=30,
+                           capture_output=True, creationflags=0x08000000)
+        except Exception:
+            pass
+        if os.path.exists(pfile) and time.time() - os.path.getmtime(pfile) > 120:
+            os.utime(pfile)
+    items = []
+    pj = load_json(pfile)
+    for i, it in enumerate(pj if isinstance(pj, list) else []):
+        if isinstance(it, dict) and it.get("out") and isinstance(it.get("first"), int) and isinstance(it.get("last"), int):
+            items.append({"kind": "matte", "out": norm(it["out"]), "first": it["first"], "last": it["last"], "pos": i, "group": -1})
+    lm = RX_PQ_LOG.search(text) or re.search(r'(?m)^LOG\s*=\s*os\.path\.join\([^\n]*"([^"\n]+\.log)"\s*\)', text)
+    return {"items": items, "groups": [], "log": norm(os.path.join(VC, os.path.basename(lm.group(1)))) if lm else None, "path": path}
+
+
 def parse_py_queue(path, depth=0):
     """The plan of a matte lane, read fresh each time (the lists it reads live in other files)."""
     text = py_queue_text(path)
     if text is None:
-        return None
+        return auto_lane_plan(path)
     items = []
 
     def add(out, first, last, pos):
@@ -1229,7 +1293,8 @@ def classify(p):
             p["job"] = {"kind": "cut", "spec": norm(m.group(1)), "only": o.group(1).strip('"') if o else ""}
             return
         m = RX_P_PY.search(cmd)
-        if m and under_root(norm(m.group(1))) and py_queue_text(norm(m.group(1))) is not None:
+        if m and under_root(norm(m.group(1))) and (py_queue_text(norm(m.group(1))) is not None or
+                                                   (auto_lane_plan(norm(m.group(1))) or {}).get("items")):
             p["queue"] = norm(m.group(1))                     # a matte lane: a queue, its mattes are its jobs
             return
         if m:
@@ -1435,7 +1500,9 @@ LOG_WORDS = [(r"(?i)esperando:? outro corte", "waiting while another cut runs"),
 def step_log(script, now):
     """The last line of a step's own log (build/video-cut/<name>.log or <name>-log.txt), in plain words where it says a known thing."""
     stem = os.path.splitext(os.path.basename(script))[0]
-    for c in (os.path.join(VC, stem + ".log"), os.path.join(VC, stem + "-log.txt")):
+    # radiant-r-after-matte.py writes radiant-r.log (the app said "its log says nothing", 2026-12-03): the name without -after-matte too
+    short = re.sub(r"-after-matte$", "", stem)
+    for c in (os.path.join(VC, stem + ".log"), os.path.join(VC, stem + "-log.txt"), os.path.join(VC, short + ".log")):
         text, mt = tail(c, 4096)
         if mt is None:
             continue
@@ -1991,6 +2058,10 @@ def book_update(obs, now, boot):
             e["own"] = not any(y["queue"] for y in o if y["state"] == "running")
         elif "inline" in states:
             new, why, where = "inline", None, next(x["queue"] for x in o if x["state"] == "inline")
+        elif e.get("kind") == "step" and os.path.basename(str((e.get("w") or {}).get("script") or "")).lower() in _lane_scripts_now:
+            # a step that is now read as a queue (novos-34-fila.py, 2026-12-02: its mattes listed one by one) still runs: never "ended"
+            new, why, where = "running", None, "its own queue (its mattes are listed one by one)"
+            e["lastRun"] = now
         else:
             todo = [x for x in o if x["state"] == "todo"]
             done = [x for x in o if x["state"] == "done"]
@@ -2195,7 +2266,22 @@ def snapshot():
             card = simple_job(j, now)
             if k == "step" and not j["job"].get("outside"):
                 card["action"] = "Finishing for the game" if "after-matte" in j["job"]["script"].lower() else "Step"
-                so_far = step_cuts_words([kd["job"]["spec"] for kd in kids if kd["job"]["kind"] == "cut"], j["start"], now)
+                kid_specs = [kd["job"]["spec"] for kd in kids if kd["job"]["kind"] == "cut"]
+                so_far = step_cuts_words(kid_specs, j["start"], now)
+                # the unit's own set too, named by the step's word (corte-unidade.py garam-werewolf -> content/sprites/garam-werewolf),
+                # when the cut running now is another set's (the werewolf's build ends cutting Garam's human "transform" clip: the card
+                # showed those times as the werewolf's; the user, 2026-12-02: "seriously this one is busted")
+                own = []
+                for a in j["job"].get("args") or []:
+                    d = os.path.join(ROOT, "content", "sprites", a)
+                    if os.path.isdir(d) and not any(NC(os.path.dirname(s)) == NC(d) for s in kid_specs):
+                        w = step_cuts_words([norm(os.path.join(d, "-"))], j["start"], now)
+                        if w:
+                            own.append(f"{unit_of_folder(a)}: " + w.replace("Done so far: ", "done ") + "")
+                if own:
+                    cur_unit = unit_of_spec(kid_specs[0]) if kid_specs else ""
+                    so_far = "; ".join(own) + (f". Now {cur_unit}: " + so_far.replace("Done so far: ", "done ") if so_far and cur_unit else
+                                               (". " + so_far if so_far else ""))
                 if so_far:
                     card["soFar"] = so_far
                 tries = lane_tries(plans.get(qp["queue"]) if qp else None, j["job"], now)
@@ -2208,6 +2294,8 @@ def snapshot():
                     card.update({x: sub[x] for x in ("done", "total", "label", "pct") if x in sub})
                     card["facts"] += sub["facts"]
                     card["now"] = sub["what"] + (" — " + sub["now"] if sub.get("now") else "")
+                    if sub.get("unit") and sub["unit"] != card.get("unit"):       # another set than the card's unit: say whose
+                        card["now"] = f"{sub['unit']}: " + card["now"][0].lower() + card["now"][1:]
                     if sub.get("short"):
                         card["short"] = sub["short"]
                     if sub.get("finish"):
@@ -2418,6 +2506,8 @@ def snapshot():
         if lp:
             obs[work_key(jb, None, 0, j["start"] or now)][-1]["queue"] = lp[2]["name"]
     running_paths = {q["queue"] for q in qprocs}
+    _lane_scripts_now.clear()
+    _lane_scripts_now.update(os.path.basename(p).lower() for p in running_paths if p)
     running_logs = {plans[p]["log"] for p in plans if plans[p] and plans[p]["log"]} | {q["qlog"] for q in qprocs if q.get("qlog")}
     try:
         names = [os.path.join(VC, f) for f in os.listdir(VC) if f.lower().endswith((".ps1", ".py")) and not f.lower().startswith(QUEUE_SKIP)]
@@ -2493,6 +2583,21 @@ def snapshot():
             when = clock(os.path.getmtime(os.path.join(VC, f)), now)
             problems.append(f"The cut lane stopped at an error at {when}: “{b.get('name')}” ({b.get('script')} {' '.join(map(str, b.get('args') or []))}) "
                             f"failed. Nothing after it runs until that step is fixed and the lane is started again.")
+    # a lane that carries the word video_matte.py in its own command line without a matte of its own running holds every matte started
+    # after it (video_matte.py waits for every older process with the word): kael-v3e/final-walk-fila.py --turn=...video_matte.py, 2026-12-03
+    # 2:05 AM, waited for iso-34-fila.py while iso-34-fila.py's next matte waited for it (the user: "não tem nada rodando agora")
+    word = [p for p in procs if p["name"].lower() == "python.exe" and p.get("start") and "video_matte.py" in (p.get("cmd") or "").lower()]
+    real_m = [p for p in word if re.search(r"sprites[\\/]+video_matte\.py", p.get("cmd") or "", re.I)]
+    for p in word:
+        if p in real_m or any(m["ppid"] == p["pid"] for m in real_m):
+            continue
+        held = [m for m in real_m if (m["start"], m["pid"]) > (p["start"], p["pid"]) and m["ppid"] != p["pid"]
+                and act.get(m["pid"], 0) < 0.05]
+        if held:
+            s = re.search(r"([\w\-]+\.py)", (p.get("cmd") or "").split(".exe", 1)[-1])
+            problems.append(f"No matte can start: {s.group(1) if s else p['pid']} (started {clock(p['start'], now)}) carries the word "
+                            f"video_matte.py in its command line and runs no matte, so the {len(held)} matte{'s' if len(held) != 1 else ''} "
+                            f"started after it wait for it. It has to be started again without that word.")
     lock = matte_lock(procs)
     if lock:
         def who(p):

@@ -394,6 +394,7 @@ struct BattleUnit {
   double blessedHitBonusPct = 0;     // Bênção: +hit chance (a fraction) for some rounds
   int blessedRoundsLeft = 0;
   std::string summonerId;            // a familiar's conjurer
+  int saplingTurns = 0;
   bool burialWeightActive = false;   // Titan pressure commitment; lifted with its source effects
   int burialWeightAnchorX = 0, burialWeightAnchorY = 0;
   int spellCharges = 0;              // a familiar's own spell (Míssil Mágico / Bola de Fogo / Veneno Menor)
@@ -868,6 +869,7 @@ class Battle {
   std::vector<int> occupancy() const;  // per cell: the unit standing there, or -1
 
   std::string map_;
+  std::optional<BattleUnit> saplingTemplate_;
   bool debugFreeCast_ = false;
   bool roaming_ = false;
   bool explore_ = false;

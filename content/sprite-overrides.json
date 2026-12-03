@@ -69,20 +69,6 @@
    },
    "poses": "content/lancer-original-poses.json",
    "why": "the user, 2026-11-20: \"there was a guy in silver armor that I want to keep as LancerZero\" (the original Ember Lanceiro: set 'lancer' in the pack, silver plate armour), while the regular Lanceiro keeps the old Aldric's art and all the Lanceiro skills of his level: LancerZero is a unit of its own (class lancerZero in content/ember-classes.json heroClasses) drawn with the poses of this file"
-  },
-  {
-   "heroes": [
-    "isoldeV3"
-   ],
-   "poses": "content/data/isolde-v3-poses.json",
-   "newHero": {
-    "name": "Isolde V3",
-    "group": "hero",
-    "sprite": "isolde-v3",
-    "reversed": false,
-    "classId": "conjurer"
-   },
-   "why": "V3 preserves the approved V1 idle and other actions. New complete hit with wallKey and long up/down walks from the two requested videos."
   }
  ],
  "speed": [
@@ -719,6 +705,13 @@
    "set": "kael-v3",
    "idleFromZero": true,
    "idleZeroFrame": 128,
+   "idleReturn": {
+    "attack": 133,
+    "specialAttack": 125,
+    "block": 0
+   },
+   "idleReturnBlockWhy": "the user, 2026-12-02: \"and the defense motion ? its a diferent seam at real 0\"; \"each will pick up on a different frame\": KaelSwordGuard starts and ends with both hands on the planted sword, the idle's real frame 0",
+   "idleReturnWhy": "the user, 2026-12-02: \"we can make it so diferent moves have a diferent seam\": after these poses the idle comes back in at the idle frame their last frame matches best (attack 133: 0.826 against 0.778 at 128; lightning 125: 0.885 against 0.778); every other pose at 128",
    "idleZeroFrameWhy": "the user, 2026-12-01: \"you can tag his frame zero and make it always restart from there and then ping pong the whole sequence\"; idle frame 128 (base-129.png, sword low in the right hand) is where his moves start and end",
    "version": "v05",
    "hero": "kael",
@@ -745,7 +738,9 @@
     "emote05": "emote05",
     "emote06": "emote06",
     "emote07": "emote07",
-    "specialAttackHigh": "special"
+    "specialAttackHigh": "special",
+    "block": "block",
+    "emote08": "emote08"
    },
    "labels": {
     "walkDownLeft": "Andar (diagonal esquerda)",
@@ -768,7 +763,9 @@
     "emote05": "KaelEmote05",
     "emote06": "KaelVauEmote (1 de 2)",
     "emote07": "KaelVauEmote (2 de 2)",
-    "specialAttackHigh": "Ataque especial maior"
+    "specialAttackHigh": "Ataque especial maior",
+    "block": "Defender",
+    "emote08": "KaelEmoteSword"
    },
    "packs": {
     "move-down-left": "field",
@@ -785,7 +782,8 @@
     "emote04": "cutscene",
     "emote05": "cutscene",
     "emote06": "cutscene",
-    "emote07": "cutscene"
+    "emote07": "cutscene",
+    "emote08": "cutscene"
    },
    "strides": {
     "move": 2.0,
@@ -2362,13 +2360,14 @@
    ],
    "dropWhy": "the user, 2026-11-27: \"garam is still missing his att sprite\": the temporary set's 4-frame attackLeft (moonwarden-v01) was drawn whenever he faced left; his attack faces right and the game mirrors it",
    "poses": {
+    "transform": "transform",
     "death": "fall",
-    "idle": "base",
-    "attack": "atk",
-    "attack2": "atk2",
-    "specialAttack": "special",
+    "idle": "idle-v2",
+    "attack": "att-a",
+    "attack2": "fury",
+    "specialAttack": "moon-slash",
     "block": "block",
-    "shieldBash": "shield-bash",
+    "shieldBash": "shield-bash-v2",
     "cast": "cast",
     "castMoon": "cast2",
     "hit": "hit",
@@ -2376,13 +2375,19 @@
     "walk": "move",
     "walkLeft": "move-left",
     "walkUp": "move-up",
-    "walkDown": "move-down"
+    "walkDown": "move-down",
+    "emote01": "emote",
+    "steadyStrike": "att-a",
+    "flankStep": "att-b",
+    "followThrough": "fury",
+    "reckoning": "great-slash"
    },
    "labels": {
+    "transform": "Transformar",
     "idle": "Parado",
     "attack": "Atacar",
-    "attack2": "Atacar 2",
-    "specialAttack": "Ataque especial",
+    "attack2": "Combo",
+    "specialAttack": "Golpe da Lua",
     "block": "Defender",
     "shieldBash": "Golpe de escudo",
     "cast": "Conjurar",
@@ -2392,21 +2397,32 @@
     "walk": "Andar",
     "walkLeft": "Andar (esquerda)",
     "walkUp": "Andar (costas)",
-    "walkDown": "Andar (frente)"
+    "walkDown": "Andar (frente)",
+    "emote01": "Emote",
+    "steadyStrike": "Golpe Firme",
+    "flankStep": "Passo de Flanco",
+    "followThrough": "Golpe Seguido",
+    "reckoning": "Acerto de Contas"
    },
    "packs": {
     "base": "field",
     "move": "field",
     "move-left": "field",
     "move-up": "field",
-    "move-down": "field"
+    "move-down": "field",
+    "idle-v2": "field",
+    "emote": "cutscene"
    },
    "strides": {
     "move": 3.0,
     "move-left": 3.0,
     "move-up": 2.0,
     "move-down": 2.0
-   }
+   },
+   "framezeroWhy": "the user, 2026-11-30: his frame zero set (IdleV2, GreatSlash, FuryATT, MoonATT, ShieldBashV2, Emote)",
+   "skillPosesWhy": "the user, 2026-11-30: \"well try them all for diferent Moves\": a skill's own pose by its kind",
+   "attackWhy": "the user, 2026-11-30: \"use first half of the old attack video (frames 0-114) for his normal ATT\"",
+   "reckoningWhy": "the user, 2026-11-30: \"Acerto de Contas -> Great Slash. you can do that\""
   },
   {
    "set": "garam-64-media",
@@ -4328,7 +4344,7 @@
     "move-left": 1.52,
     "move-up": 2.19,
     "move-down": 1.69,
-    "move-down-left": 3.65
+    "move-down-left": 2.69
    },
    "drop": [
     "attackLeft",
@@ -4955,75 +4971,403 @@
    }
   },
   {
-   "set": "isolde-v3",
-   "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-ready.json",
-   "packs": {
-    "hit": "combat",
-    "move-up": "field",
-    "move-down": "field"
-   },
-   "hero": "isoldeV3",
+   "set": "garam-werewolf",
+   "version": "r01",
+   "hero": "garamWerewolf",
    "newHero": {
-    "name": "Isolde V3",
+    "name": "Garam (Lobisomem)",
     "group": "hero",
-    "sprite": "isolde-v3",
+    "sprite": "garam-werewolf",
+    "reversed": false
+   },
+   "cut": "content/sprites/garam-werewolf/cut.json",
+   "why": "the user, 2026-11-28: Garam's werewolf form from Attachments/werewolf (1080p); Alta + 64 + 36 + Cinemática",
+   "poses": {
+    "idle": "base",
+    "attack": "atk",
+    "specialAttack": "special",
+    "defend": "defend",
+    "attack2": "magic",
+    "cast": "cast",
+    "hit": "hit",
+    "death": "death",
+    "turnBack": "turn-back",
+    "transform": "transform",
+    "walkLeft": "move-left",
+    "walk": "move",
+    "walkDown": "move-down",
+    "walkUp": "move-up",
+    "walkDownLeft": "move-down-left"
+   },
+   "labels": {
+    "idle": "Parado",
+    "attack": "Atacar",
+    "specialAttack": "Especial",
+    "defend": "Defesa",
+    "attack2": "Ataque mágico",
+    "cast": "Magia da lua",
+    "hit": "Dano",
+    "death": "Queda",
+    "turnBack": "Virar",
+    "walk": "Andar",
+    "walkLeft": "Andar (esquerda)",
+    "walkUp": "Andar (costas)",
+    "walkDown": "Andar (frente)",
+    "walkDownLeft": "Andar (diagonal esquerda)",
+    "transform": "Transformar"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field"
+   },
+   "strides": {
+    "move": 2.5,
+    "move-left": 2.0,
+    "move-down-left": 2.0
+   }
+  },
+  {
+   "set": "garam-werewolf-64-media",
+   "version": "media64-r01",
+   "cut": "content/sprites/garam-werewolf/cut-64-media.json",
+   "why": "Personagens Média: 64 frames at ~610 px",
+   "mediumOf": {
+    "hero": "garamWerewolf",
+    "set": "garam-werewolf"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field"
+   }
+  },
+  {
+   "set": "garam-werewolf-cine-media",
+   "version": "cine-r01",
+   "cinemaOf": {
+    "hero": "garamWerewolf",
+    "set": "garam-werewolf"
+   },
+   "cut": "content/sprites/garam-werewolf/cut-cine-media.json",
+   "why": "Cinemática Média / Leve: every frame of the clips at ~610 px of figure",
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field"
+   }
+  },
+  {
+   "set": "garam-werewolf-36-media",
+   "version": "media36-r01",
+   "cut": "content/sprites/garam-werewolf/cut-36-media.json",
+   "why": "Personagens Leve: 36 frames at ~610 px",
+   "lightOf": {
+    "hero": "garamWerewolf",
+    "set": "garam-werewolf"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field"
+   }
+  },
+  {
+   "set": "vossfinal",
+   "version": "r01",
+   "hero": "vossFinal",
+   "newHero": {
+    "name": "VossFinal",
+    "group": "hero",
+    "sprite": "vossfinal",
     "reversed": false,
     "classId": "conjurer"
    },
+   "cut": "content/sprites/vossfinal/cut.json",
+   "why": "the user, 2026-12-02: \"VossFinal is his units Name\": the new Voss from Desktop\\Characters\\Voss\\Final, his own unit (the old Voss untouched); build/video-cut/voss-final.py",
    "poses": {
-    "hit": "hit",
+    "idle": "base",
+    "attack": "atk",
+    "cast": "cast",
+    "counter": "counter-staff",
+    "counterStaff": "counter-staff",
+    "turnBack": "turn-back",
+    "castBack": "cast-back",
+    "walk": "move",
+    "walkLeft": "move-left",
+    "walkDownLeft": "move-dl",
     "walkUp": "move-up",
     "walkDown": "move-down"
    },
-   "centreEachFrame": [
-    "hit"
-   ],
+   "labels": {
+    "idle": "Parado",
+    "attack": "Atacar",
+    "cast": "Magia",
+    "counterStaff": "Contra-ataque (cajado)",
+    "turnBack": "De costas",
+    "castBack": "De costas (parado)",
+    "walk": "Andar",
+    "walkLeft": "Andar (esquerda)",
+    "walkDownLeft": "Andar (3/4)",
+    "walkUp": "Andar (costas)",
+    "walkDown": "Andar (frente)"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-dl": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "turn-back": "field",
+    "cast-back": "field"
+   },
+   "idleFromZero": true,
+   "centerIdle": true
+  },
+  {
+   "set": "vossfinal-64-media",
+   "version": "media64-r01",
+   "cut": "content/sprites/vossfinal/cut-64-media.json",
+   "why": "Personagens Média: 64 frames at ~610 px",
+   "mediumOf": {
+    "hero": "vossFinal",
+    "set": "vossfinal"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-dl": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "turn-back": "field",
+    "cast-back": "field"
+   }
+  },
+  {
+   "set": "vossfinal-cine-media",
+   "version": "cine-r01",
+   "cut": "content/sprites/vossfinal/cut-cine-media.json",
+   "why": "Cinemática Média / Leve: every frame at ~610 px",
+   "cinemaOf": {
+    "hero": "vossFinal",
+    "set": "vossfinal"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-dl": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "turn-back": "field",
+    "cast-back": "field"
+   }
+  },
+  {
+   "set": "vossfinal-36-media",
+   "version": "media36-r01",
+   "cut": "content/sprites/vossfinal/cut-36-media.json",
+   "why": "Personagens Leve: 36 frames at ~610 px",
+   "lightOf": {
+    "hero": "vossFinal",
+    "set": "vossfinal"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-dl": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "turn-back": "field",
+    "cast-back": "field"
+   }
+  },
+  {
+   "set": "carnivorous-plant",
+   "version": "v01",
+   "hero": "carnivorousPlant",
+   "cut": "content/sprites/carnivorous-plant/cut.json",
+   "why": "the user, 2026-11-24: the Carnivorous Plant made again from zero (idle, tentacle attack, toxic cloud, the new hit and fall); Alta + 64 + 36 + Cinemática",
+   "poses": {
+    "idle": "base",
+    "attack": "atk",
+    "cast": "cast",
+    "hit": "hit",
+    "death": "death"
+   },
+   "labels": {
+    "idle": "Parado",
+    "attack": "Atacar",
+    "cast": "Conjurar",
+    "hit": "Dano",
+    "death": "Morte"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "strides": {}
+  },
+  {
+   "set": "carnivorous-plant-64-media",
+   "version": "media64-v01",
+   "cut": "content/sprites/carnivorous-plant/cut-64-media.json",
+   "why": "the Carnivorous Plant's Personagens Média: 64 frames at ~610 px",
+   "mediumOf": {
+    "hero": "carnivorousPlant",
+    "set": "carnivorous-plant"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
+   }
+  },
+  {
+   "set": "carnivorous-plant-cine-media",
+   "version": "cine-v01",
+   "cinemaOf": {
+    "hero": "carnivorousPlant",
+    "set": "carnivorous-plant"
+   },
+   "cut": "content/sprites/carnivorous-plant/cut-cine-media.json",
+   "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)",
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
+   }
+  },
+  {
+   "set": "carnivorous-plant-36-media",
+   "version": "media36-v01",
+   "cut": "content/sprites/carnivorous-plant/cut-36-media.json",
+   "why": "the Carnivorous Plant's Personagens Leve: 36 frames at ~610 px",
+   "lightOf": {
+    "hero": "carnivorousPlant",
+    "set": "carnivorous-plant"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
+   }
+  },
+  {
+   "set": "sapling",
+   "version": "v01",
+   "hero": "sapling",
+   "cut": "content/sprites/sapling/cut.json",
+   "why": "the user, 2026-11-24: the Sapling made again from zero (idle, walk, walk up / down, the new lash and sap vapor, hit and fall); Alta + 64 + 36 + Cinemática",
+   "poses": {
+    "idle": "base",
+    "attack": "atk",
+    "cast": "cast",
+    "walk": "move",
+    "walkLeft": "move-left",
+    "walkUp": "move-up",
+    "walkDown": "move-down",
+    "hit": "hit",
+    "death": "death"
+   },
+   "labels": {
+    "idle": "Parado",
+    "attack": "Atacar",
+    "cast": "Conjurar",
+    "walk": "Andar",
+    "walkLeft": "Andar (esquerda)",
+    "walkUp": "Andar (costas)",
+    "walkDown": "Andar (frente)",
+    "hit": "Dano",
+    "death": "Morte"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
+   },
    "strides": {
+    "move": 1.5,
+    "move-left": 1.5,
     "move-up": 3.0,
     "move-down": 3.0
    }
   },
   {
-   "set": "isolde-v3-64-media",
-   "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-ready-64-media.json",
-   "packs": {
-    "hit": "combat",
-    "move-up": "field",
-    "move-down": "field"
-   },
+   "set": "sapling-64-media",
+   "version": "media64-v01",
+   "cut": "content/sprites/sapling/cut-64-media.json",
+   "why": "the Sapling's Personagens Média: 64 frames at ~610 px",
    "mediumOf": {
-    "hero": "isoldeV3",
-    "set": "isolde-v3"
+    "hero": "sapling",
+    "set": "sapling"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
    }
   },
   {
-   "set": "isolde-v3-36-media",
-   "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-ready-36-media.json",
-   "packs": {
-    "hit": "combat",
-    "move-up": "field",
-    "move-down": "field"
-   },
-   "lightOf": {
-    "hero": "isoldeV3",
-    "set": "isolde-v3"
-   }
-  },
-  {
-   "set": "isolde-v3-cine-media",
-   "version": "r02-wallkey",
-   "cut": "content/sprites/isolde-v3/cut-ready-cine-media.json",
-   "packs": {
-    "hit": "combat",
-    "move-up": "field",
-    "move-down": "field"
-   },
+   "set": "sapling-cine-media",
+   "version": "cine-v01",
    "cinemaOf": {
-    "hero": "isoldeV3",
-    "set": "isolde-v3"
+    "hero": "sapling",
+    "set": "sapling"
+   },
+   "cut": "content/sprites/sapling/cut-cine-media.json",
+   "why": "Cinemática Média / Leve (the user, 2026-11-21): every frame of the clips at ~610 px of figure (quality_copies.py cine-media)",
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
+   }
+  },
+  {
+   "set": "sapling-36-media",
+   "version": "media36-v01",
+   "cut": "content/sprites/sapling/cut-36-media.json",
+   "why": "the Sapling's Personagens Leve: 36 frames at ~610 px",
+   "lightOf": {
+    "hero": "sapling",
+    "set": "sapling"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field"
    }
   }
  ],

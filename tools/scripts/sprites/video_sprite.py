@@ -31,6 +31,77 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 
+def flat_regions(frames, parts):
+    """Requested local exposure stabilization, before quality sampling.
+
+    Scalar linear-light gain preserves hue and the moving folds' texture. Masks
+    are limited to explicit video rectangles and exclusions; alpha is untouched.
+    No clip uses this unless its own spec lists the requested regions.
+    """
+    from scipy import ndimage
+    luma = np.array([0.2126, 0.7152, 0.0722])
+
+    def linear(v):
+        v = v.astype(np.float64) / 255.0
+        return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+    stats = []
+    for part in parts:
+        x0, y0, x1, y1 = part["region"]
+        h, w = frames[0].shape[:2]
+        if not (0 <= x0 < x1 <= w and 0 <= y0 < y1 <= h):
+            raise ValueError(f"flatRegions outside video: {part['region']} / {w}x{h}")
+        yy, xx = np.mgrid[y0:y1, x0:x1]
+        feather = max(1.0, float(part.get("feather", 24)))
+        exclude_feather = max(1.0, float(part.get("excludeFeather", feather)))
+        window = np.clip(np.minimum.reduce([xx-x0+.5, x1-xx-.5, yy-y0+.5, y1-yy-.5]) / feather, 0, 1)
+        for a, b, c, d in part.get("exclude", []):
+            distance = np.maximum.reduce([a-xx, xx-c+1, b-yy, yy-d+1, np.zeros_like(xx)])
+            window *= np.clip(distance / exclude_feather, 0, 1)
+        masks, means = [], []
+        for frame_index, f in enumerate(frames):
+            px = f[y0:y1, x0:x1]
+            sample = px[..., :3].astype(np.float32)
+            r, g, b = sample[..., 0], sample[..., 1], sample[..., 2]
+            selector = part.get("selector", "all")
+            if selector == "hair":
+                chosen = (r-b > 40) & (r > 70) & (r > g*1.15) & ((r+g+b)/3 < 170)
+            elif selector == "red":
+                chosen = (r > g*1.15) & (r > b*1.05) & (r > 20)
+            elif selector == "all":
+                chosen = np.ones(px.shape[:2], bool)
+            else:
+                raise ValueError(f"unknown flatRegions selector: {selector}")
+            chosen &= px[..., 3] > 128
+            mask = ndimage.gaussian_filter(chosen.astype(np.float32), 2.0) * window
+            valid = (mask > .75) & (px[..., 3] >= 250)
+            values = linear(px[..., :3][valid]) @ luma
+            if len(values) < 50:
+                raise ValueError(f"flatRegions too few solid pixels in {part.get('name', part['region'])}, frame {frame_index}")
+            lo, hi = np.percentile(values, [10, 90])
+            means.append(float(values[(values >= lo) & (values <= hi)].mean()))
+            masks.append(mask)
+        target = float(np.median(means))
+        after, gains = [], []
+        for f, mask, mean in zip(frames, masks, means):
+            gain = target / max(mean, 1e-9)
+            gains.append(gain)
+            px = f[y0:y1, x0:x1]
+            x = linear(px[..., :3])
+            y = x * (1 + (gain-1)*mask[..., None])
+            rgb = np.where(y <= .0031308, y*12.92, 1.055*np.clip(y, 0, 1)**(1/2.4)-.055).clip(0, 1)*255
+            active = mask > 0
+            px[..., :3][active] = rgb[active]
+            valid = (mask > .75) & (px[..., 3] >= 250)
+            values = linear(px[..., :3][valid]) @ luma
+            lo, hi = np.percentile(values, [10, 90])
+            after.append(float(values[(values >= lo) & (values <= hi)].mean()))
+        stats.append({"name": part.get("name", "region"), "region": part["region"],
+                      "before": [min(means), max(means)], "after": [min(after), max(after)],
+                      "gain": [min(gains), max(gains)]})
+    return stats
+
+
 def despeck(px, max_area, min_gap):
     """`despeck` (the user, 2026-10-22, Slime36 / Slime64: "o pixel do lado direito do slime"): a speck of the matte floating on its
     own beside the body (smaller than `max_area` px and more than `min_gap` px from the body) is cleared, with its soft edge; drops
@@ -335,7 +406,13 @@ def wall_key(rgb, alpha, plate, key):
     `feather` px at the region's inner edges. Returns the alpha and the plate to unmix with."""
     x0, y0, x1, y1 = key["region"]
     h, w, _ = rgb.shape
-    far = np.asarray(Image.fromarray((alpha > 4).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(41))) == 0
+    if key.get("localOnly"):
+        # Same 41-pixel square maximum as PIL, for the explicitly local repair.
+        # Existing wallKey clips retain their original implementation.
+        from scipy.ndimage import maximum_filter
+        far = maximum_filter(alpha > 4, size=41, mode="nearest") == 0
+    else:
+        far = np.asarray(Image.fromarray((alpha > 4).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(41))) == 0
     outside = np.ones((h, w), bool)
     outside[y0:y1, x0:x1] = False
     ys, xs = np.nonzero(far & outside)
@@ -361,6 +438,33 @@ def wall_key(rgb, alpha, plate, key):
     p = plate.copy()
     p[y0:y1, x0:x1] = fit * win[..., None] + plate[y0:y1, x0:x1] * (1 - win[..., None])
     return a, p
+
+
+def local_wall_key(rgb, alpha, plate, key, base):
+    """Restore fine detail only in the named key window; keep other edges."""
+    a, p = wall_key(rgb, alpha, plate, key)
+    x0, y0, x1, y1 = key["region"]
+    sample = rgb[y0:y1, x0:x1].astype(np.float32)
+    original = alpha[y0:y1, x0:x1].astype(np.float32)
+    baseline = base[y0:y1, x0:x1, 3]
+    difference = np.abs(sample-p[y0:y1, x0:x1]).max(-1)
+    signal = np.clip((difference-key["low"])/(key["high"]-key["low"]), 0, 1)*255
+    recovered = np.maximum(baseline, np.minimum(original, signal))
+    recovered = np.where(original >= 16, recovered, baseline)
+    fixed = unmix(rgb[y0:y1, x0:x1], recovered, p[y0:y1, x0:x1])
+    out = base.copy()
+    old = out[y0:y1, x0:x1]
+    yy, xx = np.mgrid[y0:y1, x0:x1]
+    feather = max(1.0, float(key["feather"]))
+    h, w = alpha.shape
+    wx = np.minimum((xx-x0+.5)/feather if x0 > 0 else 1e9, (x1-xx-.5)/feather if x1 < w else 1e9)
+    wy = np.minimum((yy-y0+.5)/feather if y0 > 0 else 1e9, (y1-yy-.5)/feather if y1 < h else 1e9)
+    weight = np.clip(np.minimum(wx, wy), 0, 1)[..., None]
+    aa = old[..., 3:4]*(1-weight) + fixed[..., 3:4]*weight
+    color = (old[..., :3]*old[..., 3:4]*(1-weight) + fixed[..., :3]*fixed[..., 3:4]*weight) / np.maximum(aa, 1e-6)
+    old[..., :3] = np.where(aa > 0, color, 0)
+    old[..., 3:4] = aa
+    return out
 
 
 CAST_WORDS = ("cast", "spell")
@@ -536,6 +640,19 @@ def head_and_feet(a):
     return int(head), int(ys.max())
 
 
+def size_at_seams(c, spec):
+    """`sizeAtSeams`, for EVERY set, Aldric and Garam included (the user, 2026-12-02: "can we apply that global ? might be the only
+    time this is reasonable"; "it was just because i didnt want to change how they walk you can alter the rules for them to be frame
+    zero compliant too"), unless a spec or clip says false: standing clips sized at their joins with the idle, walks on their upright
+    frames, so the unit is one size through the whole set (only the size: how they walk is not touched). Out: a fall (`standUntil`, or
+    a fall / death pose: its last frames lie on the floor) and a hovering creature (`floorRow`: no feet, its height is the video's)."""
+    if c.get("sizeAtSeams", spec.get("sizeAtSeams")) is False:
+        return False
+    if "standUntil" in c or c.get("floorRow", spec.get("floorRow")) is not None:
+        return False
+    return not any(w in f"{c.get('clip', '')} {c.get('pose', '')}".lower() for w in ("fall", "death", "die"))
+
+
 def hood_top(a, width=None, thick=None):
     """The figure's top: the first row holding a solid block `width` px wide and `thick` rows tall. The staff, its spikes
     and the orb's ring are thinner, so they do not count (in profile they rise above the hood); the hood is wider."""
@@ -633,7 +750,7 @@ def main():
         clips.append(c)
         if c.get("normalMap") and "sheet" in c:
             nm = c["normalMap"] if isinstance(c["normalMap"], str) else os.path.splitext(c["sheet"])[0] + "-normal-map.webp"
-            twin = {k: v for k, v in c.items() if k not in ("exposure", "colorMatch", "flatLight", "normalMap")}
+            twin = {k: v for k, v in c.items() if k not in ("exposure", "colorMatch", "flatLight", "flatRegions", "normalMap")}
             clips.append(dict(twin, clip=c["clip"] + "~n", normalOf=nm))
     for c in clips:
         if only and c["clip"] not in only and c["clip"].split("~")[0] not in only:
@@ -721,8 +838,15 @@ def main():
         elif "wallKey" in c:
             # a key's `frames` [first, last] (video numbering) limits it to those frames (the death: only while the staff falls)
             lo, hi = c["wallKey"].get("frames", [c["first"], c["last"]])
-            frames = [unmix(rgb[i], *wall_key(rgb[i], alpha[i], plate, c["wallKey"])) if lo <= c["first"] + i <= hi
-                      else unmix(rgb[i], alpha[i], plate) for i in range(len(rgb))]
+            # outside the key's frames the clip's own edge treatment (2026-12-02, Voss's final attack and cast: the frames before and after
+            # the effect came out with the grey wall stuck to the robe's edges, as every clip without `edgeKey`)
+            plain = (lambda i: edge_key(rgb[i], alpha[i], plate)) if c.get("edgeKey", spec.get("edgeKey")) else (lambda i: unmix(rgb[i], alpha[i], plate))
+            if c["wallKey"].get("localOnly"):
+                frames = [local_wall_key(rgb[i], alpha[i], plate, c["wallKey"], plain(i)) if lo <= c["first"] + i <= hi
+                          else plain(i) for i in range(len(rgb))]
+            else:
+                frames = [unmix(rgb[i], *wall_key(rgb[i], alpha[i], plate, c["wallKey"])) if lo <= c["first"] + i <= hi
+                          else plain(i) for i in range(len(rgb))]
         elif c.get("solidBody", spec.get("solidBody")):
             key = c.get("solidBody", spec.get("solidBody"))
             frames = [solid_body(rgb[i], alpha[i], plate, key if isinstance(key, dict) else {}) for i in range(len(rgb))]
@@ -843,6 +967,13 @@ def main():
             frames = frames[s:e]
             tops = [hood_top(f[..., 3]) for f in frames]
             height = float(np.median([target - t for t in tops]))
+            if size_at_seams(c, spec):
+                # (the user, 2026-12-02: "her size must remain consistent during the whole animations set") a walk's head is lowest
+                # when the legs are spread, so its median height is shorter than her standing pose and the walk came out bigger than
+                # the idle; its upright frames (the legs passing, the 90th percentile of the heights) are her standing height
+                height = float(np.percentile([target - t for t in tops], 90))
+                info["sizeAtSeams"] = True
+                print(f"{c['clip']}: size read on its upright frames (90th percentile): {height:.0f} px")
             info.update(loopFirst=int(c["first"] + s), loopLast=int(c["first"] + e - 1), seamSteps=round(float(seam), 2),
                         bootRow=int(target), bodyDrift=[int(min(x_off[s:e])), int(max(x_off[s:e]))])
             print(f"{c['clip']}: loop video frames {c['first'] + s}..{c['first'] + e - 1} ({e - s}), seam {seam:.2f} x a step, "
@@ -886,6 +1017,18 @@ def main():
                 height = float(np.median([boots[i] - tops[i] for i in range(s, e)]))
                 info.update(loopFirst=int(c["first"] + s), loopLast=int(c["first"] + e - 1), seamSteps=round(float(seam), 2))
                 print(f"{c['clip']}: loop video frames {c['first'] + s}..{c['first'] + e - 1} ({e - s}), seam {seam:.2f} x a step")
+            if size_at_seams(c, spec):
+                # `sizeAtSeams` (the user, 2026-12-02, Isolde V3: "they all match just make the seams on the same size"): the height
+                # read only where the clip joins the idle, its first and last 5 frames (the reference pose), not the median of the
+                # whole clip, so her pose at every join is exactly `figureUnits` tall in every clip (an effect or a lean in the middle
+                # can never pull the size); the idle measured the same way, at its frame 0 end
+                k, o = min(5, len(frames)), (s if "loopMin" in c else 0)  # boots / tops count from the clip's own first frame
+                ends = [o + i for i in list(range(k)) + list(range(len(frames) - k, len(frames)))]
+                if c.get("mode") == "pingpong":  # a waiting loop never comes back to its frame 0: only its start is the join
+                    ends = ends[:k]
+                height = float(np.median([boots[i] - tops[i] for i in ends]))
+                info["sizeAtSeams"] = True
+                print(f"{c['clip']}: size read at its seams (first and last {k} frames): {height:.0f} px")
             xf = c.get("crossfade", 0)
             if xf:
                 # a loop's seam: its last `xf` frames blend into the video frames just before its first (premultiplied),
@@ -983,6 +1126,45 @@ def main():
                 before = np.array(ok) @ luma
                 info["flatHair"] = {"before": [round(float(before.min()), 5), round(float(before.max()), 5)], "after": round(float(target @ luma), 5)}
                 print(f"{c['clip']}: flatHair {info['flatHair']}")
+        # `hairMatch` (the user, 2026-12-02, Isolde's new walks: "o cabelo está muito diferente", then "Yes, add it" to the preview): only
+        # her hair's colours mapped onto the hair of a reference (her idle's matte: {"reference": <src dir>, "frames": "a:b"}), channel by
+        # channel in linear light, quantile to quantile (as match_light.py, but on the hair alone: matching the whole figure left the hair
+        # as it was and reddened a face). The hair = red-brown pixels of the figure (red over blue by 30+, red 60+ and 15% over green,
+        # not near white), the mask softened 2 px; nothing else of the frame is touched.
+        if c.get("hairMatch") and len(frames) > 0:
+            from scipy import ndimage
+
+            def lin_m(v):
+                v = v / 255.0
+                return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+            def hm(rgb, al):
+                r, g_, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+                return ((r - b) > 30) & (r > 60) & (rgb.mean(-1) < 190) & (r > g_ * 1.15) & (al > 128)
+
+            hq = [1, 3, 5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 85, 90, 95, 97, 99]
+            hr = c["hairMatch"]
+            ra, rb = (int(v) for v in hr["frames"].split(":"))
+            ref_px = []
+            for i in range(ra, rb + 1, max(1, (rb - ra) // 10)):
+                s_ = np.asarray(Image.open(os.path.join(ROOT, hr["reference"], f"src-{i:04d}.png")).convert("RGB")).astype(np.float64)
+                a_ = np.asarray(Image.open(os.path.join(ROOT, hr["reference"], f"alpha-{i:04d}.png")).convert("L"))
+                ref_px.append(s_[hm(s_, a_)])
+            ref_px = lin_m(np.concatenate(ref_px))
+            src_px = lin_m(np.concatenate([f[..., :3][hm(f[..., :3], f[..., 3])].astype(np.float64)
+                                           for f in frames[::max(1, len(frames) // 12)]]))
+            curves = [(np.percentile(src_px[:, k], hq), np.percentile(ref_px[:, k], hq)) for k in range(3)]
+            for f in frames:
+                soft = ndimage.gaussian_filter(hm(f[..., :3], f[..., 3]).astype(np.float32), 2.0)[..., None]
+                x = lin_m(f[..., :3].astype(np.float64))
+                y = np.stack([np.interp(x[..., k], *curves[k]) for k in range(3)], -1)
+                z = x * (1 - soft) + y * soft
+                f[..., :3] = np.where(z <= 0.0031308, z * 12.92, 1.055 * np.clip(z, 0, 1) ** (1 / 2.4) - 0.055).clip(0, 1) * 255
+            info["hairMatch"] = {"reference": hr["reference"], "frames": hr["frames"]}
+            print(f"{c['clip']}: hairMatch to {hr['reference']} {hr['frames']}")
+        if c.get("flatRegions"):
+            info["flatRegions"] = flat_regions(frames, c["flatRegions"])
+            print(f"{c['clip']}: flatRegions {info['flatRegions']}")
         # NO REPEATED FRAME IN A LOOP (the user, 2026-12-01: "lets try to avoid reapting frame when building the loops"): a loop's last
         # frame that is a copy of its first (a video made to loop, "first and last frame matched") would show that picture twice at
         # every seam; it is left out. A copy = the seam's change under half the clip's median change between neighbours (premultiplied

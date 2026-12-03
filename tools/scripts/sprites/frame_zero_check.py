@@ -27,13 +27,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..")
 
 
 def load(path):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "scale=480:270", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", "scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2:color=gray", "-f", "rawvideo", "-pix_fmt", "gray", "-"],
                          capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(-1, 270, 480).astype(np.float32)
 
 
 def rgb(path, n):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"select=eq(n\\,{n}),scale=480:270", "-frames:v", "1", "-f", "rawvideo",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-vf", f"select=eq(n\\,{n}),scale=480:270:force_original_aspect_ratio=decrease,pad=480:270:(ow-iw)/2:(oh-ih)/2:color=gray", "-frames:v", "1", "-f", "rawvideo",
                           "-pix_fmt", "rgb24", "-"], capture_output=True).stdout
     return np.frombuffer(raw, np.uint8).reshape(270, 480, 3)
 

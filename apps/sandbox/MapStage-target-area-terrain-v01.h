@@ -1473,7 +1473,7 @@ class MapStage final : public Stage {
     renderer.useStandingCards(!innFloor());  // the cards' depth upright at their feet (sprites_standing), the Inn's cards as they were
     // The Inn's floors keep their own panoramas, ground and ceiling with Luz das janelas on (the user, 2026-11-06: "pode marcar como
     // above ground, só não vou mudar o céu"): only the light changes there.
-    if (windowLight() && !innFloor()) {
+    if (windowLight() && !innFloor() && panoramas_.empty()) {
       // An interior (the user, 2026-10-23: "INTERNO ambiente INTERNO", "portas e janelas abertas trazem a luz de fora, que nunca é
       // desenhada de fora"): nothing outside is drawn, only the light comes in through the openings. Beyond the walls: the map's own
       // ground image (MapDraft::emberFloor; the watchtower's background, the user: "usar ele de imagem de GROUND"; the panel's "Chão do
@@ -2727,6 +2727,7 @@ class MapStage final : public Stage {
       unitPos_[i] = anchorWorld(u, {u.x, u.y});
       unitMoved_[i] = 1;
       unitFacing_[i] = u.facing < 0 ? -1 : 1;
+      if (i < unitIdleFacing_.size()) unitIdleFacing_[i] = 0;  // the loaded fight: the idle takes the side it is saved at
       if (!u.alive) unitDiedAt_[i] = -1000.0f;  // the fallen of the saved fight are gone
     }
     std::unordered_map<std::string, int> byId;
@@ -4838,7 +4839,25 @@ class MapStage final : public Stage {
       const bool drawnLeft = (u.sprite == "BrigandCrossbowman" && shown == "attack") || (leftHand && leftHand->aimsLeft);
       const bool reversed = drawnLeft || (unitReversed_[ui] != 0 && !drawnRight);
       const bool isSlime = u.sprite == "corrosive-slime" || u.sprite == "corrosive-slime-64" || u.sprite == "corrosive-slime-36";
-      const bool mirror = diagonalWalk ? unitWalk_[ui].lean == -1 : isSlime && walking ? unitFacing_[ui] == 1 : !leftCut && ((unitFacing_[ui] == -1) != reversed);
+      // Every unit's idle faces the side of its last attack, mirrored as that attack was (the user, 2026-12-02, Kael's idle flipping
+      // after each walk: "mirror him properly according to which side he attacked"; "that should go for all characters"): walking never
+      // turns the idle; before its first attack it keeps the side it first stood at.
+      if (unitIdleFacing_.size() <= ui) unitIdleFacing_.resize(ui + 1, 0);
+      if (unitIdleFacing_[ui] == 0) unitIdleFacing_[ui] = unitFacing_[ui] == -1 ? -1 : 1;
+      // (the user, same day: "the idle goes mirrored to the side he just attacked"): only an attack changes it, and the idle after it is
+      // drawn turned exactly as the attack was ("he must go back to the same position he was before the ATT"): an attack drawn toward the
+      // art's left (Salazar's staff top, cast-hands.json "aims") keeps the idle as drawn, so it ends where it began.
+      if (attackPose && !leftCut) {
+        const bool attackMirror = (unitFacing_[ui] == -1) != reversed;
+        unitIdleFacing_[ui] = attackMirror != (unitReversed_[ui] != 0) ? -1 : 1;
+      } else if (attackPose) {
+        unitIdleFacing_[ui] = unitFacing_[ui] == -1 ? -1 : 1;
+      }
+      // The hit reactions start and end on the idle, so they are mirrored as the idle is (the user, 2026-12-02: "we need to mirror the hit
+      // react the same way to make them seamless").
+      const bool hitReact = shown == "hit" || shown == "hitHeavy" || shown == "hitMagic";
+      const int facing = shown == kIdle || hitReact ? unitIdleFacing_[ui] : unitFacing_[ui];
+      const bool mirror = diagonalWalk ? unitWalk_[ui].lean == -1 : isSlime && walking ? unitFacing_[ui] == 1 : !leftCut && ((facing == -1) != reversed);
       // Tática (Ember UnitActor.update with flatTop): flat over its own row's cards by half a row step, no shadow.
       if (flat_) anchor.y = flatY(anchor.z) + kFlatRowStep * 0.5f;
       uint32_t flags = flat_ ? kSpriteLit | kSpriteFlat : kSpriteLit | kSpriteFront | kSpriteCastsShadow;
@@ -6002,7 +6021,7 @@ class MapStage final : public Stage {
   // Every scene unit's live state: where it stands, its facing, its art's own facing (from the scene's mirror rule).
   void initUnits() {
     const size_t n = scene_->units.size();
-    unitPos_.resize(n), unitMoved_.assign(n, 0), unitFacing_.resize(n), unitReversed_.resize(n);
+    unitPos_.resize(n), unitMoved_.assign(n, 0), unitFacing_.resize(n), unitReversed_.resize(n), unitIdleFacing_.assign(n, 0);
     unitWalk_.assign(n, {}), unitCard_.assign(n, {}), unitBattle_.assign(n, -1);
     unitShot_.assign(n, {}), unitDiedAt_.assign(n, -1.0f), unitEnterAt_.assign(n, -1.0f), unitRecoil_.assign(n, {}), unitLeap_.assign(n, {});
     unitHitAction_.assign(n, -1);
@@ -17630,6 +17649,7 @@ class MapStage final : public Stage {
   std::vector<BeforeWalk> undo_;
   std::vector<uint8_t> unitMoved_;     // it has left its spawn: its height is the ground under it
   std::vector<int> unitFacing_;        // 1 right, -1 left, on screen
+  std::vector<int> unitIdleFacing_;    // per scene unit: the side its idle faces, its last attack's (0 = not drawn yet)
   std::vector<uint8_t> unitReversed_;  // its art faces left (Ember drawnReversed)
   // A light born on a unit's body (an effect's glow at a caster's or a target's chest) sits in the plane of its camera-facing card,
   // where the card takes none of it and only the ground lights up (the user, 2026-10-18: the same fix as Malrec's casting light, for

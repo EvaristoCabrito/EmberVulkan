@@ -41,6 +41,12 @@ se está certo se você não é formado em jogos? o Hydra é", "como é que aind
   2026-12-01: um jeito só, sempre igual). O crop é só a área da imagem que o modelo olha; não decide quais quadros entram (isso é de cada
   vídeo: o usuário, 2026-12-01, "cada video é um video alguns estão bugados cada um é unico"). Um trecho começado sem crop termina sem
   crop (um clipe nunca mistura dois recortes).
+- **A vez do matte nunca pela palavra** (2026-11-30 e de novo 2026-12-03 2:05 AM, o usuário: "matte is not running", "não tem nada
+  rodando agora"): o `video_matte.py` espera todo processo mais velho com a palavra `video_matte.py` na linha de comando. Uma fila
+  lançada com essa palavra (`--holds-the-turn-of video_matte.py`, `--turn=...video_matte.py`) e que espera outra fila trava todos os
+  mattes: o próximo matte espera a fila, a fila espera o matte. Para ir na frente: esperar o fim do processo da fila anterior pelo número
+  dele (`WaitForSingleObject`, sem intervalo) e começar o matte na hora; ou começar o processo do matte já (ele entra na vez pela ordem de
+  chegada). O app avisa no topo quando uma fila carrega a palavra sem rodar matte.
 - **O gancho do Claude Code** (`tools/hooks/sprite_guard.py`, em `.claude/settings.local.json`): nenhum passo de sprite (matte, corte,
   luz, cópias, aplicar, cozinha, scripts de `build/video-cut`) roda num chat antes deste arquivo ser lido inteiro naquele chat.
 - Antes do corte, medir e **dizer ao usuário** quais quadros encostam na borda do vídeo (figura cortada).
@@ -58,7 +64,9 @@ se está certo se você não é formado em jogos? o Hydra é", "como é que aind
 |---|---|
 | `figureUnits` | a altura do personagem, cabeça à bota: humanos 2.58–2.70 (Kael 2.58, Aldric 2.64, Isolde 2.66, Voss 2.69) |
 | `figurePx` | **não usar**: o corte mede a altura de cada clipe (a mediana da cabeça à bota), todos do mesmo tamanho |
-| `edgeKey` | `true` (a borda lida entre a cor da figura e a da parede: sem franja cinza) |
+| `sizeAtSeams` | **LIGADO PARA TODOS** (o usuário, 2026-12-02: "can we apply that global ?"; Aldric e Garam também: "you can alter the rules for them to be frame zero compliant too"); só `false` num spec/clipe desliga; fora sozinhos: queda (`standUntil` ou pose fall/death) e criatura que flutua (`floorRow`). Vale no próximo corte de cada unidade; nada é recortado por isso. (Isolde V3, 2026-12-02: "make the seams on the same size"; "stable sizes across all animations") a altura lida só nas emendas com a parada (5 primeiros e 5 últimos quadros; a parada, só no começo): a pose de referência fica do mesmo tamanho em toda emenda. Nos andares, a altura dos quadros em pé (percentil 90: as pernas passando), não a mediana (a cabeça desce com as pernas abertas e o andar saía maior que a parada): "her size must remain consistent during the whole animations set". Depois do recorte, medir a altura quadro a quadro de cada clipe (câmera que aproxima = tamanho que muda) antes de cortar |
+| `edgeKey` | `true` (a borda lida entre a cor da figura e a da parede: sem franja cinza). Se ele apagar detalhe fino de uma parte apontada pelo usuário, `wallKey` com `localOnly: true` recupera somente a janela medida e mantém o tratamento de borda no restante. Recupera apenas pixels apoiados pelo contraste com o fundo e pelo matte original: não preenche os vãos vazados da peça nem acrescenta fundo fora do matte. Alfa e cor são combinados espacialmente em alfa premultiplicado, sem mistura entre quadros. Conferir fonte / matte / recorte e preservar a versão anterior. |
+| luz que oscila só numa área (`flatRegions`) | Somente nas áreas apontadas pelo usuário (Isolde Up and Down, 2026-12-03: saia vista por trás e cabelo visto de frente). Lista de regiões em pixels do vídeo, com `region`, `feather`, `selector` (`all`, `hair` ou `red`) e `exclude` para proteger rosto, pele ou arma. Iguala a luminância robusta da área à mediana do clipe, sem mudar matiz, textura, alfa, movimento ou tempo. A máscara termina suavemente dentro da região; fora dela e nas exclusões, nenhum pixel é corrigido. Depois da equalização geral e antes da amostragem das qualidades. Medir e mostrar antes/depois; versões anteriores preservadas. Não ligar em outras unidades por conta própria. |
 | `bodyAt` | em **toda** pose em pé: a posição da cabeça na parada (lida da parada, como o −0.1902 do Kael); a parada também. Sem isso ele pula de lado ao trocar de pose |
 | (trava) | o `video_sprite.py` recusa `loopMin`/`loopMax` em qualquer clipe a cortar (2026-11-25): o spec com laço curto nem corta |
 | parada (`base`) | o trecho bom inteiro da parada em `pingpong` (ida e volta: sem emenda), ou em `loop` com o **maior laço possível** (abaixo) em `first`/`last` |
@@ -141,6 +149,9 @@ roster; hoje todo MC menos o Kael, e os dois lobos do Garam). Os prompts: `docs/
   funciona para os andares precisa de visão mais ampla"; "vale para os monstros novos não vou refazer antigos"): vale para as unidades
   novas, monstros novos também; os monstros antigos não são refeitos por ele; os andares ficam fora. **Todos os MCs têm quadro zero,
   sem exceção** (o usuário, 2026-12-01: "todos MCs precisam de frame zero sem excessão").
+  **O virar para conjurar fica fora, como a queda** (o usuário, 2026-12-02, o SalazarTurnCast: "turn to cast is kinda like fall, not
+  meant for frame zero"): ele vai para as costas e não volta ao quadro 0; o vídeo dele não é refeito por não começar ou terminar no
+  quadro zero.
 - **O corte** de cada vídeo é o maior trecho que funciona, sem bugs nem erros (o usuário, 2026-12-01: "não é inteiro nem pela metade é
   para procurar o maior trecho que funciona em todos"); cada vídeo é único.
 - **Um movimento por vídeo**: um vídeo combo de ações não volta ao quadro 0 no meio; os andares em combo (esquerda e direita, costas e
@@ -153,6 +164,9 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
 **aqui primeiro**, em termos gerais, e só então é aplicada. Nunca um método só daquela unidade no script dela.
 - **Movimento inteiro**: cada clipe é o movimento todo como está no vídeo, do repouso ao repouso (o idle inteiro, o golpe até voltar à
   postura, a conjuração até assentar, o dano até se recompor).
+- **SEMPRE O MAIOR LAÇO POSSÍVEL, SÓ E SEMPRE** (o usuário, 2026-12-02, os andares do Kael cortados 2-141 e 9-130 de 143 quadros:
+  "why youre not using the entire fucking videos ??", "we always use the MAXIMUM possible loop, only and always"): um vídeo de andar
+  ou laço que ele fez como laço entra **inteiro**, do quadro 0 ao último; nunca aparar as pontas para uma emenda medida.
 - **O maior laço possível** (REGRA MÁXIMA do `AGENTS.md`; o usuário, 2026-11-27: "não é inteiro é o maior loop possível", "é usar o
   máximo que presta e jogar fora todo o lixo bugado", "deixar o máximo de seamless possível nas transições"): todo laço (andar, parada
   em `loop`, pairar) é o trecho mais longo da tomada com só quadros bons (o bugado ou indesejado fica de fora) que **emenda sem pulo**:
@@ -193,6 +207,11 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
   O idle começa no ponto parado inicial: quando esse ponto fica no meio do vídeo (a pose da imagem de referência; Neera, quadro 30), o clipe da parada leva `zeroFrame` com
   esse quadro do vídeo e `mode: loop`: o `video_sprite.py` monta o trecho inteiro de ida e volta como um laço que começa nele
   (zero → último → primeiro → zero), e o laço nunca perde a parte antes do zero.
+- **O idle fica espelhado para o lado do último ataque, em toda unidade** (o usuário, 2026-12-02: o idle do Kael trocava de lado a cada
+  andar; "it attacks to the enemies proper direction and then it returns to the proper mirror, no flipping around"; "the idle goes
+  mirrored to the side he just attacked"; "all must follow the same rules"): o ataque vira para o inimigo e o idle que vem depois fica
+  espelhado como aquele ataque; andar nunca vira o idle; antes do primeiro ataque, o lado em que a unidade começou. É do jogo (`MapStage`
+  `unitIdleFacing_`), nenhum ajuste por unidade.
 - **Passada medida**: o número de passadas de cada laço de andar sai de `tools/scripts/sprites/walk_stride.py` sobre o laço cortado; nunca
   o 1.0 de fábrica. Andar para cima / para baixo (nome do clipe termina em `-up` / `-down`): as pernas se sobrepõem e o contorno delas
   repete a cada passada inteira, não a cada passo; o `walk_stride.py` mede nessas vistas a passada pelo período de cada pé (o ponto mais
@@ -253,6 +272,12 @@ cor de cada clipe nos quadros do jogo com a da parada (`build/video-cut/color_ch
   o `video_sprite.py` leva só o cabelo (os pixels ruivos da figura) de cada quadro ao brilho médio dele no clipe, por canal, em luz
   linear, com a máscara suavizada 2 px; o resto do quadro não muda. No IsoldeLeftAgain: a variação nos mesmos pixels caiu de 22,2 para 7,0
   níveis, o maior salto entre vizinhos de 6,6 para 2,6.
+
+- **Cor do cabelo de outra leva (`hairMatch`)** (o usuário, 2026-12-02, os andares novos da Isolde: "o cabelo está muito diferente";
+  "Yes, add it" depois da foto): `"hairMatch": {"reference": "<pasta do matte do idle>", "frames": "a:b"}` no clipe: só os pixels do
+  cabelo (ruivos) mapeados, canal a canal em luz linear, quantil a quantil, nos do cabelo do idle; máscara suavizada 2 px; o resto do
+  quadro não muda. A igualação da figura inteira (`match_light.py`) foi testada e não serve para isso: o cabelo ficava igual e um rosto
+  avermelhava. Medido no IsoldeLeftAgain: cabelo 96/67/59 -> 111/77/65, o do idle 125/92/79.
 
 ## 4. O corte e o jogo
 - Sempre Alta (o tamanho do vídeo) + Média 64 + Leve 36 (~610 px) + Cinemática (feita pelo `video_sprite.py`).

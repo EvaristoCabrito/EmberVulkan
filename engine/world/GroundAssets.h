@@ -108,6 +108,8 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"prisao-v01", "nave", "ember-prisao-piso-v01", "content/ground/prisao-piso-v01.png", 5.2f},
     {"watchtower-foundations-v01", "nave", "ember-watchtower-foundations-v01", "content/ground/watchtower-foundations-v01.png", 5.4f},
     {"watchtower-prison-v01", "nave", "ember-watchtower-prison-v01", "content/ground/watchtower-prison-v01.png", 5.2f},
+    {"watchtower-foundations-matched-v02", "nave", "ember-watchtower-foundations-matched-v02", "content/ground/watchtower-foundations-matched-v02.png", 5.4f},
+    {"watchtower-prison-matched-v02", "nave", "ember-watchtower-prison-matched-v02", "content/ground/watchtower-prison-matched-v02.png", 5.2f},
     // Deep Ashen Forest: charred forest litter, loose pale ash on clearings, and ash-darkened ridges.
     {"deep-ashen-v01", "woods", "ember-deep-ashen-charred-v01", "content/ground/deep-ashen-forest-ash-tile-v01.png", 4.5f},
     {"deep-ashen-v01", "hill", "ember-deep-ashen-slope-v01", "content/ground/deep-ashen-forest-ash-tile-v01.png", 4.5f},

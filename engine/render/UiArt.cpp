@@ -48,7 +48,10 @@ std::map<std::string, LoadedImage>& images() {
   return cache;
 }
 // One key per file however its path was written ("a/b\c.png" and "a/b/c.png" are the same picture).
-std::string keyOf(const std::filesystem::path& file) { return file.lexically_normal().generic_string(); }
+std::string keyOf(const std::filesystem::path& file) {
+  const auto utf8 = file.lexically_normal().generic_u8string();
+  return {utf8.begin(), utf8.end()};
+}
 
 // The file actually read for a picture: the user's own replacements of Ember art (content/ui/replacements.json:
 // "<folder>/<file>" -> a file of ours), so every screen that asks for the old picture gets the new one; else the file.
@@ -66,14 +69,28 @@ std::filesystem::path sourceOf(const std::filesystem::path& file) {
         s = text.substr(open + 1, close - open - 1), at = close + 1;
       }
       std::transform(pair[0].begin(), pair[0].end(), pair[0].begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-      t[pair[0]] = pair[1];
+      t[pair[0]] = std::filesystem::path(std::u8string(pair[1].begin(), pair[1].end()));
     }
   }();
   if (table.empty()) return file;
-  std::string tail = (file.parent_path().filename() / file.filename()).generic_string();
+  std::string tail = keyOf(file.parent_path().filename() / file.filename());
   std::transform(tail.begin(), tail.end(), tail.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
   const auto it = table.find(tail);
   return it != table.end() && std::filesystem::exists(it->second) ? it->second : file;
+}
+
+stbi_uc* loadUiPixels(const std::filesystem::path& file, int& w, int& h, int& channels) {
+  const auto source = sourceOf(file);
+#ifdef _WIN32
+  FILE* handle = nullptr;
+  if (_wfopen_s(&handle, source.c_str(), L"rb") != 0) return nullptr;
+#else
+  FILE* handle = std::fopen(source.c_str(), "rb");
+  if (!handle) return nullptr;
+#endif
+  stbi_uc* pixels = stbi_load_from_file(handle, &w, &h, &channels, 4);
+  std::fclose(handle);
+  return pixels;
 }
 // The full-size texture of each loaded image -> its entry (map nodes never move).
 std::map<const ImTextureData*, LoadedImage*>& imagesByTexture() {
@@ -494,7 +511,7 @@ const UiImage* uiImage(const std::filesystem::path& file) {
     return &it->second.image;
   }
   int w = 0, h = 0, n = 0;
-  stbi_uc* pixels = stbi_load(sourceOf(file).string().c_str(), &w, &h, &n, 4);
+  stbi_uc* pixels = loadUiPixels(file, w, h, n);
   return adopt(key, pixels, w, h);
 }
 
@@ -508,7 +525,7 @@ UiPreload::UiPreload(std::vector<std::filesystem::path> files) : files_(std::mov
     for (const std::filesystem::path& f : files_) {
       if (stop.stop_requested()) return;
       Decoded d{keyOf(f)};
-      d.pixels = stbi_load(sourceOf(f).string().c_str(), &d.w, &d.h, &d.n, 4);
+      d.pixels = loadUiPixels(f, d.w, d.h, d.n);
       std::lock_guard lock(mutex_);
       decoded_.push_back(d);
     }

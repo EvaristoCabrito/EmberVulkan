@@ -67,6 +67,7 @@ nlohmann::json Battle::snapshot() const {
     if (!u.fearSourceId.empty()) s["fearSourceId"] = u.fearSourceId;
     s["blessedHitBonusPct"] = u.blessedHitBonusPct, s["blessedRoundsLeft"] = u.blessedRoundsLeft;
     if (!u.summonerId.empty()) s["summonerId"] = u.summonerId;
+    if (u.saplingTurns > 0) s["saplingTurns"] = u.saplingTurns;
     s["burialWeightActive"] = u.burialWeightActive;
     s["burialWeightAnchorX"] = u.burialWeightAnchorX, s["burialWeightAnchorY"] = u.burialWeightAnchorY;
     s["spellCharges"] = u.spellCharges;
@@ -205,6 +206,11 @@ bool Battle::applySnapshot(const nlohmann::json& snap) {
     const std::string id = s.value("id", std::string());
     if (find(id) >= 0) continue;
     std::optional<BattleUnit> skeleton = s.value("summoned", false) ? summonSkeleton(id, s.value("classId", std::string())) : std::nullopt;
+    if (s.value("summoned", false) && s.value("classId", std::string()) == "sapling" && saplingTemplate_) {
+      skeleton = *saplingTemplate_;
+      skeleton->id = id;
+      skeleton->summoned = true;
+    }
     if (!skeleton) return false;
     skeleton->name = s.value("name", id);
     summoned.push_back(std::move(*skeleton));
@@ -279,6 +285,7 @@ bool Battle::applySnapshot(const nlohmann::json& snap) {
     u.fearSourceId = s.value("fearSourceId", std::string());
     u.blessedHitBonusPct = s.value("blessedHitBonusPct", 0.0), u.blessedRoundsLeft = s.value("blessedRoundsLeft", 0);
     u.summonerId = s.value("summonerId", std::string());
+    u.saplingTurns = s.value("saplingTurns", 0);
     u.burialWeightActive = s.value("burialWeightActive", false);
     u.burialWeightAnchorX = s.value("burialWeightAnchorX", u.x), u.burialWeightAnchorY = s.value("burialWeightAnchorY", u.y);
     u.spellCharges = s.value("spellCharges", 0);

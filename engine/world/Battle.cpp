@@ -629,6 +629,11 @@ std::optional<Battle> Battle::load(const std::filesystem::path& battleJson) {
   if (j.contains("ai") && j["ai"].is_array()) readAi(j["ai"], false);
   if (j.contains("aiNear") && j["aiNear"].is_array()) readAi(j["aiNear"], true);
   if (j.contains("aiWarp") && j["aiWarp"].is_array()) readAi(j["aiWarp"], false);
+  for (const BattleUnit& unit : b.units_)
+    if (unit.classId == "sapling" && unit.side == "enemy") {
+      b.saplingTemplate_ = unit;
+      break;
+    }
   return b;
 }
 

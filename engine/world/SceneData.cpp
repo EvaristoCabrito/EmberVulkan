@@ -205,7 +205,7 @@ std::optional<std::vector<Hero>> loadHeroes(const std::filesystem::path& heroesJ
       q.cutscene = flag(p, "cutscene");
       q.fromZero = flag(p, "fromZero");
       q.zeroFrame = static_cast<int>(num(p, "zeroFrame", 0));
-      q.centerIdle = flag(p, "centerIdle");
+      q.idleReturn = static_cast<int>(num(p, "idleReturn", -1));      q.centerIdle = flag(p, "centerIdle");
       q.turnRate = static_cast<float>(num(p, "turnRate", 0));
       if (p.contains("then") && p["then"].is_string()) q.then = p["then"].get<std::string>();
       if (strides.is_object()) {
