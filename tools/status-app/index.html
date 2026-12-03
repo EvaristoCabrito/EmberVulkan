@@ -230,10 +230,26 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
   const live = document.getElementById("live");
   const openState = new Map();   // the folds a person opened or closed stay that way between refreshes
   let lastOk = null, data = null, timer = null, pageVersion = null, lastAt = 0;
+  // ...and between page loads (the user, 2026-12-02: "do i have to fucking search everything every time why its not fucking save"): the
+  // search, the folds opened or closed and the "show more" counts are kept in this browser; the page reloads itself when the app
+  // changes, and the PC restarts, and nothing of what he set is lost. The scroll comes back after a reload too.
+  const SAVE_KEY = "emberStatusApp.view.v1";
+  let savedQuery = "";
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+    for (const [k, v] of Object.entries(s.open || {})) openState.set(k, v);
+    savedQuery = typeof s.query === "string" ? s.query : "";
+  } catch (e) { /* no storage here: the page works as before */ }
+  function saveView() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ query: (typeof query === "string" ? query : savedQuery), open: Object.fromEntries(openState) })); }
+    catch (e) { /* no storage here */ }
+  }
+  let scrollBack = null;
+  try { scrollBack = Number(sessionStorage.getItem(SAVE_KEY + ".scroll")); sessionStorage.removeItem(SAVE_KEY + ".scroll"); } catch (e) { }
 
   document.addEventListener("toggle", (e) => {
     const d = e.target;
-    if (d.tagName === "DETAILS" && d.dataset.key && d.dataset.rendering !== "1") openState.set(d.dataset.key, d.open);
+    if (d.tagName === "DETAILS" && d.dataset.key && d.dataset.rendering !== "1") { openState.set(d.dataset.key, d.open); saveView(); }
   }, true);
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -251,7 +267,8 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
   const savedHint = document.getElementById("savedHint");
   const search = document.getElementById("savedSearch");
   const notesBox = document.getElementById("notesBox");
-  let query = "";
+  let query = savedQuery;
+  search.value = savedQuery;
   const TIP = { unknown: "This page can't see whether this ran: the queue's own window or log says it." };
 
   function dot(st) { return `<span class="st st-${esc(st)}" title="${esc(TIP[st] || WORD[st] || st)}">${ICON[st] ?? ""}</span>`; }
@@ -474,16 +491,17 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
 
   document.addEventListener("click", (e) => {
     const b = e.target.closest("[data-show]");
-    if (b) { e.preventDefault(); openState.set(b.dataset.show, true); if (data) render(data); return; }
+    if (b) { e.preventDefault(); openState.set(b.dataset.show, true); saveView(); if (data) render(data); return; }
     const m = e.target.closest("[data-more]");
     if (m) {
       e.preventDefault();
       const key = m.dataset.more;
       openState.set(key + ":n", (Number(openState.get(key + ":n")) || PAGE) + PAGE);
+      saveView();
       if (data) renderSaved(data.saved);
     }
   });
-  search.addEventListener("input", () => { query = search.value; if (data) renderSaved(data.saved); });
+  search.addEventListener("input", () => { query = search.value; saveView(); if (data) renderSaved(data.saved); });
 
   async function refresh(force) {
     // every 10 s, seen or not (the user, 2026-11-29: "ele atualiza quando quer aleatoriamente": a window behind another one counts as
@@ -492,13 +510,19 @@ footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top:
       const r = await fetch("/api/status", { cache: "no-store" });
       if (!r.ok) throw new Error("HTTP " + r.status);
       data = await r.json();
-      if (data.page && pageVersion && data.page !== pageVersion) { location.reload(); return; }   // the app changed: show the new page
+      if (data.page && pageVersion && data.page !== pageVersion) {   // the app changed: show the new page, where he was
+        try { sessionStorage.setItem(SAVE_KEY + ".scroll", String(window.scrollY || 0)); } catch (e) { }
+        saveView();
+        location.reload();
+        return;
+      }
       pageVersion = pageVersion || data.page;
       lastOk = data.nowFull || data.now;
       lastAt = Date.now();
       live.classList.remove("off");
       updated.textContent = `Updated ${lastOk}`;
       render(data);
+      if (scrollBack) { window.scrollTo(0, scrollBack); scrollBack = null; }
     } catch (err) {
       live.classList.add("off");
       updated.textContent = lastOk ? `Can't reach the status reader (last update ${lastOk})` : "Can't reach the status reader";

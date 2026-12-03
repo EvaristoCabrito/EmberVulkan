@@ -502,7 +502,10 @@ struct Spawner {
   }
   // Isolde (ours, the user 2026-10-24): a conjurer whose plain attack and counter work like a mage's ("its counter and ATT like a
   // mage"): the bolt at range, the staff beside her (MapStage); her class, reach and spells stay the conjurer's.
-  static bool isArcaneCaster(const Unit& u) { return isArcaneCaster(u.classId) || u.name == "Isolde" || u.name == "Isolde V1"; }
+  // VossFinal (2026-12-02): a conjurer too, his plain attack and counter like Voss's.
+  static bool isArcaneCaster(const Unit& u) {
+    return isArcaneCaster(u.classId) || u.name == "Isolde" || u.name == "Isolde V1" || u.name == "VossFinal";
+  }
   // weaponSkills.ts equippedWeaponType (the main hand)
   std::string weaponType(const Unit& u) const {
     if (u.weaponId.empty()) return "";

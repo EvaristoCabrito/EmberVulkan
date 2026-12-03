@@ -309,33 +309,64 @@ bool wardAfterStep(Battle& b, size_t walker, BattleHex, BattleHex to, Mulberry32
 
 // --- Words --------------------------------------------------------------------------------------------------------------------------------
 void wardConditions(const BattleUnit& u, const std::function<void(const std::string&)>& add) {
+  const bool en = gLogEnglish;
   const BattleUnit::Conditions::Martial& m = u.cond.martial;
-  if (m.braceHits > 0) add(std::format("{}: -{}% de dano físico no 1º golpe sofrido", pick("Firmar o Pé", "Dig In"), m.bracePct));
+  if (m.braceHits > 0)
+    add(en ? std::format("Dig In: -{}% physical damage on 1st hit taken", m.bracePct)
+           : std::format("Firmar o Pé: -{}% de dano físico no 1º golpe sofrido", m.bracePct));
   if (m.bracePush) add(pick("Firmeza da Sentinela: imune a empurrões, puxões e arrastões", "Sentinel's Stance: immune to pushes, pulls and drags"));
-  if (m.watchPct > 0) add(std::format("{}: golpe de reação ({}% ATK) e interrompe movimento do 1º inimigo que entrar no hex vigiado", pick("Vigiar a Brecha", "Watch the Gap"), m.watchPct));
-  if (m.holdPct > 0) add(std::format("{}: aliado adjacente sofre -{}% de dano no 1º ataque de arma", pick("Fileiras Cerradas", "Close Ranks"), m.holdPct));
-  if (m.weightPct > 0) add(std::format("{}: absorve {}% do dano de alvo único sofrido por aliado", pick("Assumir o Peso", "Take the Weight"), m.weightPct));
-  if (m.accUpPct > 0) add(std::format("+{}% de chance de acerto no próximo ataque", m.accUpPct));
+  if (m.watchPct > 0)
+    add(en ? std::format("Watch the Gap: reaction strike ({}% ATK) and stops movement of 1st foe entering watched hex", m.watchPct)
+           : std::format("Vigiar a Brecha: golpe de reação ({}% ATK) e interrompe movimento do 1º inimigo que entrar no hex vigiado", m.watchPct));
+  if (m.holdPct > 0)
+    add(en ? std::format("Close Ranks: adjacent ally takes -{}% damage on 1st weapon attack", m.holdPct)
+           : std::format("Fileiras Cerradas: aliado adjacente sofre -{}% de dano no 1º ataque de arma", m.holdPct));
+  if (m.weightPct > 0)
+    add(en ? std::format("Take the Weight: absorbs {}% of single-target damage taken by ally", m.weightPct)
+           : std::format("Assumir o Peso: absorve {}% do dano de alvo único sofrido por aliado", m.weightPct));
+  if (m.accUpPct > 0)
+    add(en ? std::format("+{}% hit chance on next attack", m.accUpPct)
+           : std::format("+{}% de chance de acerto no próximo ataque", m.accUpPct));
 }
 std::string wardTooltipText(const std::string& k, const TechNumbers& n, int) {
+  const bool en = gLogEnglish;
   const auto pct = [](int v) { return std::format("{}%", v); };
-  if (k == "steadyStrike") return std::format("inimigo ao lado · {} · +{} de acerto", pct(n.dmg), n.pct);
-  if (k == "shiftForm") return "troca entre humano e lobisomem · a vida fica na mesma proporção · na lua cheia e na de sangue ele não se controla";
+  if (k == "steadyStrike")
+    return en ? std::format("adjacent foe · {} · +{} hit", pct(n.dmg), n.pct)
+              : std::format("inimigo ao lado · {} · +{} de acerto", pct(n.dmg), n.pct);
+  if (k == "shiftForm")
+    return en ? "switches between human and werewolf · HP stays at the same ratio · on full moon and blood moon he cannot control it"
+              : "troca entre humano e lobisomem · a vida fica na mesma proporção · na lua cheia e na de sangue ele não se controla";
   if (k == "digIn")
-    return std::format("até o seu próximo turno: o primeiro golpe físico em você -{}; o primeiro empurrão, puxão ou arrasto contra você anda 1 hex a menos (cada um a sua carga)",
-                       pct(n.pct));
-  if (k == "flankStep") return std::format("um passo para um hex livre ao lado, depois golpeia um inimigo ao lado dele · {}", pct(n.dmg));
+    return en ? std::format("until your next turn: first physical strike on you -{}; first push, pull or drag against you moves 1 hex less (each its own charge)",
+                            pct(n.pct))
+              : std::format("até o seu próximo turno: o primeiro golpe físico em você -{}; o primeiro empurrão, puxão ou arrasto contra você anda 1 hex a menos (cada um a sua carga)",
+                            pct(n.pct));
+  if (k == "flankStep")
+    return en ? std::format("step to an empty adjacent hex, then strike a foe beside it · {}", pct(n.dmg))
+              : std::format("um passo para um hex livre ao lado, depois golpeia um inimigo ao lado dele · {}", pct(n.dmg));
   if (k == "closeRanks")
-    return std::format("aliado a até 2 hexes · até um passo para terminar ao lado dele · o primeiro golpe de arma direto nele -{}, enquanto estiver ao seu lado · até o seu próximo turno", pct(n.pct));
-  if (k == "breakStride") return std::format("inimigo ao lado · {} · {} do próximo turno dele +1 PA", pct(n.dmg), n.hexes > 1 ? "os 2 primeiros passos" : "o primeiro passo");
+    return en ? std::format("ally within 2 hexes · up to one step to end beside it · first direct weapon strike on it -{}, while beside you · until your next turn", pct(n.pct))
+              : std::format("aliado a até 2 hexes · até um passo para terminar ao lado dele · o primeiro golpe de arma direto nele -{}, enquanto estiver ao seu lado · até o seu próximo turno", pct(n.pct));
+  if (k == "breakStride")
+    return en ? std::format("adjacent foe · {} · {} of its next turn +1 AP", pct(n.dmg), n.hexes > 1 ? "first 2 steps" : "first step")
+              : std::format("inimigo ao lado · {} · {} do próximo turno dele +1 PA", pct(n.dmg), n.hexes > 1 ? "os 2 primeiros passos" : "o primeiro passo");
   if (k == "watchTheGap")
-    return std::format("vigia um hex ao seu lado até o seu próximo turno · o primeiro inimigo que entrar nele andando leva {} (6 PA); acertou: o movimento dele acaba", pct(n.dmg));
-  if (k == "followThrough") return std::format("dois inimigos diferentes ao seu lado · o primeiro {}, o segundo {} · cada golpe rola sozinho · sem contra-ataque", pct(n.dmg), pct(n.dmg2));
-  if (k == "pullClear") return std::format("um aliado ao lado vai 1 hex para um hex livre também ao seu lado · o próximo ataque de arma dele +{} de acerto", n.pct);
+    return en ? std::format("watches an adjacent hex until your next turn · first foe walking into it takes {} (6 AP); on hit: its movement ends", pct(n.dmg))
+              : std::format("vigia um hex ao seu lado até o seu próximo turno · o primeiro inimigo que entrar nele andando leva {} (6 PA); acertou: o movimento dele acaba", pct(n.dmg));
+  if (k == "followThrough")
+    return en ? std::format("two different adjacent foes · first {}, second {} · each strike rolls on its own · no counter", pct(n.dmg), pct(n.dmg2))
+              : std::format("dois inimigos diferentes ao seu lado · o primeiro {}, o segundo {} · cada golpe rola sozinho · sem contra-ataque", pct(n.dmg), pct(n.dmg2));
+  if (k == "pullClear")
+    return en ? std::format("adjacent ally moves 1 hex to an empty hex also beside you · its next weapon attack +{} hit", n.pct)
+              : std::format("um aliado ao lado vai 1 hex para um hex livre também ao seu lado · o próximo ataque de arma dele +{} de acerto", n.pct);
   if (k == "takeTheWeight")
-    return std::format("um aliado ao lado até o seu próximo turno · o primeiro golpe de arma de alvo único que ele levar, ainda ao seu lado: {} do dano vem para você", pct(n.pct));
+    return en ? std::format("adjacent ally until your next turn · first single-target weapon hit it takes, while still beside you: {} of the damage goes to you", pct(n.pct))
+              : std::format("um aliado ao lado até o seu próximo turno · o primeiro golpe de arma de alvo único que ele levar, ainda ao seu lado: {} do dano vem para você", pct(n.pct));
   if (k == "reckoning")
-    return std::format("inimigo ao lado · {} · +{} pontos se Cerrar Fileiras ou Assumir o Peso protegeu um aliado dele desde o início do seu turno anterior · máximo 205%",
-                       pct(n.dmg), n.pct);
+    return en ? std::format("adjacent foe · {} · +{} points if Close Ranks or Take the Weight protected an ally from it since start of your last turn · max 205%",
+                            pct(n.dmg), n.pct)
+              : std::format("inimigo ao lado · {} · +{} pontos se Cerrar Fileiras ou Assumir o Peso protegeu um aliado dele desde o início do seu turno anterior · máximo 205%",
+                            pct(n.dmg), n.pct);
   return {};
 }

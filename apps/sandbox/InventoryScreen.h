@@ -73,15 +73,16 @@ class InventoryScreen {
   struct DollSlot {
     const char* id;
     const char* label;
+    const char* enLabel;
     float left, top, width, height;  // percent of the 1712 x 1152 art
   };
   static constexpr DollSlot kDollSlots[12] = {
-      {"head", "Cabeça", 14.953f, 10.764f, 9.638f, 9.722f},          {"neck", "Pescoço", 14.720f, 27.778f, 10.164f, 9.809f},
-      {"shoulders", "Ombros", 14.311f, 44.184f, 10.280f, 9.896f},    {"chest", "Peito", 14.194f, 61.111f, 10.631f, 9.809f},
-      {"hands", "Mãos", 14.369f, 77.604f, 10.514f, 9.462f},          {"legs", "Pernas", 75.643f, 10.156f, 9.696f, 10.503f},
-      {"feet", "Pés", 75.409f, 27.170f, 10.222f, 10.851f},           {"waist", "Cintura", 75.467f, 44.184f, 10.339f, 10.330f},
-      {"mainHand", "Mão Principal", 75.526f, 61.024f, 9.813f, 10.069f}, {"offHand", "Mão Secundária", 76.051f, 78.038f, 9.229f, 9.115f},
-      {"ring1", "Anel 1", 37.033f, 78.993f, 8.762f, 10.677f},        {"ring2", "Anel 2", 54.731f, 79.601f, 8.645f, 10.069f},
+      {"head", "Cabeça", "Head", 14.953f, 10.764f, 9.638f, 9.722f},          {"neck", "Pescoço", "Neck", 14.720f, 27.778f, 10.164f, 9.809f},
+      {"shoulders", "Ombros", "Shoulders", 14.311f, 44.184f, 10.280f, 9.896f}, {"chest", "Peito", "Chest", 14.194f, 61.111f, 10.631f, 9.809f},
+      {"hands", "Mãos", "Hands", 14.369f, 77.604f, 10.514f, 9.462f},          {"legs", "Pernas", "Legs", 75.643f, 10.156f, 9.696f, 10.503f},
+      {"feet", "Pés", "Feet", 75.409f, 27.170f, 10.222f, 10.851f},           {"waist", "Cintura", "Waist", 75.467f, 44.184f, 10.339f, 10.330f},
+      {"mainHand", "Mão Principal", "Main Hand", 75.526f, 61.024f, 9.813f, 10.069f}, {"offHand", "Mão Secundária", "Off-Hand", 76.051f, 78.038f, 9.229f, 9.115f},
+      {"ring1", "Anel 1", "Ring 1", 37.033f, 78.993f, 8.762f, 10.677f},       {"ring2", "Anel 2", "Ring 2", 54.731f, 79.601f, 8.645f, 10.069f},
   };
 
   struct Entry {
@@ -182,14 +183,15 @@ class InventoryScreen {
     const std::string cls = c.rules.heroClass(c.save, hero_);
     emberTitle(dl, {a.x + 104, a.y + 6}, 20.0f, hero_.c_str());
     const auto cn = c.data.classNames.find(cls);
-    dl->AddText(uiFont(UiFont::Ui), 12.0f, {a.x + 104, a.y + 30}, kMuted, cn == c.data.classNames.end() ? cls.c_str() : cn->second.c_str());
+    const std::string clsLabel = tr(cn == c.data.classNames.end() ? cls : cn->second);
+    dl->AddText(uiFont(UiFont::Ui), 12.0f, {a.x + 104, a.y + 30}, kMuted, clsLabel.c_str());
     float x = b.x - 8;
     // Mochila
     x -= 120;
     ImGui::SetCursorScreenPos({x, a.y + 8});
     if (emberPlate("##tobackpack", {120, 48}, [&](ImDrawList* d, ImVec2 p, ImVec2 q, ImU32 ink) {
           if (const UiImage* icon = uiImage(std::filesystem::path(kBagArt))) imageContain(d, *icon, {p.x + 10, p.y + 8}, {p.x + 42, p.y + 40});
-          d->AddText(uiFont(UiFont::Ui), 12.0f, {p.x + 50, (p.y + q.y) / 2 - 7}, ink, "Mochila");
+          d->AddText(uiFont(UiFont::Ui), 12.0f, {p.x + 50, (p.y + q.y) / 2 - 7}, ink, tr("Mochila", "Backpack").c_str());
         }))
       backpack_ = true;
     x -= 8;
@@ -218,8 +220,9 @@ class InventoryScreen {
       ImGui::PushID(s.id);
       if (ImGui::InvisibleButton("##socket", {q.x - p.x, q.y - p.y})) picker_ = s.id;
       const bool hover = ImGui::IsItemHovered();
-      tip(isWeapon ? (weapon ? weapon->tooltip[static_cast<size_t>(std::clamp(enh, 0, static_cast<int>(weapon->tooltip.size()) - 1))] : std::format("{} · vazia", s.label))
-                   : item ? item->tooltip : std::format("{} · vazio", s.label));
+      const std::string slotName = tr(s.label, s.enLabel);
+      tip(isWeapon ? (weapon ? weapon->tooltip[static_cast<size_t>(std::clamp(enh, 0, static_cast<int>(weapon->tooltip.size()) - 1))] : std::format("{} · {}", slotName, tr("vazia", "empty")))
+                   : item ? item->tooltip : std::format("{} · {}", slotName, tr("vazio", "empty")));
       ImGui::PopID();
       if (hover) dl->AddRectFilled(p, q, IM_COL32(17, 17, 17, 89), 2), dl->AddRect(p, q, IM_COL32(216, 216, 216, 204), 2);
       if (glowSlot_ == s.id && now_ - glowAt_ < 1.8f) {
@@ -263,8 +266,8 @@ class InventoryScreen {
     split.SetCurrentChannel(dl, 1);
     const float inner = std::min(384.0f, size.x - 24) - 32;
     std::string label = tr("Mão Principal", "Main Hand");
-    for (const auto& [id, l] : c.data.equipmentSlots)
-      if (id == slot) label = l;
+    for (const DollSlot& s : kDollSlots)
+      if (s.id == slot) label = tr(s.label, s.enLabel);
     const ImVec2 head = ImGui::GetCursorScreenPos();
     emberTitle(dl, head, 18.0f, label.c_str());
     ImGui::SetCursorScreenPos({head.x + inner - 32, head.y});
@@ -314,7 +317,7 @@ class InventoryScreen {
     const ember::Json& loose = c.save.value("looseEquipment", ember::Json::object());
     if (slot == "mainHand" && !ember::heroArms(hero_)) {
       const std::string weaponId = c.save.value("equipped", ember::Json::object()).value(hero_, "");
-      if (c.data.weapon(weaponId) && plain("##unequip", "Desequipar")) {
+      if (c.data.weapon(weaponId) && plain("##unequip", tr("Desequipar", "Unequip").c_str())) {
         apply(c, c.rules.equipWeapon(c.save, hero_, ""));
         picker_.reset();
       }
@@ -328,8 +331,8 @@ class InventoryScreen {
       for (const ember::InnWeapon* w : owned) {
         const int e = c.save["weapons"].value(w->id, 0);
         std::vector<std::pair<std::string, ImU32>> lines{{w->dice + " · " + w->range, kMuted}};
-        if (!w->bonusClass.empty()) lines.push_back({"+10% dano · " + w->bonusClassName, w->bonusClass == cls ? kAccent : kMuted});
-        if (row(w->id.c_str(), w->icon, w->name + (e > 0 ? std::format(" +{}", e) : ""), lines, w->id == weaponId ? "Equipada" : "", w->id == weaponId, true,
+        if (!w->bonusClass.empty()) lines.push_back({tr("+10% dano · ", "+10% dmg · ") + tr(w->bonusClassName), w->bonusClass == cls ? kAccent : kMuted});
+        if (row(w->id.c_str(), w->icon, tr(w->name) + (e > 0 ? std::format(" +{}", e) : ""), lines, w->id == weaponId ? tr("Equipada", "Equipped") : "", w->id == weaponId, true,
                 w->tooltip[static_cast<size_t>(std::clamp(e, 0, static_cast<int>(w->tooltip.size()) - 1))])) {
           apply(c, c.rules.equipWeapon(c.save, hero_, w->id));
           picker_.reset();
@@ -347,7 +350,7 @@ class InventoryScreen {
       };
       const std::string here = worn.value(slot, "");
       const std::string otherRing = slot == "ring1" ? worn.value("ring2", "") : slot == "ring2" ? worn.value("ring1", "") : "";
-      if (!here.empty() && plain("##unequipitem", "Desequipar")) {
+      if (!here.empty() && plain("##unequipitem", tr("Desequipar", "Unequip").c_str())) {
         apply(c, c.rules.equipItem(c.save, hero_, slot, ""));
         picker_.reset();
       }
@@ -361,12 +364,13 @@ class InventoryScreen {
         const bool equipped = here == it.id;
         const std::string wearer = wearerOf(it.id);
         const bool onOtherFinger = otherRing == it.id && owned <= 0;
-        std::string detail = it.kind == "shield" ? std::format("Investida de Escudo · {}% dano · 70% atordoa", static_cast<int>(std::floor(it.dmgMul * 100 + 0.5)))
-                             : it.kind == "weapon" ? std::format("{}D{} · {}", it.dice, it.faces, slot == "mainHand" ? "Mão principal" : "Mão secundária")
+        std::string detail = it.kind == "shield" ? (uiEnglish() ? std::format("Shield Bash · {}% dmg · 70% stun", static_cast<int>(std::floor(it.dmgMul * 100 + 0.5)))
+                                                                : std::format("Investida de Escudo · {}% dano · 70% atordoa", static_cast<int>(std::floor(it.dmgMul * 100 + 0.5))))
+                             : it.kind == "weapon" ? std::format("{}D{} · {}", it.dice, it.faces, slot == "mainHand" ? tr("Mão principal", "Main hand") : tr("Mão secundária", "Off-hand"))
                                                    : it.summary;
-        std::vector<std::pair<std::string, ImU32>> lines{{upperUtf8(it.typeSlot), kMuted}, {detail, kMuted}};
-        const std::string right = equipped ? "Equipado" : onOtherFinger ? "já no outro anel" : !wearer.empty() ? "em " + wearer : "";
-        if (row(it.id.c_str(), it.icon, it.name + (owned > 1 ? std::format(" ×{}", owned) : ""), lines, right, equipped || onOtherFinger, false, it.tooltip)) {
+        std::vector<std::pair<std::string, ImU32>> lines{{upperUtf8(tr(it.typeSlot)), kMuted}, {detail, kMuted}};
+        const std::string right = equipped ? tr("Equipado", "Equipped") : onOtherFinger ? tr("já no outro anel", "on other ring") : !wearer.empty() ? (tr("em ", "on ") + wearer) : "";
+        if (row(it.id.c_str(), it.icon, tr(it.name) + (owned > 1 ? std::format(" ×{}", owned) : ""), lines, right, equipped || onOtherFinger, false, it.tooltip)) {
           apply(c, c.rules.equipItem(c.save, hero_, slot, it.id));
           picker_.reset();
           break;
@@ -399,14 +403,15 @@ class InventoryScreen {
         }))
       close = true;
     if (const UiImage* icon = uiImage(std::filesystem::path(kBagArt))) imageContain(dl, *icon, {a.x + 104, a.y + 6}, {a.x + 140, a.y + 42});
-    emberTitle(dl, {a.x + 146, a.y + 10}, 24.0f, "Mochila");
-    dl->AddText(uiFont(UiFont::Ui), 12.0f, {a.x + 104, a.y + 46}, kMuted, (hero_ + " · clique num item para usar, equipar ou jogar fora").c_str());
+    emberTitle(dl, {a.x + 146, a.y + 10}, 24.0f, tr("Mochila", "Backpack").c_str());
+    dl->AddText(uiFont(UiFont::Ui), 12.0f, {a.x + 104, a.y + 46}, kMuted,
+                (hero_ + tr(" · clique num item para usar, equipar ou jogar fora", " · click an item to use, equip or discard")).c_str());
     hungerBar(c, dl, {a.x + 104, a.y + 64}, 260);
     float x = b.x - 8;
     // Equipar
     x -= 84;
     ImGui::SetCursorScreenPos({x, a.y + 12});
-    if (plate("##todoll", "Equipar", 84, 36)) backpack_ = false;
+    if (plate("##todoll", tr("Equipar", "Equip").c_str(), 84, 36)) backpack_ = false;
     // used / capacity
     const int used = c.rules.bagUsed(c.save), cap = c.rules.bagCapacity(c.save);
     const std::string count = std::format("{} / {}", used, cap);
@@ -417,18 +422,22 @@ class InventoryScreen {
       d->AddText(uiFont(UiFont::Ui), 14.0f, {p.x + 10, (p.y + q.y) / 2 - 8}, used >= cap ? kDanger : kFg, count.c_str());
     });
     if (ImGui::IsItemHovered() && c.save.value("bagSlotsPerHeroBonus", 0) > 0)
-      ImGui::SetTooltip("Bag of Holding +%d · slots extras por personagem recrutado", c.save.value("bagSlotsPerHeroBonus", 0));
+      ImGui::SetTooltip(uiEnglish() ? "Bag of Holding +%d · extra slots per recruited hero" : "Bag of Holding +%d · slots extras por personagem recrutado",
+                        c.save.value("bagSlotsPerHeroBonus", 0));
     x -= 8;
     heroArrows(heroes, x, a.y + 12);
     if (heroes.size() > 1) {
       x -= 128;
       ImGui::SetCursorScreenPos({x, a.y + 12});
-      if (plate("##feedall", "Alimentar todos", 128, 36)) {
+      if (plate("##feedall", tr("Alimentar todos", "Feed all").c_str(), 128, 36)) {
         int fed = 0;
         for (const std::string& h : heroes)
           if (std::optional<ember::Json> next = c.rules.useRation(c.save, h)) c.save = std::move(*next), ++fed;
         if (fed) c.write();
-        note_ = fed == 0 ? "Ninguém comeu — sem rações ou já saciados." : fed == static_cast<int>(heroes.size()) ? "Todos comeram." : std::format("{} comeram — rações não deram pros demais.", fed);
+        note_ = fed == 0 ? tr("Ninguém comeu — sem rações ou já saciados.", "No one ate — no rations or already full.")
+                         : fed == static_cast<int>(heroes.size()) ? tr("Todos comeram.", "Everyone ate.")
+                         : uiEnglish() ? std::format("{} ate — not enough rations for the rest.", fed)
+                                       : std::format("{} comeram — rações não deram pros demais.", fed);
         noteAt_ = now_;
       }
       x -= 8;
@@ -447,7 +456,7 @@ class InventoryScreen {
     const float pad = 16, inner = ib.x - ia.x - 2 - 2 * pad - 12;
     ImGui::SetCursorScreenPos({ImGui::GetCursorScreenPos().x + pad, ImGui::GetCursorScreenPos().y + pad});
     const ImVec2 o = ImGui::GetCursorScreenPos();
-    emberKicker(cl, o, 12.0f, "ITENS DA PARTY");
+    emberKicker(cl, o, 12.0f, tr("ITENS DA PARTY", "PARTY ITEMS").c_str());
     const std::vector<Entry> entries = backpackEntries(c, heroes);
     const int cols = inner >= 1024 ? 8 : inner >= 640 ? 6 : 4;
     const float cell = (inner - 8.0f * (cols - 1)) / cols;
@@ -482,7 +491,8 @@ class InventoryScreen {
     }
     const int rows = (cap + cols - 1) / cols;
     float y = gy + rows * (cell + 8) + 12;
-    emberKicker(cl, {o.x, y}, 12.0f, upperUtf8("Poções e gazua de " + hero_).c_str());
+    const std::string bagTitle = uiEnglish() ? ("Potions & lockpicks — " + hero_) : ("Poções e gazua de " + hero_);
+    emberKicker(cl, {o.x, y}, 12.0f, upperUtf8(bagTitle).c_str());
     y += 24;
     const ember::Json& bag = c.save.value("bags", ember::Json::object()).value(hero_, ember::Json::object());
     const int pcols = inner >= 640 ? 4 : 2;
@@ -498,7 +508,7 @@ class InventoryScreen {
       cl->AddRect(pa, pb, IM_COL32(74, 74, 74, 204), 6);
       const std::string icon = lock ? "game/icons/lockpick.png" : "game/icons/potion-" + kind + ".png";
       if (const UiImage* img = art(c, icon)) cl->AddImage(img->texture, {pa.x + 8, pa.y + 6}, {pa.x + 40, pa.y + 38});
-      const std::string name = lock ? "Gazua" : p ? p->label : kind;
+      const std::string name = lock ? tr("Gazua", "Lockpick") : p ? tr(p->label) : kind;
       cl->PushClipRect(pa, {pb.x - 6, pb.y}, true);
       cl->AddText(uiFont(UiFont::Ui), lock ? 14.0f : 12.0f, {pa.x + 48, pa.y + 6}, kFg, name.c_str());
       cl->AddText(uiFont(UiFont::Ui), 10.0f, {pa.x + 48, pa.y + 25}, kMuted, std::format("{} / {}", n, max).c_str());
@@ -536,8 +546,9 @@ class InventoryScreen {
     const double full = ember::Overworld::fullness(c.save.value("heroHunger", ember::Json::object()).value(hero_, ember::Json()));
     for (int i = 0; i < (rations + stack - 1) / stack; ++i) {
       Entry e;
-      e.name = "Rações", e.icon = c.data.rationsIcon, e.count = std::min(stack, rations - i * stack);
-      e.tip = std::format("{} rações · usar 1 para encher a saciedade de {} até 100%. Atual: {}%.", e.count, hero_, full);
+      e.name = tr("Rações", "Rations"), e.icon = c.data.rationsIcon, e.count = std::min(stack, rations - i * stack);
+      e.tip = uiEnglish() ? std::format("{} rations · use 1 to restore {}'s satiety to 100%. Current: {}%.", e.count, hero_, full)
+                          : std::format("{} rações · usar 1 para encher a saciedade de {} até 100%. Atual: {}%.", e.count, hero_, full);
       const std::string hero = hero_;
       if (full < 100) e.use = [this, hero](Context& c) { apply(c, c.rules.useRation(c.save, hero)); };
       e.discard = [this](Context& c) { apply(c, c.rules.discardRation(c.save)); };
@@ -618,8 +629,8 @@ class InventoryScreen {
     static const std::string runeIcon = std::filesystem::absolute("content/ui/spells/rune.png").string();  // an absolute path: art() keeps it
     for (const ember::FieldSpells::Rune& r : ember::FieldSpells::runes(c.save)) {
       Entry e;
-      e.name = "Runa: " + r.place, e.icon = runeIcon, e.rune = r.id;
-      e.tip = std::format("{} · hex ({}, {}) · Dia {}{}", r.region.empty() ? "estrada" : r.region, r.col, r.row, r.day, r.note.empty() ? "" : " · " + r.note);
+      e.name = tr("Runa: ", "Rune: ") + r.place, e.icon = runeIcon, e.rune = r.id;
+      e.tip = std::format("{} · hex ({}, {}) · {} {}{}", r.region.empty() ? tr("estrada", "road") : r.region, r.col, r.row, tr("Dia", "Day"), r.day, r.note.empty() ? "" : " · " + r.note);
       const std::string rid = r.id;
       e.discard = [](Context&) {};  // replaced below (the rune's own removal)
       e.discard = [rid](Context& c) {
@@ -668,8 +679,9 @@ class InventoryScreen {
       // The heroes in a circle around the item ("Equipar em").
       const ImVec2 centre{head.x + inner / 2, head.y + 56 + 128};
       if (const UiImage* img = art(c, sheet_->icon)) dl->AddImage(img->texture, {centre.x - 24, centre.y - 44}, {centre.x + 24, centre.y + 4});
-      const ImVec2 ts = ui->CalcTextSizeA(12.0f, FLT_MAX, 0, "Equipar em");
-      dl->AddText(ui, 12.0f, {centre.x - ts.x / 2, centre.y + 8}, kMuted, "Equipar em");
+      const std::string equipAtLabel = tr("Equipar em", "Equip in");
+      const ImVec2 ts = ui->CalcTextSizeA(12.0f, FLT_MAX, 0, equipAtLabel.c_str());
+      dl->AddText(ui, 12.0f, {centre.x - ts.x / 2, centre.y + 8}, kMuted, equipAtLabel.c_str());
       ImGui::SetCursorScreenPos({centre.x - 36, centre.y + 26});
       if (emberTextPlate("##choiceback", {72, 26}, tr("Voltar", "Back").c_str(), 11.0f)) sheetChoosing_ = false;
       const size_t n = sheet_->equipChoices.size();
@@ -695,17 +707,18 @@ class InventoryScreen {
     } else if (sheetConfirm_) {
       ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + inner);
       ImGui::PushFont(ui, 12.0f);
-      ImGui::TextColored(ImColor(kDanger), "Jogar fora %s? Não pode ser desfeito.", sheet_->name.c_str());
+      ImGui::TextColored(ImColor(kDanger), uiEnglish() ? "Discard %s? This cannot be undone." : "Jogar fora %s? Não pode ser desfeito.", sheet_->name.c_str());
       ImGui::PopFont();
       ImGui::PopTextWrapPos();
       const ImVec2 at = ImGui::GetCursorScreenPos();
-      if (emberBigButton("##cancel", "CANCELAR", at, {(inner - 8) / 2, 40}, false, 11.0f)) sheetConfirm_ = false;
+      if (emberBigButton("##cancel", upperUtf8(tr("Cancelar", "Cancel")).c_str(), at, {(inner - 8) / 2, 40}, false, 11.0f)) sheetConfirm_ = false;
       ImGui::SetCursorScreenPos({at.x + (inner + 8) / 2, at.y});
       const bool confirm = ImGui::InvisibleButton("##confirm", {(inner - 8) / 2, 40});
       dl->AddRectFilled({at.x + (inner + 8) / 2, at.y}, {at.x + inner, at.y + 40}, IM_COL32(181, 74, 50, 38), 6);
       dl->AddRect({at.x + (inner + 8) / 2, at.y}, {at.x + inner, at.y + 40}, IM_COL32(181, 74, 50, 153), 6);
-      const ImVec2 ts = ui->CalcTextSizeA(14.0f, FLT_MAX, 0, "Confirmar");
-      dl->AddText(ui, 14.0f, {at.x + (inner + 8) / 2 + ((inner - 8) / 2 - ts.x) / 2, at.y + 12}, kDanger, "Confirmar");
+      const std::string confirmLabel = tr("Confirmar", "Confirm");
+      const ImVec2 ts = ui->CalcTextSizeA(14.0f, FLT_MAX, 0, confirmLabel.c_str());
+      dl->AddText(ui, 14.0f, {at.x + (inner + 8) / 2 + ((inner - 8) / 2 - ts.x) / 2, at.y + 12}, kDanger, confirmLabel.c_str());
       if (confirm) {
         if (sheet_->discard) sheet_->discard(c);
         closeSheet = true;
@@ -733,11 +746,11 @@ class InventoryScreen {
         }
       } else {
         ImGui::BeginDisabled(!canEquip);
-        if (emberBigButton("##equip", "EQUIPAR", at, {inner, 40}, false, 11.0f)) sheetChoosing_ = true;
+        if (emberBigButton("##equip", upperUtf8(tr("Equipar", "Equip")).c_str(), at, {inner, 40}, false, 11.0f)) sheetChoosing_ = true;
         ImGui::EndDisabled();
       }
       ImGui::BeginDisabled(!sheet_->use);
-      if (emberBigButton("##use", "USAR", {at.x, at.y + 46}, {inner, 40}, false, 11.0f) && sheet_->use) {
+      if (emberBigButton("##use", upperUtf8(tr("Usar", "Use")).c_str(), {at.x, at.y + 46}, {inner, 40}, false, 11.0f) && sheet_->use) {
         sheet_->use(c);
         closeSheet = true;
       }

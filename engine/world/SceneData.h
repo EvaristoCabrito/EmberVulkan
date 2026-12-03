@@ -125,7 +125,9 @@ struct HeroPose {
   bool fromZero = false;
   // The idle's own frame zero (the set's "idleZeroFrame", the user 2026-12-01, Kael: frame 128): a fromZero idle restarts there.
   int zeroFrame = 0;
-  // The idle drawn with its own centring shift (bodyShift) like every other pose (the user, 2026-11-29, Neera: "ela pula toda vez e
+  // The idle frame this pose hands back to (the set's "idleReturn" {pose: frame}; the user 2026-12-02, Kael: "we can make it so
+  // different moves have a different seam"): after it, a fromZero idle restarts there instead of at its zeroFrame. -1 = the zeroFrame.
+  int idleReturn = -1;  // The idle drawn with its own centring shift (bodyShift) like every other pose (the user, 2026-11-29, Neera: "ela pula toda vez e
   // isso nao deveria acontecer"): set on the idle pose by the set's "centerIdle". False = the idle drawn as cut (no shift).
   bool centerIdle = false;
   // The turn's own speed (the set's "turnRate" on its turnBack pose; the user, 2026-12-01: Neera's and Salazar's turn "playing extra

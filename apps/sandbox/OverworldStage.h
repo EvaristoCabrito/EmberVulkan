@@ -384,7 +384,6 @@ class OverworldStage : public Stage {
     ImGui::Begin("##overworld", nullptr,
                  ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoSavedSettings |
                      ImGuiWindowFlags_NoBringToFrontOnFocus | ImGuiWindowFlags_NoScrollWithMouse);
-    ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
     if (film_) {
       if (film_->draw(io.DisplaySize)) {
         film_.reset();
@@ -453,11 +452,10 @@ class OverworldStage : public Stage {
       }
     } else {
       drawMap(io.DisplaySize);
+      drawSheet();
     }
     ImGui::End();
     ImGui::PopStyleVar(2);
-    // The status sheet is a separate modal window. Draw it after ending the full-screen map window so the map cannot cover it.
-    drawSheet();
   }
 
  private:
@@ -474,7 +472,7 @@ class OverworldStage : public Stage {
   static const char* ownHeroClass(const std::string& hero) {
     if (hero == "Garam") return "moonwarden";
     if (hero == "Vespera") return "swordsman";  // the Guerreira: mace and shield
-    return hero == "Isolde" || hero == "Isolde V1" || hero == "Selene" ? "conjurer" : nullptr;
+    return hero == "Isolde" || hero == "Isolde V1" || hero == "Selene" || hero == "VossFinal" ? "conjurer" : nullptr;
   }
   int baseMaxHp(const std::string& hero) const {
     if (const int hp = world_.maxHp(save_, hero); hp > 0) return hp;
@@ -514,7 +512,8 @@ class OverworldStage : public Stage {
       ember::keepTestParty(save_);  // its party choice outlives the session (CampaignUi.h)
       return;
     }
-    if (!campaign_.saveActive(save_)) notice_ = "Não foi possível gravar o progresso (" + ember::Campaign::savePath().string() + ").";
+    if (!campaign_.saveActive(save_))
+      notice_ = tr("Não foi possível gravar o progresso (", "Could not save progress (") + ember::Campaign::savePath().string() + ").";
   }
   double num(const ember::Json& obj, const std::string& key, double fallback) const {
     if (!obj.is_object()) return fallback;
@@ -557,7 +556,7 @@ class OverworldStage : public Stage {
       if (!test() && completed(id)) {
         const ember::MapMission* done = world_.mission(id);
         if (!done || !done->keepsSpawns) {
-          notice_ = "Você não pode repetir missões já completadas.";
+          notice_ = tr("Você não pode repetir missões já completadas.", "You cannot replay completed missions.");
           return;
         }
       }
@@ -593,7 +592,7 @@ class OverworldStage : public Stage {
   // startBattle on an explore mission); talking to Brue, Vargan or the old healer there opens their menus (NpcTalk.h).
   void enterInn() {
     if (!hasInn_) {
-      notice_ = "Sem dados da Estalagem (content/data/inn.json).";
+      notice_ = tr("Sem dados da Estalagem (content/data/inn.json).", "No Inn data (content/data/inn.json).");
       return;
     }
     if (!save_.value("seenInnArrivalIntro", false)) {  // Modo teste too (its session save keeps "seen"; nothing is written)
@@ -721,7 +720,7 @@ class OverworldStage : public Stage {
       veil(size,"##tempoveil");
       beginPanel("##tempocontrols",size,620,std::min(size.y*.85f,760.0f));
       const auto head=ImGui::GetCursorScreenPos();
-      title("Tempo",24.0f);
+      title(tr("Tempo", "Weather"),24.0f);
       ImGui::SetCursorScreenPos({head.x+544,head.y});
       if(closeButton("##closetempo")) tempoOpen_=false;
       ImGui::SetCursorScreenPos({head.x,head.y+48});
@@ -769,7 +768,7 @@ class OverworldStage : public Stage {
         callbacks_.title();
       left += 40.0f + 12.0f;
     }
-    emberKicker(dl, {left, top + 4.0f}, 14.0f, test() ? "MODO TESTE · RPG" : "CAMPANHA · RPG");
+    emberKicker(dl, {left, top + 4.0f}, 14.0f, test() ? tr("MODO TESTE · RPG", "TEST MODE · RPG").c_str() : tr("CAMPANHA · RPG", "CAMPAIGN · RPG").c_str());
     // The world's name is the switch (the user, 2026-10-23: "near the upper left corner, you click the word Overworld and it switches
     // to Underworld"): Modo teste only (underworldOpen).
     {
@@ -824,10 +823,10 @@ class OverworldStage : public Stage {
     }
     // Alimentar todos
     {
-      const char* label = "Alimentar todos";
-      const float w = ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, label).x + 24.0f;
+      const std::string label = tr("Alimentar todos", "Feed all");
+      const float w = ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, label.c_str()).x + 24.0f;
       place(w);
-      if (emberTextPlate("##feed", {w, h}, label, 14.0f)) {
+      if (emberTextPlate("##feed", {w, h}, label.c_str(), 14.0f)) {
         const int heroes = static_cast<int>(partyHeroes().size());
         const int fed = feedAll();
         showHint(fed == 0 ? tr("Ninguém comeu — sem rações ou já saciados.", "No one ate: no rations, or everyone is full.")
@@ -838,7 +837,7 @@ class OverworldStage : public Stage {
     }
     // Fome
     if (const double streak = num(save_, "hungerStreak", 0); streak > 0) {
-      const std::string text = std::format("Fome {}d", static_cast<long long>(streak));
+      const std::string text = std::format("{} {}d", tr("Fome", "Hunger"), static_cast<long long>(streak));
       const float w = ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, text.c_str()).x + 16.0f;
       place(w);
       emberPlate("##hunger", {w, h}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32) { d->AddText(ui, 14.0f, {a.x + 8, (a.y + b.y) * 0.5f - 8}, kDanger, text.c_str()); });
@@ -864,10 +863,10 @@ class OverworldStage : public Stage {
     {
       const auto weather=worldSampleNow();
       const bool snowing=weather.value(ember::tempo::Rain)>.05 && weather.value(ember::tempo::Temperature)<.5;
-      const char* state=!worldTempoConfig_.enabled?"Desligado":snowing?"Neve":weather.value(ember::tempo::HeavyRain)>.3&&weather.value(ember::tempo::Lightning)>.05?"Tempestade":weather.value(ember::tempo::Rain)>.5?"Chuva forte":
-        weather.value(ember::tempo::Rain)>.05?"Chuva":weather.value(ember::tempo::Fog)>.2?"Neblina":
-        weather.value(ember::tempo::Low)>.7?"Nublado":weather.value(ember::tempo::Low)>.35?"Parcialmente nublado":"Limpo";
-      const auto label=std::format("TEMPO: {}",state);
+      const std::string state=!worldTempoConfig_.enabled?tr("Desligado","Off"):snowing?tr("Neve","Snow"):weather.value(ember::tempo::HeavyRain)>.3&&weather.value(ember::tempo::Lightning)>.05?tr("Tempestade","Storm"):weather.value(ember::tempo::Rain)>.5?tr("Chuva forte","Heavy rain"):
+        weather.value(ember::tempo::Rain)>.05?tr("Chuva","Rain"):weather.value(ember::tempo::Fog)>.2?tr("Neblina","Fog"):
+        weather.value(ember::tempo::Low)>.7?tr("Nublado","Cloudy"):weather.value(ember::tempo::Low)>.35?tr("Parcialmente nublado","Partly cloudy"):tr("Limpo","Clear");
+      const auto label=std::format("{}: {}",tr("TEMPO","WEATHER"),state);
       const float w=ui->CalcTextSizeA(14.0f,FLT_MAX,0,label.c_str()).x+24;
       place(w);
       if(test()) {
@@ -880,7 +879,7 @@ class OverworldStage : public Stage {
     }
     // Clock
     {
-      const std::string text = std::format("Dia {} · {:02}:{:02}", static_cast<long long>(num(save_, "gameClock", 0)), ember::Overworld::campaignHour(save_), save_.value("gameMinute", 0));
+      const std::string text = std::format("{} {} · {:02}:{:02}", tr("Dia", "Day"), static_cast<long long>(num(save_, "gameClock", 0)), ember::Overworld::campaignHour(save_), save_.value("gameMinute", 0));
       const float w = 8 + 16 + 8 + ui->CalcTextSizeA(14.0f, FLT_MAX, 0.0f, text.c_str()).x + 8;
       place(w);
       emberPlate("##clock", {w, h}, [&](ImDrawList* d, ImVec2 a, ImVec2 b, ImU32) {
@@ -1262,7 +1261,7 @@ class OverworldStage : public Stage {
         dl->AddText(uiFont(UiFont::Ui), 12.0f, {c.x - ts.x / 2 + 1, c.y - ts.y / 2 + 1}, IM_COL32(17, 17, 17, 255), label.c_str());
         dl->AddText(uiFont(UiFont::Ui), 12.0f, {c.x - ts.x / 2, c.y - ts.y / 2}, kFg, label.c_str());
         if (hover && clicked) clickedDot = d;
-        if (hover) ImGui::SetTooltip("Saciedade: −%s", std::format("{}", ember::Overworld::travelHungerCost(cell->hours)).c_str());
+        if (hover) ImGui::SetTooltip("%s: −%s", tr("Saciedade", "Satiety").c_str(), std::format("{}", ember::Overworld::travelHungerCost(cell->hours)).c_str());
       }
     // The leader: idle frames of their own sprite, sliding hex to hex (0.5 s), turned the way they last walked.
     {
@@ -1732,9 +1731,10 @@ class OverworldStage : public Stage {
     std::string line;
     const auto wisp = world_.wispHex();
     if (wisp && !test() && world_.wispForestUncleared(save_) && pos.value("col", 0) == wisp->col && pos.value("row", 0) == wisp->row)
-      line = "Limpe a Wisp Forest para poder seguir viagem para o leste.";
+      line = tr("Limpe a Wisp Forest para poder seguir viagem para o leste.", "Clear Wisp Forest to continue traveling east.");
     else
-      line = movementOpen_ ? "Escolha um hexágono · o tempo depende do terreno" : "Clique em " + leader() + " para mover";
+      line = movementOpen_ ? tr("Escolha um hexágono · o tempo depende do terreno", "Pick a hex · travel time depends on terrain")
+                           : (uiEnglish() ? std::format("Click {} to move", leader()) : ("Clique em " + leader() + " para mover"));
     const float pad = 12.0f;
     const float rowW = static_cast<float>(heroes.size()) * 40.0f + static_cast<float>(std::max<size_t>(1, heroes.size()) - 1) * 12.0f;
     const float textW = ui->CalcTextSizeA(12.0f, FLT_MAX, 0, line.c_str()).x;
@@ -1942,7 +1942,8 @@ class OverworldStage : public Stage {
     ImGui::BringWindowToDisplayFront(ImGui::GetCurrentWindow());
     const float inner = 728;
     const ImVec2 head = ImGui::GetCursorScreenPos();
-    kicker(std::format("Grupo · {} {} · Líder: {}", heroes.size(), heroes.size() == 1 ? "membro" : "membros", leader()), 13.0f);
+    kicker(uiEnglish() ? std::format("Party · {} {} · Leader: {}", heroes.size(), heroes.size() == 1 ? "member" : "members", leader())
+                       : std::format("Grupo · {} {} · Líder: {}", heroes.size(), heroes.size() == 1 ? "membro" : "membros", leader()), 13.0f);
     title("Party", 26.0f);
     const double played=testSave_?testSave_->value("realPlaySeconds",0.0):campaign_.realPlaySeconds();
     const auto hours=static_cast<long long>(played/3600.0);
@@ -2797,7 +2798,7 @@ class OverworldStage : public Stage {
     ImFont* ui = uiFont(UiFont::Ui);
     // Grupo ativo e reserva (the user, 2026-10-30: "active party and reserve party, we can switch which members we are going to use to a
     // max of 6"): a click on a hero moves it to the other row; the maps seat the active row (save "partyActive", Overworld::activeParty).
-    kicker("Grupo ativo e reserva", 15.0f);
+    kicker(tr("Grupo ativo e reserva", "Active party & reserve"), 15.0f);
     {
       const std::vector<std::string> reserve = reserveHeroes();
       const ImVec2 a = ImGui::GetCursorScreenPos();
@@ -2821,7 +2822,8 @@ class OverworldStage : public Stage {
         }
       };
       dl->AddText(ui, 14.0f, {a.x + 12, a.y + 10}, kAccent,
-                  std::format("Grupo ativo · {} de {} (entra nos mapas)", heroes.size(), ember::Overworld::kActivePartyMax).c_str());
+                  (uiEnglish() ? std::format("Active party · {} of {} (enters maps)", heroes.size(), ember::Overworld::kActivePartyMax)
+                               : std::format("Grupo ativo · {} de {} (entra nos mapas)", heroes.size(), ember::Overworld::kActivePartyMax)).c_str());
       row(heroes, a.y + 34, "active");
       dl->AddText(ui, 14.0f, {a.x + 12, a.y + 124}, kMuted, tr("Reserva · clique num herói para trocá-lo de fila", "Reserve · click a hero to move them to the other row").c_str());
       row(reserve, a.y + 148, "reserve");
@@ -2844,7 +2846,7 @@ class OverworldStage : public Stage {
       ImGui::SetCursorScreenPos({a.x, a.y + 244});
     }
     // Líder do grupo
-    kicker("Líder do grupo", 15.0f);
+    kicker(tr("Líder do grupo", "Party leader"), 15.0f);
     {
       const ImVec2 a = ImGui::GetCursorScreenPos();
       slot(a, {a.x + inner, a.y + 120});
@@ -2871,7 +2873,7 @@ class OverworldStage : public Stage {
     drawPromotions(heroes, inner);
     drawForms(heroes, inner);  // Garam's form (world/HeroForms.h)
     // Formação inicial: the radius-2 board (rows 3-4-5-4-3), two clicks swap two cells.
-    kicker("Formação inicial", 15.0f);
+    kicker(tr("Formação inicial", "Starting formation"), 15.0f);
     {
       if (formation_.empty()) {
         std::vector<std::string> saved;
@@ -2888,8 +2890,10 @@ class OverworldStage : public Stage {
       const float boardH = 24 + 5 * 76 + 24;
       slot(a, {a.x + inner, a.y + 72 + 52 + boardH});
       dl->AddText(ui, 14.0f, {a.x + 12, a.y + 12}, kMuted,
-                  "A linha de frente começa nas posições mais próximas do inimigo; a retaguarda, nas mais distantes. Clique em duas casas para "
-                  "trocá-las de lugar (vale a casa vazia). Mapas com aberturas perigosas ou posições especiais preservam sua formação própria.",
+                  tr("A linha de frente começa nas posições mais próximas do inimigo; a retaguarda, nas mais distantes. Clique em duas casas para "
+                     "trocá-las de lugar (vale a casa vazia). Mapas com aberturas perigosas ou posições especiais preservam sua formação própria.",
+                     "The front line starts closest to the enemy; the rear, furthest away. Click two cells to swap them (empty cells work too). "
+                     "Maps with dangerous openings or special positions keep their own formation.").c_str(),
                   nullptr, inner - 24);
       if (emberBigButton("##saveformation", tr("SALVAR FORMAÇÃO", "SAVE FORMATION").c_str(), {a.x + 12, a.y + 72}, {180, 44}, true, 13.0f)) {
         // cleanPartyFormation: heroes once each, empty cells kept up to the board's size, trailing empties dropped.

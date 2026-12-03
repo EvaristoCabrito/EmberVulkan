@@ -200,7 +200,37 @@ struct MeshFrame {
   // past the C++ one's 768 bytes.)
   float boardBase, boardDrop;
   uint pad10c;
+  float4 cameraFocus;  // xyz = focus world position (active unit / selected hex), w = cone radius (0 = off)
+  float4 roofClip;     // x = roof clip Y threshold, y = active (> 0.5), z = fade range, w = unused
 };
+
+bool ditherOccluded(float3 worldPos, float2 pixelPos, MeshFrame f) {
+  const uint2 pixel = uint2(pixelPos);
+  const float noise = frac(52.9829189 * frac(dot(float2(pixel), float2(0.06711056, 0.00583715))));
+  if (f.roofClip.y > 0.5 && worldPos.y > f.roofClip.x) {
+    const float fadeRange = max(f.roofClip.z, 0.5);
+    const float roofAlpha = 1.0 - saturate((worldPos.y - f.roofClip.x) / fadeRange);
+    if (roofAlpha <= noise) return true;
+  }
+  if (f.cameraFocus.w > 0.0) {
+    const float3 ab = f.cameraFocus.xyz - f.cameraPosition;
+    const float abLenSq = dot(ab, ab);
+    if (abLenSq > 1e-4) {
+      const float t = dot(worldPos - f.cameraPosition, ab) / abLenSq;
+      if (t > 0.02 && t < 0.96) {
+        const float3 closest = f.cameraPosition + ab * t;
+        const float perpDist = length(worldPos - closest);
+        const float radius = f.cameraFocus.w * lerp(0.55, 1.0, t);
+        if (perpDist < radius) {
+          const float distFactor = saturate(perpDist / radius);
+          const float opacity = lerp(0.14, 1.0, distFactor * distFactor);
+          if (opacity <= noise) return true;
+        }
+      }
+    }
+  }
+  return false;
+}
 uint64_t probesAddress(MeshFrame f) { return (uint64_t(f.probesHi) << 32) | uint64_t(f.probesLo); }
 static const uint kCloudLayer = 1u;
 static const uint kCloudShadows = 2u;

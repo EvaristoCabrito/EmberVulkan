@@ -208,7 +208,7 @@ class TitleStage : public Stage {
     y += h1 * 0.92f + 0.75f * rem_;
     // the engine line, made readable over the art (user 2026-10-16): larger, tighter tracking, opaque, with the tagline's shadow
     {
-      const char* engineLine = "EMBER ENGINE · C++ / VULKAN · VERSION 0.37.5";
+      const char* engineLine = "EMBER ENGINE · C++ / VULKAN · VERSION 0.37.7";
       spacedText(dl, uiFont(UiFont::Ui), version, {x + 0.2f * rem_, y + 2}, IM_COL32(0, 0, 0, 170), engineLine, 0.12f, false);
       spacedText(dl, uiFont(UiFont::Ui), version, {x + 0.2f * rem_, y}, IM_COL32(232, 213, 182, 245), engineLine, 0.12f, false);
     }
@@ -261,8 +261,9 @@ class TitleStage : public Stage {
 
   void drawSlots(ImVec2 size) {
     if (!campaign_) {
-      ImGui::GetWindowDrawList()->AddText(uiFont(UiFont::Ui), rem_, {rem_, rem_}, IM_COL32(224, 189, 128, 255),
-                                         "Sem dados de campanha (content/data/campaign.json).");
+      ImGui::GetWindowDrawList()->AddText(
+          uiFont(UiFont::Ui), rem_, {rem_, rem_}, IM_COL32(224, 189, 128, 255),
+          tr("Sem dados de campanha (content/data/campaign.json).", "No campaign data (content/data/campaign.json).").c_str());
       return;
     }
     bool back = false;
@@ -406,12 +407,13 @@ class TitleStage : public Stage {
       cl->AddText(uiFont(UiFont::Display), 1.15f * rem_, {p.x + pad, ty}, IM_COL32(241, 220, 192, 255), m.title.c_str());
       ty += 1.15f * rem_ * 1.15f;
       cl->AddText(uiFont(UiFont::Ui), 0.76f * rem_, {p.x + pad, ty}, IM_COL32(196, 183, 164, 255),
-                  m.battle.empty() ? "Sem combate exportado (só o mapa)" : "Batalha");
+                  m.battle.empty() ? tr("Sem combate exportado (só o mapa)", "No exported battle (map only)").c_str()
+                                   : tr("Batalha", "Battle").c_str());
       if (clicked) chosen_ = i, screen_ = Screen::Briefing;
     }
     if (missions_.empty())
       cl->AddText(uiFont(UiFont::Ui), 0.9f * rem_, {x0, top}, IM_COL32(224, 189, 128, 255),
-                  ("Nenhuma cena encontrada em " + paths_.scenes.string() + " (export_scene.ts).").c_str());
+                  (tr("Nenhuma cena encontrada em ", "No scene found in ") + paths_.scenes.string() + " (export_scene.ts).").c_str());
     ImGui::Dummy({1.0f, top - headerH + listH + rem_});
     ImGui::EndChild();
   }

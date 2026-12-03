@@ -367,15 +367,18 @@ class SpellsMenu {
           return std::string(a->name) < std::string(b->name);
         });
 
-        const std::string header = t == 0 ? std::format("Truques & Especiais (Tier 0) ({})", list.size())
-                                          : std::format("Tier {} ({} magias)", t, list.size());
+        const std::string header = t == 0
+                                       ? std::format("{} ({})", tr("Truques & Especiais (Tier 0)", "Cantrips & Specials (Tier 0)"), list.size())
+                                       : (uiEnglish() ? std::format("Tier {} ({} spells)", t, list.size())
+                                                      : std::format("Tier {} ({} magias)", t, list.size()));
         if (ImGui::CollapsingHeader(header.c_str(), unfold)) {
           std::string lastCat = "";
           for (const SpellEntry* s : list) {
             if (s->category != lastCat) {
               lastCat = s->category;
               ImGui::Spacing();
-              ImGui::TextColored(ImVec4(0.85f, 0.75f, 0.45f, 1.0f), "--- %s ---", lastCat.c_str());
+              const std::string catLabel = lastCat == "Invocação" ? tr(lastCat, "Summoning") : tr(lastCat);
+              ImGui::TextColored(ImVec4(0.85f, 0.75f, 0.45f, 1.0f), "--- %s ---", catLabel.c_str());
             }
             spellRow(*s, test, false, true);
           }
@@ -386,16 +389,18 @@ class SpellsMenu {
       static const struct {
         const char* id;
         const char* label;
+        const char* enLabel;
       } kCategories[] = {
-          {"Fogo", "Fogo"},
-          {"Gelo", "Gelo"},
-          {"Raio", "Raio / Eletricidade"},
-          {"Arcano", "Arcano"},
-          {"Sagrado", "Sagrado & Cura"},
-          {"Trevas", "Trevas & Necromancia"},
-          {"Veneno", "Veneno & Ácido"},
-          {"Invocação", "Invocações"},
-          {"Marcial", "Habilidades Marciais / Armas"},
+          {"Fogo", "Fogo", "Fire"},
+          {"Gelo", "Gelo", "Ice"},
+          {"Água", "Água", "Water"},
+          {"Raio", "Raio / Eletricidade", "Lightning / Electricity"},
+          {"Arcano", "Arcano", "Arcane"},
+          {"Sagrado", "Sagrado & Cura", "Holy & Healing"},
+          {"Trevas", "Trevas & Necromancia", "Darkness & Necromancy"},
+          {"Veneno", "Veneno & Ácido", "Poison & Acid"},
+          {"Invocação", "Invocações", "Summons"},
+          {"Marcial", "Habilidades Marciais / Armas", "Martial Skills / Weapons"},
       };
       for (const auto& cat : kCategories) {
         std::vector<const SpellEntry*> list;
@@ -411,14 +416,15 @@ class SpellsMenu {
           return std::string(a->name) < std::string(b->name);
         });
 
-        const std::string header = std::format("{} ({} magias)", cat.label, list.size());
+        const std::string header = uiEnglish() ? std::format("{} ({} spells)", cat.enLabel, list.size())
+                                               : std::format("{} ({} magias)", cat.label, list.size());
         if (ImGui::CollapsingHeader(header.c_str(), unfold)) {
           int lastTier = -1;
           for (const SpellEntry* s : list) {
             if (s->tier != lastTier) {
               lastTier = s->tier;
               ImGui::Spacing();
-              if (lastTier == 0) ImGui::TextColored(ImVec4(0.7f, 0.7f, 0.7f, 1.0f), "--- Truques / Especial ---");
+              if (lastTier == 0) ImGui::TextColored(ImVec4(0.7f, 0.7f, 0.7f, 1.0f), "%s", tr("--- Truques / Especial ---", "--- Cantrips / Special ---").c_str());
               else ImGui::TextColored(ImVec4(0.85f, 0.75f, 0.45f, 1.0f), "--- Tier %d ---", lastTier);
             }
             spellRow(*s, test, true, false);

@@ -22,6 +22,10 @@
     {
       "name": "Isolde V1",
       "classId": "conjurer"
+    },
+    {
+      "name": "VossFinal",
+      "classId": "conjurer"
     }
   ],
   "classes": {
@@ -303,7 +307,12 @@
       },
       "resistances": {},
       "spells": {},
-      "spellList": ["blaze", "ignite"], "igniteCharges": 1, "blazeCharges": 2,
+      "spellList": [
+        "blaze",
+        "ignite"
+      ],
+      "igniteCharges": 1,
+      "blazeCharges": 2,
       "about": "A new unit from the user's videos (2026-11-14, Attachments/Monsters/Horse, DeepGround Beetle). Working numbers, the user's to set: the Giant Beetle's (1 hex, mov 4, a 1D8 blow, its stats row, rank D), no spells."
     },
     "ashesCrawler": {

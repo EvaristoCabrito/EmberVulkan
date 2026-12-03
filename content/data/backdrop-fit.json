@@ -39,6 +39,9 @@
     "thebridge": [
       "bridge-panorama-v02-alpha.png"
     ],
+    "wisp-forest-crossing-boss": [
+      "planta-carnivora-panorama-v01.png"
+    ],
     "wisp-forest-crossing": [
       "wisp-forest-crossing-panorama-v04-alpha.png",
       "wisp-forest-crossing-panorama-v14-alpha.png",
@@ -106,7 +109,8 @@
       "fields-revisited-panorama-v02-alpha.png"
     ],
     "watchtower-gate-floor": [
-      "watchtower-entry-panorama-v03-alpha.png#gate-floor"
+      "watchtower-entry-panorama-v03-alpha.png#gate-floor",
+      "watchtower-upper-levels-panorama-v01-alpha.png#gate-floor"
     ],
     "watchtower-barracks": [
       "watchtower-upper-levels-panorama-v01-alpha.png#barracks"
@@ -365,7 +369,7 @@
       "horizonDegrees": 0.0,
       "ceiling": true,
       "ground": "tavern-ground-v01.jpg",
-      "groundTile": 72.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -482,7 +486,7 @@
       "horizonDegrees": -4.0,
       "alphaSky": true,
       "ground": "aldeia-ground-v01.jpg",
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -497,7 +501,7 @@
       "horizonDegrees": -4.0,
       "keepSky": true,
       "ground": "aldeia-ground-v01.jpg",
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -512,7 +516,7 @@
       "horizonDegrees": 1.0,
       "keepSky": true,
       "ground": "aldeia-ground-v01.jpg",
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -526,7 +530,7 @@
       "glowColumn": 0.2,
       "horizonDegrees": 1.5,
       "ground": "aldeia-ground-v01.jpg",
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0
     },
     "vau-1-bg.jpg": {
@@ -764,7 +768,7 @@
       "glowColumn": 0.8,
       "horizonDegrees": 0,
       "ground": "fields-revisited-ground-v03.png",
-      "groundTile": 180,
+      "groundTile": 36.0,
       "groundFar": 300,
       "groundFromDegrees": 3
     },
@@ -779,7 +783,7 @@
       "horizonDegrees": 0,
       "alphaSky": true,
       "ground": "fields-revisited-ground-v03.png",
-      "groundTile": 180,
+      "groundTile": 36.0,
       "groundFar": 300,
       "groundFromDegrees": 3
     },
@@ -793,7 +797,7 @@
       "glowColumn": 0.5,
       "horizonDegrees": 0,
       "ground": "watchtower-entry-bg.jpg",
-      "groundTile": 120,
+      "groundTile": 36.0,
       "groundFar": 300,
       "groundFromDegrees": 3
     },
@@ -807,24 +811,25 @@
       "glowColumn": 0.5,
       "horizonDegrees": 0,
       "ground": "watchtower-entry-bg.jpg",
-      "groundTile": 120,
+      "groundTile": 36.0,
       "groundFar": 300,
       "groundFromDegrees": 3
     },
     "watchtower-entry-panorama-v03-alpha.png#gate-floor": {
-      "horizon": 0.35,
+      "horizon": 0.50,
       "bottom": 1.0,
       "skyTop": 0.3,
       "degreesPerHeight": 40.0,
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
+
+      "horizonDegrees": 10.0,
       "alphaSky": true,
-      "ground": "watchtower-gate-floor-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 360.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-gate-floor-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
     },
     "watchtower-entry-panorama-v03-alpha.png#barracks": {
       "horizon": 0.35,
@@ -834,12 +839,13 @@
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
+
+      "horizonDegrees": 6.0,
       "alphaSky": true,
-      "ground": "watchtower-barracks-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 360.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-barracks-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
     },
     "watchtower-entry-panorama-v03-alpha.png#command": {
       "horizon": 0.35,
@@ -849,12 +855,13 @@
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
+
       "horizonDegrees": 0.0,
       "alphaSky": true,
-      "ground": "watchtower-command-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 360.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-command-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
     },
     "watchtower-entry-panorama-v03-alpha.png#beacon": {
       "horizon": 0.35,
@@ -864,12 +871,28 @@
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
+
       "horizonDegrees": 0.0,
       "alphaSky": true,
-      "ground": "watchtower-beacon-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 360.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-beacon-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#gate-floor": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 10.0,
+      "alphaSky": true,
+      "ground": "watchtower-gate-floor-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
     },
     "watchtower-upper-levels-panorama-v01-alpha.png#barracks": {
       "horizon": 0.35,
@@ -879,12 +902,13 @@
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
+
+      "horizonDegrees": 10.0,
       "alphaSky": true,
-      "ground": "watchtower-barracks-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 360.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-barracks-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 1440,
+      "groundFromDegrees": -3.0
     },
     "watchtower-upper-levels-panorama-v01-alpha.png#command": {
       "horizon": 0.35,
@@ -894,12 +918,13 @@
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
+
+      "horizonDegrees": 10.0,
       "alphaSky": true,
-      "ground": "watchtower-command-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 450.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-command-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 1800,
+      "groundFromDegrees": -3.0
     },
     "watchtower-upper-levels-panorama-v01-alpha.png#beacon": {
       "horizon": 0.35,
@@ -909,14 +934,57 @@
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
+
+      "horizonDegrees": 10.0,
       "alphaSky": true,
-      "ground": "watchtower-beacon-ground-v01.png",
-      "groundTile": 180.0,
-      "groundFar": 540.0,
-      "groundFromDegrees": 3.0
+      "ground": "watchtower-beacon-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 2160,
+      "groundFromDegrees": -3.0
     },
     "watchtower-upper-bg.jpg#foundations": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-foundations-ground-matched-v04.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": -3,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "watchtower-foundations-ceiling-matched-v03.png",
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 8.0,
+      "ceilingHeight": 64.0,
+      "ceilingTile": 80.0
+    },
+    "watchtower-dungeon-bg.jpg#prison": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-prison-ground-matched-v04.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": -3,
+      "roomRadiusShare": 1.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "watchtower-prison-ceiling-v02.png",
+      "ceilingHeight": 64.0,
+      "ceilingTile": 48.0
+    },
+    "watchtower-foundations-panorama-v01.png#foundations": {
       "horizon": 0.43,
       "bottom": 1.0,
       "skyTop": 0.025,
@@ -937,7 +1005,7 @@
       "ceilingHeight": 96.0,
       "ceilingTile": 80.0
     },
-    "watchtower-dungeon-bg.jpg#prison": {
+    "watchtower-prison-panorama-v01.png#prison": {
       "horizon": 0.43,
       "bottom": 1.0,
       "skyTop": 0.24,
@@ -946,48 +1014,6 @@
       "spanDegrees": 119.0,
       "glowColumn": 0.5,
       "horizonDegrees": 12.0,
-      "ceiling": true,
-      "ground": "watchtower-prison-ground-matched-v04.png",
-      "groundTile": 36.0,
-      "groundFar": 300,
-      "groundFromDegrees": -3,
-      "roomRadiusShare": 1.0,
-      "ceilingPanoramaLocked": true,
-      "ceilingPanoramaOffsetDegrees": 0.0,
-      "ceilingImage": "watchtower-prison-ceiling-v02.png",
-      "ceilingHeight": 64.0,
-      "ceilingTile": 48.0
-    },
-    "watchtower-foundations-panorama-v01.png#foundations": {
-      "horizon": 0.43,
-      "bottom": 1.0,
-      "skyTop": 0.0,
-      "degreesPerHeight": 51.0,
-      "bottomDegrees": 23.6,
-      "spanDegrees": 119.0,
-      "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
-      "ceiling": true,
-      "ground": "watchtower-foundations-ground-matched-v04.png",
-      "groundTile": 36.0,
-      "groundFar": 300,
-      "groundFromDegrees": -3,
-      "roomRadiusShare": 1.0,
-      "ceilingImage": "watchtower-foundations-ceiling-matched-v03.png",
-      "ceilingPanoramaLocked": true,
-      "ceilingPanoramaOffsetDegrees": 8.0,
-      "ceilingHeight": 64.0,
-      "ceilingTile": 80.0
-    },
-    "watchtower-prison-panorama-v01.png#prison": {
-      "horizon": 0.43,
-      "bottom": 1.0,
-      "skyTop": 0.0,
-      "degreesPerHeight": 51.0,
-      "bottomDegrees": 23.6,
-      "spanDegrees": 119.0,
-      "glowColumn": 0.5,
-      "horizonDegrees": 0.0,
       "ceiling": true,
       "ground": "watchtower-prison-ground-matched-v04.png",
       "groundTile": 36.0,
@@ -1056,7 +1082,7 @@
       "horizonDegrees": 1.5,
       "alphaSky": true,
       "ground": "ashen-crossing-ground-v03-single-road.png",
-      "groundTile": 1024.0,
+      "groundTile": 36.0,
       "groundFar": 600.0,
       "groundFromDegrees": 3.0,
       "groundDepth": 0.0
@@ -1166,7 +1192,7 @@
       "spanDegrees": 119,
       "glowColumn": 0.8,
       "horizonDegrees": 0,
-      "groundTile": 180,
+      "groundTile": 36.0,
       "groundFar": 300,
       "groundFromDegrees": 3
     },
@@ -1240,34 +1266,19 @@
       "horizonDegrees": -5.0
     },
     "cemiterio-esquecidos-panorama-v03-alpha.png": {
-      "horizon": 0.55,
+      "horizon": 0.82,
       "bottom": 1.0,
       "skyTop": 0.0,
-      "degreesPerHeight": 30.0,
-      "bottomDegrees": 40.0,
-      "spanDegrees": 150.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 8.0,
+      "spanDegrees": 120.0,
       "glowColumn": 0.5,
-      "horizonDegrees": 10.0,
+      "horizonDegrees": 1.5,
       "alphaSky": true,
       "ground": "cemiterio-esquecidos-ground-v01.png",
       "groundTile": 36.0,
-      "groundFar": 300.0,
-      "groundFromDegrees": 3.0
-    },
-    "cemiterio-esquecidos-panorama-v03-alpha.png": {
-      "horizon": 0.55,
-      "bottom": 1.0,
-      "skyTop": 0.0,
-      "degreesPerHeight": 30.0,
-      "bottomDegrees": 40.0,
-      "spanDegrees": 150.0,
-      "glowColumn": 0.5,
-      "horizonDegrees": 10.0,
-      "alphaSky": true,
-      "ground": "cemiterio-esquecidos-ground-v01.png",
-      "groundTile": 36.0,
-      "groundFar": 300.0,
-      "groundFromDegrees": 3.0
+      "groundFar": 500.0,
+      "groundFromDegrees": 0.8
     },
     "farol-panorama-v02-alpha.png": {
       "horizon": 0.5,
@@ -1292,7 +1303,7 @@
       "horizonDegrees": -6.0,
       "alphaSky": true,
       "ground": "ElysyanGround.png",
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -1306,7 +1317,7 @@
       "glowColumn": 0.5,
       "horizonDegrees": -6.0,
       "ground": "ElysyanGround.png",
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -1316,7 +1327,7 @@
       "degreesPerHeight": 40.0,
       "bottomDegrees": 23.6,
       "spanDegrees": 150.0,
-      "groundTile": 120.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     }

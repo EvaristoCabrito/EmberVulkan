@@ -22692,7 +22692,7 @@
       },
       "minRange": 1,
       "maxRange": 1,
-      "mov": 5,
+      "mov": 0,
       "boss": true,
       "undead": false,
       "summon": false,
@@ -66941,6 +66941,7 @@
     "Isolde": "isolde-veo",
     "Vespera": "vespera",
     "Isolde V1": "isolde-veo",
+    "VossFinal": "vossfinal",
     "OldNeera": "oldNeera",
     "OldNeeraV1": "oldNeeraV1"
   },
@@ -86261,7 +86262,7 @@
       ],
       "carnivorousPlantAttack": [
         {
-          "file": "CarnivorousPlantATT001.mp3",
+          "file": "CarnivorousPlantATT002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86270,7 +86271,7 @@
       ],
       "carnivorousPlantCast": [
         {
-          "file": "CarnivorousPlantCast001.mp3",
+          "file": "CarnivorousPlantCast002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86279,7 +86280,7 @@
       ],
       "carnivorousPlantHit": [
         {
-          "file": "CarnivorousPlantHit001.mp3",
+          "file": "CarnivorousPlantHit002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86288,7 +86289,7 @@
       ],
       "carnivorousPlantDeath": [
         {
-          "file": "CarnivorousPlantDeath001.mp3",
+          "file": "CarnivorousPlantDeath002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86297,7 +86298,7 @@
       ],
       "saplingAttack": [
         {
-          "file": "SaplingATT001.mp3",
+          "file": "SaplingATT002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86306,7 +86307,7 @@
       ],
       "saplingCast": [
         {
-          "file": "SaplingCast001.mp3",
+          "file": "SaplingCast002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86315,7 +86316,7 @@
       ],
       "saplingHit": [
         {
-          "file": "SaplingHit001.mp3",
+          "file": "SaplingHit002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86324,7 +86325,7 @@
       ],
       "saplingDeath": [
         {
-          "file": "SaplingDeath001.mp3",
+          "file": "SaplingDeath002.mp3",
           "volume": 0.55,
           "offset": 0,
           "delay": 0,
@@ -86333,7 +86334,7 @@
       ],
       "saplingWalk": [
         {
-          "file": "SaplingWalk001.mp3",
+          "file": "SaplingWalk002.mp3",
           "volume": 0.45,
           "offset": 0,
           "delay": 0,
@@ -86515,6 +86516,7 @@
       "arrowRelease:neera": []
     },
     "monster": {
+      
       "vespera": {
         "attack": [
           {
@@ -87560,7 +87562,7 @@
       "kaelFinal": {
         "walk": [
           {
-            "file": "KaelV3Walk001.mp3",
+            "file": "KaelWalk002.mp3",
             "volume": 0.45,
             "offset": 0,
             "delay": 0,
@@ -90090,6 +90092,91 @@
           {
             "file": "GaramCast001.mp3",
             "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ]
+      },
+      "carnivorous-plant-001": {
+        "attack": [
+          {
+            "file": "CarnivorousPlantATT003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "cast": [
+          {
+            "file": "CarnivorousPlantCast003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "death": [
+          {
+            "file": "CarnivorousPlantDeath003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "hit": [
+          {
+            "file": "CarnivorousPlantHit003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ]
+      },
+      "sapling-001": {
+        "attack": [
+          {
+            "file": "SaplingATT003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "cast": [
+          {
+            "file": "SaplingCast003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "death": [
+          {
+            "file": "SaplingDeath003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "hit": [
+          {
+            "file": "SaplingHit003.mp3",
+            "volume": 0.55,
+            "offset": 0,
+            "delay": 0,
+            "exclusive": true
+          }
+        ],
+        "walk": [
+          {
+            "file": "SaplingWalk003.mp3",
+            "volume": 0.45,
             "offset": 0,
             "delay": 0,
             "exclusive": true

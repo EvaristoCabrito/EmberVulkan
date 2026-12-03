@@ -31,7 +31,8 @@ namespace ember {
 // Garam starts on the reserve too, for the user to pick on the Party screen (2026-11-13: "coloca na party para eu escolher").
 // Vespera too (2026-11-20), as Garam: the Party screen puts her in.
 // Isolde V1 too (the original Isolde, 2026-12-01): the Party screen puts her in beside Isolde, the chosen six untouched.
-inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Vespera", "Isolde V1"};
+// VossFinal too (2026-12-02, "wire voss final in the party roster for now"): on the reserve, the Party screen puts him in.
+inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Vespera", "Isolde V1", "VossFinal"};
 
 // Modo teste's party is the player's, as the campaign save's is (the user, 2026-11-13: "the party size is 6 only 6 why each map keeps
 // changing and ignoring the party setup"): what the Party screen chose (the six, the formation, the leader, the class paths) is kept in
@@ -204,7 +205,7 @@ inline bool missionFilesStale(const MissionEntry& e, const std::filesystem::path
 inline std::optional<MissionEntry> campaignMission(const ember::Campaign& campaign, const CampaignPaths& paths, const std::string& id, std::string& error) {
   const ember::CampaignMission* m = campaign.data().mission(id);
   if (!m || (m->mapFile.empty() && !m->own)) {
-    error = "A missão " + id + " não tem mapa local no projeto.";
+    error = uiEnglish() ? ("Mission " + id + " has no local map in the project.") : ("A missão " + id + " não tem mapa local no projeto.");
     return std::nullopt;
   }
   const MissionMap map = missionMap(paths, *m);
@@ -234,7 +235,8 @@ inline std::optional<MissionEntry> campaignMission(const ember::Campaign& campai
 inline std::optional<MissionEntry> interludeMission(const CampaignPaths& paths, const std::string& id, std::string& error, bool test = false) {
   const int serial = highestMapSerial(savedMapsDir(), id);
   if (serial <= 0) {
-    error = "O mapa do Interlúdio " + id + " não existe em " + savedMapsDir().generic_string() + ".";
+    error = uiEnglish() ? ("Interlude map " + id + " does not exist in " + savedMapsDir().generic_string() + ".")
+                        : ("O mapa do Interlúdio " + id + " não existe em " + savedMapsDir().generic_string() + ".");
     return std::nullopt;
   }
   const std::string stem = std::format("{}{:03}", id, serial);
@@ -585,7 +587,7 @@ inline int drawBriefing(ImVec2 size, float rem, const MissionEntry& m, const std
   const float inner = width - 2.5f * rem;
   ImFont* ui = uiFont(UiFont::Ui);
   const float body = 1.125f * rem;
-  const std::string briefing = m.briefing.empty() ? "Sem briefing." : m.briefing;
+  const std::string briefing = m.briefing.empty() ? tr("Sem briefing.", "No briefing.") : m.briefing;
   const ImVec2 bodySize = ui->CalcTextSizeA(body, FLT_MAX, inner, briefing.c_str());
   const ImVec2 objSize = ui->CalcTextSizeA(rem, FLT_MAX, inner, m.objective.c_str());
   const float panelH = 1.25f * rem + bodySize.y + 1.25f * rem + rem + 0.75f * rem + 0.25f * rem + objSize.y + 1.25f * rem;
@@ -596,11 +598,12 @@ inline int drawBriefing(ImVec2 size, float rem, const MissionEntry& m, const std
   y += bodySize.y + 1.25f * rem;
   emberRule(dl, p.x + 1.25f * rem, q.x - 1.25f * rem, y);
   y += rem;
-  emberKicker(dl, {p.x + 1.25f * rem, y}, 0.75f * rem, "OBJETIVO");
+  emberKicker(dl, {p.x + 1.25f * rem, y}, 0.75f * rem, tr("OBJETIVO", "OBJECTIVE").c_str());
   y += 0.75f * rem + 0.25f * rem;
   dl->AddText(ui, rem, {p.x + 1.25f * rem, y}, IM_COL32(216, 216, 216, 255), m.objective.c_str(), nullptr, inner);
   const float bh = 3.5f * rem;
-  if (emberBigButton("##enter", m.battle.empty() || m.draftId == "estalagem" ? "ENTRAR" : "ENTRAR EM COMBATE", {pad, size.y - rem - bh}, {width, bh}, true, 1.15f * rem)) result = 1;
+  const std::string enterLabel = m.battle.empty() || m.draftId == "estalagem" ? tr("ENTRAR", "ENTER") : tr("ENTRAR EM COMBATE", "ENTER COMBAT");
+  if (emberBigButton("##enter", enterLabel.c_str(), {pad, size.y - rem - bh}, {width, bh}, true, 1.15f * rem)) result = 1;
   return result;
 }
 

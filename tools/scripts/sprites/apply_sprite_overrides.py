@@ -374,6 +374,14 @@ def main():
             else:
                 p.pop("fromZero", None)
                 p.pop("zeroFrame", None)
+            # the set's "idleReturn" {pose: idle frame} (the user, 2026-12-02, Kael: "we can make it so different moves have a different
+            # seam"): after that pose a fromZero idle comes back in at that frame (the one its last frame matches best), not its zeroFrame
+            if pose in st.get("idleReturn", {}):
+                fields["idleReturn"] = int(st["idleReturn"][pose])
+            else:
+                p.pop("idleReturn", None)
+            # (2026-12-02: no per-set idle mirror switch; every unit's idle faces its nearest foe, else its last attack: MapStage)
+            p.pop("noMirror", None)
             # the set's "centerIdle" (the user, 2026-11-29, Neera: "ela pula toda vez"): the game draws the idle with its centring
             # shift too, so the feet stay where every other pose puts them
             if pose == "idle" and st.get("centerIdle"):

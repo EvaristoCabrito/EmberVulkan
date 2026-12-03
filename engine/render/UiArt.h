@@ -122,6 +122,7 @@ inline const char* classicBriefArt(const std::string& id) {
       {"wisp-forest", "game/assets/brief-wisp-forest.jpg"}, {"wisp-forest-2", "game/assets/brief-wisp-forest.jpg"},
       {"wisp-forest-crossing", "game/assets/brief-wisp-forest.jpg"}, {"wisp-forest-crossing-boss", "game/assets/brief-wisp-forest.jpg"},
       {"cemiterio-esquecidos", "game/assets/Xemitery Briefing.jpg"},
+      {"cemetery-ground-part-ii", "game/assets/Xemitery Briefing.jpg"},
       {"cemiterio-esquecidos-cripta-2", "game/assets/2Cemitério dos Esquecidos — Câmara Profunda✕.jpg"},
       {"misty-cave-dungeon", "game/assets/As Profundezas EnevoadasBrief.jpg"},
       {"cemiterio-esquecidos-cripta", "game/assets/Andar 3Cemitério dos Esquecidos — Cripta✕.jpg"},

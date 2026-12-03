@@ -1052,6 +1052,7 @@ int runCapture(const Options& o) {
     GamePrefs& prefs = gamePrefs();  // this run only: nothing written
     prefs.uiLanguage = prefs.dialogueLanguage = prefs.subtitleLanguage = o.lang;
   }
+  ember::setCombatLogEnglish(uiEnglish());
   VulkanContext context({o.validation, nullptr});
   bool passed = true;
   {
@@ -1288,6 +1289,7 @@ int runCapture(const Options& o) {
 
 int runWindow(const Options& o) {
   const auto bootStart = Clock::now();
+  ember::setCombatLogEnglish(uiEnglish());
   // Atmos 2, the living atmosphere (docs/ATMOS2.md): one planet for the whole game, stepping only with the game's clock.
   {
     auto& atmos = ember::atmos2::Service::instance();
@@ -1746,6 +1748,7 @@ int runWindow(const Options& o) {
     // The sound (audio.ts): Opções' volumes, the screen's music (GameApp's chain), delays and fades.
     {
       const GamePrefs& prefs = gamePrefs();
+      ember::setCombatLogEnglish(uiEnglish());
       AudioMixer& mixer = AudioMixer::get();
       mixer.setVolumes(prefs.music, prefs.sfx, prefs.muted);
       const Stage::Music m = stage ? stage->music() : Stage::Music{};

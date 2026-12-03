@@ -137,6 +137,26 @@ void Battle::beginTurn(size_t unit) {
   // Action Points: what was left stayed for counters through the other turns; now the one refresh of the round (apRefresh keeps it
   // to once, so a turn begun again on a resumed fight gives nothing more).
   apRefresh(*this, unit);
+  if (!u.alive || u.classId != "carnivorousPlant" || !saplingTemplate_ || ++u.saplingTurns % 3 != 0) return;
+  for (const BattleHex root : footprint(u, u.x, u.y)) {
+    for (const BattleHex hex : neighbors(root.x, root.y)) {
+      BattleUnit sapling = *saplingTemplate_;
+      const auto body = footprint(sapling, hex.x, hex.y);
+      if (!std::all_of(body.begin(), body.end(), [&](BattleHex h) {
+            return inBounds(h.x, h.y) && cell(h.x, h.y).passable && unitAt(h.x, h.y) < 0;
+          })) continue;
+      sapling.id = u.id + "-sapling-" + std::to_string(u.saplingTurns);
+      sapling.summonerId = u.id;
+      sapling.summoned = true;
+      sapling.moved = true;  // joins the initiative at the next round
+      sapling.acted = true;
+      sapling.x = hex.x;
+      sapling.y = hex.y;
+      sapling.initiative = u.initiative;
+      units_.push_back(std::move(sapling));
+      return;
+    }
+  }
 }
 
 std::string Battle::result() const {

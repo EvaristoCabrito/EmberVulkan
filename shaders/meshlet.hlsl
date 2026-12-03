@@ -163,6 +163,7 @@ uint PSMain(VertexOut v, PrimitiveIn p) : SV_Target0 {
     const float noise = frac(52.9829189 * frac(dot(float2(pixel), float2(0.06711056, 0.00583715))));
     clip(opacity - noise);
   }
+  if (ditherOccluded(v.worldPosition, v.position.xy, f)) discard;
   return p.visibility;
 }
 

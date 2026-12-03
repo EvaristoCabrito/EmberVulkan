@@ -380,7 +380,7 @@ Sight tacticalSight(MeshFrame f, float3 position) {
 // the old look). The user, 2026-11-06: "mudar a cor dessa fog para cinza porque o preto faz os detalhes dos cortes dos cards
 // aparecerem muito mais".
 float3 fogged(MeshFrame f, float3 lit, Sight sight) {
-  return lit * sight.color + f.fogGrey * (1.0 - sight.color);
+  return lit * sight.color;
 }
 
 // --- The surface's colour --------------------------------------------------------------------------------

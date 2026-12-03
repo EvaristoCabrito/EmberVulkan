@@ -728,25 +728,41 @@ bool techniqueAfterStep(Battle& b, size_t walker, BattleHex from, BattleHex to, 
 
 // --- Words ----------------------------------------------------------------------------------------------------------------------------
 void techniqueConditions(const BattleUnit& u, const std::function<void(const std::string&)>& add) {
+  const bool en = gLogEnglish;
   const BattleUnit::Conditions::Martial& m = u.cond.martial;
   if (m.guardPct > 0) {
-    add(std::format("{}: apara o próximo ataque corpo a corpo (-{}% de dano)",
-                    m.guardFrom >= 0 ? pick("Ler a Lâmina", "Read the Blade") : pick("Guarda Cruzada", "Crossguard"),
-                    m.guardPct));
+    const char* name = m.guardFrom >= 0 ? pick("Ler a Lâmina", "Read the Blade") : pick("Guarda Cruzada", "Crossguard");
+    add(en ? std::format("{}: parries next melee attack (-{}% damage)", name, m.guardPct)
+           : std::format("{}: apara o próximo ataque corpo a corpo (-{}% de dano)", name, m.guardPct));
   }
-  if (m.footingPct > 0) add(std::format("{}: -{}% de dano do próximo golpe físico", pick("Pé Firme", "Steady Footing"), m.footingPct));
-  if (m.plantPct > 0) add(std::format("{}: golpe de reação ({:.0f}% ATK) e interrompe movimento se inimigo andar ao lado", pick("Firmar a Linha", "Plant the Line"), static_cast<double>(m.plantPct)));
+  if (m.footingPct > 0)
+    add(en ? std::format("Steady Footing: -{}% damage from next physical hit", m.footingPct)
+           : std::format("Pé Firme: -{}% de dano do próximo golpe físico", m.footingPct));
+  if (m.plantPct > 0)
+    add(en ? std::format("Plant the Line: reaction strike ({:.0f}% ATK) and stops movement if foe steps adjacent", static_cast<double>(m.plantPct))
+           : std::format("Firmar a Linha: golpe de reação ({:.0f}% ATK) e interrompe movimento se inimigo andar ao lado", static_cast<double>(m.plantPct)));
   if (m.measureTarget >= 0) add(pick("Medida Mortal: golpe de reação se o alvo marcado se mover", "Dead Measure: reaction strike if marked target steps"));
-  if (m.exposedPct > 0) add(std::format("{}: ataques contra este alvo ignoram {}% de armadura", pick("Exposto", "Exposed"), m.exposedPct));
-  if (m.openPct > 0) add(std::format("{}: defesas vulneráveis, ignora {}% de armadura", pick("Guarda Aberta", "Guard Open"), m.openPct));
-  if (m.accDownPct > 0) add(std::format("-{}% de chance de acerto no próximo ataque", m.accDownPct));
-  if (m.challengePct > 0) add(std::format("{}: forçado a focar o desafiante (-{}% de acerto se atacar aliados)", pick("Desafiado", "Challenged"), m.challengePct));
-  if (m.lowCutHexes > 0) add(std::format("{}: próximos passos custam +{} PA", pick("Corte Baixo", "Low Cut"), m.lowCutHexes));
+  if (m.exposedPct > 0)
+    add(en ? std::format("Exposed: attacks against this target ignore {}% armor", m.exposedPct)
+           : std::format("Exposto: ataques contra este alvo ignoram {}% de armadura", m.exposedPct));
+  if (m.openPct > 0)
+    add(en ? std::format("Guard Open: defenses vulnerable, ignores {}% armor", m.openPct)
+           : std::format("Guarda Aberta: defesas vulneráveis, ignora {}% de armadura", m.openPct));
+  if (m.accDownPct > 0)
+    add(en ? std::format("-{}% hit chance on next attack", m.accDownPct)
+           : std::format("-{}% de chance de acerto no próximo ataque", m.accDownPct));
+  if (m.challengePct > 0)
+    add(en ? std::format("Challenged: forced to focus challenger (-{}% hit chance if attacking allies)", m.challengePct)
+           : std::format("Desafiado: forçado a focar o desafiante (-{}% de acerto se atacar aliados)", m.challengePct));
+  if (m.lowCutHexes > 0)
+    add(en ? std::format("Low Cut: next steps cost +{} AP", m.lowCutHexes)
+           : std::format("Corte Baixo: próximos passos custam +{} PA", m.lowCutHexes));
   if (m.severTurns != 0) add(pick("Ritmo Quebrado: postura desfeita, sem contra-ataque", "Rhythm Severed: posture broken, cannot counter"));
   wardConditions(u, add);  // Garam's
 }
 // moon: tonight's (WardMoon) for Garam's techniques, -1 to list every moon that changes one
 std::string techniqueTooltip(const BattleUnit& c, const std::string& kind, int moon) {
+  const bool en = gLogEnglish;
   const EmberSpell* e = emberSpell(kind);
   const TechniqueDef* d = techniqueDef(kind);
   if (!e || !d) return {};
@@ -754,44 +770,107 @@ std::string techniqueTooltip(const BattleUnit& c, const std::string& kind, int m
   const int rank = techniqueStep(c, kind) + 1;
   const auto& byKind = apRules().spells.byKind;
   const auto ap = byKind.find(kind);
-  std::string s = std::format("T{} · {} {}/{}", e->data.tier, "posto", rank, kTechniqueRanks);
-  if (ap != byKind.end()) s += std::format(" · {} PA", ap->second);
-  if (d->cooldown > 0) s += std::format(" · recarga {}", d->cooldown);
+  std::string s = std::format("T{} · {} {}/{}", e->data.tier, en ? "rank" : "posto", rank, kTechniqueRanks);
+  if (ap != byKind.end()) s += std::format(" · {} {}", ap->second, en ? "AP" : "PA");
+  if (d->cooldown > 0) s += std::format(" · {} {}", en ? "cooldown" : "recarga", d->cooldown);
   const auto pct = [](int v) { return std::format("{}%", v); };
   std::string t;
   if (wardKind(kind)) t = wardTooltipText(kind, n, moon);  // Garam's, with the moon
-  else if (kind == "measuredCut") t = std::format("inimigo ao lado · {} do golpe · +{} de acerto", pct(n.dmg), n.pct);
-  else if (kind == "longstepSlash") t = std::format("um passo para um hex livre ao lado, depois golpeia um inimigo ao lado dele · {}", pct(n.dmg));
-  else if (kind == "crossguard") t = std::format("o próximo golpe corpo a corpo que acertar você é aparado: -{} de dano · até o seu próximo turno", pct(n.pct));
-  else if (kind == "pommelCheck") t = std::format("inimigo ao lado · {} · o próximo ataque dele -{} de acerto", pct(n.dmg), n.pct);
-  else if (kind == "lowCut") t = std::format("inimigo ao lado · {} · {} do próximo movimento dele +1 PA", pct(n.dmg), n.hexes > 1 ? "os 2 primeiros hexes" : "o primeiro hex");
-  else if (kind == "partingCut") t = std::format("inimigo ao lado · {} · depois um passo para um hex livre longe dele (mesmo errando)", pct(n.dmg));
-  else if (kind == "overheadHew") t = std::format("inimigo ao lado · {} · ignora {} da armadura", pct(n.dmg), pct(n.pct));
-  else if (kind == "steadyFooting") t = std::format("-{} de dano físico recebido; o primeiro empurrão contra você anda 1 hex a menos · até o seu próximo turno", pct(n.pct));
-  else if (kind == "challenge") t = std::format("inimigo a até 2 hexes · o primeiro ataque dele num aliado seu (não em você): -{} de acerto", n.pct);
-  else if (kind == "breakGuard") t = std::format("inimigo ao lado · {} · o próximo golpe físico que o acertar ignora {} da armadura", pct(n.dmg), pct(n.pct));
-  else if (kind == "feint") t = std::format("inimigo ao lado fica Exposto: o seu próximo golpe de técnica nele ignora {} da armadura", pct(n.pct));
-  else if (kind == "riposte") t = std::format("passiva · depois de aparar um golpe de um inimigo ao lado, o seu contra-ataque é a Riposta: {} · deixa Exposto {} · gasta um uso",
-                                              pct(n.dmg), pct(n.pct));
-  else if (kind == "passingStep") t = std::format("um passo para um hex ao seu lado e ao lado do inimigo, depois o golpe · {}", pct(n.dmg));
-  else if (kind == "needlePoint") t = std::format("inimigo ao lado · {} · ignora {} da armadura", pct(n.dmg), pct(n.pct));
-  else if (kind == "secondIntention") t = std::format("dois golpes de {} cada · se o primeiro for aparado, o segundo +{} de acerto e ignora {} da armadura", pct(n.dmg), n.pct, pct(n.pct2));
-  else if (kind == "readTheBlade") t = std::format("inimigo ao lado · o próximo golpe dele que acertar você é aparado: -{} de dano, e ele fica Exposto {} · até o seu próximo turno",
-                                                   pct(n.pct), pct(n.pct2));
-  else if (kind == "severTheRhythm") t = std::format("inimigo ao lado · {} · o próximo contra-ataque dele não vem", pct(n.dmg));
-  else if (kind == "perfectCut") t = std::format("inimigo ao lado · {} · Exposto: +{} pontos do golpe e o desvio da marca", pct(n.dmg), n.pct);
-  else if (kind == "deadMeasure") t = std::format("marca um inimigo ao lado · se ele der um passo para longe de você, você pode golpear antes ({}, 6 PA); acertou: o passo não acontece", pct(n.dmg));
-  else if (kind == "masterstroke") t = std::format("inimigo ao lado · {} · ignora {} da armadura · Exposto: +{} de acerto", pct(n.dmg), pct(n.pct), n.pct2);
-  else if (kind == "drivingCut") t = std::format("inimigo ao lado · {} · empurra 1 hex; se ele sair, você avança para o hex dele", pct(n.dmg));
-  else if (kind == "wideCleave") t = std::format("arco de 3 hexes na sua frente · {} em cada inimigo · sem contra-ataque", pct(n.dmg));
-  else if (kind == "sidecast") t = std::format("inimigo ao lado · {} · ele vai para um hex escolhido ao lado de você e do hex dele", pct(n.dmg));
-  else if (kind == "plantTheLine") t = std::format("postura · o primeiro inimigo que chegar ao seu lado andando leva {} (6 PA); acertou: o movimento dele acaba · até o seu próximo turno", pct(n.dmg));
-  else if (kind == "shoulderThrough") t = std::format("inimigo a 2 hexes em linha reta · você entra no hex do meio · {} · empurra 1 hex", pct(n.dmg));
-  else if (kind == "crushAgainstStone") t = std::format("inimigo ao lado · {} · empurra 1 hex; contra parede ou obstáculo, +{} do golpe", pct(n.dmg), pct(n.pct));
-  else if (kind == "splitTheRank") t = std::format("reta de 2 hexes · o inimigo ao lado {}; se acertar, o do segundo hex {} · sem contra-ataque", pct(n.dmg), pct(n.dmg2));
-  else if (kind == "reapTheFlanks") t = std::format("os dois hexes de fora do arco · {} em cada · acertou: empurra 1 hex · sem contra-ataque", pct(n.dmg));
-  else if (kind == "rollingAdvance") t = std::format("inimigo ao lado · {} e empurra; se ele sair, você avança e golpeia de novo {} e empurra", pct(n.dmg), pct(n.dmg2));
-  else if (kind == "shatterTheLine") t = std::format("arco de 3 hexes · o centro {} e empurra 1 hex · os lados {} e -{} de acerto no próximo ataque · sem contra-ataque",
-                                                     pct(n.dmg), pct(n.dmg2), n.pct);
+  else if (kind == "measuredCut")
+    t = en ? std::format("adjacent foe · {} of strike · +{} hit", pct(n.dmg), n.pct)
+           : std::format("inimigo ao lado · {} do golpe · +{} de acerto", pct(n.dmg), n.pct);
+  else if (kind == "longstepSlash")
+    t = en ? std::format("step to an empty adjacent hex, then strike a foe beside it · {}", pct(n.dmg))
+           : std::format("um passo para um hex livre ao lado, depois golpeia um inimigo ao lado dele · {}", pct(n.dmg));
+  else if (kind == "crossguard")
+    t = en ? std::format("next melee strike that hits you is parried: -{} damage · until your next turn", pct(n.pct))
+           : std::format("o próximo golpe corpo a corpo que acertar você é aparado: -{} de dano · até o seu próximo turno", pct(n.pct));
+  else if (kind == "pommelCheck")
+    t = en ? std::format("adjacent foe · {} · its next attack -{} hit", pct(n.dmg), n.pct)
+           : std::format("inimigo ao lado · {} · o próximo ataque dele -{} de acerto", pct(n.dmg), n.pct);
+  else if (kind == "lowCut")
+    t = en ? std::format("adjacent foe · {} · {} of its next move +1 AP", pct(n.dmg), n.hexes > 1 ? "first 2 hexes" : "first hex")
+           : std::format("inimigo ao lado · {} · {} do próximo movimento dele +1 PA", pct(n.dmg), n.hexes > 1 ? "os 2 primeiros hexes" : "o primeiro hex");
+  else if (kind == "partingCut")
+    t = en ? std::format("adjacent foe · {} · then step to an empty hex away from it (even on miss)", pct(n.dmg))
+           : std::format("inimigo ao lado · {} · depois um passo para um hex livre longe dele (mesmo errando)", pct(n.dmg));
+  else if (kind == "overheadHew")
+    t = en ? std::format("adjacent foe · {} · ignores {} armor", pct(n.dmg), pct(n.pct))
+           : std::format("inimigo ao lado · {} · ignora {} da armadura", pct(n.dmg), pct(n.pct));
+  else if (kind == "steadyFooting")
+    t = en ? std::format("-{} physical damage taken; first push against you moves 1 hex less · until your next turn", pct(n.pct))
+           : std::format("-{} de dano físico recebido; o primeiro empurrão contra você anda 1 hex a menos · até o seu próximo turno", pct(n.pct));
+  else if (kind == "challenge")
+    t = en ? std::format("foe within 2 hexes · its first attack on an ally of yours (not you): -{} hit", n.pct)
+           : std::format("inimigo a até 2 hexes · o primeiro ataque dele num aliado seu (não em você): -{} de acerto", n.pct);
+  else if (kind == "breakGuard")
+    t = en ? std::format("adjacent foe · {} · next physical strike hitting it ignores {} armor", pct(n.dmg), pct(n.pct))
+           : std::format("inimigo ao lado · {} · o próximo golpe físico que o acertar ignora {} da armadura", pct(n.dmg), pct(n.pct));
+  else if (kind == "feint")
+    t = en ? std::format("adjacent foe becomes Exposed: your next technique strike on it ignores {} armor", pct(n.pct))
+           : std::format("inimigo ao lado fica Exposto: o seu próximo golpe de técnica nele ignora {} da armadura", pct(n.pct));
+  else if (kind == "riposte")
+    t = en ? std::format("passive · after parrying a blow from an adjacent foe, your counter is Riposte: {} · leaves Exposed {} · spends one use",
+                         pct(n.dmg), pct(n.pct))
+           : std::format("passiva · depois de aparar um golpe de um inimigo ao lado, o seu contra-ataque é a Riposta: {} · deixa Exposto {} · gasta um uso",
+                         pct(n.dmg), pct(n.pct));
+  else if (kind == "passingStep")
+    t = en ? std::format("step to a hex adjacent to both you and the foe, then strike · {}", pct(n.dmg))
+           : std::format("um passo para um hex ao seu lado e ao lado do inimigo, depois o golpe · {}", pct(n.dmg));
+  else if (kind == "needlePoint")
+    t = en ? std::format("adjacent foe · {} · ignores {} armor", pct(n.dmg), pct(n.pct))
+           : std::format("inimigo ao lado · {} · ignora {} da armadura", pct(n.dmg), pct(n.pct));
+  else if (kind == "secondIntention")
+    t = en ? std::format("two strikes of {} each · if first is parried, second +{} hit and ignores {} armor", pct(n.dmg), n.pct, pct(n.pct2))
+           : std::format("dois golpes de {} cada · se o primeiro for aparado, o segundo +{} de acerto e ignora {} da armadura", pct(n.dmg), n.pct, pct(n.pct2));
+  else if (kind == "readTheBlade")
+    t = en ? std::format("adjacent foe · its next strike that hits you is parried: -{} damage, and it becomes Exposed {} · until your next turn",
+                         pct(n.pct), pct(n.pct2))
+           : std::format("inimigo ao lado · o próximo golpe dele que acertar você é aparado: -{} de dano, e ele fica Exposto {} · até o seu próximo turno",
+                         pct(n.pct), pct(n.pct2));
+  else if (kind == "severTheRhythm")
+    t = en ? std::format("adjacent foe · {} · its next counterattack does not happen", pct(n.dmg))
+           : std::format("inimigo ao lado · {} · o próximo contra-ataque dele não vem", pct(n.dmg));
+  else if (kind == "perfectCut")
+    t = en ? std::format("adjacent foe · {} · Exposed: +{} points of strike and the mark's bypass", pct(n.dmg), n.pct)
+           : std::format("inimigo ao lado · {} · Exposto: +{} pontos do golpe e o desvio da marca", pct(n.dmg), n.pct);
+  else if (kind == "deadMeasure")
+    t = en ? std::format("marks an adjacent foe · if it steps away from you, you strike first ({}, 6 AP); on hit: step is cancelled", pct(n.dmg))
+           : std::format("marca um inimigo ao lado · se ele der um passo para longe de você, você pode golpear antes ({}, 6 PA); acertou: o passo não acontece", pct(n.dmg));
+  else if (kind == "masterstroke")
+    t = en ? std::format("adjacent foe · {} · ignores {} armor · Exposed: +{} hit", pct(n.dmg), pct(n.pct), n.pct2)
+           : std::format("inimigo ao lado · {} · ignora {} da armadura · Exposto: +{} de acerto", pct(n.dmg), pct(n.pct), n.pct2);
+  else if (kind == "drivingCut")
+    t = en ? std::format("adjacent foe · {} · pushes 1 hex; if it moves, you advance into its hex", pct(n.dmg))
+           : std::format("inimigo ao lado · {} · empurra 1 hex; se ele sair, você avança para o hex dele", pct(n.dmg));
+  else if (kind == "wideCleave")
+    t = en ? std::format("3-hex arc in front of you · {} to each foe · no counter", pct(n.dmg))
+           : std::format("arco de 3 hexes na sua frente · {} em cada inimigo · sem contra-ataque", pct(n.dmg));
+  else if (kind == "sidecast")
+    t = en ? std::format("adjacent foe · {} · moves it to a chosen hex beside both you and its hex", pct(n.dmg))
+           : std::format("inimigo ao lado · {} · ele vai para um hex escolhido ao lado de você e do hex dele", pct(n.dmg));
+  else if (kind == "plantTheLine")
+    t = en ? std::format("stance · first foe walking adjacent to you takes {} (6 AP); on hit: its movement ends · until your next turn", pct(n.dmg))
+           : std::format("postura · o primeiro inimigo que chegar ao seu lado andando leva {} (6 PA); acertou: o movimento dele acaba · até o seu próximo turno", pct(n.dmg));
+  else if (kind == "shoulderThrough")
+    t = en ? std::format("foe 2 hexes away in straight line · you enter the middle hex · {} · pushes 1 hex", pct(n.dmg))
+           : std::format("inimigo a 2 hexes em linha reta · você entra no hex do meio · {} · empurra 1 hex", pct(n.dmg));
+  else if (kind == "crushAgainstStone")
+    t = en ? std::format("adjacent foe · {} · pushes 1 hex; against wall or obstacle, +{} of strike", pct(n.dmg), pct(n.pct))
+           : std::format("inimigo ao lado · {} · empurra 1 hex; contra parede ou obstáculo, +{} do golpe", pct(n.dmg), pct(n.pct));
+  else if (kind == "splitTheRank")
+    t = en ? std::format("2-hex line · adjacent foe {}; if hit, the second hex foe {} · no counter", pct(n.dmg), pct(n.dmg2))
+           : std::format("reta de 2 hexes · o inimigo ao lado {}; se acertar, o do segundo hex {} · sem contra-ataque", pct(n.dmg), pct(n.dmg2));
+  else if (kind == "reapTheFlanks")
+    t = en ? std::format("both outer hexes of the arc · {} to each · on hit: pushes 1 hex · no counter", pct(n.dmg))
+           : std::format("os dois hexes de fora do arco · {} em cada · acertou: empurra 1 hex · sem contra-ataque", pct(n.dmg));
+  else if (kind == "rollingAdvance")
+    t = en ? std::format("adjacent foe · {} and pushes; if it moves, you advance and strike again {} and push", pct(n.dmg), pct(n.dmg2))
+           : std::format("inimigo ao lado · {} e empurra; se ele sair, você avança e golpeia de novo {} e empurra", pct(n.dmg), pct(n.dmg2));
+  else if (kind == "shatterTheLine")
+    t = en ? std::format("3-hex arc · center {} and pushes 1 hex · sides {} and -{} hit on next attack · no counter",
+                         pct(n.dmg), pct(n.dmg2), n.pct)
+           : std::format("arco de 3 hexes · o centro {} e empurra 1 hex · os lados {} e -{} de acerto no próximo ataque · sem contra-ataque",
+                         pct(n.dmg), pct(n.dmg2), n.pct);
   return t.empty() ? s : s + "\n" + t;
 }
