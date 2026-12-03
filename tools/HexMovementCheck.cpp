@@ -400,6 +400,33 @@ int main() {
           "after final cleared step completes, mover snaps to H1's neighbor and enters Idle keeping Up facing");
   }
 
+  // Straight digital lines must keep one visual heading, including their first and last edges.
+  for (int count : {2, 3, 8, 9}) {
+    for (float sign : {-1.0f, 1.0f}) {
+      std::vector<HexWaypoint> route{{0, 0, {0.0f, 0.0f}}};
+      for (int k = 1; k <= count; ++k)
+        route.push_back({0, k, {k % 2 ? 0.5f : 0.0f, sign * k * std::sqrt(0.75f)}});
+      const auto headings = walkRunHeadings(route);
+      bool stable = headings.size() == static_cast<size_t>(count);
+      for (const auto& d : headings) stable = stable && glm::length(d - headings.front()) < 1e-5f;
+      check(stable, "rasterized straight walk keeps its heading through arrival (" + std::to_string(count) + " steps)");
+    }
+  }
+  {
+    const std::vector<HexWaypoint> route{{0,0,{0,0}}, {1,0,{1,0}}, {2,0,{2,0}},
+                                       {2,1,{2,1}}, {2,2,{2,2}}};
+    const auto d = walkRunHeadings(route);
+    check(d.size() == 4 && d[0].y == 0 && d[1].y == 0 && d[2].x == 0 && d[3].x == 0,
+          "real corner changes visual heading at the corner");
+    check(walkRunHeadings({}).empty() && walkRunHeadings({route.front()}).empty(), "empty and stationary routes have no walk heading");
+    for (int dir = 0; dir < 6; ++dir) {
+      const float angle = dir * 3.14159265f / 3.0f;
+      const glm::vec2 edge{std::cos(angle), std::sin(angle)};
+      const auto h = walkRunHeadings({{0,0,{0,0}}, {1,0,edge}});
+      check(h.size() == 1 && glm::length(h[0] - edge) < 1e-5f, "single hex preserves its own direction " + std::to_string(dir));
+    }
+  }
+
   std::printf("HexMovementCheck: %d passed, %d failed\n", gPassed, gFailed);
   return gFailed == 0 ? 0 : 1;
 }
