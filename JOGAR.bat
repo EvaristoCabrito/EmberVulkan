@@ -14,7 +14,8 @@ if not exist "%EXE%" (
   goto :fim
 )
 
-set "GROUND=%ART%\ground\ground-v92-watchtower-foundations-ceiling.pak"
+set "GROUND=%ART%\ground\ground-v93-restored-missing-terrain.pak"
+if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v92-watchtower-foundations-ceiling.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v91-watchtower-underground-matched.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v90-watchtower-mountain-grounds.pak"
 if not exist "%GROUND%" set "GROUND=%ART%\ground\ground-v89-cemiterio-watchtower-panoramas-v01.pak"

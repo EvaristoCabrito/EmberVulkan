@@ -1,0 +1,18 @@
+{
+ "briefingPathCheck": "206 other map IDs unchanged; 3 revision IDs restored; both canonical Wisp missions resolve original art",
+ "build": "Sandbox target succeeded; SunLock passed",
+ "briefingCaptures": {
+  "wisp1": "passed",
+  "wisp2": "passed"
+ },
+ "terrainCaptures": {
+  "crossing034": "passed",
+  "wisp012": "passed",
+  "wisp2_007": "passed"
+ },
+ "missingTextureErrorsInCompletedCaptures": 0,
+ "requiredTerrainTextures": 131,
+ "missingRequiredTerrainTextures": 0,
+ "automaticMissionTransition": "not validated: capture stalled before scene; own test process ended",
+ "desktopControl": "none during this completion"
+}
