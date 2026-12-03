@@ -1,0 +1,167 @@
+{
+ "clips": {
+  "move-up": {
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 0,
+   "last": 110,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 110,
+   "bootRow": 1033,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.01807,
+     0.02197
+    ],
+    "after": [
+     0.02013,
+     0.02015
+    ],
+    "seamAfter": 1e-05,
+    "neighbourMaxAfter": 5e-06
+   },
+   "flatRegions": [
+    {
+     "name": "back-skirt",
+     "region": [
+      830,
+      520,
+      1080,
+      995
+     ],
+     "before": [
+      0.011112811686622811,
+      0.016190341412727703
+     ],
+     "after": [
+      0.013438704512358636,
+      0.013689771304482748
+     ],
+     "gain": [
+      0.8385585904193101,
+      1.2217025048491796
+     ]
+    }
+   ],
+   "figurePx": 965.0,
+   "bodyAt": -0.226,
+   "frames": 111,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    831,
+    1006
+   ],
+   "crop": [
+    7,
+    6,
+    510,
+    996
+   ],
+   "box": {
+    "w": 2.29063,
+    "h": 2.77302,
+    "foot": 0.06616
+   },
+   "pattern": "content/sprites/isolde-v3-walks-r06/move-up-r06-edge/move-up-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda"
+    ],
+    "frames": 111,
+    "seam": 1.644,
+    "light": 0.006,
+    "position": [
+     1.13,
+     3.14
+    ]
+   }
+  },
+  "move-down": {
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 120,
+   "last": 239,
+   "sizeAtSeams": true,
+   "loopFirst": 120,
+   "loopLast": 239,
+   "bootRow": 1057,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.03175,
+     0.03569
+    ],
+    "after": [
+     0.03413,
+     0.03414
+    ],
+    "seamAfter": 1.5e-05,
+    "neighbourMaxAfter": 8e-06
+   },
+   "flatRegions": [
+    {
+     "name": "front-hair",
+     "region": [
+      810,
+      35,
+      1100,
+      360
+     ],
+     "before": [
+      0.04744390645822616,
+      0.08790099218347072
+     ],
+     "after": [
+      0.06250685346581779,
+      0.06514503774737276
+     ],
+     "gain": [
+      0.7275752222620833,
+      1.3480041737553308
+     ]
+    }
+   ],
+   "figurePx": 999.0,
+   "bodyAt": -0.2263,
+   "frames": 120,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    688,
+    1051
+   ],
+   "crop": [
+    4,
+    5,
+    587,
+    1046
+   ],
+   "box": {
+    "w": 1.83191,
+    "h": 2.79846,
+    "foot": 0.05858
+   },
+   "pattern": "content/sprites/isolde-v3-walks-r06/move-down-r06-edge/move-down-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda",
+     "pisco de luz"
+    ],
+    "frames": 120,
+    "seam": 1.619,
+    "light": 2.865,
+    "position": [
+     2.64,
+     3.18
+    ]
+   }
+  }
+ }
+}

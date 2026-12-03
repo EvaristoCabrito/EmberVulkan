@@ -5512,6 +5512,63 @@
     "hero": "isoldeV3",
     "set": "isolde-v3-walks-r05"
    }
+  },
+  {
+   "set": "isolde-v3-walks-r06",
+   "version": "r06-edge",
+   "cut": "content/sprites/isolde-v3-walks-r06/cut.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "hero": "isoldeV3",
+   "poses": {
+    "walkUp": "move-up",
+    "walkDown": "move-down"
+   },
+   "strides": {
+    "move-up": 3.0,
+    "move-down": 3.0
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r06-64-media",
+   "version": "media64-r06-edge",
+   "cut": "content/sprites/isolde-v3-walks-r06/cut-64-media.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "mediumOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3-walks-r06"
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r06-36-media",
+   "version": "media36-r06-edge",
+   "cut": "content/sprites/isolde-v3-walks-r06/cut-36-media.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "lightOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3-walks-r06"
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r06-cine-media",
+   "version": "cine-r06-edge",
+   "cut": "content/sprites/isolde-v3-walks-r06/cut-cine-media.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "cinemaOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3-walks-r06"
+   }
   }
  ],
  "clips": [
