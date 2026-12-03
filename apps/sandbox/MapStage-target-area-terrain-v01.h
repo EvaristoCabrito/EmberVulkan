@@ -6570,17 +6570,7 @@ class MapStage final : public Stage {
     clampGoal();
   }
 
-  // The view of a walk, as a real figure walking the board would show it to this camera (the user, 2026-11-26, after the view was
-  // picked one hex at a time off a table: "i never see their backs and at other point it was always showing their backs when
-  // walking sideways its pure nonsense"). Two things decide it:
-  //  - where the unit is GOING, not where this one hex lies: a straight line up the screen is, on most camera turns, a zigzag of
-  //    diagonal hexes, and read hex by hex it showed the side, flipped, the side, flipped, and never the back. The heading is the
-  //    step before, this one and the next together;
-  //  - how that heading runs on the SCREEN: the camera looks down at `pitch` above the horizon, which squeezes the board's depth
-  //    by sin(pitch), so a heading that goes `away` into the board and `across` it climbs the screen by away x sin(pitch). The back
-  //    / front walk treads into the screen and the side walk across it, so the back / front is right only where the heading
-  //    climbs the screen more than it crosses it: away x sin(pitch) > across.
-  // Set once as the step starts and held to the next hex; the view on show holds on a little past the line (15 %).
+  // Advance the step index; straight-run headings remain fixed through arrival.
   void syncUnitFacing(size_t ui, auto& w) {  // w: a Walk (declared further down)
     if (ui >= unitFacing_.size()) return;
     const ember::HexStepMover& m = w.mover;
@@ -6590,17 +6580,14 @@ class MapStage final : public Stage {
     w.from = a, ++w.steps;
     walkView(ui, w);
   }
-  // The walk view from the step in hand and the camera as it is THIS frame (the user, 2026-11-30: "acompanha a porra do boneco
+  // The walk view from the straight run and the camera as it is THIS frame (the user, 2026-11-30: "acompanha a porra do boneco
   // virando a camera"): called as each step starts and on every frame of the walk, so turning the camera turns the view at once.
   void walkView(size_t ui, auto& w) {
     if (ui >= unitFacing_.size()) return;
     const ember::HexStepMover& m = w.mover;
-    const glm::vec2 a = m.currentHex().worldPos, b = m.targetHex().worldPos;
-    // This step alone decides, the same view every time for the same side (the user, 2026-11-27, pictures of Neera's six hexes:
-    // "para cada lado que ela andar tem um angulo e vai ser sempre esse o que importa é a frente da camera", "não é para ser
-    // random"): mixing in the step before and the next one, and holding the view on show past the line, gave one side different
-    // views from one walk to another.
-    const glm::vec2 d = b - a;
+    // Read the straight run, not alternating hex edges; still project through the live camera.
+    const size_t step = w.steps > 0 ? static_cast<size_t>(w.steps - 1) : 0;
+    const glm::vec2 d = step < w.headings.size() ? w.headings[step] : m.targetHex().worldPos - m.currentHex().worldPos;
     const float dist = glm::length(d);
     if (dist < 1e-4f) return;
     // The turn the camera HAS this frame, never the one it is gliding to (the user, 2026-11-27, a picture of Neera crossing the
@@ -6689,12 +6676,20 @@ class MapStage final : public Stage {
     for (size_t k = 1; k < route.size(); ++k) queue.push_back({route[k].x, route[k].y, anchorWorld(u, route[k])});
     Walk& existing = unitWalk_[ui];
     if (existing.mover.active() && existing.mover.targetHex().x == route[0].x && existing.mover.targetHex().y == route[0].y) {
+      std::vector<ember::HexWaypoint> remaining{existing.mover.currentHex(), existing.mover.targetHex()};
+      remaining.insert(remaining.end(), queue.begin(), queue.end());
+      auto headings = ember::walkRunHeadings(remaining);
+      existing.headings.resize(static_cast<size_t>(std::max(0, existing.steps - 1)));
+      existing.headings.insert(existing.headings.end(), headings.begin(), headings.end());
       existing.mover.replaceQueuedSteps(std::move(queue));
       existing.speedScale = speedScale;
       if (!fadeSound.empty()) existing.fadeSound = std::move(fadeSound);
       return;
     }
     Walk w;
+    std::vector<ember::HexWaypoint> points{{route[0].x, route[0].y, anchorWorld(u, route[0])}};
+    points.insert(points.end(), queue.begin(), queue.end());
+    w.headings = ember::walkRunHeadings(points);
     w.start = now_;
     w.hold = walkLead(ui);
     w.speedScale = speedScale;
@@ -17747,6 +17742,7 @@ class MapStage final : public Stage {
   std::vector<UnitGlow> glows_;
   struct Walk {
     ember::HexStepMover mover;
+    std::vector<glm::vec2> headings;  // fixed world heading for each step of a straight run
     float start = 0.0f;            // scene clock when it set off
     float speedScale = 1.0f;       // 1.0 = normal walk, > 1 = charge dash
     std::string fadeSound;         // its walk cue, faded out when it arrives (a monster's own)

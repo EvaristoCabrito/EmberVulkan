@@ -243,6 +243,43 @@ struct HexWaypoint {
   glm::vec2 worldPos{0.0f, 0.0f};
 };
 
+// One visual heading per straight run, including a straight line rasterized as alternating
+// hex steps. Keep the heading through the last step; looking only at the remaining route
+// makes the figure turn again as it arrives. Real corners start a new run.
+inline std::vector<glm::vec2> walkRunHeadings(const std::vector<HexWaypoint>& route) {
+  std::vector<glm::vec2> headings(route.empty() ? 0 : route.size() - 1);
+  for (size_t first = 0; first + 1 < route.size();) {
+    size_t last = first + 1;
+    const float step = glm::length(route[last].worldPos - route[first].worldPos);
+    for (size_t end = first + 2; end < route.size(); ++end) {
+      const glm::vec2 chord = route[end].worldPos - route[first].worldPos;
+      const float length = glm::length(chord);
+      if (length < 1e-5f) break;
+      const glm::vec2 axis = chord / length;
+      bool straight = true;
+      float previous = 0.0f;
+      for (size_t k = first + 1; k <= end; ++k) {
+        const glm::vec2 p = route[k].worldPos - route[first].worldPos;
+        const float along = glm::dot(p, axis);
+        const glm::vec2 delta = route[k].worldPos - route[k - 1].worldPos;
+        if (along < previous - 1e-5f || along > length + 1e-5f ||
+            std::abs(p.x * axis.y - p.y * axis.x) > step * 0.501f ||
+            glm::dot(delta, axis) < glm::length(delta) * 0.70f) {
+          straight = false;
+          break;
+        }
+        previous = along;
+      }
+      // A longer digital line may fit even when its shorter prefix does not.
+      if (straight) last = end;
+    }
+    const glm::vec2 heading = route[last].worldPos - route[first].worldPos;
+    for (size_t k = first; k < last; ++k) headings[k] = heading;
+    first = last;
+  }
+  return headings;
+}
+
 // Discrete waypoint state machine consuming one hex step at a time and locking sprite facing
 // and walk animation from hex center to hex center.
 class HexStepMover {
