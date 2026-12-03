@@ -344,10 +344,10 @@
       "re-panorama-18-v01.png"
     ],
     "cemiterio-esquecidos": [
-      "cemiterio-panorama-v01-alpha.png"
+      "cemiterio-esquecidos-panorama-v03-alpha.png"
     ],
     "cemetery-ground-part-ii": [
-      "cemiterio-panorama-v01-alpha.png"
+      "cemiterio-esquecidos-panorama-v03-alpha.png"
     ],
     "farol": [
       "farol-panorama-v02-alpha.png"
@@ -392,7 +392,7 @@
     "inn-panorama-v01.jpg#piso": {
       "horizon": 0.43,
       "bottom": 1.0,
-      "skyTop": 0.25,
+      "skyTop": 0.10,
       "degreesPerHeight": 51.0,
       "bottomDegrees": 23.6,
       "spanDegrees": 119.0,
@@ -408,13 +408,13 @@
       "ceilingPanoramaLocked": true,
       "ceilingPanoramaOffsetDegrees": 0.0,
       "ceilingImage": "tavern-ceiling-v01.jpg",
-      "ceilingHeight": 24.0,
+      "ceilingHeight": 48.0,
       "ceilingTile": 16.0
     },
     "inn-second-floor-v01.jpg#piso": {
       "horizon": 0.49,
       "bottom": 1.0,
-      "skyTop": 0.28,
+      "skyTop": 0.10,
       "degreesPerHeight": 43.8,
       "bottomDegrees": 23.6,
       "spanDegrees": 65.3,
@@ -430,7 +430,7 @@
       "ceilingPanoramaLocked": true,
       "ceilingPanoramaOffsetDegrees": 0.0,
       "ceilingImage": "tavern-ceiling-v01.jpg",
-      "ceilingHeight": 24.0,
+      "ceilingHeight": 48.0,
       "ceilingTile": 16.0
     },
     "inn-second-floor-v01.jpg#teto-salao": {
@@ -1247,10 +1247,10 @@
       "bottomDegrees": 40.0,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": -5.0,
+      "horizonDegrees": 10.0,
       "alphaSky": true,
       "ground": "cemiterio-esquecidos-ground-v01.png",
-      "groundTile": 180.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
@@ -1262,10 +1262,10 @@
       "bottomDegrees": 40.0,
       "spanDegrees": 150.0,
       "glowColumn": 0.5,
-      "horizonDegrees": -5.0,
+      "horizonDegrees": 10.0,
       "alphaSky": true,
       "ground": "cemiterio-esquecidos-ground-v01.png",
-      "groundTile": 180.0,
+      "groundTile": 36.0,
       "groundFar": 300.0,
       "groundFromDegrees": 3.0
     },
