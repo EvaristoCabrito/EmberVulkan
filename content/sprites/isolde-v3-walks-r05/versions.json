@@ -1,0 +1,1025 @@
+{
+ "about": "Every cut version of a clip, kept and switchable (tools/scripts/sprites/clip_versions.py; the user, 2026-11-30: \"allow me to go back between versions\"). Never delete a version's frame folders without his yes.",
+ "clips": {
+  "move-up": {
+   "r05-local": {
+    "note": "Requested local skirt light correction and original approved V1 staff matte; r03/r04 preserved. Not cooked by this task.",
+    "saved": "2026-12-03 04:40 AM",
+    "spec": {
+     "cut.json": {
+      "clip": "move-up",
+      "pose": "walkUp",
+      "kind": "walk",
+      "src": "build/video-cut/isolde-veo/updown",
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "mode": "loop",
+      "why": "Same approved r03 long walk; correct only the named local exposure and staff-cutting faults, no retiming or new motion.",
+      "version": "r05-local",
+      "inPlace": true,
+      "flatLight": true,
+      "bodyAt": -0.226,
+      "edgeKey": true,
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "selector": "red",
+        "feather": 24
+       }
+      ],
+      "wallKey": {
+       "region": [
+        1040,
+        20,
+        1290,
+        1080
+       ],
+       "low": 16,
+       "high": 56,
+       "feather": 24,
+       "frames": [
+        0,
+        110
+       ],
+       "localOnly": true,
+       "preserveMatte": true
+      }
+     },
+     "cut-64-media.json": {
+      "clip": "move-up",
+      "pose": "walkUp",
+      "kind": "walk",
+      "src": "build/video-cut/isolde-veo/updown",
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "mode": "loop",
+      "inPlace": true,
+      "flatLight": true,
+      "bodyAt": -0.226,
+      "edgeKey": true,
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "selector": "red",
+        "feather": 24
+       }
+      ],
+      "wallKey": {
+       "region": [
+        1040,
+        20,
+        1290,
+        1080
+       ],
+       "low": 16,
+       "high": 56,
+       "feather": 24,
+       "frames": [
+        0,
+        110
+       ],
+       "localOnly": true,
+       "preserveMatte": true
+      },
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "move-up",
+      "pose": "walkUp",
+      "kind": "walk",
+      "src": "build/video-cut/isolde-veo/updown",
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "mode": "loop",
+      "inPlace": true,
+      "flatLight": true,
+      "bodyAt": -0.226,
+      "edgeKey": true,
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "selector": "red",
+        "feather": 24
+       }
+      ],
+      "wallKey": {
+       "region": [
+        1040,
+        20,
+        1290,
+        1080
+       ],
+       "low": 16,
+       "high": 56,
+       "feather": 24,
+       "frames": [
+        0,
+        110
+       ],
+       "localOnly": true,
+       "preserveMatte": true
+      },
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "sizeAtSeams": true,
+      "loopFirst": 0,
+      "loopLast": 110,
+      "bootRow": 1033,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.01808,
+        0.02195
+       ],
+       "after": [
+        0.02013,
+        0.02014
+       ],
+       "seamAfter": 1e-05,
+       "neighbourMaxAfter": 5e-06
+      },
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "before": [
+         0.011102250978120908,
+         0.016195188562100855
+        ],
+        "after": [
+         0.013441443629405733,
+         0.013693601567834054
+        ],
+        "gain": [
+         0.8385406196314898,
+         1.2232045085879857
+        ]
+       }
+      ],
+      "figurePx": 965.0,
+      "bodyAt": -0.226,
+      "frames": 111,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       831,
+       1006
+      ],
+      "crop": [
+       7,
+       6,
+       511,
+       996
+      ],
+      "box": {
+       "w": 2.29063,
+       "h": 2.77302,
+       "foot": 0.06616
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-up-r05-local/move-up-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda"
+       ],
+       "frames": 111,
+       "seam": 1.642,
+       "light": 0.054,
+       "position": [
+        1.14,
+        3.01
+       ]
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "sizeAtSeams": true,
+      "loopFirst": 0,
+      "loopLast": 110,
+      "bootRow": 1033,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.01808,
+        0.02195
+       ],
+       "after": [
+        0.02013,
+        0.02014
+       ],
+       "seamAfter": 1e-05,
+       "neighbourMaxAfter": 5e-06
+      },
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "before": [
+         0.011102250978120908,
+         0.016195188562100855
+        ],
+        "after": [
+         0.013441443629405733,
+         0.013693601567834054
+        ],
+        "gain": [
+         0.8385406196314898,
+         1.2232045085879857
+        ]
+       }
+      ],
+      "frameCountFrom": 111,
+      "figurePx": 965.0,
+      "bodyAt": -0.226,
+      "scaledTo": 610.1,
+      "frames": 64,
+      "frameMs": 72.265625,
+      "nat": [
+       525,
+       636
+      ],
+      "crop": [
+       5,
+       4,
+       322,
+       629
+      ],
+      "box": {
+       "w": 2.29063,
+       "h": 2.77494,
+       "foot": 0.0654
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-up-media64-r05-local/move-up-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda",
+        "pisco de luz"
+       ],
+       "frames": 64,
+       "seam": 1.084,
+       "light": 1.298,
+       "position": [
+        0.48,
+        3.21
+       ]
+      }
+     },
+     "cut-result-36-media.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "sizeAtSeams": true,
+      "loopFirst": 0,
+      "loopLast": 110,
+      "bootRow": 1033,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.01808,
+        0.02195
+       ],
+       "after": [
+        0.02013,
+        0.02014
+       ],
+       "seamAfter": 1e-05,
+       "neighbourMaxAfter": 5e-06
+      },
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "before": [
+         0.011102250978120908,
+         0.016195188562100855
+        ],
+        "after": [
+         0.013441443629405733,
+         0.013693601567834054
+        ],
+        "gain": [
+         0.8385406196314898,
+         1.2232045085879857
+        ]
+       }
+      ],
+      "frameCountFrom": 111,
+      "figurePx": 965.0,
+      "bodyAt": -0.226,
+      "scaledTo": 610.1,
+      "frames": 36,
+      "frameMs": 128.47222222222223,
+      "nat": [
+       525,
+       636
+      ],
+      "crop": [
+       6,
+       4,
+       320,
+       629
+      ],
+      "box": {
+       "w": 2.29063,
+       "h": 2.77494,
+       "foot": 0.0654
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-up-media36-r05-local/move-up-{}.png",
+      "loopCheck": {
+       "ok": true,
+       "failed": [],
+       "frames": 36,
+       "seam": 0.808,
+       "light": 0.918,
+       "position": [
+        2.16,
+        5.18
+       ]
+      }
+     },
+     "cut-result-cine-media.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 0,
+      "last": 110,
+      "sizeAtSeams": true,
+      "loopFirst": 0,
+      "loopLast": 110,
+      "bootRow": 1033,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.01808,
+        0.02195
+       ],
+       "after": [
+        0.02013,
+        0.02014
+       ],
+       "seamAfter": 1e-05,
+       "neighbourMaxAfter": 5e-06
+      },
+      "flatRegions": [
+       {
+        "name": "back-skirt",
+        "region": [
+         830,
+         520,
+         1080,
+         995
+        ],
+        "before": [
+         0.011102250978120908,
+         0.016195188562100855
+        ],
+        "after": [
+         0.013441443629405733,
+         0.013693601567834054
+        ],
+        "gain": [
+         0.8385406196314898,
+         1.2232045085879857
+        ]
+       }
+      ],
+      "figurePx": 965.0,
+      "bodyAt": -0.226,
+      "scaledTo": 610.1,
+      "frames": 111,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       525,
+       636
+      ],
+      "crop": [
+       4,
+       3,
+       323,
+       630
+      ],
+      "box": {
+       "w": 2.29063,
+       "h": 2.77494,
+       "foot": 0.0654
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-up-cine-r05-local/move-up-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda"
+       ],
+       "frames": 111,
+       "seam": 1.67,
+       "light": 0.896,
+       "position": [
+        0.74,
+        1.89
+       ]
+      }
+     }
+    }
+   }
+  },
+  "move-down": {
+   "r05-local": {
+    "note": "Requested front-hair light correction and original approved V1 staff matte; r03/r04 preserved. Not cooked by this task.",
+    "saved": "2026-12-03 04:40 AM",
+    "spec": {
+     "cut.json": {
+      "clip": "move-down",
+      "pose": "walkDown",
+      "kind": "walk",
+      "src": "build/video-cut/isolde-veo/updown",
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "mode": "loop",
+      "why": "Same approved r03 long walk; correct only the named local exposure and staff-cutting faults, no retiming or new motion.",
+      "version": "r05-local",
+      "inPlace": true,
+      "flatLight": true,
+      "bodyAt": -0.226,
+      "edgeKey": true,
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "selector": "hair",
+        "feather": 24,
+        "excludeFeather": 6,
+        "exclude": [
+         [
+          900,
+          80,
+          1015,
+          225
+         ],
+         [
+          870,
+          225,
+          1040,
+          325
+         ],
+         [
+          630,
+          0,
+          825,
+          1080
+         ]
+        ]
+       }
+      ],
+      "wallKey": {
+       "region": [
+        650,
+        15,
+        850,
+        1080
+       ],
+       "low": 19,
+       "high": 59,
+       "feather": 24,
+       "frames": [
+        120,
+        239
+       ],
+       "localOnly": true,
+       "preserveMatte": true
+      }
+     },
+     "cut-64-media.json": {
+      "clip": "move-down",
+      "pose": "walkDown",
+      "kind": "walk",
+      "src": "build/video-cut/isolde-veo/updown",
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "mode": "loop",
+      "inPlace": true,
+      "flatLight": true,
+      "bodyAt": -0.226,
+      "edgeKey": true,
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "selector": "hair",
+        "feather": 24,
+        "excludeFeather": 6,
+        "exclude": [
+         [
+          900,
+          80,
+          1015,
+          225
+         ],
+         [
+          870,
+          225,
+          1040,
+          325
+         ],
+         [
+          630,
+          0,
+          825,
+          1080
+         ]
+        ]
+       }
+      ],
+      "wallKey": {
+       "region": [
+        650,
+        15,
+        850,
+        1080
+       ],
+       "low": 19,
+       "high": 59,
+       "feather": 24,
+       "frames": [
+        120,
+        239
+       ],
+       "localOnly": true,
+       "preserveMatte": true
+      },
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "move-down",
+      "pose": "walkDown",
+      "kind": "walk",
+      "src": "build/video-cut/isolde-veo/updown",
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "mode": "loop",
+      "inPlace": true,
+      "flatLight": true,
+      "bodyAt": -0.226,
+      "edgeKey": true,
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "selector": "hair",
+        "feather": 24,
+        "excludeFeather": 6,
+        "exclude": [
+         [
+          900,
+          80,
+          1015,
+          225
+         ],
+         [
+          870,
+          225,
+          1040,
+          325
+         ],
+         [
+          630,
+          0,
+          825,
+          1080
+         ]
+        ]
+       }
+      ],
+      "wallKey": {
+       "region": [
+        650,
+        15,
+        850,
+        1080
+       ],
+       "low": 19,
+       "high": 59,
+       "feather": 24,
+       "frames": [
+        120,
+        239
+       ],
+       "localOnly": true,
+       "preserveMatte": true
+      },
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "sizeAtSeams": true,
+      "loopFirst": 120,
+      "loopLast": 239,
+      "bootRow": 1057,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.0317,
+        0.03565
+       ],
+       "after": [
+        0.03409,
+        0.03411
+       ],
+       "seamAfter": 1.5e-05,
+       "neighbourMaxAfter": 8e-06
+      },
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "before": [
+         0.04743751360794872,
+         0.08790882012677056
+        ],
+        "after": [
+         0.06250102282344101,
+         0.0651397519913623
+        ],
+        "gain": [
+         0.727444319788612,
+         1.348063315228703
+        ]
+       }
+      ],
+      "figurePx": 999.0,
+      "bodyAt": -0.2263,
+      "frames": 120,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       688,
+       1051
+      ],
+      "crop": [
+       4,
+       5,
+       589,
+       1046
+      ],
+      "box": {
+       "w": 1.83191,
+       "h": 2.79846,
+       "foot": 0.05858
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-down-r05-local/move-down-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda",
+        "pisco de luz"
+       ],
+       "frames": 120,
+       "seam": 1.633,
+       "light": 3.063,
+       "position": [
+        2.52,
+        3.17
+       ]
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "sizeAtSeams": true,
+      "loopFirst": 120,
+      "loopLast": 239,
+      "bootRow": 1057,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.0317,
+        0.03565
+       ],
+       "after": [
+        0.03409,
+        0.03411
+       ],
+       "seamAfter": 1.5e-05,
+       "neighbourMaxAfter": 8e-06
+      },
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "before": [
+         0.04743751360794872,
+         0.08790882012677056
+        ],
+        "after": [
+         0.06250102282344101,
+         0.0651397519913623
+        ],
+        "gain": [
+         0.727444319788612,
+         1.348063315228703
+        ]
+       }
+      ],
+      "frameCountFrom": 120,
+      "figurePx": 999.0,
+      "bodyAt": -0.2263,
+      "scaledTo": 610.2,
+      "frames": 64,
+      "frameMs": 78.125,
+      "nat": [
+       420,
+       642
+      ],
+      "crop": [
+       3,
+       3,
+       357,
+       639
+      ],
+      "box": {
+       "w": 1.83191,
+       "h": 2.80021,
+       "foot": 0.05777
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-down-media64-r05-local/move-down-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda",
+        "pisco de luz"
+       ],
+       "frames": 64,
+       "seam": 1.096,
+       "light": 1.412,
+       "position": [
+        2.4,
+        3.58
+       ]
+      }
+     },
+     "cut-result-36-media.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "sizeAtSeams": true,
+      "loopFirst": 120,
+      "loopLast": 239,
+      "bootRow": 1057,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.0317,
+        0.03565
+       ],
+       "after": [
+        0.03409,
+        0.03411
+       ],
+       "seamAfter": 1.5e-05,
+       "neighbourMaxAfter": 8e-06
+      },
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "before": [
+         0.04743751360794872,
+         0.08790882012677056
+        ],
+        "after": [
+         0.06250102282344101,
+         0.0651397519913623
+        ],
+        "gain": [
+         0.727444319788612,
+         1.348063315228703
+        ]
+       }
+      ],
+      "frameCountFrom": 120,
+      "figurePx": 999.0,
+      "bodyAt": -0.2263,
+      "scaledTo": 610.2,
+      "frames": 36,
+      "frameMs": 138.88888888888889,
+      "nat": [
+       420,
+       642
+      ],
+      "crop": [
+       3,
+       3,
+       357,
+       638
+      ],
+      "box": {
+       "w": 1.83191,
+       "h": 2.80021,
+       "foot": 0.05777
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-down-media36-r05-local/move-down-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda",
+        "pisco de luz"
+       ],
+       "frames": 36,
+       "seam": 1.015,
+       "light": 1.743,
+       "position": [
+        4.75,
+        4.92
+       ]
+      }
+     },
+     "cut-result-cine-media.json": {
+      "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+      "first": 120,
+      "last": 239,
+      "sizeAtSeams": true,
+      "loopFirst": 120,
+      "loopLast": 239,
+      "bootRow": 1057,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "flatLight": {
+       "before": [
+        0.0317,
+        0.03565
+       ],
+       "after": [
+        0.03409,
+        0.03411
+       ],
+       "seamAfter": 1.5e-05,
+       "neighbourMaxAfter": 8e-06
+      },
+      "flatRegions": [
+       {
+        "name": "front-hair",
+        "region": [
+         810,
+         35,
+         1100,
+         360
+        ],
+        "before": [
+         0.04743751360794872,
+         0.08790882012677056
+        ],
+        "after": [
+         0.06250102282344101,
+         0.0651397519913623
+        ],
+        "gain": [
+         0.727444319788612,
+         1.348063315228703
+        ]
+       }
+      ],
+      "figurePx": 999.0,
+      "bodyAt": -0.2263,
+      "scaledTo": 610.2,
+      "frames": 120,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       420,
+       642
+      ],
+      "crop": [
+       3,
+       3,
+       359,
+       639
+      ],
+      "box": {
+       "w": 1.83191,
+       "h": 2.80021,
+       "foot": 0.05777
+      },
+      "pattern": "content/sprites/isolde-v3-walks-r05/move-down-cine-r05-local/move-down-{}.png",
+      "loopCheck": {
+       "ok": false,
+       "failed": [
+        "emenda",
+        "pisco de luz"
+       ],
+       "frames": 120,
+       "seam": 1.646,
+       "light": 1.597,
+       "position": [
+        1.53,
+        1.95
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "active": {
+  "move-up": "r05-local",
+  "move-down": "r05-local"
+ }
+}

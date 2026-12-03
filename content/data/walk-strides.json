@@ -112,7 +112,6 @@
  "isolde-v2/move-down-left": 3.27,
  "isolde-v2/move-left": 3.5,
  "isolde-v2/move-up": 0.92,
- 
  "isolde-veo/move": 3.5,
  "isolde-veo/move-down": 2.0,
  "isolde-veo/move-left": 3.5,
@@ -210,5 +209,13 @@
  "zombie-dog/move": 1.5,
  "zombie/move": 2.0,
  "zombie2/move": 2.0,
- "zombieDog/move": 2.0
+ "zombieDog/move": 2.0,
+ "isolde-v3/move": 0.82,
+ "isolde-v3/move-34-right": 0.82,
+ "isolde-v3/move-down": 3.0,
+ "isolde-v3/move-iso": 0.82,
+ "isolde-v3/move-left": 0.82,
+ "isolde-v3/move-up": 3.0,
+ "isolde-v3-walks-r05/move-up": 3.0,
+ "isolde-v3-walks-r05/move-down": 3.0
 }

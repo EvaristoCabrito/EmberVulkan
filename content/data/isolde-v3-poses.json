@@ -1,5 +1,5 @@
 {
- "about": "Isolde V3: exact V1 idle and remaining actions; complete 0-93 hit with wallKey; reviewed long up/down walks.",
+ "about": "V1 approved idle and other actions unchanged. V3 hit preserved. Up/down r05 local skirt/hair light correction and original V1 staff matte.",
  "poses": [
   {
    "pose": "idle",
@@ -9800,7 +9800,7 @@
   {
    "pose": "walkUp",
    "label": "Andar (costas)",
-   "set": "isolde-v3",
+   "set": "isolde-v3-walks-r05",
    "clip": "move-up",
    "box": {
     "w": 2.29063,
@@ -11044,14 +11044,14 @@
     -0.20712,
     -0.20732
    ],
-   "medium": "isolde-v3-64-media",
-   "light": "isolde-v3-36-media",
-   "cinema": "isolde-v3-cine-media"
+   "medium": "isolde-v3-walks-r05-64-media",
+   "light": "isolde-v3-walks-r05-36-media",
+   "cinema": "isolde-v3-walks-r05-cine-media"
   },
   {
    "pose": "walkDown",
    "label": "Andar (frente)",
-   "set": "isolde-v3",
+   "set": "isolde-v3-walks-r05",
    "clip": "move-down",
    "box": {
     "w": 1.83191,
@@ -12394,9 +12394,9 @@
     -0.0553,
     -0.05535
    ],
-   "medium": "isolde-v3-64-media",
-   "light": "isolde-v3-36-media",
-   "cinema": "isolde-v3-cine-media"
+   "medium": "isolde-v3-walks-r05-64-media",
+   "light": "isolde-v3-walks-r05-36-media",
+   "cinema": "isolde-v3-walks-r05-cine-media"
   },
   {
    "pose": "turnBack",

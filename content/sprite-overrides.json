@@ -69,6 +69,20 @@
    },
    "poses": "content/lancer-original-poses.json",
    "why": "the user, 2026-11-20: \"there was a guy in silver armor that I want to keep as LancerZero\" (the original Ember Lanceiro: set 'lancer' in the pack, silver plate armour), while the regular Lanceiro keeps the old Aldric's art and all the Lanceiro skills of his level: LancerZero is a unit of its own (class lancerZero in content/ember-classes.json heroClasses) drawn with the poses of this file"
+  },
+  {
+   "heroes": [
+    "isoldeV3"
+   ],
+   "poses": "content/data/isolde-v3-poses.json",
+   "newHero": {
+    "name": "Isolde V3",
+    "group": "hero",
+    "sprite": "isolde-v3",
+    "reversed": false,
+    "classId": "conjurer"
+   },
+   "why": "V3 preserves the approved V1 idle and other actions. New complete hit with wallKey and long up/down walks from the two requested videos."
   }
  ],
  "speed": [
@@ -5368,6 +5382,135 @@
     "move-left": "field",
     "move-up": "field",
     "move-down": "field"
+   }
+  },
+  {
+   "set": "isolde-v3",
+   "version": "r02-wallkey",
+   "cut": "content/sprites/isolde-v3/cut-ready.json",
+   "packs": {
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "hero": "isoldeV3",
+   "newHero": {
+    "name": "Isolde V3",
+    "group": "hero",
+    "sprite": "isolde-v3",
+    "reversed": false,
+    "classId": "conjurer"
+   },
+   "poses": {
+    "hit": "hit",
+    "walkUp": "move-up",
+    "walkDown": "move-down"
+   },
+   "centreEachFrame": [
+    "hit"
+   ],
+   "strides": {
+    "move-up": 3.0,
+    "move-down": 3.0
+   }
+  },
+  {
+   "set": "isolde-v3-64-media",
+   "version": "r02-wallkey",
+   "cut": "content/sprites/isolde-v3/cut-ready-64-media.json",
+   "packs": {
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "mediumOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3"
+   }
+  },
+  {
+   "set": "isolde-v3-36-media",
+   "version": "r02-wallkey",
+   "cut": "content/sprites/isolde-v3/cut-ready-36-media.json",
+   "packs": {
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "lightOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3"
+   }
+  },
+  {
+   "set": "isolde-v3-cine-media",
+   "version": "r02-wallkey",
+   "cut": "content/sprites/isolde-v3/cut-ready-cine-media.json",
+   "packs": {
+    "hit": "combat",
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "cinemaOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3"
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r05",
+   "version": "r05-local",
+   "cut": "content/sprites/isolde-v3-walks-r05/cut.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "hero": "isoldeV3",
+   "poses": {
+    "walkUp": "move-up",
+    "walkDown": "move-down"
+   },
+   "strides": {
+    "move-up": 3.0,
+    "move-down": 3.0
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r05-64-media",
+   "version": "media64-r05-local",
+   "cut": "content/sprites/isolde-v3-walks-r05/cut-64-media.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "mediumOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3-walks-r05"
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r05-36-media",
+   "version": "media36-r05-local",
+   "cut": "content/sprites/isolde-v3-walks-r05/cut-36-media.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "lightOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3-walks-r05"
+   }
+  },
+  {
+   "set": "isolde-v3-walks-r05-cine-media",
+   "version": "cine-r05-local",
+   "cut": "content/sprites/isolde-v3-walks-r05/cut-cine-media.json",
+   "packs": {
+    "move-up": "field",
+    "move-down": "field"
+   },
+   "cinemaOf": {
+    "hero": "isoldeV3",
+    "set": "isolde-v3-walks-r05"
    }
   }
  ],
