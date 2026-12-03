@@ -1,5 +1,6 @@
 add_executable(Sandbox main.cpp)
 set_property(SOURCE main.cpp APPEND PROPERTY OBJECT_DEPENDS
+  "${CMAKE_CURRENT_SOURCE_DIR}/GameMusic.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/MapStage-target-area-terrain-v01.h"
   "${CMAKE_CURRENT_SOURCE_DIR}/MapStage.h"
   "${CMAKE_SOURCE_DIR}/engine/world/Battle.h"

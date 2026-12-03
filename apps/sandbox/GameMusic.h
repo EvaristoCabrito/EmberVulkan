@@ -38,8 +38,8 @@ inline Stage::Music theme(const std::string& name) {
   return {"LANDR-Absolute Mental Descruction umn3 10 (3)-Balanced-High.mp3", 0.4f};  // "early"
 }
 
-// Every cemetery map (the user, 2026-10-18): its id starts with "cemiterio" (cemiterio-esquecidos, -cripta, -mausoleu, ...).
-inline bool isCemetery(const std::string& id) { return id.starts_with("cemiterio"); }
+// Every cemetery map: the Portuguese ids and the English Part II / deep crypt ids share the first cemetery's theme.
+inline bool isCemetery(const std::string& id) { return id.starts_with("cemiterio") || id.starts_with("cemetery-ground"); }
 // Every Ashen Forest map (the user, 2026-10-22: "wire it for the Ashen forest Maps"): Ashen Forest Crossing and the Deep Ashen
 // region (deep-ashen-forest, -ravine, -root-sanctuary, ...).
 inline bool isAshenForest(const std::string& id) { return id.starts_with("ashen-forest") || id.starts_with("deep-ashen"); }
