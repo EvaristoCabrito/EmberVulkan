@@ -58,12 +58,13 @@
     643
    ],
    "box": {
-    "w": 3.94659,
-    "h": 3.0907,
-    "foot": 0.03488
+    "w": 3.88108,
+    "h": 3.03939,
+    "foot": 0.0343
    },
    "pattern": "content/sprites/garam-werewolf/atk-cine-r01/atk-{}.png",
-   "impact": 0.4476
+   "impact": 0.4476,
+   "seamResize": 0.9834
   },
   "special": {
    "video": "Attachments/werewolf/Werewolf_attacks_with_axe_Special.mp4",
@@ -286,11 +287,12 @@
     635
    ],
    "box": {
-    "w": 2.31128,
-    "h": 3.05317,
-    "foot": 0.06772
+    "w": 2.33578,
+    "h": 3.08553,
+    "foot": 0.06844
    },
-   "pattern": "content/sprites/garam-werewolf/turn-back-cine-r01/turn-back-{}.png"
+   "pattern": "content/sprites/garam-werewolf/turn-back-cine-r01/turn-back-{}.png",
+   "seamResize": 1.0106
   },
   "transform": {
    "video": "Attachments/werewolf/wolftoman.mp4",
@@ -318,11 +320,12 @@
     664
    ],
    "box": {
-    "w": 2.95705,
-    "h": 3.19,
-    "foot": 0.04356
+    "w": 2.83433,
+    "h": 3.05762,
+    "foot": 0.04175
    },
-   "pattern": "content/sprites/garam-werewolf/transform-cine-r01/transform-{}.png"
+   "pattern": "content/sprites/garam-werewolf/transform-cine-r01/transform-{}.png",
+   "seamResize": 0.9585
   },
   "move-left": {
    "video": "Attachments/werewolf/Werewolf_walking_left_and_right_92c83bda_1080p.mp4",
@@ -352,11 +355,12 @@
     637
    ],
    "box": {
-    "w": 2.24106,
-    "h": 3.06421,
-    "foot": 0.03841
+    "w": 2.20856,
+    "h": 3.01978,
+    "foot": 0.03785
    },
-   "pattern": "content/sprites/garam-werewolf/move-left-cine-r01/move-left-{}.png"
+   "pattern": "content/sprites/garam-werewolf/move-left-cine-r01/move-left-{}.png",
+   "seamResize": 0.9855
   },
   "move": {
    "video": "Attachments/werewolf/Werewolf_walking_left_and_right_92c83bda_1080p.mp4",
