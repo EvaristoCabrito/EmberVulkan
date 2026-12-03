@@ -358,6 +358,9 @@
     ]
   },
   "paintings": {
+    "planta-carnivora-panorama-v01.png": {
+      "alphaSky": true
+    },
     "inn-panorama-v01.jpg#chao": {
       "horizon": 0.43,
       "bottom": 1.0,
