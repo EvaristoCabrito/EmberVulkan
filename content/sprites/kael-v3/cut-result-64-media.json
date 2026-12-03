@@ -94,11 +94,12 @@
     628
    ],
    "box": {
-    "w": 2.85566,
-    "h": 2.68644,
-    "foot": 0.0394
+    "w": 2.83196,
+    "h": 2.66414,
+    "foot": 0.03907
    },
-   "pattern": "content/sprites/kael-v3/turn-back-media64-v1121/turn-back-{}.png"
+   "pattern": "content/sprites/kael-v3/turn-back-media64-v1121/turn-back-{}.png",
+   "seamResize": 0.9917
   },
   "cast-back": {
    "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
@@ -167,74 +168,76 @@
    "impact": 0.4138
   },
   "move": {
-   "video": "Attachments/KaelV3/supersize/WalkRight.mp4",
-   "first": 16,
-   "last": 110,
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkRightColorMatch.mp4",
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 16,
-   "loopLast": 110,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
    "seamSteps": NaN,
-   "bootRow": 1051,
+   "bootRow": 1036,
    "bodyDrift": [
-    0,
-    28
+    -7,
+    46
    ],
-   "frameCountFrom": 95,
-   "figurePx": 993.0,
-   "scaledTo": 610.2,
+   "frameCountFrom": 143,
+   "figurePx": 1021.0,
+   "scaledTo": 610.3,
    "frames": 64,
-   "frameMs": 61.84895833333333,
+   "frameMs": 93.09895833333333,
    "nat": [
-    419,
-    636
+    461,
+    630
    ],
    "crop": [
-    4,
     3,
-    411,
-    629
+    2,
+    455,
+    626
    ],
    "box": {
-    "w": 1.77196,
-    "h": 2.68966,
-    "foot": 0.03297
+    "w": 1.94827,
+    "h": 2.66249,
+    "foot": 0.04209
    },
-   "pattern": "content/sprites/kael-v3/move-media64-v1121/move-{}.png"
+   "pattern": "content/sprites/kael-v3/move-media64-r1202/move-{}.png"
   },
   "move-left": {
-   "video": "Attachments/KaelV3/supersize/WalkLeft.mp4",
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkLeftLoop.mp4",
    "first": 0,
-   "last": 117,
+   "last": 142,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
    "loopFirst": 0,
-   "loopLast": 117,
+   "loopLast": 142,
    "seamSteps": NaN,
-   "bootRow": 1052,
+   "bootRow": 1025,
    "bodyDrift": [
-    0,
-    50
+    -11,
+    8
    ],
-   "frameCountFrom": 118,
-   "figurePx": 994.0,
-   "scaledTo": 610.2,
+   "frameCountFrom": 143,
+   "figurePx": 1015.8,
+   "scaledTo": 609.9,
    "frames": 64,
-   "frameMs": 76.82291666666666,
+   "frameMs": 93.09895833333333,
    "nat": [
-    646,
-    647
+    497,
+    625
    ],
    "crop": [
-    4,
-    4,
-    637,
-    639
+    3,
+    2,
+    490,
+    619
    ],
    "box": {
-    "w": 2.73314,
-    "h": 2.73737,
-    "foot": 0.05632
+    "w": 2.10047,
+    "h": 2.64144,
+    "foot": 0.03722
    },
-   "pattern": "content/sprites/kael-v3/move-left-media64-v1121/move-left-{}.png"
+   "pattern": "content/sprites/kael-v3/move-left-media64-r1202/move-left-{}.png"
   },
   "special": {
    "video": "Attachments/KaelV3/supersize/KaleSpecial.mp4",
@@ -263,12 +266,13 @@
     671
    ],
    "box": {
-    "w": 4.21435,
-    "h": 2.85188,
-    "foot": 0.03101
+    "w": 4.12458,
+    "h": 2.79113,
+    "foot": 0.03035
    },
    "pattern": "content/sprites/kael-v3/special-media64-v1121/special-{}.png",
-   "impact": 0.6263
+   "impact": 0.6263,
+   "seamResize": 0.9787
   },
   "hit": {
    "video": "Attachments/KaelV3/KaelHitreactCharacter_taking_impact_reaction_afb38c9a_1080p.mp4",
@@ -362,11 +366,12 @@
     625
    ],
    "box": {
-    "w": 1.88588,
-    "h": 2.66813,
-    "foot": 0.04257
+    "w": 1.91341,
+    "h": 2.70708,
+    "foot": 0.04319
    },
-   "pattern": "content/sprites/kael-v3/emote01-media64-v1121/emote01-{}.png"
+   "pattern": "content/sprites/kael-v3/emote01-media64-v1121/emote01-{}.png",
+   "seamResize": 1.0146
   },
   "emote02": {
    "video": "Attachments/KaelV3/supersize/KaelEmote02.mp4",
@@ -496,11 +501,12 @@
     625
    ],
    "box": {
-    "w": 1.62006,
-    "h": 2.67331,
-    "foot": 0.02551
+    "w": 1.6003,
+    "h": 2.6407,
+    "foot": 0.0252
    },
-   "pattern": "content/sprites/kael-v3/move-up-media64-v1121/move-up-{}.png"
+   "pattern": "content/sprites/kael-v3/move-up-media64-v1121/move-up-{}.png",
+   "seamResize": 0.9878
   },
   "move-down": {
    "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
@@ -531,11 +537,12 @@
     626
    ],
    "box": {
-    "w": 1.45532,
-    "h": 2.67372,
-    "foot": 0.03303
+    "w": 1.44441,
+    "h": 2.65367,
+    "foot": 0.03278
    },
-   "pattern": "content/sprites/kael-v3/move-down-media64-v1121/move-down-{}.png"
+   "pattern": "content/sprites/kael-v3/move-down-media64-v1121/move-down-{}.png",
+   "seamResize": 0.9925
   },
   "emote05": {
    "video": "Attachments/KaelV3/supersize/HitReactUltimate.mp4",
@@ -564,11 +571,12 @@
     645
    ],
    "box": {
-    "w": 2.64908,
-    "h": 2.75488,
-    "foot": 0.03109
+    "w": 2.54312,
+    "h": 2.64468,
+    "foot": 0.02985
    },
-   "pattern": "content/sprites/kael-v3/emote05-media64-v1121/emote05-{}.png"
+   "pattern": "content/sprites/kael-v3/emote05-media64-v1121/emote05-{}.png",
+   "seamResize": 0.96
   },
   "emote06": {
    "video": "Attachments/KaelV3/KaelVauEmote.mp4",
@@ -663,47 +671,117 @@
     674
    ],
    "box": {
-    "w": 3.81297,
-    "h": 2.86184,
-    "foot": 0.02368
+    "w": 3.77522,
+    "h": 2.83351,
+    "foot": 0.02345
    },
    "pattern": "content/sprites/kael-v3/special-lightning-media64-r1201/special-lightning-{}.png",
-   "impact": 0.4533
+   "impact": 0.4533,
+   "seamResize": 0.9901
   },
   "move-down-left": {
-   "video": "Attachments/KaelV3/Kael34ignoreheadtilt.mp4",
-   "first": 44,
-   "last": 123,
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelIsometric.mp4",
+   "first": 0,
+   "last": 142,
    "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
-   "loopFirst": 44,
-   "loopLast": 123,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
    "seamSteps": NaN,
-   "bootRow": 1039,
+   "bootRow": 973,
    "bodyDrift": [
-    -46,
-    0
+    -64,
+    8
    ],
-   "frameCountFrom": 80,
-   "figurePx": 1018.0,
-   "scaledTo": 609.8,
+   "frameCountFrom": 143,
+   "figurePx": 958.8,
+   "scaledTo": 609.7,
    "frames": 64,
-   "frameMs": 52.08333333333333,
+   "frameMs": 93.09895833333333,
    "nat": [
-    481,
-    632
-   ],
-   "crop": [
-    5,
-    1,
-    471,
+    530,
     627
    ],
+   "crop": [
+    3,
+    0,
+    524,
+    624
+   ],
    "box": {
-    "w": 2.03257,
-    "h": 2.67066,
-    "foot": 0.03712
+    "w": 2.24149,
+    "h": 2.65172,
+    "foot": 0.0315
    },
-   "pattern": "content/sprites/kael-v3/move-down-left-media64-v1121/move-down-left-{}.png"
+   "pattern": "content/sprites/kael-v3/move-down-left-media64-r1202/move-down-left-{}.png"
+  },
+  "block": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelSwordGuard.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 958,
+   "bootRows": [
+    958,
+    958
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 817.5,
+   "bodyAt": -0.1909,
+   "scaledTo": 610.1,
+   "frames": 64,
+   "frameMs": 61.197916666666664,
+   "nat": [
+    1068,
+    665
+   ],
+   "crop": [
+    4,
+    8,
+    665,
+    653
+   ],
+   "box": {
+    "w": 4.51618,
+    "h": 2.81204,
+    "foot": 0.05627
+   },
+   "pattern": "content/sprites/kael-v3/block-media64-r1202/block-{}.png"
+  },
+  "emote08": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelEmoteSword.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1050,
+   "bootRows": [
+    1050,
+    1062
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 973.0,
+   "bodyAt": -0.1896,
+   "scaledTo": 610.1,
+   "frames": 64,
+   "frameMs": 61.197916666666664,
+   "nat": [
+    403,
+    669
+   ],
+   "crop": [
+    3,
+    0,
+    337,
+    666
+   ],
+   "box": {
+    "w": 1.70497,
+    "h": 2.83034,
+    "foot": 0.04165
+   },
+   "pattern": "content/sprites/kael-v3/emote08-media64-r1202/emote08-{}.png"
   }
  }
 }

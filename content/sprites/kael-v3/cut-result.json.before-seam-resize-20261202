@@ -1,0 +1,731 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/KaelV3/FinalIdle/KaelUltimateIdle.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1062,
+   "bootRows": [
+    1043,
+    1063
+   ],
+   "figurePx": 986.0,
+   "bodyAt": -0.1897,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    743,
+    1073
+   ],
+   "crop": [
+    4,
+    5,
+    658,
+    1066
+   ],
+   "box": {
+    "w": 1.94416,
+    "h": 2.80765,
+    "foot": 0.04448
+   },
+   "pattern": "content/sprites/kael-v3/base-v1121/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/KaelV3/supersize/ATT.mp4 (cropped x 225..1875 as the 720p one: build/video-cut/kael-v3d/ATT-cropped.mp4)",
+   "first": 28,
+   "last": 110,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1049,
+    1079
+   ],
+   "figurePx": 1023.0,
+   "bodyAt": -0.1904,
+   "frames": 83,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1331,
+    1065
+   ],
+   "crop": [
+    161,
+    5,
+    1163,
+    1060
+   ],
+   "box": {
+    "w": 3.35677,
+    "h": 2.68592,
+    "foot": 0.0
+   },
+   "pattern": "content/sprites/kael-v3/atk-v1121/atk-{}.png",
+   "impact": 0.2892
+  },
+  "turn-back": {
+   "video": "Attachments/KaelV3/KaelTurnAroundFinal.mp4",
+   "first": 26,
+   "last": 112,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1045,
+   "bootRows": [
+    1036,
+    1059
+   ],
+   "figurePx": 964.0,
+   "bodyAt": -0.19,
+   "frames": 87,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1067,
+    1003
+   ],
+   "crop": [
+    5,
+    4,
+    840,
+    993
+   ],
+   "box": {
+    "w": 2.85566,
+    "h": 2.68438,
+    "foot": 0.04015
+   },
+   "pattern": "content/sprites/kael-v3/turn-back-v1121/turn-back-{}.png"
+  },
+  "cast-back": {
+   "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
+   "first": 101,
+   "last": 101,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1048,
+   "bootRows": [
+    1048,
+    1048
+   ],
+   "figurePx": 980.0,
+   "bodyAt": -0.1896,
+   "frames": 1,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    539,
+    999
+   ],
+   "crop": [
+    4,
+    5,
+    447,
+    990
+   ],
+   "box": {
+    "w": 1.419,
+    "h": 2.63002,
+    "foot": 0.01316
+   },
+   "pattern": "content/sprites/kael-v3/cast-back-v1121/cast-back-{}.png"
+  },
+  "double-strike": {
+   "video": "Attachments/KaelV3/supersize/BackandDoubleSlash.mp4",
+   "first": 105,
+   "last": 191,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1048,
+    1079
+   ],
+   "figurePx": 1015.0,
+   "bodyAt": -0.1906,
+   "frames": 87,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    2124,
+    1080
+   ],
+   "crop": [
+    0,
+    0,
+    1644,
+    1080
+   ],
+   "box": {
+    "w": 5.39894,
+    "h": 2.74522,
+    "foot": 0.0
+   },
+   "pattern": "content/sprites/kael-v3/double-strike-v1121/double-strike-{}.png",
+   "impact": 0.4138
+  },
+  "move": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkRightColorMatch.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1036,
+   "bodyDrift": [
+    -7,
+    46
+   ],
+   "figurePx": 1002.0,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    771,
+    1054
+   ],
+   "crop": [
+    5,
+    3,
+    761,
+    1047
+   ],
+   "box": {
+    "w": 1.98521,
+    "h": 2.71389,
+    "foot": 0.04377
+   },
+   "pattern": "content/sprites/kael-v3/move-r1202/move-{}.png"
+  },
+  "move-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelWalkLeftLoop.mp4",
+   "first": 2,
+   "last": 141,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 2,
+   "loopLast": 141,
+   "seamSteps": NaN,
+   "bootRow": 1025,
+   "bodyDrift": [
+    -11,
+    9
+   ],
+   "figurePx": 1002.0,
+   "frames": 140,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    827,
+    1041
+   ],
+   "crop": [
+    4,
+    3,
+    817,
+    1033
+   ],
+   "box": {
+    "w": 2.1294,
+    "h": 2.68042,
+    "foot": 0.03862
+   },
+   "pattern": "content/sprites/kael-v3/move-left-r1201/move-left-{}.png"
+  },
+  "special": {
+   "video": "Attachments/KaelV3/supersize/KaleSpecial.mp4",
+   "first": 28,
+   "last": 126,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1063,
+   "bootRows": [
+    1055,
+    1070
+   ],
+   "figurePx": 974.0,
+   "bodyAt": -0.1907,
+   "frames": 99,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1591,
+    1076
+   ],
+   "crop": [
+    6,
+    0,
+    1468,
+    1071
+   ],
+   "box": {
+    "w": 4.21435,
+    "h": 2.85018,
+    "foot": 0.03179
+   },
+   "pattern": "content/sprites/kael-v3/special-v1121/special-{}.png",
+   "impact": 0.6263
+  },
+  "hit": {
+   "video": "Attachments/KaelV3/KaelHitreactCharacter_taking_impact_reaction_afb38c9a_1080p.mp4",
+   "first": 2,
+   "last": 50,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1889,
+   "bootRows": [
+    1888,
+    1890
+   ],
+   "figurePx": 1836.0,
+   "bodyAt": -0.1904,
+   "frames": 49,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1264,
+    1873
+   ],
+   "crop": [
+    4,
+    6,
+    992,
+    1862
+   ],
+   "box": {
+    "w": 1.77621,
+    "h": 2.63199,
+    "foot": 0.01124
+   },
+   "pattern": "content/sprites/kael-v3/hit-v1121/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/KaelV3/supersize/HitandFall.mp4",
+   "first": 116,
+   "last": 215,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1049,
+   "bootRows": [
+    1049,
+    1049
+   ],
+   "figurePx": 980.0,
+   "bodyAt": -0.1896,
+   "frames": 100,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1181,
+    1039
+   ],
+   "crop": [
+    4,
+    5,
+    1097,
+    1034
+   ],
+   "box": {
+    "w": 3.10916,
+    "h": 2.73533,
+    "foot": 0.07898
+   },
+   "pattern": "content/sprites/kael-v3/death-v1121/death-{}.png"
+  },
+  "emote01": {
+   "video": "Attachments/KaelV3/supersize/KaelEmote01.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1054,
+   "bootRows": [
+    1046,
+    1055
+   ],
+   "figurePx": 1011.0,
+   "bodyAt": -0.1901,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    743,
+    1045
+   ],
+   "crop": [
+    5,
+    5,
+    643,
+    1036
+   ],
+   "box": {
+    "w": 1.89608,
+    "h": 2.66677,
+    "foot": 0.04338
+   },
+   "pattern": "content/sprites/kael-v3/emote01-v1121/emote01-{}.png"
+  },
+  "emote02": {
+   "video": "Attachments/KaelV3/supersize/KaelEmote02.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1836,
+   "bootRows": [
+    1813,
+    1836
+   ],
+   "figurePx": 1669.0,
+   "bodyAt": -0.1901,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1171,
+    1814
+   ],
+   "crop": [
+    5,
+    6,
+    1009,
+    1804
+   ],
+   "box": {
+    "w": 1.81017,
+    "h": 2.80415,
+    "foot": 0.04328
+   },
+   "pattern": "content/sprites/kael-v3/emote02-v1121/emote02-{}.png"
+  },
+  "emote03": {
+   "video": "Attachments/KaelV3/supersize/Emote03.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1063,
+   "bootRows": [
+    1055,
+    1063
+   ],
+   "figurePx": 1029.0,
+   "bodyAt": -0.1906,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    753,
+    1061
+   ],
+   "crop": [
+    20,
+    5,
+    728,
+    1056
+   ],
+   "box": {
+    "w": 1.88799,
+    "h": 2.66023,
+    "foot": 0.04012
+   },
+   "pattern": "content/sprites/kael-v3/emote03-v1121/emote03-{}.png"
+  },
+  "emote04": {
+   "video": "Attachments/KaelV3/supersize/HitandFall.mp4",
+   "first": 31,
+   "last": 115,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1052,
+   "bootRows": [
+    1044,
+    1066
+   ],
+   "figurePx": 991.0,
+   "bodyAt": -0.1901,
+   "frames": 85,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    914,
+    1062
+   ],
+   "crop": [
+    4,
+    4,
+    789,
+    1054
+   ],
+   "box": {
+    "w": 2.37954,
+    "h": 2.76484,
+    "foot": 0.03124
+   },
+   "pattern": "content/sprites/kael-v3/emote04-v1121/emote04-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
+   "first": 35,
+   "last": 116,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 35,
+   "loopLast": 116,
+   "seamSteps": NaN,
+   "bootRow": 1045,
+   "bodyDrift": [
+    -33,
+    23
+   ],
+   "figurePx": 981.0,
+   "frames": 82,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    616,
+    1016
+   ],
+   "crop": [
+    4,
+    4,
+    607,
+    1006
+   ],
+   "box": {
+    "w": 1.62006,
+    "h": 2.67205,
+    "foot": 0.0263
+   },
+   "pattern": "content/sprites/kael-v3/move-up-v1121/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/KaelV3/supersize/KaelWalkBack5sec.mp4",
+   "first": 138,
+   "last": 213,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 138,
+   "loopLast": 213,
+   "seamSteps": NaN,
+   "bootRow": 1047,
+   "bodyDrift": [
+    -64,
+    0
+   ],
+   "figurePx": 991.0,
+   "frames": 76,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    559,
+    1027
+   ],
+   "crop": [
+    4,
+    5,
+    550,
+    1017
+   ],
+   "box": {
+    "w": 1.45532,
+    "h": 2.67372,
+    "foot": 0.03384
+   },
+   "pattern": "content/sprites/kael-v3/move-down-v1121/move-down-{}.png"
+  },
+  "emote05": {
+   "video": "Attachments/KaelV3/supersize/HitReactUltimate.mp4",
+   "first": 20,
+   "last": 128,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1062,
+   "bootRows": [
+    1061,
+    1063
+   ],
+   "figurePx": 971.0,
+   "bodyAt": -0.19,
+   "frames": 109,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    997,
+    1037
+   ],
+   "crop": [
+    7,
+    4,
+    984,
+    1028
+   ],
+   "box": {
+    "w": 2.64908,
+    "h": 2.75537,
+    "foot": 0.03188
+   },
+   "pattern": "content/sprites/kael-v3/emote05-v1121/emote05-{}.png"
+  },
+  "emote06": {
+   "video": "Attachments/KaelV3/KaelVauEmote.mp4",
+   "first": 0,
+   "last": 99,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1047,
+   "bootRows": [
+    1047,
+    1055
+   ],
+   "figurePx": 996.0,
+   "bodyAt": 0.1904,
+   "frames": 100,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    896,
+    1028
+   ],
+   "crop": [
+    5,
+    4,
+    759,
+    1019
+   ],
+   "box": {
+    "w": 2.32096,
+    "h": 2.66289,
+    "foot": 0.04663
+   },
+   "pattern": "content/sprites/kael-v3/emote06-v1121/emote06-{}.png"
+  },
+  "emote07": {
+   "video": "Attachments/KaelV3/KaelVauEmote.mp4",
+   "first": 100,
+   "last": 239,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1059,
+   "bootRows": [
+    1042,
+    1076
+   ],
+   "figurePx": 1004.0,
+   "bodyAt": 0.1902,
+   "frames": 140,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    770,
+    1057
+   ],
+   "crop": [
+    15,
+    5,
+    750,
+    1047
+   ],
+   "box": {
+    "w": 1.97869,
+    "h": 2.7162,
+    "foot": 0.03341
+   },
+   "pattern": "content/sprites/kael-v3/emote07-v1121/emote07-{}.png"
+  },
+  "special-lightning": {
+   "video": "Attachments/KaelV3/KaelLightingSpecialATT.mp4",
+   "first": 2,
+   "last": 76,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1044,
+   "bootRows": [
+    1034,
+    1050
+   ],
+   "figurePx": 950.0,
+   "bodyAt": -0.1901,
+   "frames": 75,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1404,
+    1054
+   ],
+   "crop": [
+    5,
+    0,
+    1323,
+    1050
+   ],
+   "box": {
+    "w": 3.81297,
+    "h": 2.86244,
+    "foot": 0.02444
+   },
+   "pattern": "content/sprites/kael-v3/special-lightning-r1201/special-lightning-{}.png",
+   "impact": 0.4533
+  },
+  "move-down-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelIsometric.mp4",
+   "first": 9,
+   "last": 130,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "loopFirst": 9,
+   "loopLast": 130,
+   "seamSteps": NaN,
+   "bootRow": 971,
+   "bodyDrift": [
+    -47,
+    19
+   ],
+   "figurePx": 938.0,
+   "frames": 122,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    820,
+    983
+   ],
+   "crop": [
+    5,
+    0,
+    810,
+    978
+   ],
+   "box": {
+    "w": 2.25544,
+    "h": 2.70377,
+    "foot": 0.03026
+   },
+   "pattern": "content/sprites/kael-v3/move-down-left-r1201/move-down-left-{}.png"
+  },
+  "block": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelSwordGuard.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 958,
+   "bootRows": [
+    958,
+    958
+   ],
+   "figurePx": 815.0,
+   "bodyAt": -0.1899,
+   "frames": 94,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1430,
+    891
+   ],
+   "crop": [
+    6,
+    5,
+    891,
+    881
+   ],
+   "box": {
+    "w": 4.52687,
+    "h": 2.82059,
+    "foot": 0.05698
+   },
+   "pattern": "content/sprites/kael-v3/block-r1202/block-{}.png"
+  },
+  "emote08": {
+   "video": "C:/Users/evari/Desktop/Characters/Kael/V3/KaelEmoteSword.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/kael-att-v2/attack 104:143 + the set's grade (match_set_light.py)",
+   "bootRow": 1050,
+   "bootRows": [
+    1050,
+    1062
+   ],
+   "figurePx": 963.0,
+   "bodyAt": -0.1902,
+   "frames": 94,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    642,
+    1067
+   ],
+   "crop": [
+    4,
+    0,
+    538,
+    1063
+   ],
+   "box": {
+    "w": 1.72,
+    "h": 2.85863,
+    "foot": 0.04287
+   },
+   "pattern": "content/sprites/kael-v3/emote08-r1202/emote08-{}.png"
+  }
+ }
+}
