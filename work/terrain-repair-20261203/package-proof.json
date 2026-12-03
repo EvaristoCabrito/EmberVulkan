@@ -1,0 +1,2164 @@
+{
+ "preservedCurrent": 392,
+ "restored": 39,
+ "total": 431,
+ "requiredBoardTextures": 131,
+ "missingRequired": [],
+ "assets": [
+  {
+   "asset": "ground/layer/photo-ruins/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "509275ed50ad5fd7ecacb8a62b2978999a082bd2bac43d2b48a1ce6b9ea9c8d3"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-encosta-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7391aea74cfe574cd532833775a5a6e73294b882823754fa6c5a448c0c520f5f"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-road-v01-charred/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dc4a75a8bb821116bb6fad20227af9a344441741b73a2e3f8d3994b0ffec899d"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-roots-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1f0693f8128030db5d092d374411d725b8bd3b784bcb2592b3289b7011a308d8"
+  },
+  {
+   "asset": "backdrop/cemiterio-esquecidos-ground-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9a49a61fafd53387bdac7402487210398c374e6da838bb70621b923f31e90eea"
+  },
+  {
+   "asset": "ground/layer/photo-door/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "47ad11a037b317fdaa7a7c7c562b25930632a6af79bf755109920b4bd856fff4"
+  },
+  {
+   "asset": "ground/layer/ember-cave-desmoronamento-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "75b98c78f480a74562eb23ca6c4dd7b4e4001481081b47e84a8ac85231f19c8a"
+  },
+  {
+   "asset": "ground/layer/barricade/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6060ffd2b31b630492e205c590e9239507e4136c8dc8f029f198142b573c862d"
+  },
+  {
+   "asset": "backdrop/watchtower-barracks-mountain-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "00c555f6b31aa11e14b86bc904d64b612bee4e37c71949c01de3ac3d9095cbbd"
+  },
+  {
+   "asset": "backdrop/bosque-morto-panorama-v03-alpha-sol.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b4dee5016868bff93d7ac3caf29e93cefa1a43da36479fca05dca812ebb1a429"
+  },
+  {
+   "asset": "backdrop/aldeia-paisagem-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7ff40486338d9f87c0f88cafcd2bef716fbd0852959f312fc47140589f241134"
+  },
+  {
+   "asset": "ground/layer/nave/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a763d0e446e853550746013b4c8709042616e9d69fc2d79921defa21de117867"
+  },
+  {
+   "asset": "ground/layer/photo-city/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "732125e0c073fd498a69d94faf964b39cbe66ff8f38b2136a283c49f5d90dc0e"
+  },
+  {
+   "asset": "backdrop/ashen-forest-panorama-v05-wide-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9e30865249a51cb603652616c7d9e5146e024f95eaf533eec3100cbcb8718fbd"
+  },
+  {
+   "asset": "backdrop/re-panorama-20-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "26c7c0c9468bf22fe66178d46e0bd38e7dd5776074493af2f42ff2cb882b530c"
+  },
+  {
+   "asset": "ground/proto/gravel.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "eb9d11ba9ecb29969b9d17ac6143d40271a3709759dab44c506c0454fefd2f01"
+  },
+  {
+   "asset": "backdrop/cemiterio-esquecidos-panorama-v03-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "936472f9118accfe090e789fd15263f6a4d954f797fdb0347e853f8f9f3ca857"
+  },
+  {
+   "asset": "backdrop/watchtower-entry-panorama-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9a941b75e3e0425a6e1af9fcb04ffc61e47466631e41d1e3c79052deacb5764d"
+  },
+  {
+   "asset": "ground/layer/variant-plains-smooth/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a8926110828afa2ce51eda90efad6782f036f9204cc5a07a3ff5968b9281d16f"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-trilha-v01-overhaul/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "845af9789536b651ba848ed266403ce17d35c297ef21827971bf184ebe99ac1e"
+  },
+  {
+   "asset": "ground/layer/photo-door/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f128b2d4d92f7414acd6291c042c805d85457c4d39261614289f5a6148604a7b"
+  },
+  {
+   "asset": "ground/layer/ember-cave3-parede-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2ebedca05fec4d421cd9cd2cc5f6078f1024974ab4c839bb95198e728a4a2012"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-v2/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7654d9b64828818dd3c8f0738a89b43bc16f38fa8bbd80b9093a7a0f80a4f910"
+  },
+  {
+   "asset": "backdrop/re-panorama-25-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8aba362d45214abac57f065f5b392a42857c40d44567918a97702e086be5479d"
+  },
+  {
+   "asset": "ground/layer/ember-cave-chao-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d50cb6bf855cfe57154c6d302704e3b98886eb8ccb25b855916173c28b10d536"
+  },
+  {
+   "asset": "ground/layer/photo-river-rocks/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6264b982f3afa1651b79ecfcd0147372375305c4b9717bd3f82b8415aee9529a"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v10-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "40f7b237456df8ebed9b405295a61af0f20389b5b1d860be753aa17b303ed0f8"
+  },
+  {
+   "asset": "ground/proto/cliff.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "85e8d6a5970140e7a5a09ac907c81425361163a2a98107c0a3e596ee6d9e177f"
+  },
+  {
+   "asset": "ground/layer/ember-watchtower-foundations-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d0498ac540ab02a208dd843fac274f0f22d57e5693b85d66e7bcfd50401da55e"
+  },
+  {
+   "asset": "backdrop/aldeia-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6afd500ade6d9c5301160a6fd8d35664f4ad7c8c2fee524a322c72b485db6fa7"
+  },
+  {
+   "asset": "backdrop/vau-panorama-tira-teima-v04.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "95d477062fa5dd8dc6dbd8a06eea5fdb5ae275bda100548a26ab76922b601745"
+  },
+  {
+   "asset": "backdrop/misty-root-descent-bg-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c12733a7c2a9c156913c19ce0f6a25fa768c2be6274064e28735c7e6d4e0d35e"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-white-v03-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6a15ccdbd7b53b1e2f8b1d2d7c5bdd4ea618b42c2457388038a30a5bfdcbdbee"
+  },
+  {
+   "asset": "ground/layer/ember-cave3-queda-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "aa7414e19055ee72851e846eae008e4ae816d508aa6c97175970be987df80394"
+  },
+  {
+   "asset": "ground/layer/ember-cave4-casca-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6a511aab51a648bbcf5ecf9e717a84fbd75da99f94b7bb5626adeced13170dba"
+  },
+  {
+   "asset": "backdrop/watchtower-command-ground-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "24bb44e6233c4a94b160b6165ee84bbbfb6dece60316a89ba62953fe38a431c1"
+  },
+  {
+   "asset": "ground/layer/ember-river-parede-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "543dead4b9977510958b77153370826813bed582dc4ae8e3db1da05c5d061f75"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-leaf-moss-v02/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "90b059c56809565fe5340f1aff212fc4dfebbba673f5999a8c89ad6b5c9c7610"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v14-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4c210413b3c00e8ad9e26506e8a0715c4b91e6bd4e7206a3f39fee41a6508b4b"
+  },
+  {
+   "asset": "backdrop/watchtower-barracks-ground-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3bbc03e267cb122ec7932298d9cd98068023485c93714b82b846baeebc74d8e7"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-bosque-v01-overhaul/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "deda5f77212bb657734264a6753aa707f0e26f3a55ed62d8df063fb5d8e84b6f"
+  },
+  {
+   "asset": "backdrop/INNbackground.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a6e46eb03fc67ade318aea9943685acf13c8142206d06743f14a06d5a1aa1343"
+  },
+  {
+   "asset": "ground/layer/woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e7e6c617ca9985465ad0aa88af5ffa408289cb3095c704c1fe3e337af67f661a"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-v2/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5787193e37a57fd139613c65a41ab06703c6789bfbd49a8f3e133728eb1a8592"
+  },
+  {
+   "asset": "ground/layer/ember-cave3-calcada-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "359dbe0fc19268a1e15127f3c1f7a34ea693f5883c409c8864b9ff480f3e9914"
+  },
+  {
+   "asset": "backdrop/re-ground-10-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "585497c6ff8cf3ca8dbcb07c2421fa6390dc6fa7491ec29d491cb2f1d1803d91"
+  },
+  {
+   "asset": "ground/layer/photo-nave/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "35933844b7472cf8784b540a1fc220773ac7256e66b91513afb3f9c460af6277"
+  },
+  {
+   "asset": "ground/layer/ember-farol-gruta-parede-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0f364bcfd4c3317a342c736a7e27292780d3e04c0a7f794061197e813d58a702"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-earth-leaves-v02/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "11e314b08d3fd02cc7bf88353cd1b4beff05a6e908811133f97648c1167f9024"
+  },
+  {
+   "asset": "ground/layer/photo-woods/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "06ee2dd1bf6d7e035ff5d80c4cfbd0781e9aa7168ac2cab14ba3c8c3e3e6487b"
+  },
+  {
+   "asset": "ground/layer/variant-plains-real-grass/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0300d22a3926e35a11009376a1eaba8bc373014a9339364e578f48809b8a85f1"
+  },
+  {
+   "asset": "backdrop/ashen-forest-panorama-user-v01-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3ab060adde77862f5832e32f5103f8a6e2a71b7320f4af29ec63777c4c36d2c9"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-moss-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0b79a4a6152a2d1e430ab31e5167289b468860481eb3776ae45fcbb7667eaa46"
+  },
+  {
+   "asset": "ground/proto/pavers.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "100507c365dd8f25e8815736ae2e8a3c7ca9b4ffdb30f1242b4cff2c69372e67"
+  },
+  {
+   "asset": "backdrop/merchant-road-background-001.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "26c7c0c9468bf22fe66178d46e0bd38e7dd5776074493af2f42ff2cb882b530c"
+  },
+  {
+   "asset": "backdrop/brief-colina.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8f6d27899ae2d5a0ef1ffc012e479045df302ab29037ac95450cbbb2d3483732"
+  },
+  {
+   "asset": "backdrop/ashen-forest-bg-v02.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8b4fc2ff40e1cb138ef936555a789afba91a10958f0884d81725d676a2d86fef"
+  },
+  {
+   "asset": "ground/layer/ember-river-ponte-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "443bdbeb1a43f515e7415c8b797d479850452d88f4857085f505db97b4ef3a3a"
+  },
+  {
+   "asset": "ground/layer/ember-farol-chao-v02-nave/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e42e17806e9198f503e8cf572e05faf21abf027a22b0d8c1f1af1749659c3bc3"
+  },
+  {
+   "asset": "backdrop/vau-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2852a346444e59687848dcc48abbf3bb254e59c400fb5da020c49eba1ca14418"
+  },
+  {
+   "asset": "ground/layer/ember-watchtower-prison-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5b6c2269eb74ae1fa6cbf051bbb4b1265b851c9482f21c18f58b846031510b42"
+  },
+  {
+   "asset": "ground/layer/ember-cave2-raizes-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a8b1ae8f26babd4800ed7be8cd1d21c01633e4d14eb545131c254bbe4088347e"
+  },
+  {
+   "asset": "ground/layer/ember-cave-parede-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "34f201610e624652045b5f0e18135611abc57294eed96ca76f81d07d571120c3"
+  },
+  {
+   "asset": "ground/layer/photo-ruins/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6569528611ec3f0a5409c6456de978e2829f8a601aaaa9a85f6d3a9d755b6949"
+  },
+  {
+   "asset": "backdrop/re-panorama-13-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "feef5e41ccb5c1b59edd7a80a86e8413a12aae65b07fc38b8b22079feb091154"
+  },
+  {
+   "asset": "ground/layer/ember-river-lodo-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3633a11ccba7085b476b418973abf7bf97e7d959dc1da34be771eca4d05e97b6"
+  },
+  {
+   "asset": "ground/layer/ember-deep-ashen-slope-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dc4a75a8bb821116bb6fad20227af9a344441741b73a2e3f8d3994b0ffec899d"
+  },
+  {
+   "asset": "backdrop/re-ground-23-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2852a346444e59687848dcc48abbf3bb254e59c400fb5da020c49eba1ca14418"
+  },
+  {
+   "asset": "backdrop/re-panorama-24-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "78ef2c9769443860414950a5e0c2d5f6db3ed62b809090280749b91245cb4a07"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-straight-road-v01-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "ground/layer/ember-farol-caminho-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "26429d8cc0ee1e2b256dda49a8afbde3a8f4d1aa34d383274fdf69a86578b7b7"
+  },
+  {
+   "asset": "ground/layer/laje-021-stone-slabs/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "cdc4eb28528a0ac5e482d6bc1cb0b5520028b0de9bdc8b260fa5849ff9fb9e40"
+  },
+  {
+   "asset": "backdrop/watchtower-beacon-ground-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "daf674152245090932869d6f913e51e84d7a2563ce4e60665b093620adc52aaa"
+  },
+  {
+   "asset": "sky/moon/waxingGibbous.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e006523b85893d45d532ca678a4c46d4a0f611e7208a974e07e028333b91bd31"
+  },
+  {
+   "asset": "ground/proto/rock.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "950f1eed3677a54ac00042c9ec8963059b66e5b76940ea1931104f0707af2c5c"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-crossing004-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "83fb0ad7a4d2dd2503048f77706e0c27da73926d625a8cf44e7f3c86f2e10962"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-straight-road-v01-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "ground/layer/ember-sporehaven-colheita-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a36c4a5cd4f1a233cf005c561e44817c6f42258d71277754c8ed0af32a546a31"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-trilha-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "845af9789536b651ba848ed266403ce17d35c297ef21827971bf184ebe99ac1e"
+  },
+  {
+   "asset": "backdrop/random-encounter-5-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3e19341be5d6685fa7cb78d9ae57de4e1555a3c412c1ad0ca6a630bc9489532b"
+  },
+  {
+   "asset": "backdrop/farol-panorama-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3ebde787fab9d714ddf1efeaf922c8d14892b067442f9c0755b7254cee7fa4f5"
+  },
+  {
+   "asset": "ground/layer/ember-farol-piso-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b2b5b44d562c92c97a37998642b618558c0c6def63427df965a5a8fc867e1eff"
+  },
+  {
+   "asset": "ground/layer/ember-prisao-piso-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "bdc6c0bfa269b425ab05ac300dd363466c320a0be04fa9949b935fde24e281c1"
+  },
+  {
+   "asset": "ground/layer/variant-woods-floor-v2/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "012f927d5e870da6062e42ee8b40b7b1b1d65b819f3c742bc3aa6b33c685399a"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-neutral-photo-v01-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "638a74b49ec1127affea6f5152f9c0f3818635e5031e976b6c80379e88831459"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-neutral-photo-v01-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "638a74b49ec1127affea6f5152f9c0f3818635e5031e976b6c80379e88831459"
+  },
+  {
+   "asset": "ground/layer/ember-mordavian-woods-floor-4-v01-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e21fed651fffdbcadc4654e7b52f0822e86a8d5229b97355c8d4692699aad8d6"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-leaf-moss-v03/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "90b059c56809565fe5340f1aff212fc4dfebbba673f5999a8c89ad6b5c9c7610"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-mausoleum-ruins-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8eaaddb510e03dab43d38ac220f01fb772d5e6ddadac0cc66ea1e4e6fa93d1b3"
+  },
+  {
+   "asset": "backdrop/As Profundezas EnevoadasBackground2.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "151b1298e0dab87111834fd3f7c0b4239bd679825d29cc65190118651e6059b7"
+  },
+  {
+   "asset": "ground/layer/photo-ember/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b0d9863fc598205c16fa78d361d5576aba897a545d4414cfa64235531f768b0a"
+  },
+  {
+   "asset": "backdrop/vau-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1c731c0d8693022b218e4accbed1878bbe7026b5e9c71f340dd5f797c799949a"
+  },
+  {
+   "asset": "backdrop/vau-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "62d1e3ed24cf742a687fe91eb69caf1c22f81474cbc66fbcb639dba3b44c8ee5"
+  },
+  {
+   "asset": "backdrop/random-encounter-4-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4254621686010f501cc07999d2965331c6587bd8bdcb1c537f2c20be04adf129"
+  },
+  {
+   "asset": "backdrop/brief-passagem.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dae869d526bc7f5d8efdd28c056799279e7fe83983c6439cf374abf6fd3b6813"
+  },
+  {
+   "asset": "backdrop/re-panorama-09-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4c210413b3c00e8ad9e26506e8a0715c4b91e6bd4e7206a3f39fee41a6508b4b"
+  },
+  {
+   "asset": "backdrop/Andar 3Cemitério dos Esquecidos — Cripta✕.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "eccabbb8b2cba3f374f8e64c18e1b8c2617ad0a243dc51f465bcb6971b7063f7"
+  },
+  {
+   "asset": "ground/layer/variant-woods-floor-v2/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ef32c953f52070460858b46e5c484395823959884f18a985b54d11b062874f47"
+  },
+  {
+   "asset": "ground/layer/ember-farol-porao-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ae4ea73b5a95ea72f28fdaedbd8e1920194544fef0bdf75390825462e44097ee"
+  },
+  {
+   "asset": "ground/layer/photo-city/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ba5d8737b09a14708e9cecf46a0989df5caa1f1d9067ff421ae50320412ccf90"
+  },
+  {
+   "asset": "backdrop/aldeia-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f0869283985cd9dc3e296045d3fdaebdfeeda828743281790410067cbf94fce3"
+  },
+  {
+   "asset": "backdrop/re-ground-19-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3c52ea247324d12045fd6de86c0af2ef388a4a303f2750fd0aab175146bfdda5"
+  },
+  {
+   "asset": "backdrop/watchtower-gate-floor-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "31d143e66e23c641a86bde766c2867c6d0cbb9ea59234afa879e5d80f0040877"
+  },
+  {
+   "asset": "ground/layer/plains/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0cc348e463895473a07d700155836eeaeea9efc4b69c7eab4cbf14b0784f049d"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-flooded-nave-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dfeba5c7bae09fac5970f73c1e1117b3f2861f209f17efd3c5a30f9d03227156"
+  },
+  {
+   "asset": "backdrop/watchtower-entry-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7366c24bb66acf0b98bf29a62dc337874b5304ab38bb9117702566c51e763fd8"
+  },
+  {
+   "asset": "sky/moon/firstQuarter.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2ffc3ed6a45ac02333972e97a0add7d23a44814bd267fd601c3b7101973b6c28"
+  },
+  {
+   "asset": "backdrop/bosque-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6b32e5556598a7827b9529a99fa23eb55a8a1f624118aa5a4cfdcb712f77203f"
+  },
+  {
+   "asset": "backdrop/brief-cripta.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c4ad006332388dfe5d9d64e74fe9d8ded518929b30ed549c813c3b02d8d3ee22"
+  },
+  {
+   "asset": "ground/layer/ember-micelio-coral-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d31f1e53722bfdd75259b54959b0a5e7b7083812b95a7c303d51511518a17157"
+  },
+  {
+   "asset": "ground/layer/ember-farol-gruta-margem-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5bad4366f186f2ea0a4215581422c07e55f09ffd3a6963f3c75a1072e2364b05"
+  },
+  {
+   "asset": "ground/layer/ember-farol-chao-v02-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e42e17806e9198f503e8cf572e05faf21abf027a22b0d8c1f1af1749659c3bc3"
+  },
+  {
+   "asset": "backdrop/watchtower-prison-ground-matched-v04.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fe2a428dc5f58f45021740ed020159593832750be5aca1deb6493b4bc7bfaf7f"
+  },
+  {
+   "asset": "ground/layer/ember-farol-gruta-chao-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f1fca7fa5c90bec737884ee368ad3b02e8789800d82f03ca6319e206e20e2acf"
+  },
+  {
+   "asset": "ground/layer/ember-cave4-no-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c491e4865dcae6760f60a99348485927fa19dea847c0ed834c1c08b2a87314af"
+  },
+  {
+   "asset": "backdrop/thebridge-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d286bb285739b942b9107cf0045e3f787759ebb1afc8c2f48fb1ee50a365d4b0"
+  },
+  {
+   "asset": "ground/layer/variant-plains-real-grass-009/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "143c7e0938d4433eb6e0c3919aa07214d3390de17f652d9313d6f45626313cf7"
+  },
+  {
+   "asset": "ground/proto/ash.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "cc242cc37eae8bfdc0ecc0c8d0f2afb7cf14ec48e4e5f529fa3ecc57ba87fa83"
+  },
+  {
+   "asset": "backdrop/brief-estalagem.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "903c9f9fa10dae2f40738ee3a7e0d0bd684955366c350f4630025c97da3fc61c"
+  },
+  {
+   "asset": "ground/layer/photo-plains/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "98e0e97c2a00c1ed160ac251cf1fcc5f3ab970d8e8fd972aa2ccac935918287c"
+  },
+  {
+   "asset": "ground/layer/ember-sporehaven-talos-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "828058cada7b6b60746261bbbc5f7da35ef4c1c221119318b72a26fbd9d65d6a"
+  },
+  {
+   "asset": "backdrop/mordavia-underdark-bg-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7d94dbf3907184476e9cccfab445d16ce9cca03c11b07a1f676eeddee1f07086"
+  },
+  {
+   "asset": "backdrop/watchtower-prison-ceiling-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "60a1367ab3205324610fb7f83d3751dddd2eb864f18850b63e45aeaa08a53282"
+  },
+  {
+   "asset": "backdrop/random-encounter-2-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a65d2774d99cf35c11868380b187ac7716059401400f5a650d006bb9216c3d15"
+  },
+  {
+   "asset": "ground/layer/variant-plains-vivid/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a38ecaa3e9b59a0877ee1e4dcad3fe7c5203d2f1627fdafb0f71d772aad90822"
+  },
+  {
+   "asset": "backdrop/Andar 5Cemitério dos Esquecidos — Ruínas Submersas.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a58471a12c4506e610576c5e9f7570ea99778b6270564e669f6a73340ed5db1e"
+  },
+  {
+   "asset": "ground/layer/ember/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ca30985b97120e6d2c313aa337082cba7ff5f50d214ecceb73fdb8534bce2dd2"
+  },
+  {
+   "asset": "backdrop/re-panorama-21-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1745d6ff2e5fdfd61c1c9adf706237facda06ee87a44b2af2a86f1ee239c787f"
+  },
+  {
+   "asset": "backdrop/aldeia-fundo2-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ada05855c5fba3ee46ec65b04390a69300a6abda20ff58c00edb9ccdc31df49a"
+  },
+  {
+   "asset": "backdrop/bosque-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "ground/layer/hill/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "35f57b5cd3ba9e5ebbbf4fcb4d71bc1defdbe39c7256a1192603bcbec9f06075"
+  },
+  {
+   "asset": "ground/layer/ember-plains-grass-v3/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8520d27ddc8019e0fe50649343cb6c8498d6bc580d0639990733309484980698"
+  },
+  {
+   "asset": "ground/layer/ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9a09e8e8314b7cedf4020ae13a05d57edd7001b886fe3b79cfb43d1f94d3c6b3"
+  },
+  {
+   "asset": "backdrop/tavern-ceiling-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "db4e101bd51de754bc3c268af8d0282462abd001d9a7aa996640b419e4242b80"
+  },
+  {
+   "asset": "ground/layer/photo-door/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "09211e65e4590b8a618473488d4fdea7ee5ebe94dabc6c49485316094ebd9d63"
+  },
+  {
+   "asset": "ground/layer/ember-ponte-calcamento-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fe80824b956cdf977ef1961eed8b38777a3c820ed5417586899863197f54efd5"
+  },
+  {
+   "asset": "ground/layer/photo-flame/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c55129abd5682658fc2473f5949f857c4e304ce2aca07143170dc4e3b94a2778"
+  },
+  {
+   "asset": "ground/layer/door/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "609532a52eb2bae7a1508dede35c3709e972278fe2d701ba7a598da75955f943"
+  },
+  {
+   "asset": "ground/layer/photo-shallow-water/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "15fb6db4950376cb721767b82054ad8d949edc965eacbac5ea80d5414f6559fb"
+  },
+  {
+   "asset": "backdrop/inn-ceiling-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8eaf1af220d6fcbe64928f9c0a8e8be649f64597624f719abdcff073bf2b5d73"
+  },
+  {
+   "asset": "backdrop/re-panorama-11-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4c7cae903e10e310209fe0a3ee6524209fc94fcffbd1b05b9d04f3e2d93cd0ac"
+  },
+  {
+   "asset": "backdrop/brief-templo.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f9a7c1c3b2cfb5e944a887fbbc0af826ffb78860c72a75fee4fa30b4997e9d14"
+  },
+  {
+   "asset": "backdrop/fields-revisited-ground-v03.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3c52ea247324d12045fd6de86c0af2ef388a4a303f2750fd0aab175146bfdda5"
+  },
+  {
+   "asset": "backdrop/watchtower-prison-ceiling-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5cf00d3084c96b6df18a291d3a0deabaf0229fed135962fe6896d0c262aa9d96"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-ossuario-ruins-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "42a939b3012f0b86f8a17013fcea071dc7130f5cff509d21d2eaee7c9209d10c"
+  },
+  {
+   "asset": "sky/moon/new.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7e26f3eb18845fd6556bb04812290f917b47c4420a84f9c0251f882db57a0009"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-moss-center-v02/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7d7247351b2fa2a88250a0bacf982609495b462e2e81c2f023097ebada28ee62"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v16-main-candidate.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c7537468ca73979c6e48c98ec366160d890dc4add1b82354f561d6524f9e4198"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-crossing004-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "83fb0ad7a4d2dd2503048f77706e0c27da73926d625a8cf44e7f3c86f2e10962"
+  },
+  {
+   "asset": "backdrop/planta-carnivora-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "970f980c08ff1914995b6f96f3e06532c249b44c6b5945d60fab6c6f728bbccd"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-white-v03-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6a15ccdbd7b53b1e2f8b1d2d7c5bdd4ea618b42c2457388038a30a5bfdcbdbee"
+  },
+  {
+   "asset": "ground/layer/flame/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b49cc8b1c3a2b4140cda136fd138097b18f214e40095e37e00d2afdc3897134f"
+  },
+  {
+   "asset": "ground/layer/column/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "367e2a2d6bf9a0bfc1b6fe0b465faf5366bae6c15fd91a7eaf6a79c3500b1fc3"
+  },
+  {
+   "asset": "ground/layer/photo-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ab82d3deee7af07afb0b5884376c50bc289cfe1b623eb8f9e3a23472f93d8c5b"
+  },
+  {
+   "asset": "backdrop/watchtower-foundations-ground-matched-v04.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "50de4c291eab8dd63cb05f4070ea756f6a9fd802116dc29f34fb5ba084047f1d"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-relva-neve-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3ed211f26808c44940bb5ec94c2949052330538abb6fb7b24ca33372ceb9c171"
+  },
+  {
+   "asset": "backdrop/brief-fortaleza.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "37972b822b68b78124ce7e7afab784009b1ad1cfe6330e225b432160309498c7"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-flooded-ruins-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dfeba5c7bae09fac5970f73c1e1117b3f2861f209f17efd3c5a30f9d03227156"
+  },
+  {
+   "asset": "ground/layer/ember-farol-chao-v02-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e42e17806e9198f503e8cf572e05faf21abf027a22b0d8c1f1af1749659c3bc3"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-ground-mask-v02-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9306d6d30b74886f9c8c3176e2123f50f27207c907e6f2a49bcfaafa4c696268"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-ground-v01-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "ground/layer/ember-farol-chao-v02-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e42e17806e9198f503e8cf572e05faf21abf027a22b0d8c1f1af1749659c3bc3"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-white-v03-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6a15ccdbd7b53b1e2f8b1d2d7c5bdd4ea618b42c2457388038a30a5bfdcbdbee"
+  },
+  {
+   "asset": "backdrop/TestMapPanorama.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "797a45b479d7ce6092f46bac4da58930a1e29e10131886161f4fb08b1304d632"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-crossing004-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "83fb0ad7a4d2dd2503048f77706e0c27da73926d625a8cf44e7f3c86f2e10962"
+  },
+  {
+   "asset": "ground/layer/photo-nave/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "bfb25c5441188c2a28471ecb7c9062aac224e69bc72cc7db327c70a8cd2e1070"
+  },
+  {
+   "asset": "ground/layer/barricade/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4efae33f89386bd3c5c60af04ddb289eb1d2bc85d1eba81af8b7956c58201f1d"
+  },
+  {
+   "asset": "backdrop/misty-blackwater-shelf-bg-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "797b8b98b75fbb54cb9d72d5bb748128b13be66392dead71c43da6f52cecb101"
+  },
+  {
+   "asset": "backdrop/brief-vau.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0c891bcc5b4b56e703cadd67fc018de8ebdd09e8d114f28dda6d7d46142c6a7c"
+  },
+  {
+   "asset": "ground/layer/photo-column/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c1ad90bf7163f45dc9ce744b1705b1513ca7b88fee4d2750ddde115bd8d4e423"
+  },
+  {
+   "asset": "backdrop/ashen-forest-bg-v03.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8c22667c9522a2f6fda94828d6ddc3f789893c437a7dc3596dca66a8e5a6ad4f"
+  },
+  {
+   "asset": "backdrop/fields-revisited-panorama-v02-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d9bff419866a92b2166205e9bb727aa5038590c153fce4871c4b05e46d2f4dbb"
+  },
+  {
+   "asset": "backdrop/watchtower-foundations-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a56e3b6f6ecc9076318cb296eb22b148158aabe4f256327b01155f352f0b1e06"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v15-main-candidate.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6fb5e1278d82e3e472f78dcdde9a92fec12a3d4ecd5107f89040581115ca112f"
+  },
+  {
+   "asset": "ground/layer/city-stone-paving/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8ec69df0836113ae00984afcb0afae7e0b4fb80287fcab88d1d194a83ca26978"
+  },
+  {
+   "asset": "ground/layer/ember-cave2-ardosia-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "46a5a61399ce15ae453ff0da6ba57afa5bd0345db4150aeaf8854b09a1bbda8e"
+  },
+  {
+   "asset": "backdrop/watchtower-prison-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e1f6ec858769fa3a467d0f1eb30cb2843875a8cbc0084b9cc9aba953b737584a"
+  },
+  {
+   "asset": "backdrop/world-map.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "270675cf227ed731075253f3c9c0e336ca6644eca35359b087402c6354448ddd"
+  },
+  {
+   "asset": "ground/layer/nave/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3d8fce8a4817753a56ad2b7a14efa48bf2dbfe03ffbfe73b49631c1ae61f7a84"
+  },
+  {
+   "asset": "backdrop/watchtower-foundations-ground-stone-v03.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e2354924c9ebd1bfe6375ad1b3517c25d185af12bc5c7e5127e8c297323408f3"
+  },
+  {
+   "asset": "backdrop/bosque-morto-panorama-v04-alpha-sol.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "feef5e41ccb5c1b59edd7a80a86e8413a12aae65b07fc38b8b22079feb091154"
+  },
+  {
+   "asset": "ground/plains049/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0416c217801ce50d27ac75d7f441335c98a1777516135eed7e47296221997bc2"
+  },
+  {
+   "asset": "ground/layer/ember-cave2-dorso-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f479a37033ffb86f3bfecb9d4082692fc264105c800eaf0544dfaff32ba5d555"
+  },
+  {
+   "asset": "ground/layer/water/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8d225075f76d2603065a0fe348cd93916bd18eb6bcd56782c4b27b54316b3059"
+  },
+  {
+   "asset": "ground/layer/snow/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6d7e5d73d00ea0a6a2e08e15f08bcc7f43bb56db1cf4c660ae0fa1cff8585752"
+  },
+  {
+   "asset": "ground/layer/ember-river-xisto-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "368307158a78f472f09222291734e47d89842bb3ae275392258108625dc2b5d0"
+  },
+  {
+   "asset": "ground/layer/ember-cave4-flanco-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1c54a1bb4b969e0c09d181bcc186b15076a8a528148cd9b01f03b02f3d3c3967"
+  },
+  {
+   "asset": "ground/layer/ember-cave2-lascas-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c36f723c23f6f1b565900c4cbd427bd62e1a0a8c051b0a352ebeb62cf2d6b4c0"
+  },
+  {
+   "asset": "backdrop/ashen-crossing-ground-v04-white-ash.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8d127ff3eb972ac8ef26c7749f934a2e9cbbe72e66e9d2b89966393a7eb22124"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-ground-mask-v02-barricade/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9306d6d30b74886f9c8c3176e2123f50f27207c907e6f2a49bcfaafa4c696268"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-ossuario-nave-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "42a939b3012f0b86f8a17013fcea071dc7130f5cff509d21d2eaee7c9209d10c"
+  },
+  {
+   "asset": "backdrop/inn-panorama-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8bfac247d0bcb7471c6bd0c7967565e7fff24bb25f2e88370a7279caf3eff913"
+  },
+  {
+   "asset": "ground/layer/photo-river-rocks/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "16a92129b64c50f5b8ebb287939a6f423d92d758cb0b62b046c46c38324db644"
+  },
+  {
+   "asset": "backdrop/vau-panorama-tira-teima-v05.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fc0d53634afe9376e3b3c1f6031c2ea1110ed857a100af3a663e962b0ad57020"
+  },
+  {
+   "asset": "ground/layer/ember-micelio-renda-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a9c7fa7c8ed8f25f0f14d68a5c0a99ad3276bf746d12b5b97d37379bdbd8c34d"
+  },
+  {
+   "asset": "sky/andromeda/andromeda-sky-360-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a4df9b4d4039ee1f2df17bf69ca94206a8592318efec9e8c837589aa7b2f9977"
+  },
+  {
+   "asset": "ground/layer/ember-watchtower-prison-matched-v02/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ab7239446042a75b1c07a792c00465362d8834ca0e80c03d3483cb732c70135b"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-mausoleum-nave-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8eaaddb510e03dab43d38ac220f01fb772d5e6ddadac0cc66ea1e4e6fa93d1b3"
+  },
+  {
+   "asset": "backdrop/re-panorama-18-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1bb88988f69a81f0db0cb7fd54d38787890a9333f79faf846787850c588c781a"
+  },
+  {
+   "asset": "backdrop/bridge-panorama-v02-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8aba362d45214abac57f065f5b392a42857c40d44567918a97702e086be5479d"
+  },
+  {
+   "asset": "ground/layer/hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1c6a64e6fc324550eef9cefa9c71c7398cb203ba36eda0623554317a951351c8"
+  },
+  {
+   "asset": "ground/layer/variant-barricade-earth-v2/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "72b2deeea730bb481c5e4378ead1ee812be491aa9b9d8153895a0ac296e3136b"
+  },
+  {
+   "asset": "ground/layer/photo-ember/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f5cab6194de5c9ae8521271c48265fff7826508f5582fcf7ec48ab346f471d6a"
+  },
+  {
+   "asset": "ground/layer/photo-flame/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b07022e7c597aa2c941293552af14209bbdfb4d54de08e5cb8cc5c9e1522554c"
+  },
+  {
+   "asset": "ground/layer/ember-micelio-calcada-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "420e3b6821ad72ffdbfe474bb47860c3564530e2e9eb1a6c9a9c41a21dc021c1"
+  },
+  {
+   "asset": "backdrop/mosteiro-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f9f5acf3294ba8d80031a0b8fb170f6811d44a9dd7a90ba7ea089ce8f8c85dc7"
+  },
+  {
+   "asset": "backdrop/watchtower-foundations-ceiling-matched-v03.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9f12dd60292dc1c6d8eedb3d65a689e1c237609b6ebf1d56faa3b8260e9e4882"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-crossing004-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "83fb0ad7a4d2dd2503048f77706e0c27da73926d625a8cf44e7f3c86f2e10962"
+  },
+  {
+   "asset": "ground/layer/ember-cave4-galhos-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "23227d1e75bd4ed86a869c63e69a47855c6631cfa138e92cd52bcfb0ddb4e276"
+  },
+  {
+   "asset": "backdrop/wisp-forest-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "30a3d9ccd261f74cbb7778013a436a937f1e992e842ef762635156ab9eee7e65"
+  },
+  {
+   "asset": "sky/moon/blood.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "214ecef2b9266235260617c92eea621ff8494e49cc8e209dfd960ef4eb9db618"
+  },
+  {
+   "asset": "ground/layer/ember-cave2-seiva-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a963818ffe972ee0c218d4a11c85122e246a6735bb0b37150ae21fa4767d90ba"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-3d/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0300d22a3926e35a11009376a1eaba8bc373014a9339364e578f48809b8a85f1"
+  },
+  {
+   "asset": "ground/plains049/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "045d9bb9b7eab248a5ca71d19f034e138d43cc7a3b778daa12a3f8ce73c1caa1"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-litter-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38651845f3e06739740b100c3d0b57c17ce56c0b92f5f1e8808da6b39cfe5e6e"
+  },
+  {
+   "asset": "ground/layer/ember-mosteiro-patio-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "97a11ecd10605100bf5a488248d69430e6118874c26d53a4ad5dffa6fe027e5f"
+  },
+  {
+   "asset": "backdrop/bosque-morto-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "aad856f87e6a5c7647d3207196277daa90e84e8a66d8e90f13021ffd8b4fa632"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-straight-road-v01-road/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c78b74387220af163c7e9ac26503e496cbdfd8c47749a54fe5ef184331afd38c"
+  },
+  {
+   "asset": "backdrop/re-panorama-14-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1d5b1001c4044c930c8f3f99fbb2aa5fae0a151390fbba29c69b1b168ef0ba89"
+  },
+  {
+   "asset": "backdrop/watchtower-foundations-ceiling-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4ea69bd211c768b9627593010b77f9c3f3c24da34879c669bbd19fb215f3f0ee"
+  },
+  {
+   "asset": "ground/layer/ember-mosteiro-bosque-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1eacbc155a325db6088ff8852f10013f620945109dffab53c227f1cfefb2d405"
+  },
+  {
+   "asset": "ground/layer/ember-mordavian-woods-floor-5-v01-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "67edd6a4e27d42c07cedc193ae1c347e6d70820aebd6f8702cb532a90d11fbfb"
+  },
+  {
+   "asset": "ground/layer/ember-farol-costa-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f052ab137172274c611c82cc3bf73a8559df9d9df5c0c9ebab18803fbfd65681"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-straight-road-v01-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "ground/proto/snow.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5a59db312532aa3f3889c5f8d234da436e6ff5f914e03e4ccdbe8438f0bd2591"
+  },
+  {
+   "asset": "backdrop/CemiteryBackground.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1286da4ca8ff2ea203dd6e1ab2192600ccbef45c5a2a87fe85d63d75dab8a921"
+  },
+  {
+   "asset": "ground/layer/ember-micelio-lodo-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "37121c52e2da589cd1407a0a04601eed03b2f2ab2828f79060b077bca76e446c"
+  },
+  {
+   "asset": "ground/layer/woods/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "cee09374dd186f4b7f985c1a088d40cf0be3eac77ebf447b44fa2cf0b1d8c908"
+  },
+  {
+   "asset": "ground/layer/photo-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "13f46be7ae18bfd8eae544931c87f5fc3212be31859aab92b043ef6d1de2b358"
+  },
+  {
+   "asset": "backdrop/watchtower-beacon-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0fffbc0b5253e923535cd19975d14d76ff6932133dc448705de1bad88059dbd4"
+  },
+  {
+   "asset": "backdrop/farol-panorama-v02-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c750caa741241e0637a6b26c91af66b36e09e0f23e641a4ed32d7e72821cf199"
+  },
+  {
+   "asset": "ground/layer/ember/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2eb20bcf359d593349f352b8b1ba832d0c2b4bd64a811d63145e2857a21817a0"
+  },
+  {
+   "asset": "ground/layer/door/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "99cb72ead1a64579baa753b03464c9617ee41b4e708f2e09d67ec6458b50cda6"
+  },
+  {
+   "asset": "ground/layer/door/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9d2f7d2d03c31634a914251d2c1b5001488ae1d0cf5b05a11f98ea700dbd9056"
+  },
+  {
+   "asset": "ground/layer/snow/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d9d248da9f0c6a48507d27f96e87edb1f53113d13f3cf952675801d56707a74d"
+  },
+  {
+   "asset": "ground/layer/ember-inn-planks-plains-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7eac9f8bed8ec678d4c9cee4d6fec717a6cb61167bd01635b1e4e80efe1c5f0d"
+  },
+  {
+   "asset": "ground/layer/ember-sporehaven-lavagem-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7b81bf3d81e12197aeeaf76231f6da8c11b1fd9e2dede06fde9d3ed7d6ae0cca"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-neutral-photo-v01-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "638a74b49ec1127affea6f5152f9c0f3818635e5031e976b6c80379e88831459"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-ground-v01-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "backdrop/misty-spore-basin-bg-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "aa383bb6ed6b3ccc7681be27ad81db5fcbce772e4fe6482e376ff384c0500c01"
+  },
+  {
+   "asset": "ground/layer/ember-sporehaven-feltro-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3248a08c718f3059cdd4330bca6dcff8ba4a2e04018914a4e0d7dd498c1a71c8"
+  },
+  {
+   "asset": "ground/layer/ember-torre-piso-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a30377e75b4a5b34891d0c6545050d1e3aa8c35a70db7cb79fe43a2421fd4d12"
+  },
+  {
+   "asset": "backdrop/ashen-forest-bg-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e3eb32456f74fa01a62f54c4420266823a64c213bfc8cbff2044b00d045b1500"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-white-v03-plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6a15ccdbd7b53b1e2f8b1d2d7c5bdd4ea618b42c2457388038a30a5bfdcbdbee"
+  },
+  {
+   "asset": "backdrop/brief-portao.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dfba1b4634d0b9de2a2b775b2110d0338ec2dbff218a449094bd9a01c5180103"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-flooded-water-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dfeba5c7bae09fac5970f73c1e1117b3f2861f209f17efd3c5a30f9d03227156"
+  },
+  {
+   "asset": "backdrop/vau-panorama-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8823906e6dd516be111fbde8795def76a2eaa804bbb2520cc7a126da1c4acf34"
+  },
+  {
+   "asset": "ground/layer/city-indoor-wood/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c721a806c9e24aed7b66f7df9a1618659a68f0a265b39e93bd0473f9a48d252b"
+  },
+  {
+   "asset": "ground/layer/ember-watchtower-foundations-matched-v02/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5ecfd0f2cc5075b7eb5938eb3a15da02bda9b90bf9434d7d0fb1858a6c08a962"
+  },
+  {
+   "asset": "backdrop/tavern-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0ea89a6285fb380639da25b20c07406d2f7d37bf9f02787e8134227cac655522"
+  },
+  {
+   "asset": "ground/layer/photo-column/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f5864202dd58192d499e17baaa34fd367fbfc5746e332f3d9ad6a99580b4db36"
+  },
+  {
+   "asset": "backdrop/ElysianA.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fc627d653bf1305e7b8eda89a514f95ddd1cf906c6b8db366d639141f46802b1"
+  },
+  {
+   "asset": "ground/layer/plains/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7e109228b3e468d4ca7c21a189383d63db648d192d56ed90b98c0a59db587184"
+  },
+  {
+   "asset": "backdrop/re-panorama-16-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "797b8b98b75fbb54cb9d72d5bb748128b13be66392dead71c43da6f52cecb101"
+  },
+  {
+   "asset": "ground/layer/ember-cave-piso-antigo-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "78d9f610412bdbd5866937c11a17f10e01b8ccf17a24c9f6ed2d23c173098517"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-bosque-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "deda5f77212bb657734264a6753aa707f0e26f3a55ed62d8df063fb5d8e84b6f"
+  },
+  {
+   "asset": "ground/layer/flame/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c84f6c76d1706e827cbdcc85e8707b257451cbaaabeb7305712ff8da93461e57"
+  },
+  {
+   "asset": "ground/layer/water/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "58ec42c52c6f3a2d96150af33919a41e3ee944a9e96bcb6af6f49524570ae167"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-relva-neve-v02/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b539b2dfbde3ce7f2bb6e34f7287e361cc1f29d24082d5c8c52799e0171a6144"
+  },
+  {
+   "asset": "ground/layer/photo-woods/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f7722652e4bd9230b4682954c29d8a8452e60dfb6169eeba46f6c4e3ce1a39ec"
+  },
+  {
+   "asset": "backdrop/aldeia-fogo-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b9d20d2c3856cd49b8e63fc648e0096dae8eb1b5853f54b25753d8892557679d"
+  },
+  {
+   "asset": "ground/layer/ember-cave4-plataforma-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c02afd9e9210c0037eee960aa90e9eee3ebf0cc07885ed2056ac273287d64595"
+  },
+  {
+   "asset": "backdrop/watchtower-upper-levels-panorama-v01-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "92fd72a35f9f5350de66242446796527904a8c37fe3e12a44b19afb484ccf392"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-ground-v01-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "38874e1eb2f134bbb3c259de8103c588caea9f7ea0787340d60056853e5ee683"
+  },
+  {
+   "asset": "ground/layer/variant-barricade-earth-v2/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "346b3940aa37034ecf35cccc95a45845a5ab323b40ff9f75410c65a56d58b7a9"
+  },
+  {
+   "asset": "sky/moon/waxingCrescent.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c6e8cc9e4b2888325859b411f250093e28d82d18acbfa9ce5c518379e709af9d"
+  },
+  {
+   "asset": "ground/layer/photo-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5159a44e7e6fb841561f0bad632d2e4c9e0c775e6c9de45c617de1fa8e492936"
+  },
+  {
+   "asset": "ground/layer/ember-mosteiro-piso-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e4e2e3d7d0f68220f5124efe9b0345815edffc99bc4724c848fb6e0df80a3ee8"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-lajes-neve-v03/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "90f7918f3b9ed8700f96be4f8d110468427b6f2e4034e6d8e740332fa5f04abe"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v18-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c7537468ca73979c6e48c98ec366160d890dc4add1b82354f561d6524f9e4198"
+  },
+  {
+   "asset": "backdrop/watchtower-command-mountain-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d1f3814e19275e8b6116aba745b076b3e03b91cbd8bed635c19302a1d6f4d79e"
+  },
+  {
+   "asset": "backdrop/ElysyanGround.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "23fb7aee24cfa12a47e82479d59c7eb5650015dff0563adb63b522638609f3de"
+  },
+  {
+   "asset": "ground/layer/ember-sporehaven-canteiros-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5d4e5c971443abfb2def11dec2c1d44b366dd7b6932c44c97833a7309bb26b1c"
+  },
+  {
+   "asset": "ground/layer/ember-torre-madeira-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7eac9f8bed8ec678d4c9cee4d6fec717a6cb61167bd01635b1e4e80efe1c5f0d"
+  },
+  {
+   "asset": "backdrop/brief-muralha.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c60049fa049694251e7c10e1e42ba7ee43bcca3e354b0ff4bc60fe20584a356e"
+  },
+  {
+   "asset": "ground/layer/ember-plains-grass-v1/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ec1cdeab638f20274487fba615776d367bb8f5600aebbc1c619612e173e8e3e5"
+  },
+  {
+   "asset": "ground/layer/ember-plains-grass-v2-seamless/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5021574006b96bf1b8da0305a61501cda4ae3562d598d4714a3977d531e96200"
+  },
+  {
+   "asset": "ground/layer/ember-deep-ashen-charred-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dc4a75a8bb821116bb6fad20227af9a344441741b73a2e3f8d3994b0ffec899d"
+  },
+  {
+   "asset": "ground/layer/ember-cave3-lodacal-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c5d45a6aad36f1a983dd4467d026812431367f2120a9fe6703d2f2b268b6d1f5"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v18-original-copy-candidate.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "028e8d21ba5d911757185761084b9661f032b98edd562aba57f94fb9acb79e8f"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-road-v01-slope/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dc4a75a8bb821116bb6fad20227af9a344441741b73a2e3f8d3994b0ffec899d"
+  },
+  {
+   "asset": "ground/layer/variant-flame-005-fire/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "acf9baa7cbd23d5c4be8ae72d0fcd47fccfe867cf5b593f5d8ede99640a89205"
+  },
+  {
+   "asset": "ground/layer/variant-plains-tall-3d/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0300d22a3926e35a11009376a1eaba8bc373014a9339364e578f48809b8a85f1"
+  },
+  {
+   "asset": "ground/layer/photo-ember/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "45517227ebfa5ec270ce778ae8f867c6b4832ff05e0d4c570b396c8832780637"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v04-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "16efd22f956df0455f50e8bd6286911bc5d6e7ccfcefa32593b348cc6e61012d"
+  },
+  {
+   "asset": "ground/layer/ember-cave3-micelio-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "759ffe89a1d7707f9787983d9f7989922b2d2e056e15833198d5da22902cf32d"
+  },
+  {
+   "asset": "ground/layer/ember-inn-planks-nave-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7eac9f8bed8ec678d4c9cee4d6fec717a6cb61167bd01635b1e4e80efe1c5f0d"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-earth-leaves-v03/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "11e314b08d3fd02cc7bf88353cd1b4beff05a6e908811133f97648c1167f9024"
+  },
+  {
+   "asset": "backdrop/inn-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e5289a241d1710266e8a530ded97f28a1b53468832c0bd4e5d75ac9a1bcf7c6b"
+  },
+  {
+   "asset": "ground/proto/earth.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "42d8e00e8e4f7df50553f3fb7b92b2d0f7c3ce8a35af7345b0bab14a2de58874"
+  },
+  {
+   "asset": "ground/layer/photo-column/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fe72a2dc3f00c6d2708cdd7a37c1fb7ea5ea2e5af389c3f712e8de360a53836b"
+  },
+  {
+   "asset": "ground/layer/water/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b988305d5f856be26ad6d0be190e2bbe09272a947562b40651b243e212f78d69"
+  },
+  {
+   "asset": "backdrop/random-encounter-8-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "78ef2c9769443860414950a5e0c2d5f6db3ed62b809090280749b91245cb4a07"
+  },
+  {
+   "asset": "ground/layer/photo-plains/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2cbccce4471c1dc69b4d077f6b98817a4dbfefa129296c3ca39363725cdac405"
+  },
+  {
+   "asset": "ground/plains049/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4312439359637c148333e0bd42efccdb369c88959b44b6ae2d81c91f1f2ef62c"
+  },
+  {
+   "asset": "backdrop/vau-panorama-v03.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "bef023710c347a23f154a0f3bb7a115e3e7ca90a6eb34a9532d053dd15a7e559"
+  },
+  {
+   "asset": "backdrop/ashen-forest-panorama-v04-wide-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f678773ee5844700bac1783c30af8fffa27bb360e9d9b8bbc4ead036f274240c"
+  },
+  {
+   "asset": "ground/layer/ember-plains-grass-v3-seamless/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4dc19be815d6e26b40752ff30265c3f7004b773520d5ed2fb134077e92530d0e"
+  },
+  {
+   "asset": "backdrop/brief-vertente.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1c107a3f50b04b3ab6a3a5603233cf236bc8e759f428e00c6e6c4b8c01081379"
+  },
+  {
+   "asset": "backdrop/watchtower-entry-panorama-v03-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2450a1f0397cc65a302435d1bac481f2e0750462d4a9c37dccbf5a6c63595dc6"
+  },
+  {
+   "asset": "backdrop/re-panorama-22-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "62d1e3ed24cf742a687fe91eb69caf1c22f81474cbc66fbcb639dba3b44c8ee5"
+  },
+  {
+   "asset": "ground/layer/ember-cave-margem-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9a36d37833432615f814ede28d26e3a98f4108cffceb445c7ffaef49600ce0f5"
+  },
+  {
+   "asset": "ground/layer/ember-farol-relva-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7a5f9484bc814c235d7f02698e21d2203c2113561216c4a6510e0fd121e1f0fc"
+  },
+  {
+   "asset": "ground/layer/ember-ashen-road-v01-loose-ash/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dc4a75a8bb821116bb6fad20227af9a344441741b73a2e3f8d3994b0ffec899d"
+  },
+  {
+   "asset": "ground/layer/variant-woods-floor-v2/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "95661cc94386003cc8104afdea0289c9ac44fda7b4c01179d6485e66b2e7673f"
+  },
+  {
+   "asset": "ground/layer/ember-mordavian-woods-floor-1-v01-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c2076c3f889dba2028de41a29e249ffcc0081cd6785df1172a629d40dc1f62c8"
+  },
+  {
+   "asset": "ground/layer/photo-city/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a2f075c29658fe62edae12527509141f34ea558cb4687172d2767326f72a2e28"
+  },
+  {
+   "asset": "backdrop/re-ground-15-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f9f5acf3294ba8d80031a0b8fb170f6811d44a9dd7a90ba7ea089ce8f8c85dc7"
+  },
+  {
+   "asset": "ground/layer/ember-cave3-orelha-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d64b25d5f086482767e4705de5e62a9d1d699474b594a223477e3ba1703100a5"
+  },
+  {
+   "asset": "backdrop/brief-bosque.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a3cb4bfd5e40a0ca7b25470b102ae6b1ec5d6e84a8aa825475ee2751cf85ef39"
+  },
+  {
+   "asset": "ground/layer/photo-shallow-water/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a4fbda76c7d22d6e89f09b0a5ed9113b6bc5bf068ba0c6aa7604d613d3941232"
+  },
+  {
+   "asset": "backdrop/fields-revisited-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "047746d7bb104dc176cea0315d155c1273fbc257a4d082e4c7597160c7cc4bee"
+  },
+  {
+   "asset": "ground/layer/hill/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "6f62bc4261314c3b9d3362a1f4a6984de88f6ad4e024a550b10ab1a56bd4c1b8"
+  },
+  {
+   "asset": "backdrop/fields-revisited-ground-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d43e9e6bf463b2e172f85c7142ee33fb253052e80546daaf13642ff602e37c1d"
+  },
+  {
+   "asset": "ground/proto/forest.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "30d4b021c425f577adb221ce908bd5578f35a8a2e1cf313754784d07623ee5be"
+  },
+  {
+   "asset": "ground/layer/ember-river-detritos-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "934954d3c04766613b36056c096fda299ef0c8956228992afe3afd067e987dd9"
+  },
+  {
+   "asset": "backdrop/Andar 4Cemitério dos Esquecidos — Mausoléu✕.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8f06aa9d1d87a53fdc8df4fcd43be708bf8b1adb7b73840631fb8135b276e179"
+  },
+  {
+   "asset": "backdrop/ashen-forest-panorama-v06-wide-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1a5cc9b836bbc22262925870b0a3edbbd77eac42c143fab918d8d789ab1b9839"
+  },
+  {
+   "asset": "backdrop/frozen-tundra-background.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "4c7cae903e10e310209fe0a3ee6524209fc94fcffbd1b05b9d04f3e2d93cd0ac"
+  },
+  {
+   "asset": "backdrop/watchtower-upper-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "42d5d1253810aa5c473b11b936a6e46ab6a5207be93bec8c57ec6ec83b00eaa7"
+  },
+  {
+   "asset": "ground/layer/ember-micelio-parede-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9293877ba6dc2331a04c668468a3c3ca73dc8930d3a2ee35cf5e0923c5c1b1b8"
+  },
+  {
+   "asset": "ground/layer/ember-plains-grass-v1-seamless/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9b7922f8fe81f59735e541b8a434c5a050d7937c62b82260d55f40e694c9d17b"
+  },
+  {
+   "asset": "backdrop/cemiterio-panorama-v01-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d3103e2f9085fd8cf1b376a6bb129a71b1aefec10f7faae4f59b4e04e5ffbfe9"
+  },
+  {
+   "asset": "backdrop/mosteiro-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1d5b1001c4044c930c8f3f99fbb2aa5fae0a151390fbba29c69b1b168ef0ba89"
+  },
+  {
+   "asset": "backdrop/brief-aldeia.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b615615e522db6b0e50ec6606cfa4e4c973d32541c63a098be0c1882d078eeda"
+  },
+  {
+   "asset": "backdrop/merchant-snow-market-background-001.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1745d6ff2e5fdfd61c1c9adf706237facda06ee87a44b2af2a86f1ee239c787f"
+  },
+  {
+   "asset": "sky/moon/waningCrescent.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a5dec9663002e8c55a68bb38351f2662a3240ec4aeca2762bf2aa13d7d301409"
+  },
+  {
+   "asset": "backdrop/random-encounter-1-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "5fd406aa86d41608c0cabf60abb69867733274915ba9cc523e93dbdea80c205f"
+  },
+  {
+   "asset": "backdrop/vau-1-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "64ec135e073b1c07db4794d9072fa16682ce71ad22469dca010bb99b0460d8b2"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-ground-mask-v02-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9306d6d30b74886f9c8c3176e2123f50f27207c907e6f2a49bcfaafa4c696268"
+  },
+  {
+   "asset": "ground/layer/woods/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "aaec88abfaa623e6e2a30b9fb65ecfdf4f10c83659ecd2c50960bdeffee88f1c"
+  },
+  {
+   "asset": "backdrop/wisp-forest-crossing-panorama-v15-candidate.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c1ac8bba3c384c69a4146dc4ee37fcf80a549b23f3173323750290c113adcacd"
+  },
+  {
+   "asset": "ground/layer/photo-nave/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e50398f255955b3e02d2525c8d15ea92fe5b822ce3606c06462a35fe76bbac50"
+  },
+  {
+   "asset": "sky/moon/full.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "8db92441a40f14542edd60b2484237eb30ccf4838bd004af082dd5638f42aeeb"
+  },
+  {
+   "asset": "ground/layer/flame/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9f3cf91e914154de353e8dcfb66f3e130df34843e3f1997d9273a2d6f483df67"
+  },
+  {
+   "asset": "backdrop/inn-second-floor-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "41884e0ab97385b6e55107cd949f02f9d7f5ee1495ac4ea0bb76ceb919f96253"
+  },
+  {
+   "asset": "backdrop/fields-revisited-panorama-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1bb88988f69a81f0db0cb7fd54d38787890a9333f79faf846787850c588c781a"
+  },
+  {
+   "asset": "sky/moon/waningGibbous.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "993ff4f362d1f3e67b1df5223820af1ff3c5ffa3604dc071123295ddaca19f89"
+  },
+  {
+   "asset": "ground/layer/nave/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "01362ae0d298a41b9231ef430b8bc75cf4a71ac0df7b7d0f1321b055093d6e3e"
+  },
+  {
+   "asset": "ground/layer/ember-mosteiro-ruinas-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ce92866ea1477627994823e27d82291bda66eb6bff44c43dd531dce0eee5a1d1"
+  },
+  {
+   "asset": "backdrop/misty-cave-bg-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1b8d117e6ea54b3f09f8ec6e0477514ec483e692ae89199ccf2f6090eceb58dd"
+  },
+  {
+   "asset": "backdrop/cemiterio-esquecidos-panorama-v02-alpha.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b04513949a3312c8542ad346ca84e1793793637293695e6c3e10a2ee3178de25"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-relva-neve-v02-hill/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b539b2dfbde3ce7f2bb6e34f7287e361cc1f29d24082d5c8c52799e0171a6144"
+  },
+  {
+   "asset": "backdrop/re-ground-12-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b8c0378f4b2a09dec97ee03677add6e87516491d192c1b208f551f466de396d6"
+  },
+  {
+   "asset": "ground/layer/barricade/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "08396f514897a1d0d569415b01c9862371dbb993efc578149d956ec2c3efb0a8"
+  },
+  {
+   "asset": "backdrop/watchtower-beacon-mountain-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7be5d0fb38312be72d9c5d3d4088dddd43733a61f3e7b324a025d028605f9694"
+  },
+  {
+   "asset": "ground/layer/variant-plains-vivid/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "35c24e32af7f5c865ca157db3b7273471857fcc57a88369964f64fde401da4bb"
+  },
+  {
+   "asset": "backdrop/re-ground-17-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "353723be46232945c657a0e6b420f8a01fc1c274ce64d52070d3ab5de0bf6c00"
+  },
+  {
+   "asset": "ground/layer/ember-mordavian-woods-floor-2-v01-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "68c960fc5d7da761dcbeaedbbbabd9b841387b6e69fded70d378fda95875f8c4"
+  },
+  {
+   "asset": "backdrop/bridge-ground-v01.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2453c648c60c1833bb88f8997089ac0c30a5287c6e115f8dd995491c35d068b7"
+  },
+  {
+   "asset": "backdrop/2Cemitério dos Esquecidos — Câmara Profunda✕.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0b3f1f567f71aacfd506f28b7c4300e3e481f3009b5726d9cfdc52474fb6172e"
+  },
+  {
+   "asset": "ground/layer/ember-cave-calcita-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f83d9f42be738211859783d187c08d6a389bb2265c0bce777d85b95ca2433b10"
+  },
+  {
+   "asset": "ground/layer/photo-shallow-water/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d8cb7618bbe3ea4af5bced57ce7e69c051cf84d1872470a4775d6d8fa82d368b"
+  },
+  {
+   "asset": "ground/layer/variant-plains-vivid/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0e87bb90555a4ec9d0d1a7694d6d44c93578b186e11252f0feadcafa0f594d5d"
+  },
+  {
+   "asset": "ground/layer/ruins/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "964125ba3f05bff41dfd27521c00656670940604f1d3f73fb8822eacde682249"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-moss-center-v03/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7d7247351b2fa2a88250a0bacf982609495b462e2e81c2f023097ebada28ee62"
+  },
+  {
+   "asset": "backdrop/wisp-crossing-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "585497c6ff8cf3ca8dbcb07c2421fa6390dc6fa7491ec29d491cb2f1d1803d91"
+  },
+  {
+   "asset": "sky/moon/lastQuarter.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c1bb78f9741527516543df2c4710c61ed9f55178f0b370f83aae24a32c114f5b"
+  },
+  {
+   "asset": "backdrop/watchtower-dungeon-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "a30c4db9a874b43a570d9e2b83744d8d56cca0495ef63b91b3bf5f75455b226c"
+  },
+  {
+   "asset": "backdrop/watchtower-prison-ground-stone-v03.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2bd8083cb6757d8175bf1796b64fde72fbea5f829237ff04af1cc88f90f40b4c"
+  },
+  {
+   "asset": "ground/proto/grass.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "0302be3ab80d1e1dfc1a4af215f83ad80db047b6a41115d9b2a619f2fec126fe"
+  },
+  {
+   "asset": "ground/layer/ember-cave2-parede-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f66872a1aa69d6e52f7a7e42677ea11a95ae7c2609add1c87ad8e8b455b9a68b"
+  },
+  {
+   "asset": "ground/layer/ember-sporehaven-palicada-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9b70b3840a0585253cd181583af59bbf867976bb6032b25aafdd39271d3591c9"
+  },
+  {
+   "asset": "backdrop/watchtower-entry-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ff85077ee6f33d4c690c1eae222ffa9e8855fde1e7a83fefed26667bfec1bf7b"
+  },
+  {
+   "asset": "ground/layer/photo-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "26aa589b25d98bb7b77a3f6cc1a312801c67f9be08c818a476697c426f9b29c6"
+  },
+  {
+   "asset": "ground/layer/column/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e31ee6a3aebc3b71954e8db828ddb1807163b18780228929a1213f2f5272ef2e"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-entulho-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "f6dbb579dea2f9c010d29e227087f231a258e72001e219b3ac2bf5a2bb882fd4"
+  },
+  {
+   "asset": "ground/layer/column/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fc0b5c8e76837051f5b95eab5129399ab1f7d5ad23562d0c08bf518153d818ea"
+  },
+  {
+   "asset": "ground/layer/ruins/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e0bd4ca3f9758ef162f765b18cfc1fd85db4319c09a591c43556aad51ef2dbba"
+  },
+  {
+   "asset": "ground/layer/ember/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3027076928cacfe52f05919d014e38f59b7ae21032eea1a22c5ac6d8da377a6c"
+  },
+  {
+   "asset": "ground/layer/plains/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2a1117637a387346502e54c1390e705cfe12425d6cbcfb94b33b08f91701d67e"
+  },
+  {
+   "asset": "backdrop/watchtower-foundations-ceiling-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c0e08c16a9b35cd14a5aef114233ebdd8e33ad5fd0154e3158b51ae6707791de"
+  },
+  {
+   "asset": "backdrop/ashen-crossing-ground-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "1972703dc920312b030b4270705d96a18c9b2985bfaf8dd1fd7a9013dcb6df5b"
+  },
+  {
+   "asset": "backdrop/bosque-morto-panorama-v02.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b33aeef8b8ef11a76929a68b8e86d8f8eb289e502dc40799de3022f45e3c3750"
+  },
+  {
+   "asset": "backdrop/watchtower-gate-floor-ground-v01.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "fefc0adc70f8443d7a246d5afd01dd101be2f8c3fd6bd785f869d466cc95756c"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-v2/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "26785a25771179c2f06dbda60fe47a210af2e0376dc9845d974c3250d226d33e"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-ruinas-alagadas-v01-outdoor/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "dfeba5c7bae09fac5970f73c1e1117b3f2861f209f17efd3c5a30f9d03227156"
+  },
+  {
+   "asset": "ground/layer/variant-barricade-earth-v2/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "70fe0ed5e1bef2d73a02d66cd2a350f9b31c94649a6bf1f040e85b2f2b6f73e5"
+  },
+  {
+   "asset": "ground/layer/ember-micelio-refugo-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "83f3d6ca36183e1ab6559525c810b7147c56dc9e993aa028ddfd38aca3ea03aa"
+  },
+  {
+   "asset": "ground/layer/photo-hill/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "2faa2a30f11c9df27d6d1a4f0cf9baef2a7647a508aa8f56ccd0e8ae1812a1d5"
+  },
+  {
+   "asset": "ground/layer/ember-river-travessia-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "271315ab1e456ccc78ef0648f98c603d9afae7be8630477a9704688e98c324f1"
+  },
+  {
+   "asset": "ground/layer/snow/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "b9b787bce193e8f2c44b48cba9b4a29a0a1a0db2d1affeccac795ac56938411a"
+  },
+  {
+   "asset": "ground/layer/ember-bosque-morto-ground-mask-v02-woods/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "9306d6d30b74886f9c8c3176e2123f50f27207c907e6f2a49bcfaafa4c696268"
+  },
+  {
+   "asset": "ground/layer/ember-mordavian-woods-floor-3-v01-ruins/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "e46e5198b50cb8e988d797b9719426776727f03cce191d89134d7962eeb70d65"
+  },
+  {
+   "asset": "ground/layer/ember-cave4-margem-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "d5a1926216e9aad3d62b3e34748940b2a8ee38c73fdd26262dc214cf5e1318b6"
+  },
+  {
+   "asset": "ground/layer/ember-deep-ashen-loose-ash-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "31ec124cc805e3410d1549d3b3dc18c2c5c2be640e8c208ad456453f6df274dc"
+  },
+  {
+   "asset": "ground/layer/photo-hill/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "7534c473762182082834bd4ca90bce9177904035fc749864389b38d6b7a4cc26"
+  },
+  {
+   "asset": "ground/layer/photo-flame/rough.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "3d1e74a20a1485cea1d881382869b83fb7d141d6b32bc6ed26433ea4c6f07097"
+  },
+  {
+   "asset": "backdrop/profundezas-bg.jpg.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "c67610aa349b99e5835e998ea84290de019c17b7f66d7b6a327c775f6c7918fc"
+  },
+  {
+   "asset": "backdrop/ashen-crossing-ground-v03-single-road.png.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ee74e7925d1f7d31e2d23b0b606c7813b0fa43b3071e00e4f3708cdadb86e248"
+  },
+  {
+   "asset": "ground/layer/ember-cemiterio-lajes-v01/color.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "63c14fd2968870d3ad5ab65880f7b3fd7ed3054e4f20a018f92d1ab8a1430927"
+  },
+  {
+   "asset": "ground/layer/photo-river-rocks/normal.tex",
+   "source": "build\\ground\\ground-v92-watchtower-foundations-ceiling.pak",
+   "storedSha256": "ecbc8016a48de62e9349bd6f88d59383faf3dc0b43c5b7a532480aeeb2e891ae"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-scrub-rare-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "bc1b5932b983b1b1a36e79f59da23f6b3f97e44efa61fc5a28152d5d61c8f2c0"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-ash-litter-v01/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "388b5e999412488d139e72a4d2eb7abe463ae1244a6ba743002ddcb48ee9943f"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-leaf-litter-v01/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "8cb19cc2f79f7bfbfa8c6e731fbf8675dccd3d560f4bcb6c341cf6cb93d3c5c5"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-natural-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "d674de8a6e045778f49cbbd7ba802c66bb23f1f18ef6297b65f27debc12aaba1"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-leaf-litter-v01/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "d7322c69c895b526da6ead9b0ce0814466d5e49c867813ab242d3faea834416a"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-hill/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "c88b68fb21065a41552f27c4d85c84b50ca112cd2924261a6966b598564fed3e"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-barricade/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "65d0f2a252de8bae6b2e91c194cb1c8919f3d4573f128193e628f95733ba2859"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-ash-litter-v01/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "388b5e999412488d139e72a4d2eb7abe463ae1244a6ba743002ddcb48ee9943f"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-root-soil-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "0cd464fbc53e7f777420ca7ad14ae8645cd0d5c5a5bf077388e31cce6329a4d7"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-ash-litter-v01/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "1d8ffe8ae08a47dc0d43360d674b0484da9c078315251ef91caffb165b102756"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-column/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "618aab1b7fa0117aeb4ad1c7907c9c06925b5675cb36a1d65edc1653c64ae6bb"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-photo-plains-mud-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "de49af7aa5200cebc8098e892470ad21d4ea09f401447a7d2f057d1f7c5b6c92"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-root-soil-v01/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "e166a290be0bcb057584974eef234a17e88cc3e395e5ba9adab8435b35f9b0fd"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-snow/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "a36948f187b644e08b5932c8141c145b12e7c6b54ab17bc9f0cb57c9c60154d5"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-leaf-litter-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "e557b3f609dbf6279176ca65d572140a5450f24b6bcb5c9fab5f5847837f3794"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-photo-plains-moss-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "377149f0456e9c9d3253a6e7261ada6ef428f4d106a9817ad4c65743c0c0e5d0"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-leaf-litter-v01/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "d7322c69c895b526da6ead9b0ce0814466d5e49c867813ab242d3faea834416a"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-ash-litter-v01/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "1d8ffe8ae08a47dc0d43360d674b0484da9c078315251ef91caffb165b102756"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-leaf-litter-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "e557b3f609dbf6279176ca65d572140a5450f24b6bcb5c9fab5f5847837f3794"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-photo-woods-leaves-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "9a94cf7dfbe60b56d632e78ff2a25b2f2f33969e350b15b831017d2fd950661c"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-root-soil-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "0cd464fbc53e7f777420ca7ad14ae8645cd0d5c5a5bf077388e31cce6329a4d7"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-photo-plains-leaves-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "9a94cf7dfbe60b56d632e78ff2a25b2f2f33969e350b15b831017d2fd950661c"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-photo-woods-mud-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "de49af7aa5200cebc8098e892470ad21d4ea09f401447a7d2f057d1f7c5b6c92"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-ruins/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "618aab1b7fa0117aeb4ad1c7907c9c06925b5675cb36a1d65edc1653c64ae6bb"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-snow/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "fb3b3c08ac7db25ffb0bec6dd2b366b8d64b0dfc909d9428ec39f89b74e3f7ed"
+  },
+  {
+   "asset": "ground/layer/variant-plains-meadow-natural-v02/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "8417d56c4a8cc2cb30c10031888ea50c37bd9de650177cc2afcaead49f324c82"
+  },
+  {
+   "asset": "ground/layer/variant-plains-vau-grass-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "b639982840e0ff98afaf88505bab627e25330052e3f9478f800fb2d2863b1ebe"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-root-soil-v01/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "eeedd39cb37bf7512ccae1d142531c7c4e171c485be77d1a62782049c456918f"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-highwood/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "1471280af47b28dfa4e7a3380527cc7603292d6b34705228f320e358b396635d"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-leaf-litter-v01/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "8cb19cc2f79f7bfbfa8c6e731fbf8675dccd3d560f4bcb6c341cf6cb93d3c5c5"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-snow/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "d9c8e541c7742da0d224b3ebaecbea81e4b65c1e3a7586676df6096bda4d339f"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-plains/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "2e099846ef0b4a5813fc5019fdbe32f879f02cf6ec83a2ad9e6b9d28d36d07eb"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-nave/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "28e3079b494b17711733cc721087cec92f6f6f669923d791fab91016c96325a4"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-photo-woods-moss-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "377149f0456e9c9d3253a6e7261ada6ef428f4d106a9817ad4c65743c0c0e5d0"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-ash-litter-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "3aa4bd4d158ab36f99adb80c80b102ab69199b556c23185cf9bfdbdd2f990298"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-crossing-root-soil-v01/rough.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "e166a290be0bcb057584974eef234a17e88cc3e395e5ba9adab8435b35f9b0fd"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-root-soil-v01/normal.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "eeedd39cb37bf7512ccae1d142531c7c4e171c485be77d1a62782049c456918f"
+  },
+  {
+   "asset": "ground/layer/variant-wisp-forest-ash-litter-v01/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "3aa4bd4d158ab36f99adb80c80b102ab69199b556c23185cf9bfdbdd2f990298"
+  },
+  {
+   "asset": "ground/layer/random-encounter-v01-woods/color.tex",
+   "source": "build\\ground\\ground-v89-cemiterio-watchtower-panoramas-v01.pak",
+   "storedSha256": "1471280af47b28dfa4e7a3380527cc7603292d6b34705228f320e358b396635d"
+  }
+ ]
+}

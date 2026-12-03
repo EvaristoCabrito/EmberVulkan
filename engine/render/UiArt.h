@@ -153,6 +153,12 @@ inline const char* classicBriefArt(const std::string& id) {
 // encounters that look alike, the two merchants' old backgrounds, else the one shared random-encounter picture.
 inline std::filesystem::path briefArtFile(const std::string& id, const std::filesystem::path& /*artRoot, unused: kept for the callers*/) {
   static const std::pair<const char*, const char*> kOwn[] = {
+      // Wisp revisions keep the original briefing artwork, independently of panorama selection.
+      {"wisp-forest", "content/briefings/brief-wisp-forest.jpg"},
+      {"wisp-forest-2", "content/briefings/brief-wisp-forest.jpg"},
+      {"wisp-forest-revisited", "content/briefings/brief-wisp-forest.jpg"},
+      {"wisp-forest-revisited-v02", "content/briefings/brief-wisp-forest.jpg"},
+      {"wisp-forest-revisited-v03", "content/briefings/brief-wisp-forest.jpg"},
       {"mordavian-woods", "content/briefings/brief-mordavian-woods-v01.png"},
       {"mordavian-woods-floor-1", "content/briefings/brief-mordavian-woods-floor-1-v01.png"},
       {"mordavian-woods-floor-2", "content/briefings/brief-mordavian-woods-floor-2-v01.png"},
