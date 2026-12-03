@@ -2222,6 +2222,16 @@ class MapStage final : public Stage {
     ImGui::Begin(tr("Escolhas", "Choices").c_str(), nullptr, ImGuiWindowFlags_AlwaysAutoResize | ImGuiWindowFlags_NoFocusOnAppearing);
     ImGui::PushFont(nullptr, 16.0f);  // 24 px at 1080 (the UI canvas is zoomed: DebugUi::kUiHeight)
     ImGui::PushItemWidth(150.0f);
+    {
+      auto& prefs = gamePrefs();
+      int enabled = prefs.combatCinematicCamera ? 1 : 0;
+      const std::string labels[2] = {tr("Desligada", "Off"), tr("Ligada", "On")};
+      if (dropdown(tr("Câmera cinematográfica do combate", "Cinematic combat camera").c_str(), enabled, 2,
+                   [&](int i) { return labels[i]; })) {
+        prefs.combatCinematicCamera = enabled != 0;
+        prefs.save();
+      }
+    }
     if (!poseChoices_.empty())
       dropdown(tr("Animação", "Animation").c_str(), poseChoice_, static_cast<int>(poseChoices_.size()), [this](int i) { return poseChoices_[static_cast<size_t>(i)].second; });
     {
