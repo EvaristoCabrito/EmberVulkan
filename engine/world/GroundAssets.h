@@ -101,6 +101,8 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     // Family mausoleums receive pale worn marble; the flooded chapel and reservoir receive cold wet stone.
     {"cemiterio-mausoleum-makeover-v01", "nave", "ember-cemiterio-mausoleum-nave-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},
     {"cemiterio-mausoleum-makeover-v01", "ruins", "ember-cemiterio-mausoleum-ruins-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},
+    {"cemiterio-mausoleum-expanded-v01", "nave", "ember-mausoleum-expanded-nave-v01", "content/backdrops/cemiterio-mausoleu-expanded-ground-v01.png", 4.8f, true},
+    {"cemiterio-mausoleum-expanded-v01", "ruins", "ember-mausoleum-expanded-ruins-v01", "content/backdrops/cemiterio-mausoleu-expanded-ground-v01.png", 4.8f, true},
     {"cemiterio-ruins-makeover-v01", "nave", "ember-cemiterio-flooded-nave-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
     {"cemiterio-ruins-makeover-v01", "ruins", "ember-cemiterio-flooded-ruins-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
     {"cemiterio-ruins-makeover-v01", "water", "ember-cemiterio-flooded-water-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
