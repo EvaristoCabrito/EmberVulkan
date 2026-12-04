@@ -16,6 +16,12 @@ _zstd.ZSTD_isError.argtypes=[ctypes.c_size_t];_zstd.ZSTD_isError.restype=ctypes.
 def status(**fields):
     (HERE/'publication-status.json').write_text(json.dumps(fields,indent=2),encoding='utf-8')
 
+def review_allows_activation():
+    d=read(HERE/'review-decision.json')
+    return (d['decision'] in ['approved_reference','approved_full_sequence']
+            and d.get('approvedReference')=='gold-core-test-r07/dark-25.png'
+            and d.get('runtimeActivationAllowedAfterPackage') is True)
+
 def exclusive_reader(path):
     import msvcrt
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
@@ -89,7 +95,7 @@ def main():
     assert (HERE/'assets-commit.json').exists() and (HERE/'pending-package-proof.json').exists()
     required=read(HERE/'pending-package-proof.json')['requiredClips']
     while True:
-        if read(HERE/'review-decision.json')['decision'] not in ['approved_reference','approved_full_sequence']:
+        if not review_allows_activation():
             status(stage='awaiting_new_review_not_published',cookedByThisTask=False)
             return
         try:proof=package_proof(required)
@@ -99,7 +105,7 @@ def main():
         if '--once' in sys.argv:return
         time.sleep(30)
     compiled_wiring();rows=read(HERE/'pending-pose-rows.json')
-    assert read(HERE/'review-decision.json')['decision'] in ['approved_reference','approved_full_sequence']
+    assert review_allows_activation()
     def activate_roster(d):
         h=next(x for x in d['heroes'] if x['key']=='kael')
         for row in rows:
