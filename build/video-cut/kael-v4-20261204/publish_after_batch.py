@@ -54,11 +54,20 @@ def commit_activation():
             if old is None:d['sets'].append(row)
             else:old.clear();old.update(row)
         return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
-    return commit('Activate reviewed Kael V4 idle after batch package verification',{'content/sprite-overrides.json':registry})
+    def canonical(data):
+        d=json.loads(data);pending=read(HERE/'pending-idle.json')
+        idle=next(p for p in d['poses'] if p['pose']=='idle')
+        assert idle in [pending['before'],pending['after']]
+        idle.clear();idle.update(pending['after'])
+        return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
+    return commit('Activate reviewed Kael V4 idle after batch package verification',
+                  {'content/sprite-overrides.json':registry,'content/data/kael-v4-poses.json':canonical})
 def main():
     while True:
         if not (HERE/'visual-review.json').exists():
             status('waiting_for_complete_visual_review');time.sleep(30);continue
+        if not (HERE/'assets-commit.json').exists():
+            status('waiting_for_verified_assets_commit');time.sleep(30);continue
         review=read(HERE/'visual-review.json');assert review.get('passed') is True
         required=read(HERE/'pending-package-proof.json')['requiredClips']
         try:proof=package_proof(required)
@@ -74,6 +83,11 @@ def main():
         allowed=copy.deepcopy(pending['before']);allowed.update(sharedFrameZero=True,frameZeroIn=True,frameZeroOut=True)
         assert idle in [pending['before'],pending['after'],allowed],'Preserve a newer idle'
         idle.clear();idle.update(pending['after'])
+    def active_poses(d):
+        idle=next(p for p in d['poses'] if p['pose']=='idle')
+        assert idle in [pending['before'],pending['after']],'Preserve a newer canonical V4 idle'
+        idle.clear();idle.update(pending['after'])
+    atomic(ROOT/'content/data/kael-v4-poses.json',active_poses)
     atomic(ROOT/'build/scenes/roster.json',activate)
     def registry(d):
         for row in entries():

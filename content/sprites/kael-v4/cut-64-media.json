@@ -1,7 +1,7 @@
 {
  "about": "Kael V4 main slot. Complete new FrameZeroIdle; all other actions inherited unchanged from the frozen V1.",
  "set": "kael-v4-64-media",
- "version": "64-media-r01",
+ "version": "media64-r01",
  "figureUnits": 2.58,
  "preserveSourceColor": true,
  "edgeKey": true,

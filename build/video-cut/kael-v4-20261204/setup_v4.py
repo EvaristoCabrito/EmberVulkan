@@ -34,6 +34,12 @@ def json_change(data,kind):
         existing=next((x for x in d.get('reuse',[]) if 'kaelV1' in x.get('heroes',[])),None)
         if existing is None:d.setdefault('reuse',[]).append(ru)
         else:existing.update(ru)
+        v4=dict(heroes=['kael'],poses='content/data/kael-v4-poses.json',
+                newHero=dict(name='Kael',group='hero',sprite='kaelFinal',reversed=True,classId='vanguard'),
+                why='V4 main slot starts from all frozen V1 moves. Its canonical pose file changes only the poses the user requests, as Isolde V3.')
+        existing=next((x for x in d.get('reuse',[]) if x.get('heroes')==['kael']),None)
+        if existing is None:d.setdefault('reuse',[]).append(v4)
+        else:existing.update(v4)
     return (json.dumps(d,ensure_ascii=False,indent=None if kind in ['world','catalog'] else 2 if kind=='rules' else 1)+'\n').encode()
 JSON_FILES={'content/ember-classes.json':'classes','content/hero-portraits.json':'portraits',
             'content/data/battle-rules.json':'rules','content/data/overworld.json':'world',
@@ -58,6 +64,8 @@ def code_change(data,kind):
 CODE_FILES={'engine/world/Overworld.h':'party','apps/sandbox/CampaignUi.h':'reserve','apps/sandbox/OverworldStage.h':'class'}
 def main():
     frozen=read(ROOT/'content/data/kael-v1-frozen-20261204.json')
+    current=ROOT/'content/data/kael-v4-poses.json'
+    if not current.exists():put(current,dict(about='Kael V4: all V1 moves inherited; only explicitly requested poses are replaced here.',poses=copy.deepcopy(frozen['poses'])))
     roster=read(ROOT/'build/scenes/roster.json');original=next(h for h in roster['heroes'] if h['key']=='kael')
     assert original==frozen['hero'],'Preserve a newer Kael; review baseline first'
     old=copy.deepcopy(frozen['hero']);old.update(key='kaelV1',name='Kael V1')
@@ -79,7 +87,7 @@ def main():
     for filename,suffix,count in [('cut.json','',None),('cut-64-media.json','64-media',64),('cut-36-media.json','36-media',36)]:
         d=copy.deepcopy(spec)
         if suffix:
-            d.update(set='kael-v4-'+suffix,version=suffix+'-r01',frameCount=count,result='cut-result-'+suffix+'.json')
+            d.update(set='kael-v4-'+suffix,version='media'+str(count)+'-r01',frameCount=count,result='cut-result-'+suffix+'.json')
             d['clips'][0]['scaleTo']=610
         p=folder/filename
         if not p.exists():put(p,d)

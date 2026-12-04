@@ -97,6 +97,20 @@
     "classId": "vanguard"
    },
    "why": "User: freeze current Kael as V1; V4 uses the main Kael slot and inherits every other V1 movement."
+  },
+  {
+   "heroes": [
+    "kael"
+   ],
+   "poses": "content/data/kael-v4-poses.json",
+   "newHero": {
+    "name": "Kael",
+    "group": "hero",
+    "sprite": "kaelFinal",
+    "reversed": true,
+    "classId": "vanguard"
+   },
+   "why": "V4 main slot starts from all frozen V1 moves. Its canonical pose file changes only the poses the user requests, as Isolde V3."
   }
  ],
  "speed": [

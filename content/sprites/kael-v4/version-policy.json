@@ -8,5 +8,7 @@
  "inheritAllOtherV1Moves": true,
  "futureChangesTarget": "V4 only",
  "firstReplacement": "KaelFrameZeroIdle.mp4",
- "preserveSourceColors": true
+ "preserveSourceColors": true,
+ "activePoses": "content/data/kael-v4-poses.json",
+ "preserveInheritedPosesOnEveryApply": true
 }
