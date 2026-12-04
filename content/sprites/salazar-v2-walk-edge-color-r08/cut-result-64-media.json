@@ -1,0 +1,87 @@
+{
+ "clips": {
+  "move-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarWalkLeft.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 976,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.07872,
+     0.10049
+    ],
+    "after": [
+     0.08785,
+     0.088
+    ],
+    "seamAfter": 8.9e-05,
+    "neighbourMaxAfter": 7.4e-05
+   },
+   "keepLoopFrames": true,
+   "frameCountFrom": 143,
+   "figurePx": 904.0,
+   "postOutputLight": {
+    "method": "scalar linear exposure on 8-bit output",
+    "gain": [
+     0.98433094,
+     1.0215564
+    ],
+    "before": [
+     0.08358233,
+     0.08674801
+    ],
+    "target": 0.08536791
+   },
+   "scaledTo": 609.7,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    433,
+    632
+   ],
+   "crop": [
+    3,
+    3,
+    426,
+    626
+   ],
+   "box": {
+    "w": 1.8422,
+    "h": 2.68884,
+    "foot": 0.03374
+   },
+   "pattern": "content/sprites/salazar-v2-walk-edge-color-r08/move-left-r08-64-media/move-left-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 64,
+    "seam": 0.887,
+    "light": 0.173,
+    "position": [
+     1.12,
+     5.13
+    ]
+   },
+   "edgeColorOnly": {
+    "sourcePattern": "content/sprites/salazar-v2-new-20261203-r06/move-left-media64-r06/move-left-{}.png",
+    "alphaIdenticalEveryFrame": true,
+    "opaquePixelsIdenticalEveryFrame": true,
+    "geometryTimingOrderIdentical": true,
+    "changedPixelsRange": [
+     526,
+     1194
+    ],
+    "recipe": "color_recipe.py",
+    "method": "video_sprite.edge_from_figure as color reference only; continuously limited pale-edge RGB reduction; no alpha change, no new bright pixels, no temporal blending; face/hair/hands excluded"
+   }
+  }
+ }
+}
