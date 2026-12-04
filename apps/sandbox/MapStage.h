@@ -13189,11 +13189,16 @@ class MapStage final : public Stage {
         // attack ?"): his shield raised (the human's "block", the werewolf's "defend"), in any form; a plain miss only (not an illusion
         // taking the blow), and never over his own fall. Kael the same (the user, 2026-12-02: KaelSwordGuard, "his guard when someone
         // misses"): his "block", the sword's deflect
-        if (e.text.empty() && e.unit < battle_->units().size() &&
-            (battle_->units()[e.unit].name == "Garam" || battle_->units()[e.unit].name == "Kael") && battle_->units()[e.unit].alive &&
-            unitShot_[u].pose != "death") {
-          const char* guard = hasPose(u, "block") ? "block" : hasPose(u, "defend") ? "defend" : nullptr;
-          if (guard) playUnitShot(u, {guard, now_, false, kClipRate});
+        if (e.text.empty() && e.unit < battle_->units().size() && battle_->units()[e.unit].alive && unitShot_[u].pose != "death") {
+          const auto* entry = u < unitCatalog_.size() ? unitCatalog_[u] : nullptr;
+          const auto* guard = entry ? entry->missReaction() : nullptr;
+          // Preserve the existing guards; new reactions opt in through pose data.
+          if (!guard && entry && (battle_->units()[e.unit].name == "Garam" || battle_->units()[e.unit].name == "Kael"))
+            guard = entry->find("block") ? entry->find("block") : entry->find("defend");
+          if (guard) {
+            playUnitShot(u, {guard->pose, now_, false, kClipRate});
+            if (guard->onMiss && exchange_) exchange_->end = std::max(exchange_->end, queuedShotEnd(u).first);
+          }
         }
         continue;
       }

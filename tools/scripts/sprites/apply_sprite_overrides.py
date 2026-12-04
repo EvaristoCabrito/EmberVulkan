@@ -358,6 +358,10 @@ def main():
             p.pop("bodyShift", None)  # Ember's per-frame shift belonged to its own art
             p.pop("impact", None)
             p.pop("release", None)
+            if pose in st.get("onMiss", []):
+                fields["onMiss"] = True
+            else:
+                p.pop("onMiss", None)
             # the copies' marks are made again by their own entries, listed after this set (a copy no longer in use leaves none)
             p.pop("medium", None)
             p.pop("light", None)

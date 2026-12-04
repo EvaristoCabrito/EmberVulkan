@@ -120,6 +120,8 @@ struct HeroPose {
   // A cutscene-only pose (an emote; the user, 2026-11-12: "This emote will not load during combat, only during cutscenes"): cooked
   // in the "cutscene" pack, never pinned with a fight's characters, streamed in by a cutscene whose "pose" steps play it.
   bool cutscene = false;
+  // Explicit opt-in: play this complete reaction when an attack misses the unit.
+  bool onMiss = false;
   // The idle restarts from its first frame each time the unit comes back to it from anything else (the user, 2026-11-26: the
   // "return to frame 0 rule for Isolde and Neera only"); set on the idle pose by the set's "idleFromZero". False = the map's clock.
   bool fromZero = false;
@@ -155,6 +157,7 @@ struct Hero {
   bool reversed = false;     // drawn facing left (Ember UnitActor.drawnReversed)
   std::vector<HeroPose> poses;
   const HeroPose* find(const std::string& pose) const;
+  const HeroPose* missReaction() const;
 };
 std::optional<std::vector<Hero>> loadHeroes(const std::filesystem::path& heroesJson);
 

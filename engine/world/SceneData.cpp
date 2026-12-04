@@ -160,6 +160,12 @@ const HeroPose* Hero::find(const std::string& pose) const {
   return nullptr;
 }
 
+const HeroPose* Hero::missReaction() const {
+  for (const HeroPose& p : poses)
+    if (p.onMiss && !p.pace.empty()) return &p;
+  return nullptr;
+}
+
 std::optional<std::vector<Hero>> loadHeroes(const std::filesystem::path& heroesJson) {
   std::ifstream in(heroesJson, std::ios::binary);
   const json j = in ? json::parse(in, nullptr, false) : json();
@@ -203,6 +209,7 @@ std::optional<std::vector<Hero>> loadHeroes(const std::filesystem::path& heroesJ
       q.lightStep = static_cast<int>(num(p, "lightStep", 0));
       if (p.contains("cinema") && p["cinema"].is_string()) q.cinema = p["cinema"].get<std::string>();
       q.cutscene = flag(p, "cutscene");
+      q.onMiss = flag(p, "onMiss");
       q.fromZero = flag(p, "fromZero");
       q.frameZeroIn = flag(p, "sharedFrameZero") || flag(p, "frameZeroIn");
       q.frameZeroOut = flag(p, "sharedFrameZero") || flag(p, "frameZeroOut");
