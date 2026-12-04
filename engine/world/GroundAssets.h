@@ -103,6 +103,8 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"cemiterio-crypt-expanded-v01", "column", "ember-forgotten-crypt-column-v01", "content/ground/cemiterio-cripta-expanded-rubble-v01.png", 3.5f, true},
     {"cemiterio-deep-vestibule-v01", "nave", "ember-deep-vestibule-floor-v01", "content/backdrops/cemiterio-deep-vestibule-floor-v01.png", 4.2f, true},
     {"cemiterio-deep-vestibule-v01", "ruins", "ember-deep-vestibule-slabs-v01", "content/ground/cemiterio-deep-vestibule-slabs-v01.png", 3.8f, true},
+    {"cemiterio-deep-vestibule-v02", "nave", "ember-deep-vestibule-floor-v02", "content/backdrops/cemiterio-deep-vestibule-floor-v02.png", 4.2f, true},
+    {"cemiterio-deep-vestibule-v02", "ruins", "ember-deep-vestibule-slabs-v02", "content/ground/cemiterio-deep-vestibule-slabs-v02.png", 3.8f, true},
     // Family mausoleums receive pale worn marble; the flooded chapel and reservoir receive cold wet stone.
     {"cemiterio-mausoleum-makeover-v01", "nave", "ember-cemiterio-mausoleum-nave-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},
     {"cemiterio-mausoleum-makeover-v01", "ruins", "ember-cemiterio-mausoleum-ruins-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},
