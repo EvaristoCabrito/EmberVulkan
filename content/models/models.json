@@ -4992,19 +4992,6 @@
       "triangles": 1512
     },
     {
-      "id": "ember-cemetery-funeral-guardian-relief",
-      "name": "Guardião em relevo",
-      "kit": "cemetery-funeral",
-      "model": "ember-cemetery-funeral-guardian-relief",
-      "file": "/game/ember/cemetery-funeral/guardian-relief-v01.glb",
-      "height": 1.78,
-      "width": 0.84,
-      "footprint": "one",
-      "section": "Cemitério",
-      "blocks": true,
-      "triangles": 1908
-    },
-    {
       "id": "ember-flooded-ruins-broken-arch",
       "name": "Arco desgastado das ruínas",
       "kit": "flooded-ruins",
