@@ -151,10 +151,12 @@ bool BoardGround::buildInto(Geometry& geo, const ember::Board& board) {
   {
     const std::string& set = board.draft().emberTiles;
     const std::string& tileSet = set.empty() ? board.draft().id : set;
+    // The trail shares its elevation material with the Crossing, independent of its ground tiles.
+    const std::string elevationSet = board.draft().id == "deep-ashen-forest" ? "ashen-ground-v01" : tileSet;
     if (const auto side = data.emberGroundLayer.find(tileSet + "|side"); side != data.emberGroundLayer.end()) {
       sideAsset = ember::groundLayerAsset(data.groundLayers[side->second].key, "color");
       useOnOuterWalls = true;
-    } else if (const auto elevation = data.emberGroundLayer.find(tileSet + "|elevation"); elevation != data.emberGroundLayer.end()) {
+    } else if (const auto elevation = data.emberGroundLayer.find(elevationSet + "|elevation"); elevation != data.emberGroundLayer.end()) {
       const std::string asset = ember::groundLayerAsset(data.groundLayers[elevation->second].key, "color");
       if (!assets_.name(ember::assetId(asset)).empty()) sideAsset = asset;
     }
