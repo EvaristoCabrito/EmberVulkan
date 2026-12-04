@@ -103,6 +103,8 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"cemiterio-mausoleum-makeover-v01", "ruins", "ember-cemiterio-mausoleum-ruins-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},
     {"cemiterio-mausoleum-expanded-v01", "nave", "ember-mausoleum-expanded-nave-v01", "content/backdrops/cemiterio-mausoleu-expanded-ground-v01.png", 4.8f, true},
     {"cemiterio-mausoleum-expanded-v01", "ruins", "ember-mausoleum-expanded-ruins-v01", "content/backdrops/cemiterio-mausoleu-expanded-ground-v01.png", 4.8f, true},
+    {"cemiterio-mausoleum-expanded-v02", "nave", "ember-mausoleum-nave-flags-v01", "content/backdrops/cemiterio-mausoleu-nave-flags-v01.png", 5.0f, true},
+    {"cemiterio-mausoleum-expanded-v02", "ruins", "ember-mausoleum-ruins-flags-v01", "content/ground/cemiterio-mausoleu-ruins-flags-v01.png", 4.0f, true},
     {"cemiterio-ruins-makeover-v01", "nave", "ember-cemiterio-flooded-nave-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
     {"cemiterio-ruins-makeover-v01", "ruins", "ember-cemiterio-flooded-ruins-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
     {"cemiterio-ruins-makeover-v01", "water", "ember-cemiterio-flooded-water-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},

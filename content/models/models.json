@@ -4886,6 +4886,45 @@
       "section": "Madeira Morta",
       "blocks": true,
       "triangles": 1946
+    },
+    {
+      "id": "ember-mausoleum-ancestral-sarcophagus",
+      "name": "Sarcófago ancestral",
+      "kit": "mausoleum",
+      "model": "ember-mausoleum-ancestral-sarcophagus",
+      "file": "/game/ember/mausoleum/ancestral-sarcophagus-v01.glb",
+      "height": 0.895,
+      "width": 1.58,
+      "footprint": "one",
+      "section": "Mausoleu",
+      "blocks": true,
+      "triangles": 1836
+    },
+    {
+      "id": "ember-mausoleum-stone-urn",
+      "name": "Urna funerária de pedra",
+      "kit": "mausoleum",
+      "model": "ember-mausoleum-stone-urn",
+      "file": "/game/ember/mausoleum/stone-urn-v01.glb",
+      "height": 1.1,
+      "width": 0.72,
+      "footprint": "one",
+      "section": "Mausoleu",
+      "blocks": true,
+      "triangles": 1996
+    },
+    {
+      "id": "ember-mausoleum-family-stele",
+      "name": "Estela de família",
+      "kit": "mausoleum",
+      "model": "ember-mausoleum-family-stele",
+      "file": "/game/ember/mausoleum/family-stele-v01.glb",
+      "height": 1.35,
+      "width": 0.9,
+      "footprint": "one",
+      "section": "Mausoleu",
+      "blocks": true,
+      "triangles": 864
     }
   ]
 }
