@@ -5369,6 +5369,68 @@
     "move-up": "field",
     "move-down": "field"
    }
+  },
+  {
+   "set": "salazar-v2-walks-r04",
+   "version": "r04-walks",
+   "cut": "content/sprites/salazar-v2-walks-r04/cut.json",
+   "packs": {
+    "move": "field",
+    "move-left": "field"
+   },
+   "hero": "salazar",
+   "poses": {
+    "walk": "move",
+    "walkLeft": "move-left"
+   },
+   "labels": {
+    "walk": "Andar",
+    "walkLeft": "Andar ←"
+   },
+   "strides": {
+    "move": 1.0,
+    "move-left": 1.0
+   },
+   "why": "Right walk loop corrected after user reported turning at end. Other Salazar poses preserved."
+  },
+  {
+   "set": "salazar-v2-walks-r04-64-media",
+   "version": "media64-r04-walks",
+   "cut": "content/sprites/salazar-v2-walks-r04/cut-64-media.json",
+   "packs": {
+    "move": "field",
+    "move-left": "field"
+   },
+   "mediumOf": {
+    "hero": "salazar",
+    "set": "salazar-v2-walks-r04"
+   }
+  },
+  {
+   "set": "salazar-v2-walks-r04-36-media",
+   "version": "media36-r04-walks",
+   "cut": "content/sprites/salazar-v2-walks-r04/cut-36-media.json",
+   "packs": {
+    "move": "field",
+    "move-left": "field"
+   },
+   "lightOf": {
+    "hero": "salazar",
+    "set": "salazar-v2-walks-r04"
+   }
+  },
+  {
+   "set": "salazar-v2-walks-r04-cine-media",
+   "version": "cine-r04-walks",
+   "cut": "content/sprites/salazar-v2-walks-r04/cut-cine-media.json",
+   "packs": {
+    "move": "field",
+    "move-left": "field"
+   },
+   "cinemaOf": {
+    "hero": "salazar",
+    "set": "salazar-v2-walks-r04"
+   }
   }
  ],
  "clips": [

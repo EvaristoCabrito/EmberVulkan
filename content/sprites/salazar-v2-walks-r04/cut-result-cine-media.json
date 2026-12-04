@@ -1,0 +1,135 @@
+{
+ "clips": {
+  "move": {
+   "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+   "first": 36,
+   "last": 78,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 36,
+   "loopLast": 78,
+   "seamSteps": NaN,
+   "bootRow": 989,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.07285,
+     0.09096
+    ],
+    "after": [
+     0.08085,
+     0.08108
+    ],
+    "seamAfter": 2.6e-05,
+    "neighbourMaxAfter": 6.9e-05
+   },
+   "figurePx": 906.0,
+   "scaledTo": 609.8,
+   "frames": 43,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    420,
+    628
+   ],
+   "crop": [
+    3,
+    5,
+    414,
+    620
+   ],
+   "box": {
+    "w": 1.7866,
+    "h": 2.67139,
+    "foot": 0.01362
+   },
+   "pattern": "content/sprites/salazar-v2-walks-r04/move-cine-media-r04-post-light/move-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 43,
+    "seam": 0.827,
+    "light": 0.559,
+    "position": [
+     2.2,
+     3.27
+    ]
+   },
+   "postReduceLight": {
+    "method": "scalar linear exposure after reduction, 8-bit aware",
+    "gain": [
+     0.98777909,
+     1.02350751
+    ],
+    "before": [
+     0.07717773,
+     0.07994391
+    ],
+    "target": 0.07895151,
+    "sourcePattern": "content/sprites/salazar-v2-right-loop-r03/move-cine-r03-right-loop/move-{}.png"
+   }
+  },
+  "move-left": {
+   "video": "Attachments/Salazar V2/SalazarWalkleft.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 982,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 909.0,
+   "scaledTo": 609.6,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    473,
+    627
+   ],
+   "crop": [
+    3,
+    3,
+    467,
+    621
+   ],
+   "box": {
+    "w": 2.01185,
+    "h": 2.66687,
+    "foot": 0.01927
+   },
+   "pattern": "content/sprites/salazar-v2-walks-r04/move-left-cine-media-r04-post-light/move-left-{}.png",
+   "postReduceLight": {
+    "method": "scalar linear exposure after reduction, 8-bit aware",
+    "gain": [
+     0.86136496,
+     1.14214563
+    ],
+    "before": [
+     0.07553897,
+     0.0999283
+    ],
+    "target": 0.08608734,
+    "sourcePattern": "content/sprites/salazar-v2/move-left-cine-r02/move-left-{}.png"
+   },
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda",
+     "salto de posição"
+    ],
+    "frames": 143,
+    "seam": 3.629,
+    "light": 0.407,
+    "position": [
+     21.73,
+     3.43
+    ]
+   }
+  }
+ }
+}
