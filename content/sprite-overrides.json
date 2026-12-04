@@ -5631,6 +5631,132 @@
     "hero": "salazar",
     "set": "salazar-v2-walks-r04"
    }
+  },
+  {
+   "turnRate": 3.26,
+   "centerIdle": true,
+   "idleFromZero": true,
+   "idleFromZeroWhy": "the user, 2026-11-29: \"can we activate the return to frame zero rule for all MCs ? but Kael\"",
+   "hero": "salazar",
+   "labels": {
+    "idle": "Parado",
+    "attack": "Atacar",
+    "cast": "Conjurar",
+    "heal": "Curar",
+    "castHoly": "Conjurar (sagrado)",
+    "emote01": "SalazarEmote01",
+    "hit": "Dano",
+    "death": "Morte",
+    "walkUp": "Andar (costas)",
+    "walkDown": "Andar (frente)",
+    "walk": "Andar",
+    "walkDownLeft": "Andar (diagonal esquerda)",
+    "walkLeft": "Andar (esquerda)",
+    "turnBack": "Virar de costas",
+    "castBack": "Conjurar de costas"
+   },
+   "set": "salazar-v2-source-colors-r09",
+   "version": "r09-source-colors",
+   "cut": "content/sprites/salazar-v2-source-colors-r09/cut.json",
+   "poses": {
+    "idle": "base",
+    "attack": "atk",
+    "cast": "cast",
+    "heal": "heal",
+    "castHoly": "holy-bolt",
+    "emote01": "emote01",
+    "hit": "hit",
+    "death": "death",
+    "walkUp": "move-up",
+    "walkDown": "move-down",
+    "walk": "move",
+    "walkDownLeft": "move-down-left",
+    "walkLeft": "move-left",
+    "turnBack": "turn-back",
+    "castBack": "cast-back",
+    "castBackLoop": "cast-back-loop",
+    "block": "block"
+   },
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field",
+    "block": "field"
+   },
+   "strides": {
+    "move-up": 1.0,
+    "move-down": 1.0,
+    "move": 1.0,
+    "move-down-left": 1.0,
+    "move-left": 2.5
+   },
+   "onMiss": [
+    "block"
+   ],
+   "preserveSourceColor": true,
+   "why": "User, 2026-12-04: remove color correction from ALL Salazar video animations. Original photographic source RGB retained, no matching or normalization. Full new left walk and full defense on misses also requested. Existing behavior/timing and live physical scale preserved.",
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "salazar-v2-source-colors-r09-64-media",
+   "version": "r09-source-colors",
+   "cut": "content/sprites/salazar-v2-source-colors-r09/cut-64-media.json",
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field",
+    "block": "field"
+   },
+   "mediumOf": {
+    "hero": "salazar",
+    "set": "salazar-v2-source-colors-r09"
+   },
+   "preserveSourceColor": true
+  },
+  {
+   "set": "salazar-v2-source-colors-r09-36-media",
+   "version": "r09-source-colors",
+   "cut": "content/sprites/salazar-v2-source-colors-r09/cut-36-media.json",
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field",
+    "block": "field"
+   },
+   "lightOf": {
+    "hero": "salazar",
+    "set": "salazar-v2-source-colors-r09"
+   },
+   "preserveSourceColor": true
+  },
+  {
+   "set": "salazar-v2-source-colors-r09-cine-media",
+   "version": "r09-source-colors",
+   "cut": "content/sprites/salazar-v2-source-colors-r09/cut-cine-media.json",
+   "packs": {
+    "base": "field",
+    "move": "field",
+    "move-left": "field",
+    "move-up": "field",
+    "move-down": "field",
+    "move-down-left": "field",
+    "block": "field"
+   },
+   "cinemaOf": {
+    "hero": "salazar",
+    "set": "salazar-v2-source-colors-r09"
+   },
+   "preserveSourceColor": true
   }
  ],
  "clips": [

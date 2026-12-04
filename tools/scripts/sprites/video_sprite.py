@@ -802,6 +802,20 @@ def main():
     a = ap.parse_args()
     spec_path = os.path.abspath(a.spec)
     spec = json.load(open(spec_path, encoding="utf-8"))
+    if spec.get("preserveSourceColor"):
+        # Explicit source-color policy: never reintroduce a discarded treatment.
+        color_fields = ("colorMatch", "exposure", "flatHair", "flatRegions", "hairMatch")
+        flags = ("flatLight", "postReduceLight", "postOutputLight")
+        bad = [key for key in color_fields if key in spec]
+        bad += [key for key in flags if spec.get(key)]
+        if spec.get("light"):
+            bad.append("light")
+        for clip in spec["clips"]:
+            bad += [f"{clip['clip']}.{key}" for key in color_fields if key in clip]
+            bad += [f"{clip['clip']}.{key}" for key in flags if clip.get(key)]
+            clip["flatLight"] = False  # the seamless walk procedure must not normalize its colors
+        if bad:
+            raise SystemExit("preserveSourceColor forbids color correction: " + ", ".join(bad))
     here = os.path.dirname(spec_path)
     only = set(filter(None, a.only.split(",")))
     result_path = os.path.join(here, spec.get("result", "cut-result.json"))  # a second set from the same frames writes its own
@@ -1272,7 +1286,10 @@ def main():
         # colour, a quarter size). Pingpong / zeroFrame / there-and-back clips are built to turn on their ends and are not touched.
         is_loop = c.get("mode") == "loop" and not any(k in c for k in ("zeroFrame", "pingPongFromLast", "thereAndBack"))
         shared_zero_out = bool(c.get("sharedFrameZero") or c.get("frameZeroOut"))
-        if is_loop and not shared_zero_out and len(frames) > 3:
+        keep_loop_frames = bool(c.get("keepLoopFrames"))
+        if keep_loop_frames:
+            info["keepLoopFrames"] = True
+        if is_loop and not keep_loop_frames and not shared_zero_out and len(frames) > 3:
             def small(f):
                 g = f[::4, ::4].astype(np.float32)
                 return g[..., :3] * (g[..., 3:] / 255.0)

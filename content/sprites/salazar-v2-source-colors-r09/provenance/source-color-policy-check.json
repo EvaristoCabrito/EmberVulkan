@@ -1,0 +1,6 @@
+{
+ "matchingSkippedWithoutWriting": true,
+ "invalidColorTreatmentRejectedBeforeFrames": true,
+ "matchingOutput": "C:\\EmberEngineB\\content\\sprites\\salazar-v2-source-colors-r09\\cut.json: preserveSourceColor; original video colors kept, no matching or grade written",
+ "rejection": "preserveSourceColor forbids color correction: probe.exposure"
+}

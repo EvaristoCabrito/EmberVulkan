@@ -1,0 +1,77 @@
+{
+ "idle": {
+  "beforeUnitsPerPixel": 0.0029211787072243346,
+  "afterUnitsPerPixel": 0.002921176470588235,
+  "maxPixelScaleError": 2.236636099418876e-09
+ },
+ "attack": {
+  "beforeUnitsPerPixel": 0.0029146082561078345,
+  "afterUnitsPerPixel": 0.002914611486486486,
+  "maxPixelScaleError": 3.2303786516411914e-09
+ },
+ "cast": {
+  "beforeUnitsPerPixel": 0.002927761953204476,
+  "afterUnitsPerPixel": 0.0029277596741344196,
+  "maxPixelScaleError": 2.27907005637476e-09
+ },
+ "heal": {
+  "beforeUnitsPerPixel": 0.002924468937875752,
+  "afterUnitsPerPixel": 0.002924468937875752,
+  "maxPixelScaleError": 0.0
+ },
+ "castHoly": {
+  "beforeUnitsPerPixel": 0.002924466588511137,
+  "afterUnitsPerPixel": 0.0029244653349001174,
+  "maxPixelScaleError": 1.2536110196789685e-09
+ },
+ "emote01": {
+  "beforeUnitsPerPixel": 0.0029146141732283464,
+  "afterUnitsPerPixel": 0.0029146214511041007,
+  "maxPixelScaleError": 7.2778757543093264e-09
+ },
+ "hit": {
+  "beforeUnitsPerPixel": 0.0029211657559198544,
+  "afterUnitsPerPixel": 0.002921167883211679,
+  "maxPixelScaleError": 2.127291824464972e-09
+ },
+ "death": {
+  "beforeUnitsPerPixel": 0.002921169188445667,
+  "afterUnitsPerPixel": 0.0029211700680272113,
+  "maxPixelScaleError": 8.795815443184141e-10
+ },
+ "walkUp": {
+  "beforeUnitsPerPixel": 0.002716225680933852,
+  "afterUnitsPerPixel": 0.002716225680933852,
+  "maxPixelScaleError": 0.0
+ },
+ "walkDown": {
+  "beforeUnitsPerPixel": 0.0027162386980108502,
+  "afterUnitsPerPixel": 0.0027162386980108502,
+  "maxPixelScaleError": 0.0
+ },
+ "walk": {
+  "beforeUnitsPerPixel": 0.002863141025641026,
+  "afterUnitsPerPixel": 0.002863141025641026,
+  "maxPixelScaleError": 0.0
+ },
+ "walkDownLeft": {
+  "beforeUnitsPerPixel": 0.002857450980392157,
+  "afterUnitsPerPixel": 0.002857450980392157,
+  "maxPixelScaleError": 0.0
+ },
+ "turnBack": {
+  "beforeUnitsPerPixel": 0.0028012928348909658,
+  "afterUnitsPerPixel": 0.0028012908242612752,
+  "maxPixelScaleError": 2.0106296905186838e-09
+ },
+ "castBack": {
+  "beforeUnitsPerPixel": 0.0028012912482065994,
+  "afterUnitsPerPixel": 0.002801287726358149,
+  "maxPixelScaleError": 3.521848450458581e-09
+ },
+ "castBackLoop": {
+  "beforeUnitsPerPixel": 0.0027832588454376164,
+  "afterUnitsPerPixel": 0.0027832588454376164,
+  "maxPixelScaleError": 0.0
+ }
+}

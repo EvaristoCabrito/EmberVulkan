@@ -122,6 +122,9 @@ def main():
     a = ap.parse_args()
     spec_path = os.path.abspath(a.spec)
     spec = json.load(open(spec_path, encoding="utf-8"))
+    if spec.get("preserveSourceColor"):
+        print(f"{spec_path}: preserveSourceColor; original video colors kept, no matching or grade written")
+        return
     light = spec["light"]
     ref_src, ref_frames = light["reference"].split(" ")
     ref = solid_pixels(os.path.join(ROOT, ref_src), ranges(ref_frames))

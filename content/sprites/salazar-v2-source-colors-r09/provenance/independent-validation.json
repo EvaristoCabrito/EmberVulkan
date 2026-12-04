@@ -1,0 +1,127 @@
+{
+ "clips": {
+  "move-left": {
+   "frames": 143,
+   "durationSeconds": 5.958333333333333,
+   "opaqueSourcePixelsExact": 33744747,
+   "alphaReference": "original source matte",
+   "peakFrame": 3
+  },
+  "base": {
+   "frames": 143,
+   "durationSeconds": 5.958333333333333,
+   "opaqueSourcePixelsExact": 35522300,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 85
+  },
+  "atk": {
+   "frames": 120,
+   "durationSeconds": 5.0,
+   "opaqueSourcePixelsExact": 29635609,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 43
+  },
+  "cast": {
+   "frames": 143,
+   "durationSeconds": 5.958333333333333,
+   "opaqueSourcePixelsExact": 30785040,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 99
+  },
+  "heal": {
+   "frames": 120,
+   "durationSeconds": 5.0,
+   "opaqueSourcePixelsExact": 28329267,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 117
+  },
+  "holy-bolt": {
+   "frames": 120,
+   "durationSeconds": 5.0,
+   "opaqueSourcePixelsExact": 26941928,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 99
+  },
+  "emote01": {
+   "frames": 120,
+   "durationSeconds": 5.0,
+   "opaqueSourcePixelsExact": 30550484,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 56
+  },
+  "hit": {
+   "frames": 94,
+   "durationSeconds": 3.9166666666666665,
+   "opaqueSourcePixelsExact": 23040793,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 61
+  },
+  "death": {
+   "frames": 144,
+   "durationSeconds": 6.0,
+   "opaqueSourcePixelsExact": 23705156,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 33
+  },
+  "move-up": {
+   "frames": 120,
+   "durationSeconds": 5.0,
+   "opaqueSourcePixelsExact": 31499849,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 5
+  },
+  "move-down": {
+   "frames": 120,
+   "durationSeconds": 5.0,
+   "opaqueSourcePixelsExact": 29765031,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 91
+  },
+  "move": {
+   "frames": 43,
+   "durationSeconds": 1.7916666666666665,
+   "opaqueSourcePixelsExact": 8501053,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 13
+  },
+  "move-down-left": {
+   "frames": 143,
+   "durationSeconds": 5.958333333333333,
+   "opaqueSourcePixelsExact": 34774222,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 12
+  },
+  "turn-back": {
+   "frames": 143,
+   "durationSeconds": 5.958333333333333,
+   "opaqueSourcePixelsExact": 38214477,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 117
+  },
+  "cast-back": {
+   "frames": 1,
+   "durationSeconds": 0.041666666666666664,
+   "opaqueSourcePixelsExact": 281500,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 0
+  },
+  "cast-back-loop": {
+   "frames": 48,
+   "durationSeconds": 2.0,
+   "opaqueSourcePixelsExact": 13563243,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 22
+  },
+  "block": {
+   "frames": 94,
+   "durationSeconds": 3.9166666666666665,
+   "opaqueSourcePixelsExact": 21759976,
+   "alphaReference": "existing Native sprite",
+   "peakFrame": 92
+  }
+ },
+ "NativeFrames": 1859,
+ "allOpaqueSourcePixelsExact": true,
+ "allFrameCountsAndDurationsPreserved": true,
+ "allColorTreatmentsAbsentOrDisabled": true
+}

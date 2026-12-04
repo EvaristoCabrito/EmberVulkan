@@ -1,0 +1,18 @@
+{
+ "reviewedSheets": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "scope": "Original source color restoration only; not a claim of flawless pre-existing mattes",
+ "sourceColorsApproved": true,
+ "newWalkOriginalMatteReviewed": true,
+ "staffRobeBootsReviewed": true,
+ "existingAlphaPreserved": true,
+ "existingIssues": [
+  "cast source frame 99 retains pre-existing hard alpha boundaries in bright effect; color-only request does not authorize rematting this clip"
+ ],
+ "runtimeVerified": false
+}

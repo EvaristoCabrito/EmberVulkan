@@ -1,0 +1,735 @@
+{
+ "move-left": {
+  "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarWalkLeft.mp4",
+  "first": 0,
+  "last": 142,
+  "frames": 143,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 33744747,
+  "minimumTextureRankCorrelation": 0.9950037796647396,
+  "originalAlpha": "original source matte",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    649,
+    52
+   ],
+   "alphaMSE": 88.86603863724582,
+   "secondBestMSE": 718.1568928965991,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.99988538454125,
+      0.9990932020849261,
+      0.9950935787247143
+     ]
+    },
+    {
+     "frame": 71,
+     "rankCorrelation": [
+      0.9999623569378802,
+      0.9997275254353509,
+      0.9982099940244044
+     ]
+    },
+    {
+     "frame": 142,
+     "rankCorrelation": [
+      0.9999526677304755,
+      0.9994795586862665,
+      0.9968645907321422
+     ]
+    }
+   ]
+  }
+ },
+ "base": {
+  "video": "Attachments/Salazar V2/SalazarIdle2.mp4",
+  "first": 0,
+  "last": 142,
+  "frames": 143,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 35522300,
+  "minimumTextureRankCorrelation": 0.9968758145933169,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    685,
+    56
+   ],
+   "alphaMSE": 273.8910709032068,
+   "secondBestMSE": 696.3519969108561,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9999113022656075,
+      0.9992197692773584,
+      0.9974877296751004
+     ]
+    },
+    {
+     "frame": 71,
+     "rankCorrelation": [
+      0.999981446812886,
+      0.9997871742554489,
+      0.9982582303948251
+     ]
+    },
+    {
+     "frame": 142,
+     "rankCorrelation": [
+      0.9999536926804836,
+      0.999721468024272,
+      0.9985650525245418
+     ]
+    }
+   ]
+  }
+ },
+ "atk": {
+  "video": "Attachments/Salazar V2/SalazarVeoIdleandATT.mp4",
+  "first": 120,
+  "last": 239,
+  "frames": 120,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 29635609,
+  "minimumTextureRankCorrelation": 0.9976400391609264,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    356,
+    19
+   ],
+   "alphaMSE": 93.5114906480257,
+   "secondBestMSE": 260.59829208388436,
+   "checks": [
+    {
+     "frame": 120,
+     "rankCorrelation": [
+      0.9999334754873732,
+      0.9996328670889467,
+      0.9979101224562483
+     ]
+    },
+    {
+     "frame": 180,
+     "rankCorrelation": [
+      0.9999447970909432,
+      0.999873615503579,
+      0.9990663817674452
+     ]
+    },
+    {
+     "frame": 239,
+     "rankCorrelation": [
+      0.9999567399642473,
+      0.9997452008082447,
+      0.9989384205865952
+     ]
+    }
+   ]
+  }
+ },
+ "cast": {
+  "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+  "first": 0,
+  "last": 142,
+  "frames": 143,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 30785040,
+  "minimumTextureRankCorrelation": 0.9992426217937305,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    457,
+    0
+   ],
+   "alphaMSE": 120.12287790051153,
+   "secondBestMSE": 303.1759396545333,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9999187984884957,
+      0.9995988868907218,
+      0.9983622052135107
+     ]
+    },
+    {
+     "frame": 71,
+     "rankCorrelation": [
+      0.9993532809191602,
+      0.9994412780786561,
+      0.9994607153236205
+     ]
+    },
+    {
+     "frame": 142,
+     "rankCorrelation": [
+      0.9999758911293818,
+      0.99986678005914,
+      0.9990563805151803
+     ]
+    }
+   ]
+  }
+ },
+ "heal": {
+  "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+  "first": 0,
+  "last": 119,
+  "frames": 120,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 28329267,
+  "minimumTextureRankCorrelation": 0.9999442104975653,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    698,
+    76
+   ],
+   "alphaMSE": 298.47749534044493,
+   "secondBestMSE": 725.7959114882817,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9999134241946392,
+      0.9995683486443964,
+      0.9983266657635437
+     ]
+    },
+    {
+     "frame": 60,
+     "rankCorrelation": [
+      0.9998410583055054,
+      0.9999272454765933,
+      0.9999464750086494
+     ]
+    },
+    {
+     "frame": 119,
+     "rankCorrelation": [
+      0.9999805585296956,
+      0.9998524901009166,
+      0.9989274084765007
+     ]
+    }
+   ]
+  }
+ },
+ "holy-bolt": {
+  "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+  "first": 120,
+  "last": 239,
+  "frames": 120,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 26941928,
+  "minimumTextureRankCorrelation": 0.9998817045193694,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    522,
+    27
+   ],
+   "alphaMSE": 137.24766725352112,
+   "secondBestMSE": 343.8345290492958,
+   "checks": [
+    {
+     "frame": 120,
+     "rankCorrelation": [
+      0.9999807804655033,
+      0.9998247812032476,
+      0.9990450163279979
+     ]
+    },
+    {
+     "frame": 180,
+     "rankCorrelation": [
+      0.9999384990835168,
+      0.9999964675436557,
+      0.9999963891875787
+     ]
+    },
+    {
+     "frame": 239,
+     "rankCorrelation": [
+      0.9999775069785528,
+      0.9998636134992915,
+      0.9989639776986431
+     ]
+    }
+   ]
+  }
+ },
+ "emote01": {
+  "video": "Attachments/Salazar V2/SalazarVeoIdleandATT.mp4",
+  "first": 0,
+  "last": 119,
+  "frames": 120,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 30550484,
+  "minimumTextureRankCorrelation": 0.9999623373583925,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    631,
+    46
+   ],
+   "alphaMSE": 241.91281144170296,
+   "secondBestMSE": 629.9688709482341,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9998829389482627,
+      0.9992226762202085,
+      0.9976140652383413
+     ]
+    },
+    {
+     "frame": 60,
+     "rankCorrelation": [
+      0.9999464702840452,
+      0.9997772429597811,
+      0.9981215878977346
+     ]
+    },
+    {
+     "frame": 119,
+     "rankCorrelation": [
+      0.9999481183253525,
+      0.999672143747533,
+      0.9982950651142567
+     ]
+    }
+   ]
+  }
+ },
+ "hit": {
+  "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+  "first": 0,
+  "last": 93,
+  "frames": 94,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 23040793,
+  "minimumTextureRankCorrelation": 0.9999303057779305,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    674,
+    76
+   ],
+   "alphaMSE": 87.82484710310136,
+   "secondBestMSE": 843.051333550465,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9999614561320544,
+      0.9997221679365063,
+      0.9999698760078779
+     ]
+    },
+    {
+     "frame": 47,
+     "rankCorrelation": [
+      0.999984649791716,
+      0.9999256823632161,
+      0.9999390897694934
+     ]
+    },
+    {
+     "frame": 93,
+     "rankCorrelation": [
+      0.9999906057957095,
+      0.9998421368350043,
+      0.9999712772870503
+     ]
+    }
+   ]
+  }
+ },
+ "death": {
+  "video": "Attachments/Salazar V2/SalazarHitandFall.mp4",
+  "first": 96,
+  "last": 239,
+  "frames": 144,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 23705156,
+  "minimumTextureRankCorrelation": 0.9999631320143779,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    214,
+    69
+   ],
+   "alphaMSE": 42.15401941264311,
+   "secondBestMSE": 117.21755226480836,
+   "checks": [
+    {
+     "frame": 96,
+     "rankCorrelation": [
+      0.9999927551357936,
+      0.999977483847337,
+      0.9999724135187026
+     ]
+    },
+    {
+     "frame": 168,
+     "rankCorrelation": [
+      0.9999817300667664,
+      0.9999789555634847,
+      0.9999835496426628
+     ]
+    },
+    {
+     "frame": 239,
+     "rankCorrelation": [
+      0.9999909672429715,
+      0.9999899601188769,
+      0.9999964272473024
+     ]
+    }
+   ]
+  }
+ },
+ "move-up": {
+  "video": "Attachments/Salazar V2/SalazarUpandDown.mp4",
+  "first": 0,
+  "last": 119,
+  "frames": 120,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 31499849,
+  "minimumTextureRankCorrelation": 0.9999746457508056,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    681,
+    50
+   ],
+   "alphaMSE": 215.01167997223186,
+   "secondBestMSE": 608.1177195418257,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9998532646444167,
+      0.9993091773897023,
+      0.9959071683157612
+     ]
+    },
+    {
+     "frame": 60,
+     "rankCorrelation": [
+      0.999963892144979,
+      0.9997873040624132,
+      0.9983778589804698
+     ]
+    },
+    {
+     "frame": 119,
+     "rankCorrelation": [
+      0.9999938969991957,
+      0.999990699750611,
+      0.9998663255618382
+     ]
+    }
+   ]
+  }
+ },
+ "move-down": {
+  "video": "Attachments/Salazar V2/SalazarUpandDown.mp4",
+  "first": 120,
+  "last": 239,
+  "frames": 120,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 29765031,
+  "minimumTextureRankCorrelation": 0.9999538132350916,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    694,
+    44
+   ],
+   "alphaMSE": 122.61550198847496,
+   "secondBestMSE": 416.60618456294134,
+   "checks": [
+    {
+     "frame": 120,
+     "rankCorrelation": [
+      0.999994555620775,
+      0.9999919982106165,
+      0.9999035582105682
+     ]
+    },
+    {
+     "frame": 180,
+     "rankCorrelation": [
+      0.999887118859926,
+      0.9991379784425012,
+      0.9942120704091243
+     ]
+    },
+    {
+     "frame": 239,
+     "rankCorrelation": [
+      0.9999261564759307,
+      0.9993718925997901,
+      0.9949632854808321
+     ]
+    }
+   ]
+  }
+ },
+ "move": {
+  "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+  "first": 36,
+  "last": 78,
+  "frames": 43,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 8501053,
+  "minimumTextureRankCorrelation": 0.9999627878895809,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    686,
+    62
+   ],
+   "alphaMSE": 146.3340650507049,
+   "secondBestMSE": 405.33947563690333,
+   "checks": [
+    {
+     "frame": 36,
+     "rankCorrelation": [
+      0.9999447108593885,
+      0.9997426544208966,
+      0.9975771380832466
+     ]
+    },
+    {
+     "frame": 57,
+     "rankCorrelation": [
+      0.9999800178736593,
+      0.9998916871802889,
+      0.9991939538894696
+     ]
+    },
+    {
+     "frame": 78,
+     "rankCorrelation": [
+      0.9999463290419167,
+      0.9997229637980086,
+      0.9968061669328144
+     ]
+    }
+   ]
+  }
+ },
+ "move-down-left": {
+  "video": "C:/Users/evari/Desktop/34walk/SalazarIsometric.mp4",
+  "first": 0,
+  "last": 142,
+  "frames": 143,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 34774222,
+  "minimumTextureRankCorrelation": 0.9999550537095528,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": false,
+  "mapping": null
+ },
+ "turn-back": {
+  "video": "Attachments/Salazar V2/SalazarTurnCast.mp4",
+  "first": 0,
+  "last": 142,
+  "frames": 143,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 38214477,
+  "minimumTextureRankCorrelation": 0.9999195347831088,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    628,
+    54
+   ],
+   "alphaMSE": 228.78067311859022,
+   "secondBestMSE": 599.3364148490539,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9999498536382753,
+      0.9996195338555718,
+      0.9968536294896946
+     ]
+    },
+    {
+     "frame": 71,
+     "rankCorrelation": [
+      0.9999893984556696,
+      0.9999225956219363,
+      0.9992881082766975
+     ]
+    },
+    {
+     "frame": 142,
+     "rankCorrelation": [
+      0.9999853080464104,
+      0.9999022987136149,
+      0.9992752066677091
+     ]
+    }
+   ]
+  }
+ },
+ "cast-back": {
+  "video": "Attachments/Salazar V2/SalazarTurnCast.mp4",
+  "first": 142,
+  "last": 142,
+  "frames": 1,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 281500,
+  "minimumTextureRankCorrelation": 0.9999903947722081,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    701,
+    58
+   ],
+   "alphaMSE": 131.38333270385618,
+   "secondBestMSE": 290.455300827133,
+   "checks": [
+    {
+     "frame": 142,
+     "rankCorrelation": [
+      0.9999887667921813,
+      0.9999284174236509,
+      0.9993990012207993
+     ]
+    }
+   ]
+  }
+ },
+ "cast-back-loop": {
+  "video": "Attachments/Salazar V2/SalazarTurnCast.mp4",
+  "first": 95,
+  "last": 142,
+  "frames": 48,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 13563243,
+  "minimumTextureRankCorrelation": 0.9999818122907301,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    681,
+    55
+   ],
+   "alphaMSE": 327.38194832402235,
+   "secondBestMSE": 761.2515013966481,
+   "checks": [
+    {
+     "frame": 95,
+     "rankCorrelation": [
+      0.9999872972634152,
+      0.9998884904313302,
+      0.9992122494597704
+     ]
+    },
+    {
+     "frame": 119,
+     "rankCorrelation": [
+      0.9999900081365646,
+      0.9999355417049782,
+      0.9993627423933009
+     ]
+    },
+    {
+     "frame": 142,
+     "rankCorrelation": [
+      0.9999874183213496,
+      0.9999181733069863,
+      0.9994234281781278
+     ]
+    }
+   ]
+  }
+ },
+ "block": {
+  "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarDEF.mp4",
+  "first": 0,
+  "last": 93,
+  "frames": 94,
+  "frameMs": 41.666666666666664,
+  "opaqueRGBSourceExact": true,
+  "opaquePixelsVerified": 21759976,
+  "minimumTextureRankCorrelation": 0.9999100556736356,
+  "originalAlpha": "existing Native sprite",
+  "originFixed": true,
+  "mapping": {
+   "origin": [
+    614,
+    15
+   ],
+   "alphaMSE": 68.90394412269413,
+   "secondBestMSE": 556.8152885027885,
+   "checks": [
+    {
+     "frame": 0,
+     "rankCorrelation": [
+      0.9999176951938337,
+      0.9993497705000545,
+      0.9986410452277289
+     ]
+    },
+    {
+     "frame": 47,
+     "rankCorrelation": [
+      0.9998912169898132,
+      0.9995426282301924,
+      0.9983812487419725
+     ]
+    },
+    {
+     "frame": 93,
+     "rankCorrelation": [
+      0.9999616897320336,
+      0.9995883680204902,
+      0.9987531753923474
+     ]
+    }
+   ]
+  }
+ }
+}

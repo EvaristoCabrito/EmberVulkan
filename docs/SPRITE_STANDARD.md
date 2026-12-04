@@ -181,6 +181,9 @@ Valem para herói, monstro, animal e invocação, sem exceção; uma unidade que
   and last frame matched": a volta muda menos que metade da mediana entre vizinhos) fica de fora, senão aquela imagem aparece duas vezes
   a cada volta (`repeatDropped` no `cut-result`); (b) as cópias 64 / 36 de todo laço são tiradas em círculo, o fim exclusivo, nunca
   incluindo o primeiro e o último juntos. Pingpong, `zeroFrame` e ida-e-volta não mudam (viram nas pontas de propósito).
+  Quando o usuário aprovar expressamente o vídeo inteiro em loop na própria prévia (SalazarWalkLeft, 2026-12-03),
+  `"keepLoopFrames": true` naquele clipe preserva todos os quadros da tomada, inclusive as pontas, sem descarte automático.
+  Não altera a duração nem a amostragem circular das cópias 64/36. O padrão dos outros clipes permanece inalterado.
 - **Tamanho igual em toda pose**: uma escala por tomada de câmera (um vídeo sem corte = uma tomada; um vídeo montado tem uma por tomada),
   medida numa parte do corpo que não muda de forma entre as poses (o tronco, o casco, a bola do corpo), nunca a altura de uma pose
   (pernas dobradas, cabeça baixa, membros recolhidos mudam a altura sem mudar o tamanho). Toda pose sai com essa parte do mesmo tamanho
