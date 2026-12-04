@@ -147,10 +147,16 @@ bool BoardGround::buildInto(Geometry& geo, const ember::Board& board) {
   // A tile set with a "side" tile (GroundAssets.h kEmberGroundTiles: the Misty Cave's rock wall) puts it on the board's cliff faces
   // in place of the procedural earth and cliff surfaces, and on its added side walls (terrain.hlsl: wallFrom's bit 30).
   std::string sideAsset;
+  bool useOnOuterWalls = false;
   {
     const std::string& set = board.draft().emberTiles;
-    if (const auto side = data.emberGroundLayer.find((set.empty() ? board.draft().id : set) + "|side"); side != data.emberGroundLayer.end())
+    const std::string& tileSet = set.empty() ? board.draft().id : set;
+    if (const auto side = data.emberGroundLayer.find(tileSet + "|side"); side != data.emberGroundLayer.end()) {
       sideAsset = ember::groundLayerAsset(data.groundLayers[side->second].key, "color");
+      useOnOuterWalls = true;
+    } else if (const auto elevation = data.emberGroundLayer.find(tileSet + "|elevation"); elevation != data.emberGroundLayer.end()) {
+      sideAsset = ember::groundLayerAsset(data.groundLayers[elevation->second].key, "color");
+    }
   }
   for (size_t k = 0; k < 9; ++k) want(!sideAsset.empty() && (k == 7 || k == 8) ? sideAsset : ember::groundProtoAsset(kProto[k]), protoWord + k);
   want(ember::groundPlains049Asset("color"), offsetof(TerrainGpu, plains049Color) / 4);
@@ -197,7 +203,7 @@ bool BoardGround::buildInto(Geometry& geo, const ember::Board& board) {
   // essa área não deve ser afetada por luz e sombra"; terrain.hlsl). The Inn's floors keep their walls lit as before (never touch the
   // Inn): the top bit of wallFrom says so.
   geo.meshes[0].wallFrom = wallFrom;
-  if (!sideAsset.empty())
+  if (useOnOuterWalls)
     for (Mesh& m : geo.meshes) m.wallFrom |= TerrainView::kWallsRock;
   // The ash never pink (the user, 2026-11-06: "nunca mais essa cor ... ela nunca mais pode aparecer"): every board on an ashen tile
   // set, whatever the map's id (a copy, an editor draft, a new map), not only the two Ashen maps.

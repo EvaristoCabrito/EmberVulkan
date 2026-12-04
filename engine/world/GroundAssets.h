@@ -125,6 +125,7 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"ashen-ground-v01", "woods", "ember-ashen-ground-v01-woods", "content/backdrops/bosque-ground-v01.jpg", 16.0f, true},
     {"ashen-ground-v01", "hill", "ember-ashen-ground-v01-hill", "content/backdrops/bosque-ground-v01.jpg", 16.0f, true},
     {"ashen-ground-v01", "plains", "ember-ashen-ground-v01-plains", "content/backdrops/bosque-ground-v01.jpg", 16.0f, true},
+    {"ashen-ground-v01", "elevation", "ember-ashen-forest-elevation-v01", "content/ground/ashen-forest-elevation-v01.png", 2.0f},
     // Bosque Morto: damp moss for woods, leaf litter for clearings, exposed roots for raised ground.
     {"bosque-morto-v01", "woods", "ember-bosque-morto-moss-v01", "content/ground/bosque-morto-moss-v01.png", 4.5f},
     {"bosque-morto-v01", "plains", "ember-bosque-morto-litter-v01", "content/ground/bosque-morto-litter-v01.png", 4.0f},
