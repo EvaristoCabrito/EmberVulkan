@@ -5042,6 +5042,45 @@
       "section": "Ruínas Submersas",
       "blocks": true,
       "triangles": 756
+    },
+    {
+      "id": "ember-deep-vestibule-gable-tomb",
+      "name": "Túmulo de tampa inclinada",
+      "kit": "deep-vestibule",
+      "model": "ember-deep-vestibule-gable-tomb",
+      "file": "/game/ember/deep-vestibule/gable-tomb-v01.glb",
+      "height": 1.02,
+      "width": 1.61,
+      "footprint": "one",
+      "section": "Vestíbulo dos Sepultados",
+      "blocks": true,
+      "triangles": 2052
+    },
+    {
+      "id": "ember-deep-vestibule-preparation-bench",
+      "name": "Mesa de preparação de pedra",
+      "kit": "deep-vestibule",
+      "model": "ember-deep-vestibule-preparation-bench",
+      "file": "/game/ember/deep-vestibule/preparation-bench-v01.glb",
+      "height": 0.9,
+      "width": 1.54,
+      "footprint": "one",
+      "section": "Vestíbulo dos Sepultados",
+      "blocks": true,
+      "triangles": 1080
+    },
+    {
+      "id": "ember-deep-vestibule-closed-loculus",
+      "name": "Nicho funerário selado",
+      "kit": "deep-vestibule",
+      "model": "ember-deep-vestibule-closed-loculus",
+      "file": "/game/ember/deep-vestibule/closed-loculus-v01.glb",
+      "height": 1.475,
+      "width": 1.09,
+      "footprint": "one",
+      "section": "Vestíbulo dos Sepultados",
+      "blocks": true,
+      "triangles": 1836
     }
   ]
 }
