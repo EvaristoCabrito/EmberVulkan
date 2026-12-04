@@ -155,7 +155,8 @@ bool BoardGround::buildInto(Geometry& geo, const ember::Board& board) {
       sideAsset = ember::groundLayerAsset(data.groundLayers[side->second].key, "color");
       useOnOuterWalls = true;
     } else if (const auto elevation = data.emberGroundLayer.find(tileSet + "|elevation"); elevation != data.emberGroundLayer.end()) {
-      sideAsset = ember::groundLayerAsset(data.groundLayers[elevation->second].key, "color");
+      const std::string asset = ember::groundLayerAsset(data.groundLayers[elevation->second].key, "color");
+      if (!assets_.name(ember::assetId(asset)).empty()) sideAsset = asset;
     }
   }
   for (size_t k = 0; k < 9; ++k) want(!sideAsset.empty() && (k == 7 || k == 8) ? sideAsset : ember::groundProtoAsset(kProto[k]), protoWord + k);
