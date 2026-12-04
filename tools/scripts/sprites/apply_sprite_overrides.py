@@ -327,6 +327,13 @@ def main():
         # 2026-11-27: "familiar radiante is not facing the enemy when it att": its idle and attack are drawn facing left)
         if "heroReversed" in st:
             hero["reversed"] = bool(st["heroReversed"])
+        if st.get("sharedZeroIdle"):
+            anchor = next((p for p in hero["poses"] if p["pose"] == "idle"), None)
+            if not anchor or not anchor.get("fromZero"):
+                raise SystemExit(f"{st['set']}: sharedZeroIdle requires the existing configured fromZero idle")
+            anchor["sharedFrameZero"] = True
+            anchor["frameZeroIn"] = True
+            anchor["frameZeroOut"] = True
         for pose, name in st["poses"].items():
             if name not in cut:
                 # a pose written before its clip is cut (waiting for its art): the hero keeps the art it has for that pose

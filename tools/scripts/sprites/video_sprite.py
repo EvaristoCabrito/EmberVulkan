@@ -891,6 +891,12 @@ def main():
             plate = backdrop_plate(rgb, alpha)
         if "sheet" in c:
             pass
+        elif c.get("lightKey", {}).get("sourceScreen"):
+            from source_screen_key import source_screen_key
+            lo, hi = c["lightKey"].get("frames", [c["first"], c["last"]])
+            plain = (lambda i: edge_key(rgb[i], alpha[i], plate)) if c.get("edgeKey", spec.get("edgeKey")) else (lambda i: unmix(rgb[i], alpha[i], plate))
+            frames = [source_screen_key(rgb[i], alpha[i], c["lightKey"]["sourceScreen"], edge_key)
+                      if lo <= c["first"] + i <= hi else plain(i) for i in range(len(rgb))]
         elif "lightKey" in c:
             # `lightKey` (the user, 2026-11-30, VesperaHolyStrike: "qual é a dificuldade em deixar a porra da luz, ela não tem nada a
             # ver com o fundo"; "precisa desenvolver um método correto e já botar no pipeline"): an effect made of LIGHT (rays, a

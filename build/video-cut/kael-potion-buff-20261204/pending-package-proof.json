@@ -1,0 +1,33 @@
+{
+  "stage": "registered_for_next_batch",
+  "otherHeroesUnchanged": true,
+  "oldKaelPosesUnchanged": true,
+  "idleArtworkTimingScaleAlignmentUnchanged": true,
+  "idleConnectionFlagsOnly": true,
+  "runtimeActivated": false,
+  "cookedByThisTask": false,
+  "requiredClips": {
+    "kael-v3-potion-buff-natural-r07": {
+      "potion": 94,
+      "nonDamageSkill": 94
+    },
+    "kael-v3-potion-buff-natural-r07-64-media": {
+      "potion": 64,
+      "nonDamageSkill": 64
+    },
+    "kael-v3-potion-buff-natural-r07-36-media": {
+      "potion": 36,
+      "nonDamageSkill": 36
+    },
+    "kael-v3-potion-buff-natural-r07-cine-media": {
+      "potion": 94,
+      "nonDamageSkill": 94
+    }
+  },
+  "sourceFrames": [
+    0,
+    93
+  ],
+  "sourceColors": true,
+  "sourceVideoSeconds": 3.9166666666666665
+}

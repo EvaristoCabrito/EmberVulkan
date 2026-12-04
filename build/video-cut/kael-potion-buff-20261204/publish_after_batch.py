@@ -1,0 +1,130 @@
+"""Activate only these approved Kael poses after a verified batch package. Never cooks."""
+import ctypes,json,mmap,os,struct,subprocess,sys,time
+from pathlib import Path
+from ctypes import wintypes
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from register_approved import ROOT,HERE,NAMES,atomic,read
+
+PAK=ROOT/'build/sprites/battle.pak'
+DLL=Path(r'C:\Program Files\Git\mingw64\bin\libzstd.dll')
+_search=os.add_dll_directory(str(DLL.parent))
+_zstd=ctypes.CDLL(str(DLL))
+_zstd.ZSTD_decompress.argtypes=[ctypes.c_void_p,ctypes.c_size_t,ctypes.c_void_p,ctypes.c_size_t]
+_zstd.ZSTD_decompress.restype=ctypes.c_size_t
+_zstd.ZSTD_isError.argtypes=[ctypes.c_size_t];_zstd.ZSTD_isError.restype=ctypes.c_uint
+
+def status(**fields):
+    (HERE/'publication-status.json').write_text(json.dumps(fields,indent=2),encoding='utf-8')
+
+def exclusive_reader(path):
+    import msvcrt
+    kernel=ctypes.WinDLL('kernel32',use_last_error=True)
+    kernel.CreateFileW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
+    kernel.CreateFileW.restype=wintypes.HANDLE
+    handle=kernel.CreateFileW(str(path),0x80000000,0,None,3,0x80,None)
+    if handle==ctypes.c_void_p(-1).value:raise OSError('Package busy or not present')
+    return os.fdopen(msvcrt.open_osfhandle(handle,os.O_RDONLY|os.O_BINARY),'rb')
+
+def package_proof(required):
+    with exclusive_reader(PAK) as f:
+        size=PAK.stat().st_size
+        h=struct.unpack('<8sII7Q',f.read(72))
+        if h[0]!=b'EMBERPAK' or h[1]!=1 or h[3]+h[2]*48>size or h[4]+h[5]>size or h[5]>100_000_000:
+            return None
+        f.seek(h[4]);names=f.read(h[5]);f.seek(h[3]);table=f.read(h[2]*48)
+        entries={}
+        for i in range(h[2]):
+            e=struct.unpack_from('<4Q4I',table,i*48)
+            entries[names[e[4]:e[4]+e[5]].decode()]=e
+        def data(name,limit):
+            e=entries[name]
+            assert e[1]+e[2]<=size and e[3]<=limit
+            f.seek(e[1]);raw=f.read(e[2])
+            if e[6]==0:return raw
+            assert e[6]==1
+            dst=ctypes.create_string_buffer(e[3]);src=ctypes.create_string_buffer(raw)
+            n=_zstd.ZSTD_decompress(dst,e[3],src,len(raw))
+            assert not _zstd.ZSTD_isError(n) and n==e[3]
+            return dst.raw
+        required_names=[f'sprites/{s}/{c}.{ext}' for s,clips in required.items() for c in clips for ext in ['clip','full','tail']]
+        if not all(n in entries for n in required_names):return None
+        roster=data('sprites/roster',10_000_000)
+        magic,version,count,_=struct.unpack_from('<4I',roster)
+        assert magic==0x52545352 and version==1 and len(roster)==16+8*count
+        ids=set(struct.unpack_from('<'+str(count)+'Q',roster,16))
+        verified={}
+        for s,clips in required.items():
+            for c,expected in clips.items():
+                name=f'sprites/{s}/{c}'
+                raw=data(name+'.clip',192)
+                assert len(raw)==192
+                values=struct.unpack_from('<14IfI',raw)
+                full_id,tail_id,full_bytes,tail_bytes=struct.unpack_from('<4Q',raw,64)
+                assert values[0]==0x50494C43 and values[1]==1 and values[2]==expected and values[13]==2
+                assert abs(values[2]/values[14]-94/24)<.001
+                assert entries[name+'.clip'][0] in ids
+                assert full_id==entries[name+'.full'][0] and tail_id==entries[name+'.tail'][0]
+                assert full_bytes==entries[name+'.full'][3] and tail_bytes==entries[name+'.tail'][3]
+                assert all(entries[name+'.'+x][1]+entries[name+'.'+x][2]<=size for x in ['full','tail'])
+                verified[name]=dict(frames=values[2],fps=values[14],seconds=values[2]/values[14])
+        return dict(bytes=size,mtimeNs=PAK.stat().st_mtime_ns,clips=verified)
+
+def compiled_wiring():
+    path=ROOT/'build/release/bin/Sandbox.exe'
+    with path.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as m:
+        assert m.find(b'nonDamageSkill')>=0,'The compiled action selector is missing'
+
+def commit_activation():
+    from scoped_commit import commit
+    def activate(data):
+        d=json.loads(data)
+        for name in NAMES:
+            entry=next(x for x in d['sets'] if x.get('set')==name)
+            entry.pop('unused',None);entry.pop('pendingPackage',None)
+        return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
+    return commit('Activate approved natural Kael item and buff poses after batch verification',
+                  {'content/sprite-overrides.json':activate})
+
+def main():
+    assert (HERE/'assets-commit.json').exists() and (HERE/'pending-package-proof.json').exists()
+    required=read(HERE/'pending-package-proof.json')['requiredClips']
+    while True:
+        if read(HERE/'review-decision.json')['decision'] not in ['approved_reference','approved_full_sequence']:
+            status(stage='awaiting_new_review_not_published',cookedByThisTask=False)
+            return
+        try:proof=package_proof(required)
+        except (OSError,KeyError,AssertionError,ValueError,struct.error):proof=None
+        if proof:break
+        status(stage='waiting_for_batch_package',cookedByThisTask=False,sourceColors=True,requiredClips=required)
+        if '--once' in sys.argv:return
+        time.sleep(30)
+    compiled_wiring();rows=read(HERE/'pending-pose-rows.json')
+    assert read(HERE/'review-decision.json')['decision'] in ['approved_reference','approved_full_sequence']
+    def activate_roster(d):
+        h=next(x for x in d['heroes'] if x['key']=='kael')
+        for row in rows:
+            p=next((x for x in h['poses'] if x['pose']==row['pose']),None)
+            if p not in [row['before'],row['after']]:raise RuntimeError('A newer Kael pose is preserved: '+row['pose'])
+        for row in rows:
+            p=next((x for x in h['poses'] if x['pose']==row['pose']),None)
+            if p is None:h['poses'].append(row['after'])
+            else:p.clear();p.update(row['after'])
+    atomic(ROOT/'build/scenes/roster.json',activate_roster)
+    def activate_registry(d):
+        for name in NAMES:
+            e=next(x for x in d['sets'] if x.get('set')==name)
+            e.pop('unused',None);e.pop('pendingPackage',None)
+    atomic(ROOT/'content/sprite-overrides.json',activate_registry)
+    result=dict(stage='published_after_batch',cookedByThisTask=False,sourceColors=True,package=proof,
+                poses=['potion','nonDamageSkill'],idleArtworkUnchanged=True,activationCommitPending=True)
+    status(**result)
+    if '--commit-activation' in sys.argv:
+        result.update(activationCommit=commit_activation(),activationCommitPending=False)
+        status(**result)
+    print(json.dumps(result),flush=True)
+
+if __name__=='__main__':
+    try:main()
+    except Exception as e:
+        status(stage='review_required_newer_state_preserved',error=str(e),cookedByThisTask=False)
+        raise

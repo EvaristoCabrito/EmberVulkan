@@ -1,0 +1,30 @@
+{
+  "approvedReference": "gold-core-test-r07/dark-25.png",
+  "exactPixelComparisonPassed": [
+    25,
+    55,
+    70,
+    85,
+    93
+  ],
+  "profileSHA256": "eb22cdb0d31b8faa5d548794ee4a10053c4e77edb80286733348bbd9d5c7fc99",
+  "referenceRGBA_SHA256": {
+    "25": "9be4c0c59f000e8075e1afd645565b0e2c8a676ec96a2119580dc2140835234d",
+    "55": "66ea8218f27a129bc80949ad1cac4c58c7b9010f95ecd9dc7128bb807f10812e",
+    "70": "2a25c5f205d16c3ce5b4ee7ca24bb321c5c3d940e9e22d3667c35fb9a4500a72",
+    "85": "826b8be700fa2312af58998197784b55eae9acac0bdf3d985711e1d711206de5",
+    "93": "40098f76664d7cd29777c77a74f6aad4c655aaab2cc98fefde2a22becda51a8d"
+  },
+  "gradeAllowed": false,
+  "sourceFrames": [
+    0,
+    93
+  ],
+  "compiledActionWiringChecked": true,
+  "existingPackageReaderChecked": {
+    "set": "kael-v3",
+    "clip": "block",
+    "frames": 94,
+    "fps": 24
+  }
+}

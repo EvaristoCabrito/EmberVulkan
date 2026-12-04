@@ -1,0 +1,20 @@
+{
+ "KaelPotion": {
+  "frames": [
+   0,
+   93
+  ],
+  "action": "Rest stance, hand to belt, potion to mouth, drink, lower hand, recover rest stance",
+  "excludedFrames": []
+ },
+ "KaelNonDMGSkill": {
+  "frames": [
+   0,
+   93
+  ],
+  "action": "Rest stance, golden ground ring, rising spirals around body, fading sparks, recover rest stance",
+  "excludedFrames": [],
+  "sourceBoundaryNote": "Golden ground ring reaches bottom edge of original video; retain all recorded pixels, no invented missing region."
+ },
+ "lightAdjustment": "Comparison and proposal after extraction; do not apply a curve without user preview approval."
+}

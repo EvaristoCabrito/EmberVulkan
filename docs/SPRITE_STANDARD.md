@@ -132,6 +132,17 @@ Ligar numa unidade: `"seamlessProcedure": true` nos specs dela (`cut.json`, `cut
 `cut-cine-media.json`), `maior_loop.py find <set> --write`, cortar os laços nas quatro cópias, aplicar; a cozinha espera a próxima da
 fila (sem cozinhar uma unidade só). O `video_sprite.py` recusa o procedimento nos conjuntos `aldric*` / `garam*`.
 
+### Luz gravada sobre parede clara: perfil aprovado sem contorno branco (2026-12-04)
+O usuário aprovou `build/video-cut/kael-potion-buff-20261204/gold-core-test-r07/dark-25.png`: "essa aqui ficou boa", depois de
+rejeitar qualquer contorno branco e pedir "deixa natural". Nesse caso, `lightKey.sourceScreen` opta pelo mesmo recorte aprovado:
+`wallSamples` são retângulos de parede livre medidos no vídeo; `bodyFloor` é a primeira linha abaixo dos pés. A parede neutra é
+medida em cada quadro, sem usar o brilho dourado como fundo. O corpo usa o `edge_key` existente; a luz é separada por canal com a
+cor que o vídeo registrou, incluindo os centros claros junto ao dourado. Não há curva de luz, troca de cor, pintura do efeito,
+interpolação de quadros nem redução da duração. O perfil fica desligado em todos os clipes que não o declaram. Esta aprovação não
+autoriza alterar o idle ou a luz dos outros clipes. Conferir o quadro aprovado pixel a pixel antes de montar o vídeo completo.
+Um conjunto parcial que se conecta ao idle existente pode declarar `sharedZeroIdle: true` no override: só liga as marcas de entrada
+e saída do idle já configurado com `fromZero`; não troca sua imagem, índice de conexão, ritmo, escala ou alinhamento.
+
 ### O padrão do Familiar Base (o usuário, 2026-11-28: "we may have set a standard now that every animation returned to initial")
 Toda animação começa na posição inicial da unidade e volta para ela (sem segurar parada); o idle é um laço que fecha exatamente na
 posição inicial. Os prompts dizem só o movimento (sem descrever o desenho, sem rigidez, sem direção nem coisa atirada, o efeito da magia

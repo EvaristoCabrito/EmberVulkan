@@ -5832,6 +5832,93 @@
     "base": "field"
    },
    "preserveOtherSets": true
+  },
+  {
+   "set": "kael-v3-potion-buff-natural-r07",
+   "version": "natural-r07",
+   "hero": "kael",
+   "cut": "content/sprites/kael-v3-potion-buff-natural-r07/cut.json",
+   "poses": {
+    "potion": "potion",
+    "nonDamageSkill": "nonDamageSkill"
+   },
+   "labels": {
+    "potion": "Usar item",
+    "nonDamageSkill": "Buff / debuff"
+   },
+   "packs": {
+    "potion": "field",
+    "nonDamageSkill": "field"
+   },
+   "center": false,
+   "headShift": {
+    "potion": [
+     0.2040924352,
+     0.2040924352
+    ],
+    "nonDamageSkill": [
+     0.2040924352,
+     0.2040924352
+    ]
+   },
+   "idleReturn": {
+    "potion": 128,
+    "nonDamageSkill": 128
+   },
+   "sharedZeroIdle": true,
+   "approvedReference": "gold-core-test-r07/dark-25.png",
+   "sourceColors": true,
+   "why": "User approved natural r07: item use and golden buffs/debuffs. Both videos complete 0-93, no light/color curve.",
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "kael-v3-potion-buff-natural-r07-64-media",
+   "version": "media64-natural-r07",
+   "cut": "content/sprites/kael-v3-potion-buff-natural-r07/cut-64-media.json",
+   "packs": {
+    "potion": "field",
+    "nonDamageSkill": "field"
+   },
+   "preserveOtherSets": true,
+   "mediumOf": {
+    "hero": "kael",
+    "set": "kael-v3-potion-buff-natural-r07"
+   },
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "kael-v3-potion-buff-natural-r07-36-media",
+   "version": "media36-natural-r07",
+   "cut": "content/sprites/kael-v3-potion-buff-natural-r07/cut-36-media.json",
+   "packs": {
+    "potion": "field",
+    "nonDamageSkill": "field"
+   },
+   "preserveOtherSets": true,
+   "lightOf": {
+    "hero": "kael",
+    "set": "kael-v3-potion-buff-natural-r07"
+   },
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "kael-v3-potion-buff-natural-r07-cine-media",
+   "version": "cine-natural-r07",
+   "cut": "content/sprites/kael-v3-potion-buff-natural-r07/cut-cine-media.json",
+   "packs": {
+    "potion": "field",
+    "nonDamageSkill": "field"
+   },
+   "preserveOtherSets": true,
+   "cinemaOf": {
+    "hero": "kael",
+    "set": "kael-v3-potion-buff-natural-r07"
+   },
+   "unused": true,
+   "pendingPackage": true
   }
  ],
  "clips": [
