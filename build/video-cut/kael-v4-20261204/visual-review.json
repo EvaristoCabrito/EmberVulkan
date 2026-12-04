@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "framesInspected": [
+    0,
+    25,
+    50,
+    75,
+    100,
+    125,
+    142
+  ],
+  "detailedSourceMatteSprite": [
+    0,
+    75,
+    142
+  ],
+  "weaponHandsBootsCapePreserved": true,
+  "sourceColorProof": "native-color-proof.json",
+  "opaqueSourcePixelsUnchanged": 41183103,
+  "sourceFrames": [
+    0,
+    142
+  ],
+  "excludedFrames": [],
+  "allQualitiesValidated": true,
+  "reducedFirstLastFramesIdentical": true,
+  "V1Unchanged": true,
+  "inheritedV4ActionsUnchanged": true,
+  "inGameVisualCheck": false,
+  "cookedByThisTask": false
+}

@@ -1,0 +1,43 @@
+{
+ "qualities": {
+  "Alta": {
+   "frames": 143,
+   "sourceSeconds": 5.958333,
+   "native": [
+    826,
+    1046
+   ]
+  },
+  "Media": {
+   "frames": 64,
+   "sourceSeconds": 5.958333,
+   "native": [
+    490,
+    621
+   ]
+  },
+  "Leve": {
+   "frames": 36,
+   "sourceSeconds": 5.958333,
+   "native": [
+    490,
+    621
+   ]
+  },
+  "Cinematica": {
+   "frames": 143,
+   "sourceSeconds": 5.958333,
+   "native": [
+    490,
+    621
+   ]
+  }
+ },
+ "sourceFrames": [
+  0,
+  142
+ ],
+ "excludedFrames": [],
+ "videoBorderContact": [],
+ "colorCorrection": false
+}

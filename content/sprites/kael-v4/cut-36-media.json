@@ -22,7 +22,9 @@
    "frameZeroLead": 1,
    "frameZeroTail": 1,
    "scaleTo": 610,
-   "bodyAt": -0.1897
+   "bodyAt": -0.1897,
+   "figurePx": 1028,
+   "floorRow": 1049
   }
  ],
  "frameCount": 36,

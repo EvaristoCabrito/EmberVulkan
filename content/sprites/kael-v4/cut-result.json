@@ -1,0 +1,40 @@
+{
+ "clips": {
+  "base": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Kael\\V4\\KaelFrameZeroIdle.mp4",
+   "first": 0,
+   "last": 142,
+   "sharedFrameZero": true,
+   "frameZeroIn": true,
+   "frameZeroOut": true,
+   "frameZeroLead": 1,
+   "frameZeroTail": 1,
+   "bootRow": 1049,
+   "bootRows": [
+    1049,
+    1049
+   ],
+   "figurePx": 1028.0,
+   "bodyAtFrame": 0,
+   "bodyAt": -0.1895,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    826,
+    1046
+   ],
+   "crop": [
+    4,
+    6,
+    683,
+    1035
+   ],
+   "box": {
+    "w": 2.07304,
+    "h": 2.62518,
+    "foot": 0.0251
+   },
+   "pattern": "content/sprites/kael-v4/base-r01/base-{}.png"
+  }
+ }
+}
