@@ -1,5 +1,5 @@
 """Activate only these approved Kael poses after a verified batch package. Never cooks."""
-import ctypes,json,mmap,os,struct,subprocess,sys,time
+import copy,ctypes,json,mmap,os,struct,subprocess,sys,time
 from pathlib import Path
 from ctypes import wintypes
 sys.path.insert(0,str(Path(__file__).resolve().parent))
@@ -80,6 +80,30 @@ def compiled_wiring():
     with path.open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as m:
         assert m.find(b'nonDamageSkill')>=0,'The compiled action selector is missing'
 
+def v4_poses_path():
+    policy=ROOT/'content/sprites/kael-v4/version-policy.json'
+    path=ROOT/'content/data/kael-v4-poses.json'
+    return path if policy.exists() and path.exists() and read(policy).get('mainHeroKey')=='kael' else None
+
+def approved_into_v4(poses,rows):
+    idle=next(p for p in poses if p['pose']=='idle')
+    assert idle.get('fromZero'),'Preserve the current V4 idle and its connection anchor'
+    idle.update(sharedFrameZero=True,frameZeroIn=True,frameZeroOut=True)
+    for row in rows:
+        if row['pose']=='idle':continue
+        p=next((p for p in poses if p['pose']==row['pose']),None)
+        if p is not None:assert p.get('set')==row['after']['set'],'Preserve a newer action version'
+        after=copy.deepcopy(row['after']);after['idleReturn']=idle.get('zeroFrame',0)
+        if p is None:poses.append(after)
+        else:p.clear();p.update(after)
+
+def registry_anchor(d):
+    path=v4_poses_path()
+    if path is None:return
+    idle=next(p for p in read(path)['poses'] if p['pose']=='idle')
+    entry=next(e for e in d['sets'] if e.get('set')==NAMES[0])
+    entry['idleReturn']={p:idle.get('zeroFrame',0) for p in ['potion','nonDamageSkill']}
+
 def commit_activation():
     from scoped_commit import commit
     def activate(data):
@@ -87,9 +111,15 @@ def commit_activation():
         for name in NAMES:
             entry=next(x for x in d['sets'] if x.get('set')==name)
             entry.pop('unused',None);entry.pop('pendingPackage',None)
+        registry_anchor(d)
         return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
-    return commit('Activate approved natural Kael item and buff poses after batch verification',
-                  {'content/sprite-overrides.json':activate})
+    transforms={'content/sprite-overrides.json':activate}
+    if v4_poses_path() is not None:
+        def canonical(data):
+            d=json.loads(data);approved_into_v4(d['poses'],read(HERE/'pending-pose-rows.json'))
+            return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
+        transforms['content/data/kael-v4-poses.json']=canonical
+    return commit('Activate approved natural Kael item and buff poses after batch verification',transforms)
 
 def main():
     assert (HERE/'assets-commit.json').exists() and (HERE/'pending-package-proof.json').exists()
@@ -108,6 +138,9 @@ def main():
     assert review_allows_activation()
     def activate_roster(d):
         h=next(x for x in d['heroes'] if x['key']=='kael')
+        if v4_poses_path() is not None:
+            approved_into_v4(h['poses'],rows)
+            return
         for row in rows:
             p=next((x for x in h['poses'] if x['pose']==row['pose']),None)
             if p not in [row['before'],row['after']]:raise RuntimeError('A newer Kael pose is preserved: '+row['pose'])
@@ -116,10 +149,13 @@ def main():
             if p is None:h['poses'].append(row['after'])
             else:p.clear();p.update(row['after'])
     atomic(ROOT/'build/scenes/roster.json',activate_roster)
+    if v4_poses_path() is not None:
+        atomic(v4_poses_path(),lambda d:approved_into_v4(d['poses'],rows))
     def activate_registry(d):
         for name in NAMES:
             e=next(x for x in d['sets'] if x.get('set')==name)
             e.pop('unused',None);e.pop('pendingPackage',None)
+        registry_anchor(d)
     atomic(ROOT/'content/sprite-overrides.json',activate_registry)
     result=dict(stage='published_after_batch',cookedByThisTask=False,sourceColors=True,package=proof,
                 poses=['potion','nonDamageSkill'],idleArtworkUnchanged=True,activationCommitPending=True)

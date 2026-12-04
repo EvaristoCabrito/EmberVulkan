@@ -7,6 +7,13 @@ from register_approved import atomic,read
 import publish_after_batch as pak_reader
 sys.path.insert(0,str(HERE))
 from finish_idle import entries,NAMES
+def connect_approved_new_actions(poses):
+    for p in poses:
+        if p.get('set')=='kael-v3-potion-buff-natural-r07' and p['pose'] in ['potion','nonDamageSkill']:
+            p['idleReturn']=0
+def reconnect_registry(d):
+    gold=next((s for s in d['sets'] if s.get('set')=='kael-v3-potion-buff-natural-r07'),None)
+    if gold is not None:gold['idleReturn']={'potion':0,'nonDamageSkill':0}
 def status(stage,**kw):
     (HERE/'publication-status.json').write_text(json.dumps(dict(stage=stage,cookedByThisTask=False,**kw),indent=2),encoding='utf-8')
 def package_proof(required):
@@ -53,12 +60,15 @@ def commit_activation():
             old=next((s for s in d['sets'] if s.get('set')==row['set']),None)
             if old is None:d['sets'].append(row)
             else:old.clear();old.update(row)
+        reconnect_registry(d)
         return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
     def canonical(data):
         d=json.loads(data);pending=read(HERE/'pending-idle.json')
         idle=next(p for p in d['poses'] if p['pose']=='idle')
-        assert idle in [pending['before'],pending['after']]
+        flagged=copy.deepcopy(pending['before']);flagged.update(sharedFrameZero=True,frameZeroIn=True,frameZeroOut=True)
+        assert idle in [pending['before'],pending['after'],flagged]
         idle.clear();idle.update(pending['after'])
+        connect_approved_new_actions(d['poses'])
         return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
     return commit('Activate reviewed Kael V4 idle after batch package verification',
                   {'content/sprite-overrides.json':registry,'content/data/kael-v4-poses.json':canonical})
@@ -83,16 +93,20 @@ def main():
         allowed=copy.deepcopy(pending['before']);allowed.update(sharedFrameZero=True,frameZeroIn=True,frameZeroOut=True)
         assert idle in [pending['before'],pending['after'],allowed],'Preserve a newer idle'
         idle.clear();idle.update(pending['after'])
+        connect_approved_new_actions(main['poses'])
     def active_poses(d):
         idle=next(p for p in d['poses'] if p['pose']=='idle')
-        assert idle in [pending['before'],pending['after']],'Preserve a newer canonical V4 idle'
+        flagged=copy.deepcopy(pending['before']);flagged.update(sharedFrameZero=True,frameZeroIn=True,frameZeroOut=True)
+        assert idle in [pending['before'],pending['after'],flagged],'Preserve a newer canonical V4 idle'
         idle.clear();idle.update(pending['after'])
+        connect_approved_new_actions(d['poses'])
     atomic(ROOT/'content/data/kael-v4-poses.json',active_poses)
     atomic(ROOT/'build/scenes/roster.json',activate)
     def registry(d):
         for row in entries():
             old=next(s for s in d['sets'] if s.get('set')==row['set'])
             old.pop('unused',None);old.pop('pendingPackage',None)
+        reconnect_registry(d)
     atomic(ROOT/'content/sprite-overrides.json',registry)
     sha=commit_activation();status('published_after_shared_batch',package=proof,activationCommit=sha,V1Unchanged=True)
 if __name__=='__main__':
