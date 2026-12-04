@@ -98,6 +98,9 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     // The ossuary, crypt galleries, and whispered crypts share a worn limestone floor.
     {"cemiterio-crypt-makeover-v01", "nave", "ember-cemiterio-ossuario-nave-v01", "content/ground/cemiterio-ossuario-piso-v01.png", 4.2f},
     {"cemiterio-crypt-makeover-v01", "ruins", "ember-cemiterio-ossuario-ruins-v01", "content/ground/cemiterio-ossuario-piso-v01.png", 4.2f},
+    {"cemiterio-crypt-expanded-v01", "nave", "ember-forgotten-crypt-nave-v01", "content/backdrops/cemiterio-cripta-expanded-ground-v01.png", 4.6f, true},
+    {"cemiterio-crypt-expanded-v01", "ruins", "ember-forgotten-crypt-ruins-v01", "content/ground/cemiterio-cripta-expanded-rubble-v01.png", 3.5f, true},
+    {"cemiterio-crypt-expanded-v01", "column", "ember-forgotten-crypt-column-v01", "content/ground/cemiterio-cripta-expanded-rubble-v01.png", 3.5f, true},
     // Family mausoleums receive pale worn marble; the flooded chapel and reservoir receive cold wet stone.
     {"cemiterio-mausoleum-makeover-v01", "nave", "ember-cemiterio-mausoleum-nave-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},
     {"cemiterio-mausoleum-makeover-v01", "ruins", "ember-cemiterio-mausoleum-ruins-v01", "content/ground/cemiterio-mausoleu-marmore-v01.png", 4.2f},

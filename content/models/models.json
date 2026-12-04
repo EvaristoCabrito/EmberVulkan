@@ -4925,6 +4925,45 @@
       "section": "Mausoleu",
       "blocks": true,
       "triangles": 864
+    },
+    {
+      "id": "ember-forgotten-crypt-burial-niche",
+      "name": "Nicho funerário de pedra",
+      "kit": "forgotten-crypt",
+      "model": "ember-forgotten-crypt-burial-niche",
+      "file": "/game/ember/forgotten-crypt/burial-niche-v01.glb",
+      "height": 1.65,
+      "width": 1.21,
+      "footprint": "one",
+      "section": "Cripta dos Esquecidos",
+      "blocks": true,
+      "triangles": 1188
+    },
+    {
+      "id": "ember-forgotten-crypt-ossuary-chest",
+      "name": "Arca ossuária",
+      "kit": "forgotten-crypt",
+      "model": "ember-forgotten-crypt-ossuary-chest",
+      "file": "/game/ember/forgotten-crypt/ossuary-chest-v01.glb",
+      "height": 0.81,
+      "width": 0.99,
+      "footprint": "one",
+      "section": "Cripta dos Esquecidos",
+      "blocks": true,
+      "triangles": 972
+    },
+    {
+      "id": "ember-forgotten-crypt-fractured-pier",
+      "name": "Pilar fraturado da cripta",
+      "kit": "forgotten-crypt",
+      "model": "ember-forgotten-crypt-fractured-pier",
+      "file": "/game/ember/forgotten-crypt/fractured-pier-v01.glb",
+      "height": 0.98,
+      "width": 0.86,
+      "footprint": "one",
+      "section": "Cripta dos Esquecidos",
+      "blocks": true,
+      "triangles": 1084
     }
   ]
 }
