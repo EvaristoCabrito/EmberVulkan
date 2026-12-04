@@ -9,7 +9,8 @@ for file,kind in m['JSON_FILES'].items():
     transforms[file]=lambda data,kind=kind:m['json_change'](data,kind)
 for file,kind in m['CODE_FILES'].items():
     transforms[file]=lambda data,kind=kind:m['code_change'](data,kind)
-files=[ROOT/'content/data/kael-v1-frozen-20261204.json',HERE/'setup_v4.py',HERE/'commit_setup.py',HERE/'source-scan.json',HERE/'version-plan.json']
+files=[ROOT/'content/data/kael-v1-frozen-20261204.json',ROOT/'content/data/kael-v1-frozen-sets-20261204.json',
+       HERE/'setup_v4.py',HERE/'commit_setup.py',HERE/'finish_idle.py',HERE/'publish_after_batch.py',HERE/'source-scan.json',HERE/'version-plan.json']
 files += [ROOT/'content/sprites/kael-v4'/name for name in ['cut.json','cut-64-media.json','cut-36-media.json','version-policy.json']]
 sha=commit('Preserve current Kael as selectable V1 and prepare V4 with all inherited moves',transforms,files)
 (HERE/'setup-commit.json').write_text(json.dumps({'commit':sha,'spritesCooked':False},indent=2))

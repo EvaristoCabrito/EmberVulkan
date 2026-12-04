@@ -1,0 +1,895 @@
+{
+ "about": "Existing sprite-set dependencies retained by the frozen Kael V1; no assets duplicated or changed.",
+ "sets": [
+  {
+   "name": "kael-v3",
+   "clips": [
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/base-v1121/base-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "base",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 83,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/atk-v1121/atk-{}.png"
+     },
+     "mode": "once",
+     "name": "atk",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 87,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/turn-back-v1121/turn-back-{}.png"
+     },
+     "mode": "once",
+     "name": "turn-back",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 1,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-v1121/cast-back-{}.png"
+     },
+     "mode": "once",
+     "name": "cast-back",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 87,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/double-strike-v1121/double-strike-{}.png"
+     },
+     "mode": "once",
+     "name": "double-strike",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-r1203/move-{}.png"
+     },
+     "mode": "loop",
+     "name": "move",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-left-r1203/move-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-left",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 99,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-v1121/special-{}.png"
+     },
+     "mode": "once",
+     "name": "special",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 49,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/hit-v1121/hit-{}.png"
+     },
+     "mode": "once",
+     "name": "hit",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 100,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/death-v1121/death-{}.png"
+     },
+     "mode": "once",
+     "name": "death",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote01-v1121/emote01-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "emote01",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote02-v1121/emote02-{}.png"
+     },
+     "mode": "once",
+     "name": "emote02",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote03-v1121/emote03-{}.png"
+     },
+     "mode": "once",
+     "name": "emote03",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 85,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote04-v1121/emote04-{}.png"
+     },
+     "mode": "once",
+     "name": "emote04",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 82,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-up-v1121/move-up-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-up",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 76,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-v1121/move-down-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 109,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote05-v1121/emote05-{}.png"
+     },
+     "mode": "once",
+     "name": "emote05",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 100,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote06-v1121/emote06-{}.png"
+     },
+     "mode": "once",
+     "name": "emote06",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 140,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote07-v1121/emote07-{}.png"
+     },
+     "mode": "once",
+     "name": "emote07",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 75,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-lightning-r1201/special-lightning-{}.png"
+     },
+     "mode": "once",
+     "name": "special-lightning",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-left-r1203/move-down-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down-left",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 94,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/block-r1202/block-{}.png"
+     },
+     "mode": "once",
+     "name": "block",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 94,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote08-r1202/emote08-{}.png"
+     },
+     "mode": "once",
+     "name": "emote08",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 54,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-loop-v1121/cast-back-loop-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "cast-back-loop",
+     "pack": "combat"
+    }
+   ]
+  },
+  {
+   "name": "kael-v3-64-media",
+   "clips": [
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/base-media64-v1121/base-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "base",
+     "pack": "field"
+    },
+    {
+     "fps": 18.506024096385545,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/atk-media64-v1121/atk-{}.png"
+     },
+     "mode": "once",
+     "name": "atk",
+     "pack": "combat"
+    },
+    {
+     "fps": 17.655172413793103,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/turn-back-media64-v1121/turn-back-{}.png"
+     },
+     "mode": "once",
+     "name": "turn-back",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 1,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-media64-v1121/cast-back-{}.png"
+     },
+     "mode": "once",
+     "name": "cast-back",
+     "pack": "field"
+    },
+    {
+     "fps": 17.655172413793103,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/double-strike-media64-v1121/double-strike-{}.png"
+     },
+     "mode": "once",
+     "name": "double-strike",
+     "pack": "combat"
+    },
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-media64-r1203/move-{}.png"
+     },
+     "mode": "loop",
+     "name": "move",
+     "pack": "field"
+    },
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-left-media64-r1203/move-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-left",
+     "pack": "field"
+    },
+    {
+     "fps": 15.515151515151516,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-media64-v1121/special-{}.png"
+     },
+     "mode": "once",
+     "name": "special",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 49,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/hit-media64-v1121/hit-{}.png"
+     },
+     "mode": "once",
+     "name": "hit",
+     "pack": "combat"
+    },
+    {
+     "fps": 15.360000000000003,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/death-media64-v1121/death-{}.png"
+     },
+     "mode": "once",
+     "name": "death",
+     "pack": "combat"
+    },
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote01-media64-v1121/emote01-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "emote01",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote02-media64-v1121/emote02-{}.png"
+     },
+     "mode": "once",
+     "name": "emote02",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote03-media64-v1121/emote03-{}.png"
+     },
+     "mode": "once",
+     "name": "emote03",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 18.070588235294117,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote04-media64-v1121/emote04-{}.png"
+     },
+     "mode": "once",
+     "name": "emote04",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 18.731707317073173,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-up-media64-v1121/move-up-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-up",
+     "pack": "field"
+    },
+    {
+     "fps": 20.210526315789476,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-media64-v1121/move-down-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down",
+     "pack": "field"
+    },
+    {
+     "fps": 14.091743119266058,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote05-media64-v1121/emote05-{}.png"
+     },
+     "mode": "once",
+     "name": "emote05",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 15.360000000000003,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote06-media64-v1121/emote06-{}.png"
+     },
+     "mode": "once",
+     "name": "emote06",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 10.971428571428572,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote07-media64-v1121/emote07-{}.png"
+     },
+     "mode": "once",
+     "name": "emote07",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 20.48,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-lightning-media64-r1201/special-lightning-{}.png"
+     },
+     "mode": "once",
+     "name": "special-lightning",
+     "pack": "combat"
+    },
+    {
+     "fps": 10.741258741258742,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-left-media64-r1203/move-down-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down-left",
+     "pack": "combat"
+    },
+    {
+     "fps": 16.340425531914896,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/block-media64-r1202/block-{}.png"
+     },
+     "mode": "once",
+     "name": "block",
+     "pack": "combat"
+    },
+    {
+     "fps": 16.340425531914896,
+     "frames": {
+      "count": 64,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote08-media64-r1202/emote08-{}.png"
+     },
+     "mode": "once",
+     "name": "emote08",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 54,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-loop-media64-v1121/cast-back-loop-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "cast-back-loop",
+     "pack": "combat"
+    }
+   ]
+  },
+  {
+   "name": "kael-v3-cine-media",
+   "clips": [
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 87,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/turn-back-cine-v1121/turn-back-{}.png"
+     },
+     "mode": "once",
+     "name": "turn-back",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 49,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/hit-cine-v1121/hit-{}.png"
+     },
+     "mode": "once",
+     "name": "hit",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 76,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-cine-v1121/move-down-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 109,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote05-cine-v1121/emote05-{}.png"
+     },
+     "mode": "once",
+     "name": "emote05",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 100,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote06-cine-v1121/emote06-{}.png"
+     },
+     "mode": "once",
+     "name": "emote06",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 140,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote07-cine-v1121/emote07-{}.png"
+     },
+     "mode": "once",
+     "name": "emote07",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 75,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-lightning-cine-r1201/special-lightning-{}.png"
+     },
+     "mode": "once",
+     "name": "special-lightning",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 1,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-cine-v1121/cast-back-{}.png"
+     },
+     "mode": "once",
+     "name": "cast-back",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 82,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-up-cine-v1121/move-up-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-up",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-cine-r1203/move-{}.png"
+     },
+     "mode": "loop",
+     "name": "move",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-left-cine-r1203/move-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-left",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 143,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-left-cine-r1203/move-down-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down-left",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 94,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/block-cine-r1202/block-{}.png"
+     },
+     "mode": "once",
+     "name": "block",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 94,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote08-cine-r1202/emote08-{}.png"
+     },
+     "mode": "once",
+     "name": "emote08",
+     "pack": "combat"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 54,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-loop-cine-v1121/cast-back-loop-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "cast-back-loop",
+     "pack": "combat"
+    }
+   ]
+  },
+  {
+   "name": "kael-v3-36-media",
+   "clips": [
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/base-media36-v1121/base-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "base",
+     "pack": "field"
+    },
+    {
+     "fps": 10.409638554216867,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/atk-media36-v1121/atk-{}.png"
+     },
+     "mode": "once",
+     "name": "atk",
+     "pack": "combat"
+    },
+    {
+     "fps": 9.931034482758621,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/turn-back-media36-v1121/turn-back-{}.png"
+     },
+     "mode": "once",
+     "name": "turn-back",
+     "pack": "field"
+    },
+    {
+     "fps": 24.0,
+     "frames": {
+      "count": 1,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-media36-v1121/cast-back-{}.png"
+     },
+     "mode": "once",
+     "name": "cast-back",
+     "pack": "field"
+    },
+    {
+     "fps": 9.931034482758621,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/double-strike-media36-v1121/double-strike-{}.png"
+     },
+     "mode": "once",
+     "name": "double-strike",
+     "pack": "combat"
+    },
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-media36-r1203/move-{}.png"
+     },
+     "mode": "loop",
+     "name": "move",
+     "pack": "field"
+    },
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-left-media36-r1203/move-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-left",
+     "pack": "field"
+    },
+    {
+     "fps": 8.727272727272728,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-media36-v1121/special-{}.png"
+     },
+     "mode": "once",
+     "name": "special",
+     "pack": "combat"
+    },
+    {
+     "fps": 17.63265306122449,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/hit-media36-v1121/hit-{}.png"
+     },
+     "mode": "once",
+     "name": "hit",
+     "pack": "combat"
+    },
+    {
+     "fps": 8.640000000000002,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/death-media36-v1121/death-{}.png"
+     },
+     "mode": "once",
+     "name": "death",
+     "pack": "combat"
+    },
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote01-media36-v1121/emote01-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "emote01",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote02-media36-v1121/emote02-{}.png"
+     },
+     "mode": "once",
+     "name": "emote02",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote03-media36-v1121/emote03-{}.png"
+     },
+     "mode": "once",
+     "name": "emote03",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 10.164705882352942,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote04-media36-v1121/emote04-{}.png"
+     },
+     "mode": "once",
+     "name": "emote04",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 10.536585365853659,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-up-media36-v1121/move-up-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-up",
+     "pack": "field"
+    },
+    {
+     "fps": 11.368421052631579,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-media36-v1121/move-down-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down",
+     "pack": "field"
+    },
+    {
+     "fps": 7.926605504587157,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote05-media36-v1121/emote05-{}.png"
+     },
+     "mode": "once",
+     "name": "emote05",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 8.640000000000002,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote06-media36-v1121/emote06-{}.png"
+     },
+     "mode": "once",
+     "name": "emote06",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 6.171428571428572,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote07-media36-v1121/emote07-{}.png"
+     },
+     "mode": "once",
+     "name": "emote07",
+     "pack": "cutscene"
+    },
+    {
+     "fps": 11.52,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/special-lightning-media36-r1201/special-lightning-{}.png"
+     },
+     "mode": "once",
+     "name": "special-lightning",
+     "pack": "combat"
+    },
+    {
+     "fps": 6.0419580419580425,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/move-down-left-media36-r1203/move-down-left-{}.png"
+     },
+     "mode": "loop",
+     "name": "move-down-left",
+     "pack": "combat"
+    },
+    {
+     "fps": 9.191489361702128,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/block-media36-r1202/block-{}.png"
+     },
+     "mode": "once",
+     "name": "block",
+     "pack": "combat"
+    },
+    {
+     "fps": 9.191489361702128,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/emote08-media36-r1202/emote08-{}.png"
+     },
+     "mode": "once",
+     "name": "emote08",
+     "pack": "combat"
+    },
+    {
+     "fps": 16.0,
+     "frames": {
+      "count": 36,
+      "pattern": "C:/EmberEngineB/content/sprites/kael-v3/cast-back-loop-media36-v1121/cast-back-loop-{}.png"
+     },
+     "mode": "pingpong",
+     "name": "cast-back-loop",
+     "pack": "combat"
+    }
+   ]
+  }
+ ]
+}

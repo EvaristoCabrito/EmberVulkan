@@ -1,0 +1,86 @@
+"""Publish only the reviewed V4 idle after the shared package contains every quality. Never cooks."""
+import copy,ctypes,json,mmap,struct,sys,time
+from pathlib import Path
+ROOT=Path(r'C:\EmberEngineB');HERE=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT/'build/video-cut/kael-potion-buff-20261204'))
+from register_approved import atomic,read
+import publish_after_batch as pak_reader
+sys.path.insert(0,str(HERE))
+from finish_idle import entries,NAMES
+def status(stage,**kw):
+    (HERE/'publication-status.json').write_text(json.dumps(dict(stage=stage,cookedByThisTask=False,**kw),indent=2),encoding='utf-8')
+def package_proof(required):
+    PAK=ROOT/'build/sprites/battle.pak'
+    with pak_reader.exclusive_reader(PAK) as f:
+        size=PAK.stat().st_size;h=struct.unpack('<8sII7Q',f.read(72))
+        assert h[0]==b'EMBERPAK' and h[1]==1 and h[3]+h[2]*48<=size
+        f.seek(h[4]);names=f.read(h[5]);f.seek(h[3]);table=f.read(h[2]*48);es={}
+        for i in range(h[2]):
+            e=struct.unpack_from('<4Q4I',table,i*48);es[names[e[4]:e[4]+e[5]].decode()]=e
+        def data(name,limit):
+            e=es[name];assert e[1]+e[2]<=size and e[3]<=limit
+            f.seek(e[1]);raw=f.read(e[2])
+            if e[6]==0:return raw
+            assert e[6]==1
+            dst=ctypes.create_string_buffer(e[3]);src=ctypes.create_string_buffer(raw)
+            n=pak_reader._zstd.ZSTD_decompress(dst,e[3],src,len(raw))
+            assert not pak_reader._zstd.ZSTD_isError(n) and n==e[3]
+            return dst.raw
+        roster=data('sprites/roster',10_000_000)
+        magic,version,count,_=struct.unpack_from('<4I',roster)
+        assert magic==0x52545352 and version==1 and len(roster)==16+8*count
+        clip_ids=set(struct.unpack_from('<'+str(count)+'Q',roster,16))
+        for s,clips in required.items():
+            for c,count in clips.items():
+                name=f'sprites/{s}/{c}';raw=data(name+'.clip',192);assert len(raw)==192
+                v=struct.unpack_from('<14IfI',raw);assert v[0]==0x50494C43 and v[2]==count
+                assert abs(v[2]/v[14]-143/24)<.001
+                full_id,tail_id,full_bytes,tail_bytes=struct.unpack_from('<4Q',raw,64)
+                assert full_id==es[name+'.full'][0] and tail_id==es[name+'.tail'][0]
+                assert full_bytes==es[name+'.full'][3] and tail_bytes==es[name+'.tail'][3]
+                assert es[name+'.clip'][0] in clip_ids
+        # The old hero's complete set and its qualities must remain in the same package.
+        for p in read(ROOT/'content/data/kael-v1-frozen-20261204.json')['poses']:
+            for s in [p['set']]+[p[k] for k in ['medium','light','cinema'] if k in p]:
+                assert f'sprites/{s}/{p["clip"]}.clip' in es
+        return dict(bytes=size,mtimeNs=PAK.stat().st_mtime_ns,allV1ClipsPreserved=True,allV4IdleQualitiesPresent=True)
+def commit_activation():
+    from scoped_commit import commit
+    def registry(data):
+        d=json.loads(data)
+        for row in entries():
+            row=copy.deepcopy(row)
+            old=next((s for s in d['sets'] if s.get('set')==row['set']),None)
+            if old is None:d['sets'].append(row)
+            else:old.clear();old.update(row)
+        return (json.dumps(d,ensure_ascii=False,indent=1)+'\n').encode()
+    return commit('Activate reviewed Kael V4 idle after batch package verification',{'content/sprite-overrides.json':registry})
+def main():
+    while True:
+        if not (HERE/'visual-review.json').exists():
+            status('waiting_for_complete_visual_review');time.sleep(30);continue
+        review=read(HERE/'visual-review.json');assert review.get('passed') is True
+        required=read(HERE/'pending-package-proof.json')['requiredClips']
+        try:proof=package_proof(required)
+        except (OSError,KeyError,AssertionError,ValueError,struct.error):proof=None
+        if proof:break
+        status('waiting_for_shared_batch_package');time.sleep(30)
+    with (ROOT/'build/release/bin/Sandbox.exe').open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as m:
+        assert m.find(b'Kael V1')>=0,'Party menu changes are not built'
+    pending=read(HERE/'pending-idle.json');frozen=read(ROOT/'content/data/kael-v1-frozen-20261204.json')['hero']
+    def activate(d):
+        v1=next(h for h in d['heroes'] if h['key']=='kaelV1');assert v1['poses']==frozen['poses']
+        main=next(h for h in d['heroes'] if h['key']=='kael');idle=next(p for p in main['poses'] if p['pose']=='idle')
+        allowed=copy.deepcopy(pending['before']);allowed.update(sharedFrameZero=True,frameZeroIn=True,frameZeroOut=True)
+        assert idle in [pending['before'],pending['after'],allowed],'Preserve a newer idle'
+        idle.clear();idle.update(pending['after'])
+    atomic(ROOT/'build/scenes/roster.json',activate)
+    def registry(d):
+        for row in entries():
+            old=next(s for s in d['sets'] if s.get('set')==row['set'])
+            old.pop('unused',None);old.pop('pendingPackage',None)
+    atomic(ROOT/'content/sprite-overrides.json',registry)
+    sha=commit_activation();status('published_after_shared_batch',package=proof,activationCommit=sha,V1Unchanged=True)
+if __name__=='__main__':
+    try:main()
+    except Exception as e:status('review_required_newer_state_preserved',error=str(e));raise
