@@ -27,13 +27,15 @@ def exclusive_reader(path):
     kernel=ctypes.WinDLL('kernel32',use_last_error=True)
     kernel.CreateFileW.argtypes=[wintypes.LPCWSTR,wintypes.DWORD,wintypes.DWORD,ctypes.c_void_p,wintypes.DWORD,wintypes.DWORD,wintypes.HANDLE]
     kernel.CreateFileW.restype=wintypes.HANDLE
-    handle=kernel.CreateFileW(str(path),0x80000000,0,None,3,0x80,None)
+    # Read alongside the game, deny writers, and allow the launcher's atomic rename.
+    handle=kernel.CreateFileW(str(path),0x80000000,5,None,3,0x80,None)
     if handle==ctypes.c_void_p(-1).value:raise OSError('Package busy or not present')
     return os.fdopen(msvcrt.open_osfhandle(handle,os.O_RDONLY|os.O_BINARY),'rb')
 
-def package_proof(required):
-    with exclusive_reader(PAK) as f:
-        size=PAK.stat().st_size
+def package_proof(required,pak_path=None):
+    pak_path=Path(pak_path) if pak_path is not None else PAK
+    with exclusive_reader(pak_path) as f:
+        original=os.fstat(f.fileno());size=original.st_size
         h=struct.unpack('<8sII7Q',f.read(72))
         if h[0]!=b'EMBERPAK' or h[1]!=1 or h[3]+h[2]*48>size or h[4]+h[5]>size or h[5]>100_000_000:
             return None
@@ -73,7 +75,15 @@ def package_proof(required):
                 assert full_bytes==entries[name+'.full'][3] and tail_bytes==entries[name+'.tail'][3]
                 assert all(entries[name+'.'+x][1]+entries[name+'.'+x][2]<=size for x in ['full','tail'])
                 verified[name]=dict(frames=values[2],fps=values[14],seconds=values[2]/values[14])
-        return dict(bytes=size,mtimeNs=PAK.stat().st_mtime_ns,clips=verified)
+        current=pak_path.stat()
+        assert (current.st_size,current.st_mtime_ns,current.st_ino)==(original.st_size,original.st_mtime_ns,original.st_ino)
+        return dict(bytes=size,mtimeNs=original.st_mtime_ns,clips=verified,path=str(pak_path),
+                    launcherSwapPending=pak_path.name=='battle-new.pak')
+
+def sandbox_running():
+    out=subprocess.run(['tasklist','/FI','IMAGENAME eq Sandbox.exe','/FO','CSV','/NH'],
+                       capture_output=True,text=True,creationflags=0x08000000).stdout
+    return 'sandbox.exe' in out.lower()
 
 def compiled_wiring():
     path=ROOT/'build/release/bin/Sandbox.exe'
@@ -124,16 +134,26 @@ def commit_activation():
 def main():
     assert (HERE/'assets-commit.json').exists() and (HERE/'pending-package-proof.json').exists()
     required=read(HERE/'pending-package-proof.json')['requiredClips']
+    inspected={}
     while True:
         if not review_allows_activation():
             status(stage='awaiting_new_review_not_published',cookedByThisTask=False)
             return
-        try:proof=package_proof(required)
-        except (OSError,KeyError,AssertionError,ValueError,struct.error):proof=None
+        proof=None
+        for candidate in [PAK,PAK.with_name('battle-new.pak')]:
+            try:
+                st=candidate.stat();stamp=(st.st_size,st.st_mtime_ns)
+                if inspected.get(str(candidate))==stamp:continue
+                proof=package_proof(required,candidate)
+                if proof and proof['launcherSwapPending'] and sandbox_running():proof=None;continue
+                if proof:break
+                inspected[str(candidate)]=stamp
+            except OSError:continue
+            except (KeyError,AssertionError,ValueError,struct.error):inspected[str(candidate)]=stamp
         if proof:break
         status(stage='waiting_for_batch_package',cookedByThisTask=False,sourceColors=True,requiredClips=required)
         if '--once' in sys.argv:return
-        time.sleep(30)
+        time.sleep(2)
     compiled_wiring();rows=read(HERE/'pending-pose-rows.json')
     assert review_allows_activation()
     def activate_roster(d):
@@ -157,7 +177,7 @@ def main():
             e.pop('unused',None);e.pop('pendingPackage',None)
         registry_anchor(d)
     atomic(ROOT/'content/sprite-overrides.json',activate_registry)
-    result=dict(stage='published_after_batch',cookedByThisTask=False,sourceColors=True,package=proof,
+    result=dict(stage='prepared_for_launcher_swap' if proof.get('launcherSwapPending') else 'published_after_batch',cookedByThisTask=False,sourceColors=True,package=proof,
                 poses=['potion','nonDamageSkill'],idleArtworkUnchanged=True,activationCommitPending=True)
     status(**result)
     if '--commit-activation' in sys.argv:

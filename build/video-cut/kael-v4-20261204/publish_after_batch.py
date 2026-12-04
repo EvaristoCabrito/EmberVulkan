@@ -1,5 +1,5 @@
 """Publish only the reviewed V4 idle after the shared package contains every quality. Never cooks."""
-import copy,ctypes,json,mmap,struct,sys,time
+import copy,ctypes,json,mmap,os,struct,sys,time
 from pathlib import Path
 ROOT=Path(r'C:\EmberEngineB');HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT/'build/video-cut/kael-potion-buff-20261204'))
@@ -16,10 +16,10 @@ def reconnect_registry(d):
     if gold is not None:gold['idleReturn']={'potion':0,'nonDamageSkill':0}
 def status(stage,**kw):
     (HERE/'publication-status.json').write_text(json.dumps(dict(stage=stage,cookedByThisTask=False,**kw),indent=2),encoding='utf-8')
-def package_proof(required):
-    PAK=ROOT/'build/sprites/battle.pak'
+def package_proof(required,pak_path=None):
+    PAK=Path(pak_path) if pak_path is not None else ROOT/'build/sprites/battle.pak'
     with pak_reader.exclusive_reader(PAK) as f:
-        size=PAK.stat().st_size;h=struct.unpack('<8sII7Q',f.read(72))
+        original=os.fstat(f.fileno());size=original.st_size;h=struct.unpack('<8sII7Q',f.read(72))
         assert h[0]==b'EMBERPAK' and h[1]==1 and h[3]+h[2]*48<=size
         f.seek(h[4]);names=f.read(h[5]);f.seek(h[3]);table=f.read(h[2]*48);es={}
         for i in range(h[2]):
@@ -50,7 +50,10 @@ def package_proof(required):
         for p in read(ROOT/'content/data/kael-v1-frozen-20261204.json')['poses']:
             for s in [p['set']]+[p[k] for k in ['medium','light','cinema'] if k in p]:
                 assert f'sprites/{s}/{p["clip"]}.clip' in es
-        return dict(bytes=size,mtimeNs=PAK.stat().st_mtime_ns,allV1ClipsPreserved=True,allV4IdleQualitiesPresent=True)
+        current=PAK.stat()
+        assert (current.st_size,current.st_mtime_ns,current.st_ino)==(original.st_size,original.st_mtime_ns,original.st_ino)
+        return dict(bytes=size,mtimeNs=original.st_mtime_ns,allV1ClipsPreserved=True,allV4IdleQualitiesPresent=True,
+                    path=str(PAK),launcherSwapPending=PAK.name=='battle-new.pak')
 def commit_activation():
     from scoped_commit import commit
     def registry(data):
@@ -73,6 +76,7 @@ def commit_activation():
     return commit('Activate reviewed Kael V4 idle after batch package verification',
                   {'content/sprite-overrides.json':registry,'content/data/kael-v4-poses.json':canonical})
 def main():
+    inspected={}
     while True:
         if not (HERE/'visual-review.json').exists():
             status('waiting_for_complete_visual_review');time.sleep(30);continue
@@ -80,10 +84,19 @@ def main():
             status('waiting_for_verified_assets_commit');time.sleep(30);continue
         review=read(HERE/'visual-review.json');assert review.get('passed') is True
         required=read(HERE/'pending-package-proof.json')['requiredClips']
-        try:proof=package_proof(required)
-        except (OSError,KeyError,AssertionError,ValueError,struct.error):proof=None
+        proof=None
+        for candidate in [ROOT/'build/sprites/battle.pak',ROOT/'build/sprites/battle-new.pak']:
+            try:
+                st=candidate.stat();stamp=(st.st_size,st.st_mtime_ns)
+                if inspected.get(str(candidate))==stamp:continue
+                proof=package_proof(required,candidate)
+                if proof and proof['launcherSwapPending'] and pak_reader.sandbox_running():proof=None;continue
+                if proof:break
+                inspected[str(candidate)]=stamp
+            except OSError:continue
+            except (KeyError,AssertionError,ValueError,struct.error):inspected[str(candidate)]=stamp
         if proof:break
-        status('waiting_for_shared_batch_package');time.sleep(30)
+        status('waiting_for_shared_batch_package');time.sleep(2)
     with (ROOT/'build/release/bin/Sandbox.exe').open('rb') as f,mmap.mmap(f.fileno(),0,access=mmap.ACCESS_READ) as m:
         assert m.find(b'Kael V1')>=0,'Party menu changes are not built'
     pending=read(HERE/'pending-idle.json');frozen=read(ROOT/'content/data/kael-v1-frozen-20261204.json')['hero']
@@ -108,7 +121,8 @@ def main():
             old.pop('unused',None);old.pop('pendingPackage',None)
         reconnect_registry(d)
     atomic(ROOT/'content/sprite-overrides.json',registry)
-    sha=commit_activation();status('published_after_shared_batch',package=proof,activationCommit=sha,V1Unchanged=True)
+    sha=commit_activation();status('prepared_for_launcher_swap' if proof.get('launcherSwapPending') else 'published_after_shared_batch',
+                                  package=proof,activationCommit=sha,V1Unchanged=True)
 if __name__=='__main__':
     try:main()
     except Exception as e:status('review_required_newer_state_preserved',error=str(e));raise
