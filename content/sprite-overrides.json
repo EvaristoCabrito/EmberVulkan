@@ -4821,7 +4821,10 @@
     "move-down-left": "field",
     "move-left": "field",
     "move": "field"
-   }
+   },
+   "onMiss": [
+    "block"
+   ]
   },
   {
    "set": "vespera-v3-64-media",
