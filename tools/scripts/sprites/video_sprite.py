@@ -814,8 +814,8 @@ def main():
             bad += [f"{clip['clip']}.{key}" for key in color_fields if key in clip]
             bad += [f"{clip['clip']}.{key}" for key in flags if clip.get(key)]
             clip["flatLight"] = False  # the seamless walk procedure must not normalize its colors
-        if bad:
-            raise SystemExit("preserveSourceColor forbids color correction: " + ", ".join(bad))
+        if bad or a.relight_existing:
+            raise SystemExit("preserveSourceColor forbids color correction: " + ", ".join(bad or ["relight-existing"]))
     here = os.path.dirname(spec_path)
     only = set(filter(None, a.only.split(",")))
     result_path = os.path.join(here, spec.get("result", "cut-result.json"))  # a second set from the same frames writes its own
