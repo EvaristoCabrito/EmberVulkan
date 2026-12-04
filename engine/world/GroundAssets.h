@@ -114,6 +114,9 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"deep-ashen-v01", "woods", "ember-deep-ashen-charred-v01", "content/ground/deep-ashen-forest-ash-tile-v01.png", 4.5f},
     {"deep-ashen-v01", "hill", "ember-deep-ashen-slope-v01", "content/ground/deep-ashen-forest-ash-tile-v01.png", 4.5f},
     {"deep-ashen-v01", "plains", "ember-deep-ashen-loose-ash-v01", "content/ground/deep-ashen-forest-loose-ash-tile-v01.png", 4.0f},
+    {"deep-ashen-trail-v01", "woods", "ember-deep-ashen-trail-woods-v01", "content/backdrops/deep-ashen-trail-ground-v01.png", 5.0f, true},
+    {"deep-ashen-trail-v01", "hill", "ember-deep-ashen-trail-hill-v01", "content/backdrops/deep-ashen-trail-ground-v01.png", 5.0f, true},
+    {"deep-ashen-trail-v01", "plains", "ember-deep-ashen-trail-plains-v01", "content/backdrops/deep-ashen-trail-ground-v01.png", 5.0f, true},
     // Ashen Forest Crossing 007 (2026-11-05, the user: "o chão dessa floresta é cinza! Usa o cinza!", "não existe um único tile
     // cor-de-rosa nesse jogo ... não importa a luz"): the dark charred ground on every hex (woods, slopes, clearings); every
     // lighter ash tile went pink under the evening light. The road is the board's own "ruins" stone art (no override).
