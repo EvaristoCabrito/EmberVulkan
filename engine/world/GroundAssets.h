@@ -118,6 +118,7 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"deep-ashen-v01", "woods", "ember-deep-ashen-charred-v01", "content/ground/deep-ashen-forest-ash-tile-v01.png", 4.5f},
     {"deep-ashen-v01", "hill", "ember-deep-ashen-slope-v01", "content/ground/deep-ashen-forest-ash-tile-v01.png", 4.5f},
     {"deep-ashen-v01", "plains", "ember-deep-ashen-loose-ash-v01", "content/ground/deep-ashen-forest-loose-ash-tile-v01.png", 4.0f},
+    {"deep-ashen-ravine", "elevation", "ember-deep-ashen-ravine-pale-elevation-v01", "content/ground/deep-ashen-ravine-pale-elevation-v01.png", 2.0f},
     {"deep-ashen-trail-v01", "woods", "ember-deep-ashen-trail-woods-v01", "content/backdrops/deep-ashen-trail-ground-v01.png", 5.0f, true},
     {"deep-ashen-trail-v01", "hill", "ember-deep-ashen-trail-hill-v01", "content/backdrops/deep-ashen-trail-ground-v01.png", 5.0f, true},
     {"deep-ashen-trail-v01", "plains", "ember-deep-ashen-trail-plains-v01", "content/backdrops/deep-ashen-trail-ground-v01.png", 5.0f, true},
