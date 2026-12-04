@@ -1,0 +1,94 @@
+{
+ "hero": "garamWolfB",
+ "poses": 16,
+ "runtimeBoxesApplied": true,
+ "onlyRosterFieldChanged": "box",
+ "normalizedBodyShiftUnchanged": true,
+ "grayWolfAndEveryOtherHeroUnchanged": true,
+ "allPixelsAndCookedReferencesUnchanged": true,
+ "mouthRevisionApplied": false,
+ "cookStarted": false,
+ "visualInGameChecked": false,
+ "boxes": {
+  "idle": {
+   "w": 5.7559908,
+   "h": 3.0695539,
+   "foot": 0.0923158
+  },
+  "meleeCombo": {
+   "w": 6.6145427,
+   "h": 3.3465023,
+   "foot": 0.1153912
+  },
+  "reckoning": {
+   "w": 8.7193797,
+   "h": 3.1064848,
+   "foot": 0.1107876
+  },
+  "emote01": {
+   "w": 5.4790385,
+   "h": 3.1064803,
+   "foot": 0.0923157
+  },
+  "claw": {
+   "w": 7.6946564,
+   "h": 3.0972493,
+   "foot": 0.1015518
+  },
+  "bite": {
+   "w": 7.0853615,
+   "h": 3.0326273,
+   "foot": 0.0369292
+  },
+  "attack": {
+   "w": 6.0553597,
+   "h": 3.2166208,
+   "foot": 0.115203
+  },
+  "specialAttack": {
+   "w": 9.0701859,
+   "h": 3.8450259,
+   "foot": 0.0923158
+  },
+  "cast": {
+   "w": 9.6417518,
+   "h": 4.0799205,
+   "foot": 0.1667191
+  },
+  "castBeam": {
+   "w": 9.5661822,
+   "h": 3.9576228,
+   "foot": 0.0779667
+  },
+  "hit": {
+   "w": 5.3236976,
+   "h": 3.141848,
+   "foot": 0.08727
+  },
+  "death": {
+   "w": 5.8241862,
+   "h": 3.0079461,
+   "foot": 0.1095524
+  },
+  "walk": {
+   "w": 5.17604,
+   "h": 3.0399011,
+   "foot": 0.0547691
+  },
+  "walkUp": {
+   "w": 1.7979862,
+   "h": 3.0150917,
+   "foot": 0.1037276
+  },
+  "walkDown": {
+   "w": 2.1638355,
+   "h": 2.9987138,
+   "foot": 0.0817886
+  },
+  "walkDownLeft": {
+   "w": 4.0427198,
+   "h": 3.1405024,
+   "foot": 0.1305319
+  }
+ }
+}
