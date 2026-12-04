@@ -4964,6 +4964,45 @@
       "section": "Cripta dos Esquecidos",
       "blocks": true,
       "triangles": 1084
+    },
+    {
+      "id": "ember-cemetery-funeral-sealed-portal",
+      "name": "Portal funerário selado",
+      "kit": "cemetery-funeral",
+      "model": "ember-cemetery-funeral-sealed-portal",
+      "file": "/game/ember/cemetery-funeral/sealed-portal-v01.glb",
+      "height": 1.98,
+      "width": 1.36,
+      "footprint": "one",
+      "section": "Cemitério",
+      "blocks": true,
+      "triangles": 2916
+    },
+    {
+      "id": "ember-cemetery-funeral-ossuary-cabinet",
+      "name": "Ossuário de pedra",
+      "kit": "cemetery-funeral",
+      "model": "ember-cemetery-funeral-ossuary-cabinet",
+      "file": "/game/ember/cemetery-funeral/ossuary-cabinet-v01.glb",
+      "height": 1.16,
+      "width": 1.16,
+      "footprint": "one",
+      "section": "Cemitério",
+      "blocks": true,
+      "triangles": 1512
+    },
+    {
+      "id": "ember-cemetery-funeral-guardian-relief",
+      "name": "Guardião em relevo",
+      "kit": "cemetery-funeral",
+      "model": "ember-cemetery-funeral-guardian-relief",
+      "file": "/game/ember/cemetery-funeral/guardian-relief-v01.glb",
+      "height": 1.78,
+      "width": 0.84,
+      "footprint": "one",
+      "section": "Cemitério",
+      "blocks": true,
+      "triangles": 1908
     }
   ]
 }
