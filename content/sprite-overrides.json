@@ -5045,7 +5045,10 @@
     "move": 2.5,
     "move-left": 2.0,
     "move-down-left": 2.0
-   }
+   },
+   "onMiss": [
+    "defend"
+   ]
   },
   {
    "set": "garam-werewolf-64-media",
