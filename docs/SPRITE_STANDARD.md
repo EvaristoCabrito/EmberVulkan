@@ -267,6 +267,15 @@ cor de cada clipe nos quadros do jogo com a da parada (`build/video-cut/color_ch
   primeiro) menor ou igual ao maior passo entre dois vizinhos. Se ainda piscar: `"flatLight": {"smooth": 5}` (média móvel circular de 5
   quadros do multiplicador). Só no clipe que ele apontar.
 
+- **Brilho depois da redução (`postReduceLight`)** (o usuário, 2026-12-03, Salazar: autorizou a correção depois da redução e pediu
+  "sim, faz dos dois andares"): somente nos clipes explicitamente pedidos. `"postReduceLight": true` mantém a Alta intacta e iguala
+  a luminância das imagens reduzidas já terminadas, em luz linear, por um multiplicador escalar por quadro. Não altera matiz, alfa,
+  recorte, posição, escala, número de quadros ou duração. A medição usa os mesmos pixels opacos de saída da ETAPA 6 e considera o
+  arredondamento real para 8 bits. Nada de crossfade, interpolação ou mistura entre quadros. O padrão continua desligado.
+  Para corrigir cópias já cortadas sem repetir o matte: `video_sprite.py <cut-da-cópia.json> --relight-existing <VERSÃO-NOVA>`.
+  A pasta nova precisa estar vazia; os PNGs anteriores permanecem. Conferir a emenda novamente e comparar alfa, geometria e tempo
+  contra a versão de origem antes de aplicar. A primeira aplicação autorizada é somente `walk` e `walkLeft` do Salazar.
+
 - **Luz que muda só no cabelo (`flatHair`)** (o usuário, 2026-12-02, os andares da Isolde: "make sure you fix light changes on her
   hair"; medido: o brilho do cabelo variava 8-17% ao longo do andar e a roupa 2-4%): `"flatHair": true` no clipe (nos specs Alta, 64, 36):
   o `video_sprite.py` leva só o cabelo (os pixels ruivos da figura) de cada quadro ao brilho médio dele no clipe, por canal, em luz

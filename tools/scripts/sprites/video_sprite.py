@@ -31,6 +31,88 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 
+def post_reduce_light(frames):
+    """Opt-in exposure correction on the finished reduced images.
+
+    One scalar gain per frame in linear light preserves chromaticity, alpha,
+    geometry and timing. Use the same opaque output samples as ETAPA 6. Solve
+    against the actual 8-bit output rather than oscillating across a rounding
+    threshold; the reference stays as close as possible to the loop mean.
+    """
+    weights = np.array([0.2126, 0.7152, 0.0722])
+
+    def linear(v):
+        v = v / 255.0
+        return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+    def encoded(v):
+        return np.where(v <= 0.0031308, v * 12.92, 1.055 * np.clip(v, 0, 1) ** (1 / 2.4) - 0.055)
+
+    samples = [linear(f[::2, ::2, :3][f[::2, ::2, 3] >= 250].astype(np.float64)) for f in frames]
+    if not samples or any(not len(s) for s in samples):
+        raise ValueError("postReduceLight requires opaque figure pixels in every frame")
+    means = np.array([float((s @ weights).mean()) for s in samples])
+    if np.any(means <= 0):
+        raise ValueError("postReduceLight cannot calibrate an empty/black frame")
+
+    def solve(sample, target, mean):
+        lo, hi = max(0.1, target / mean * 0.9), target / mean * 1.1
+        best = (float("inf"), 1.0, mean)
+        for _ in range(20):
+            gain = (lo + hi) / 2
+            quantized = np.clip(encoded(sample * gain) * 255 + 0.5, 0, 255).astype(np.uint8)
+            value = float((linear(quantized) @ weights).mean())
+            candidate = (abs(value - target), gain, value)
+            if candidate[0] < best[0]:
+                best = candidate
+            if value < target:
+                lo = gain
+            else:
+                hi = gain
+        return best[1], best[2]
+
+    first_gain, target = solve(samples[0], float(means.mean()), means[0])
+    gains = [first_gain] + [solve(s, target, mean)[0] for s, mean in zip(samples[1:], means[1:])]
+    output = []
+    for frame, gain in zip(frames, gains):
+        fixed = frame.copy()
+        fixed[..., :3] = np.clip(encoded(linear(frame[..., :3].astype(np.float64)) * gain) * 255 + 0.5, 0, 255).astype(np.uint8)
+        output.append(fixed)
+    return output, {"method": "scalar linear exposure after reduction, 8-bit aware",
+                    "gain": [round(float(min(gains)), 8), round(float(max(gains)), 8)],
+                    "before": [round(float(means.min()), 8), round(float(means.max()), 8)],
+                    "target": round(float(target), 8)}
+
+
+def relight_existing(spec, result, here, version, only):
+    """Version a requested post-reduction correction without recutting mattes."""
+    module = importlib.util.spec_from_file_location("maior_loop", os.path.join(os.path.dirname(__file__), "maior_loop.py"))
+    checker = importlib.util.module_from_spec(module)
+    module.loader.exec_module(checker)
+    for clip in spec["clips"]:
+        if only and clip["clip"] not in only:
+            continue
+        if not clip.get("postReduceLight") or "scaleTo" not in clip:
+            continue  # native art is kept byte-for-byte
+        folder = os.path.join(here, f"{clip['clip']}-{version}")
+        if os.path.exists(folder) and any(n.endswith(".png") for n in os.listdir(folder)):
+            raise ValueError(f"Existing version preserved: {folder}")
+        info = dict(result["clips"][clip["clip"]])
+        frames = [np.asarray(Image.open(os.path.join(ROOT, info["pattern"].replace("{}", str(i + 1)))).convert("RGBA"))
+                  for i in range(info["frames"])]
+        frames, proof = post_reduce_light(frames)
+        os.makedirs(folder, exist_ok=True)
+        for i, frame in enumerate(frames):
+            Image.fromarray(frame, "RGBA").save(os.path.join(folder, f"{clip['clip']}-{i + 1}.png"), compress_level=6)
+        info["postReduceLight"] = dict(proof, sourcePattern=info["pattern"])
+        info["pattern"] = os.path.relpath(os.path.join(folder, f"{clip['clip']}-{{}}.png"), ROOT).replace("\\", "/")
+        info["loopCheck"] = checker.loop_check([f[::2, ::2] for f in frames])
+        result["clips"][clip["clip"]] = info
+        clip["version"] = version
+        print(f"{clip['clip']}: postReduceLight {proof}; ETAPA 6 {info['loopCheck']}", flush=True)
+    return result
+
+
 def flat_regions(frames, parts):
     """Requested local exposure stabilization, before quality sampling.
 
@@ -716,6 +798,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec")
     ap.add_argument("--only", default="")
+    ap.add_argument("--relight-existing", default="", metavar="NEW_VERSION")
     a = ap.parse_args()
     spec_path = os.path.abspath(a.spec)
     spec = json.load(open(spec_path, encoding="utf-8"))
@@ -736,6 +819,15 @@ def main():
         raise SystemExit(f"{os.path.basename(spec_path)}: loopMin / loopMax in {', '.join(short)}: proibido (REGRA MÁXIMA, AGENTS.md). "
                  "Todo laço é o maior laço possível (o maior trecho bom que emenda sem pulo, medido com build/video-cut/"
                  "seamless-loops.py) em first/last, não o vídeo inteiro: tire loopMin e loopMax do spec e corte de novo.")
+
+    if a.relight_existing:
+        result = relight_existing(spec, result, here, a.relight_existing, only)
+        for path, data in ((result_path, result), (spec_path, spec)):
+            with open(path + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(data, f, ensure_ascii=False, indent=1)
+                f.write("\n")
+            os.replace(path + ".tmp", path)
+        return
 
     # Os laços seamless pelo procedimento do usuário (2026-11-29, docs/SPRITE_STANDARD.md "Laços seamless"): luz igualada com média
     # móvel circular de 5, nenhum quadro movido um a um (uma âncora por laço), 64 / 36 amostrados em círculo sem o quadro que fecha o
@@ -1295,6 +1387,8 @@ def main():
         sole_out = (sole - y0 + 0.5) * nh / h0 - 0.5
         bb = np.zeros((nh, nw), bool)
         drawn = []  # the frames as the game draws them, for the ETAPA 6 check of a loop
+        post_output = bool(c.get("postReduceLight")) and scale < 1.0
+        post_frames = []
         for i, f in enumerate(frames):
             if x0 >= 0 and x1 <= f.shape[1]:
                 cut = f[y0:y1, x0:x1]
@@ -1313,9 +1407,19 @@ def main():
                 if "normalOf" in c:  # the normal map's right is now left: red turned over
                     px[..., 0] = 255 - px[..., 0]
             bb |= px[..., 3] > 60
-            if seamless:
-                drawn.append(px[::2, ::2].copy())  # half size: the check's own reduction is coarser; the memory stays small
-            Image.fromarray(px, "RGBA").save(os.path.join(out_dir, f"{c['clip']}-{i + 1}.png"), optimize=False, compress_level=6)
+            if post_output:
+                post_frames.append(px)
+            else:
+                if seamless:
+                    drawn.append(px[::2, ::2].copy())  # half size: the check's own reduction is coarser; the memory stays small
+                Image.fromarray(px, "RGBA").save(os.path.join(out_dir, f"{c['clip']}-{i + 1}.png"), optimize=False, compress_level=6)
+        if post_output:
+            post_frames, info["postReduceLight"] = post_reduce_light(post_frames)
+            for i, px in enumerate(post_frames):
+                if seamless:
+                    drawn.append(px[::2, ::2].copy())
+                Image.fromarray(px, "RGBA").save(os.path.join(out_dir, f"{c['clip']}-{i + 1}.png"), optimize=False, compress_level=6)
+            del post_frames
         nat = [nw, nh]
         bys, bxs = np.nonzero(bb)
         if scale < 1.0:

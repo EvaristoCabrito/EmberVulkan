@@ -219,5 +219,7 @@
  "isolde-v3-walks-r05/move-up": 3.0,
  "isolde-v3-walks-r05/move-down": 3.0,
  "isolde-v3-walks-r06/move-up": 3.0,
- "isolde-v3-walks-r06/move-down": 3.0
+ "isolde-v3-walks-r06/move-down": 3.0,
+ "salazar-v2-walks-r04/move": 1.0,
+ "salazar-v2-walks-r04/move-left": 1.0
 }

@@ -1,0 +1,60 @@
+{
+ "clips": {
+  "move": {
+   "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+   "first": 36,
+   "last": 78,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 36,
+   "loopLast": 78,
+   "seamSteps": NaN,
+   "bootRow": 989,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.07285,
+     0.09096
+    ],
+    "after": [
+     0.08085,
+     0.08108
+    ],
+    "seamAfter": 2.6e-05,
+    "neighbourMaxAfter": 6.9e-05
+   },
+   "figurePx": 906.0,
+   "frames": 43,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    624,
+    933
+   ],
+   "crop": [
+    5,
+    7,
+    615,
+    922
+   ],
+   "box": {
+    "w": 1.7866,
+    "h": 2.6713,
+    "foot": 0.01432
+   },
+   "pattern": "content/sprites/salazar-v2-right-loop-r03/move-r03-right-loop/move-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 43,
+    "seam": 0.829,
+    "light": 0.337,
+    "position": [
+     3.19,
+     4.8
+    ]
+   }
+  }
+ }
+}
