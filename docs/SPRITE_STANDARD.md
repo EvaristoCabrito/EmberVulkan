@@ -293,6 +293,7 @@ cor de cada clipe nos quadros do jogo com a da parada (`build/video-cut/color_ch
   avermelhava. Medido no IsoldeLeftAgain: cabelo 96/67/59 -> 111/77/65, o do idle 125/92/79.
 
 ## 4. O corte e o jogo
+- **Revisão parcial de poses:** as entradas de cópia (`mediumOf`, `lightOf`, `cinemaOf`) podem levar `"preserveOtherSets": true` para manter as qualidades das poses que continuam em outro conjunto. Desligado por padrão; usar somente na revisão parcial pedida. A posição normalizada já aprovada é preservada.
 - Sempre Alta (o tamanho do vídeo) + Média 64 + Leve 36 (~610 px) + Cinemática (feita pelo `video_sprite.py`).
 - **Média e Leve = o desenho completo em menos quadros (o usuário, 2026-11-26):** os 64 / 36 quadros são tirados espaçados do laço
   inteiro, do primeiro ao último quadro do vídeo, nunca um pedaço dele.

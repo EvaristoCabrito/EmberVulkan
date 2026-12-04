@@ -1,0 +1,8 @@
+{
+ "applyToolVerified": true,
+ "onlyRedWolfIdleReferencesChanged": true,
+ "scaleCadenceAndFrameZeroPreserved": true,
+ "otherHeroesAndPosesUnchanged": true,
+ "alignmentPreserved": true,
+ "runtimeNotPublishedBeforePackage": true
+}

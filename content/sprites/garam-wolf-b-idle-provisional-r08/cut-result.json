@@ -1,0 +1,42 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/WolfB/WolfBIdle.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garam-wolf-b/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 843,
+   "bootRows": [
+    835,
+    853
+   ],
+   "figurePx": 584.938396,
+   "bodyAt": 0.8166,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    1247,
+    665
+   ],
+   "crop": [
+    88,
+    7,
+    1154,
+    652
+   ],
+   "box": {
+    "w": 5.7559908,
+    "h": 3.0695539,
+    "foot": 0.0923158
+   },
+   "pattern": "content/sprites/garam-wolf-b-mouth-scale-r08/base-r08/base-{}.png",
+   "scaleRepair": {
+    "reference": "garam-wolf-a/base",
+    "measuredSourceHeight": 612.0,
+    "targetWorldHeight": 2.8249128632115545,
+    "factor": 1.438612859142209
+   },
+   "mouthRepair": "localized source teeth contrast via approved wall_key/unmix; outside repair unchanged"
+  }
+ }
+}

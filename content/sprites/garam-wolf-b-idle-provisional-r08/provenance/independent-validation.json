@@ -1,0 +1,726 @@
+{
+ "nativeFramesChecked": 143,
+ "timingAndCountsUnchangedAllQualities": true,
+ "alphaNeverReduced": true,
+ "onlyIdleMouthPixelsChanged": true,
+ "otherClipsReuseOriginalPNGs": true,
+ "grayReferenceUntouched": true,
+ "allPoseProjectedStandingHeightMatchesReference": true,
+ "perFrame": [
+  {
+   "frame": 0,
+   "changedPixels": 2106,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 1,
+   "changedPixels": 2599,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 2,
+   "changedPixels": 2365,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 3,
+   "changedPixels": 2705,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 4,
+   "changedPixels": 2491,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 5,
+   "changedPixels": 2853,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 6,
+   "changedPixels": 2268,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 7,
+   "changedPixels": 2225,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 8,
+   "changedPixels": 1684,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 9,
+   "changedPixels": 1802,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 10,
+   "changedPixels": 1953,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 11,
+   "changedPixels": 1883,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 12,
+   "changedPixels": 2022,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 13,
+   "changedPixels": 2415,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 14,
+   "changedPixels": 2070,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 15,
+   "changedPixels": 1541,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 16,
+   "changedPixels": 1555,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 17,
+   "changedPixels": 1904,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 18,
+   "changedPixels": 1592,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 19,
+   "changedPixels": 2697,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 20,
+   "changedPixels": 1871,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 21,
+   "changedPixels": 916,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 22,
+   "changedPixels": 564,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 23,
+   "changedPixels": 1705,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 24,
+   "changedPixels": 584,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 25,
+   "changedPixels": 590,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 26,
+   "changedPixels": 471,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 27,
+   "changedPixels": 489,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 28,
+   "changedPixels": 2017,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 29,
+   "changedPixels": 605,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 30,
+   "changedPixels": 2172,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 31,
+   "changedPixels": 2195,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 32,
+   "changedPixels": 2141,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 33,
+   "changedPixels": 543,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 34,
+   "changedPixels": 535,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 35,
+   "changedPixels": 572,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 36,
+   "changedPixels": 521,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 37,
+   "changedPixels": 639,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 38,
+   "changedPixels": 624,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 39,
+   "changedPixels": 759,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 40,
+   "changedPixels": 804,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 41,
+   "changedPixels": 893,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 42,
+   "changedPixels": 1323,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 43,
+   "changedPixels": 1103,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 44,
+   "changedPixels": 1174,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 45,
+   "changedPixels": 1339,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 46,
+   "changedPixels": 1334,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 47,
+   "changedPixels": 1465,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 48,
+   "changedPixels": 1122,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 49,
+   "changedPixels": 693,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 50,
+   "changedPixels": 306,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 51,
+   "changedPixels": 853,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 52,
+   "changedPixels": 880,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 53,
+   "changedPixels": 669,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 54,
+   "changedPixels": 1039,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 55,
+   "changedPixels": 912,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 56,
+   "changedPixels": 1343,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 57,
+   "changedPixels": 1424,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 58,
+   "changedPixels": 1655,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 59,
+   "changedPixels": 1214,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 60,
+   "changedPixels": 2170,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 61,
+   "changedPixels": 1076,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 62,
+   "changedPixels": 1037,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 63,
+   "changedPixels": 1342,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 64,
+   "changedPixels": 977,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 65,
+   "changedPixels": 802,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 66,
+   "changedPixels": 737,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 67,
+   "changedPixels": 745,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 68,
+   "changedPixels": 735,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 69,
+   "changedPixels": 720,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 70,
+   "changedPixels": 695,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 71,
+   "changedPixels": 683,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 72,
+   "changedPixels": 601,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 73,
+   "changedPixels": 576,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 74,
+   "changedPixels": 563,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 75,
+   "changedPixels": 629,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 76,
+   "changedPixels": 665,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 77,
+   "changedPixels": 667,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 78,
+   "changedPixels": 494,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 79,
+   "changedPixels": 441,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 80,
+   "changedPixels": 445,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 81,
+   "changedPixels": 417,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 82,
+   "changedPixels": 955,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 83,
+   "changedPixels": 990,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 84,
+   "changedPixels": 913,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 85,
+   "changedPixels": 1223,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 86,
+   "changedPixels": 571,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 87,
+   "changedPixels": 357,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 88,
+   "changedPixels": 450,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 89,
+   "changedPixels": 555,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 90,
+   "changedPixels": 842,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 91,
+   "changedPixels": 898,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 92,
+   "changedPixels": 1036,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 93,
+   "changedPixels": 1050,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 94,
+   "changedPixels": 1061,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 95,
+   "changedPixels": 1170,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 96,
+   "changedPixels": 929,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 97,
+   "changedPixels": 645,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 98,
+   "changedPixels": 589,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 99,
+   "changedPixels": 633,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 100,
+   "changedPixels": 464,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 101,
+   "changedPixels": 494,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 102,
+   "changedPixels": 430,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 103,
+   "changedPixels": 417,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 104,
+   "changedPixels": 360,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 105,
+   "changedPixels": 325,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 106,
+   "changedPixels": 327,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 107,
+   "changedPixels": 353,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 108,
+   "changedPixels": 396,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 109,
+   "changedPixels": 397,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 110,
+   "changedPixels": 503,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 111,
+   "changedPixels": 395,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 112,
+   "changedPixels": 349,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 113,
+   "changedPixels": 363,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 114,
+   "changedPixels": 381,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 115,
+   "changedPixels": 340,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 116,
+   "changedPixels": 699,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 117,
+   "changedPixels": 355,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 118,
+   "changedPixels": 420,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 119,
+   "changedPixels": 452,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 120,
+   "changedPixels": 1847,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 121,
+   "changedPixels": 622,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 122,
+   "changedPixels": 620,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 123,
+   "changedPixels": 665,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 124,
+   "changedPixels": 1342,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 125,
+   "changedPixels": 1033,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 126,
+   "changedPixels": 1315,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 127,
+   "changedPixels": 1194,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 128,
+   "changedPixels": 2049,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 129,
+   "changedPixels": 1559,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 130,
+   "changedPixels": 1850,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 131,
+   "changedPixels": 2128,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 132,
+   "changedPixels": 2313,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 133,
+   "changedPixels": 2437,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 134,
+   "changedPixels": 1993,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 135,
+   "changedPixels": 1953,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 136,
+   "changedPixels": 2164,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 137,
+   "changedPixels": 2041,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 138,
+   "changedPixels": 2502,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 139,
+   "changedPixels": 2632,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 140,
+   "changedPixels": 2738,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 141,
+   "changedPixels": 2724,
+   "alphaNeverReduced": true
+  },
+  {
+   "frame": 142,
+   "changedPixels": 2818,
+   "alphaNeverReduced": true
+  }
+ ]
+}

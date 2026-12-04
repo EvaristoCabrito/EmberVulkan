@@ -5763,6 +5763,75 @@
     "set": "salazar-v2-source-colors-r09"
    },
    "preserveSourceColor": true
+  },
+  {
+   "set": "garam-wolf-b-idle-provisional-r08",
+   "version": "r08-provisional",
+   "hero": "garamWolfB",
+   "cut": "content/sprites/garam-wolf-b-idle-provisional-r08/cut.json",
+   "why": "User 2026-12-04: esta melhor pode aplicar; so nao e final ainda. Latest red wolf idle r08 approved PROVISIONALLY, originals preserved.",
+   "poses": {
+    "idle": "base"
+   },
+   "labels": {
+    "idle": "Parado"
+   },
+   "packs": {
+    "base": "field"
+   },
+   "idleFromZero": true,
+   "provisional": true,
+   "unused": true,
+   "pendingPackage": true,
+   "center": false,
+   "headShift": {
+    "base": [
+     -0.395781927408,
+     -0.395781927408
+    ]
+   }
+  },
+  {
+   "set": "garam-wolf-b-idle-provisional-r08-64-media",
+   "version": "r08-provisional",
+   "cut": "content/sprites/garam-wolf-b-idle-provisional-r08/cut-64-media.json",
+   "provisional": true,
+   "mediumOf": {
+    "hero": "garamWolfB",
+    "set": "garam-wolf-b-idle-provisional-r08"
+   },
+   "packs": {
+    "base": "field"
+   },
+   "preserveOtherSets": true
+  },
+  {
+   "set": "garam-wolf-b-idle-provisional-r08-36-media",
+   "version": "r08-provisional",
+   "cut": "content/sprites/garam-wolf-b-idle-provisional-r08/cut-36-media.json",
+   "provisional": true,
+   "lightOf": {
+    "hero": "garamWolfB",
+    "set": "garam-wolf-b-idle-provisional-r08"
+   },
+   "packs": {
+    "base": "field"
+   },
+   "preserveOtherSets": true
+  },
+  {
+   "set": "garam-wolf-b-idle-provisional-r08-cine-media",
+   "version": "r08-provisional",
+   "cut": "content/sprites/garam-wolf-b-idle-provisional-r08/cut-cine-media.json",
+   "provisional": true,
+   "cinemaOf": {
+    "hero": "garamWolfB",
+    "set": "garam-wolf-b-idle-provisional-r08"
+   },
+   "packs": {
+    "base": "field"
+   },
+   "preserveOtherSets": true
   }
  ],
  "clips": [

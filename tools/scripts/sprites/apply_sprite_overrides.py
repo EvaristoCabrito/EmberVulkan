@@ -306,6 +306,8 @@ def main():
                     elif field == "light":
                         p.pop("lightStep", None)
                 else:
+                    if st.get("preserveOtherSets") and p.get("set") != of["set"]:
+                        continue  # a partial revision must not erase other poses' quality copies
                     p.pop(field, None)
                     if field == "light":
                         p.pop("lightStep", None)
