@@ -10597,6 +10597,13 @@ class MapStage final : public Stage {
         turnToCast = true;
       }
     }
+    // Optional action art: using a consumable item and a non-damaging guard, stance or mark.
+    // Units without these poses keep their existing presentation and timing.
+    if (striker >= 0 && !x.counter) {
+      const size_t su = static_cast<size_t>(striker);
+      if (s.type == StepType::Potion && hasPose(su, "potion")) pose = "potion";
+      else if (s.type == StepType::Effect && hasPose(su, "nonDamageSkill")) pose = "nonDamageSkill";
+    }
     const auto* connectionPose = striker >= 0 && !pose.empty() ? shotPose(static_cast<size_t>(striker), pose) : nullptr;
     const bool sharedActor = striker >= 0 && !pose.empty() && sharedZeroUnit(static_cast<size_t>(striker));
     const bool sharedConnection = sharedActor && connectionPose && connectionPose->frameZeroIn;
