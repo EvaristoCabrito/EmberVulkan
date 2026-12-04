@@ -162,6 +162,15 @@ bool BoardGround::buildInto(Geometry& geo, const ember::Board& board) {
     }
   }
   for (size_t k = 0; k < 9; ++k) want(!sideAsset.empty() && (k == 7 || k == 8) ? sideAsset : ember::groundProtoAsset(kProto[k]), protoWord + k);
+  std::fill(std::begin(record.elevation), std::end(record.elevation), kNoTextureIndex);
+  if (sideAsset.empty()) {
+    const bool cemetery = board.draft().id == "cemiterio-esquecidos" || board.draft().id.starts_with("cemiterio-esquecidos-") ||
+                          board.draft().id.starts_with("cemetery-ground-");
+    for (size_t k = 0; k < (cemetery ? 3u : 2u); ++k) {
+      const std::string asset = ember::groundElevationAsset(ember::kGroundElevationFamilies[k]);
+      if (!assets_.name(ember::assetId(asset)).empty()) want(asset, offsetof(TerrainGpu, elevation) / 4 + k);
+    }
+  }
   want(ember::groundPlains049Asset("color"), offsetof(TerrainGpu, plains049Color) / 4);
   want(ember::groundPlains049Asset("rough"), offsetof(TerrainGpu, plains049Rough) / 4);
   for (size_t k = 0; k < palette.size(); ++k) {

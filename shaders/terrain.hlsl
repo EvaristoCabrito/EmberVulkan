@@ -44,6 +44,7 @@ static const uint kLayerNormal = kLayerColor + kPaletteSize;
 static const uint kLayerRough = kLayerNormal + kPaletteSize;
 static const uint kLayerHas = kLayerRough + kPaletteSize;
 static const uint kLayerTile = kLayerHas + kPaletteSize;  // float: world units per repeat, 0 = 4
+static const uint kElevation = kLayerTile + kPaletteSize;
 
 uint recordWord(uint i) { return vk::RawBufferLoad<uint>(push.record + i * 4); }
 
@@ -251,9 +252,11 @@ float3 applyGroundMarks(float3 hdr, float3 wp, float flatness) {
   return any ? acesFitInverse(fromSrgb(display)) : hdr;
 }
 
-float3 sideTex(uint layer, float3 n, float3 wp, Grad zy, Grad xy, SamplerState s) {
+float3 sideTex(uint slot, float3 n, float3 wp, Grad zy, Grad xy, SamplerState s) {
   const float wx = n.x * n.x, wz = n.z * n.z;
-  return (proto(layer, wp.zy / 2.0, zy, s) * wx + proto(layer, wp.xy / 2.0, xy, s) * wz) / max(wx + wz, 1e-4);
+  const Texture2D texture = gTextures[NonUniformResourceIndex(recordWord(slot))];
+  return (texture.SampleGrad(s, wp.zy / 2.0, zy.dx, zy.dy).rgb * wx +
+          texture.SampleGrad(s, wp.xy / 2.0, xy.dx, xy.dy).rgb * wz) / max(wx + wz, 1e-4);
 }
 
 float4 PSMain(VSOut i) : SV_Target0 {
@@ -322,13 +325,23 @@ float4 PSMain(VSOut i) : SV_Target0 {
   const float setW = saturate(have / max(gTotal, 1e-4));
   if (setW > 0.0) topC = lerp(topC, setColor / max(sum, 1e-4), setW);
 
-  const float ew = sA.x + sA.y + sB.y + sB.z + sB.w, rw = sA.z + sA.w + sB.x;
   const float flatness = smoothstep(0.45, 0.8, n.y);
   float3 cliffC = 0.0;
   if (flatness < 1.0) {  // cliff faces only (flat tops never show them)
+    float ew = sA.x + sA.y + sB.y + sB.z + sB.w, rw = sA.z + sA.w + sB.x;
+    const float3 elevationWeights = float3(sA.x + sB.w, sA.y, sA.w);
+    [unroll] for (uint family = 0; family < 3; ++family) {
+      const float weight = elevationWeights[family];
+      const uint slot = kElevation + family;
+      if (!wall && weight > 0.0 && recordWord(slot) != kNoTexture) {
+        cliffC += sideTex(slot, n, wp, gzy, gxy, s) * weight;
+        if (family == 2) rw -= weight;
+        else ew -= weight;
+      }
+    }
     if (ew > 0.0) cliffC += sideTex(7, n, wp, gzy, gxy, s) * ew;
     if (rw > 0.0) cliffC += sideTex(8, n, wp, gzy, gxy, s) * rw;
-    cliffC /= max(ew + rw, 1e-4);
+    cliffC /= max(total, 1e-4);
   }
   float3 ground = lerp(cliffC, topC, flatness);
   // A tile set with its own rock wall (wallFrom's bit 30; BoardGround put it in the earth / cliff slots): the added side walls wear it

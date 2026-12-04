@@ -21,6 +21,10 @@ inline std::string groundLayerAsset(std::string_view key, std::string_view role)
 }
 
 inline std::string backdropAsset(std::string_view file) { return "backdrop/" + std::string(file) + ".tex"; }
+inline constexpr std::string_view kGroundElevationFamilies[] = {"plains", "woods", "cemetery-snow"};
+inline std::string groundElevationAsset(std::string_view family) {
+  return "ground/elevation/" + std::string(family) + "-v01.tex";
+}
 // EmberEngine's own painted backdrops (content/backdrops, the user's art; cooked beside Ember's): the file for a map's
 // draft id, used in place of the scene's own; "" = none.
 inline std::string emberBackdrop(std::string_view draftId) {

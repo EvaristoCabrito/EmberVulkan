@@ -111,6 +111,9 @@ bool cookGround(JobSystem& jobs, const GroundCookOptions& options, std::vector<P
   std::vector<Job> work;
   for (const std::string_view surface : kClassicProtoLayers)
     work.push_back({ember::groundProtoAsset(surface), TextureFormat::Bc7Srgb, {}, std::string(surface)});
+  for (const std::string_view family : kGroundElevationFamilies)
+    work.push_back({groundElevationAsset(family), TextureFormat::Bc7Srgb,
+                    "content/ground/elevation-" + std::string(family) + "-v01.png", {}});
   const std::filesystem::path plains049 = options.artRoot / "game/ground-claude/049-plains";
   work.push_back({ember::groundPlains049Asset("color"), TextureFormat::Bc7Srgb, plains049 / "color.png", {}});
   work.push_back({ember::groundPlains049Asset("normal"), TextureFormat::Bc5Unorm, plains049 / "normal.png", {}});
