@@ -5003,6 +5003,45 @@
       "section": "Cemitério",
       "blocks": true,
       "triangles": 1908
+    },
+    {
+      "id": "ember-flooded-ruins-broken-arch",
+      "name": "Arco desgastado das ruínas",
+      "kit": "flooded-ruins",
+      "model": "ember-flooded-ruins-broken-arch",
+      "file": "/game/ember/flooded-ruins/broken-arch-v01.glb",
+      "height": 1.7,
+      "width": 1.56,
+      "footprint": "one",
+      "section": "Ruínas Submersas",
+      "blocks": true,
+      "triangles": 2592
+    },
+    {
+      "id": "ember-flooded-ruins-waterline-pier",
+      "name": "Pilar com marcas de inundação",
+      "kit": "flooded-ruins",
+      "model": "ember-flooded-ruins-waterline-pier",
+      "file": "/game/ember/flooded-ruins/waterline-pier-v01.glb",
+      "height": 1.12,
+      "width": 0.91,
+      "footprint": "one",
+      "section": "Ruínas Submersas",
+      "blocks": true,
+      "triangles": 864
+    },
+    {
+      "id": "ember-flooded-ruins-fallen-masonry",
+      "name": "Alvenaria desabada",
+      "kit": "flooded-ruins",
+      "model": "ember-flooded-ruins-fallen-masonry",
+      "file": "/game/ember/flooded-ruins/fallen-masonry-v01.glb",
+      "height": 0.43,
+      "width": 1.03,
+      "footprint": "one",
+      "section": "Ruínas Submersas",
+      "blocks": true,
+      "triangles": 756
     }
   ]
 }

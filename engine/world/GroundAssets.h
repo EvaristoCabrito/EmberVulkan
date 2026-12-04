@@ -111,6 +111,10 @@ inline constexpr EmberGroundTile kEmberGroundTiles[] = {
     {"cemiterio-ruins-makeover-v01", "nave", "ember-cemiterio-flooded-nave-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
     {"cemiterio-ruins-makeover-v01", "ruins", "ember-cemiterio-flooded-ruins-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
     {"cemiterio-ruins-makeover-v01", "water", "ember-cemiterio-flooded-water-v01", "content/ground/cemiterio-ruinas-alagadas-v01.png", 4.2f},
+    {"cemiterio-flooded-ruins-expanded-v01", "nave", "ember-flooded-ruins-nave-v01", "content/backdrops/cemiterio-ruinas-expanded-floor-v01.png", 4.2f, true},
+    {"cemiterio-flooded-ruins-expanded-v01", "ruins", "ember-flooded-ruins-paving-v01", "content/backdrops/cemiterio-ruinas-expanded-floor-v01.png", 4.2f, true},
+    {"cemiterio-flooded-ruins-expanded-v01", "column", "ember-flooded-ruins-column-v01", "content/backdrops/cemiterio-ruinas-expanded-floor-v01.png", 3.5f, true},
+    {"cemiterio-flooded-ruins-expanded-v01", "water", "ember-flooded-ruins-silt-v01", "content/ground/cemiterio-ruinas-expanded-silt-v01.png", 4.0f, true},
     // A Ponte de Pedra 023's deck (ponte-v01): the user's BridgeTiles photo (Attachments/BridgeTiles.jpg, 2026-10-21; ~9 setts across).
     {"ponte-v01", "ruins", "ember-ponte-calcamento-v01", "content/ground/ponte-calcamento-v01.png", 3.2f, true},
     // The watchtower's floors (the user's photos in Attachments/watchtower, 2026-10-21; about 16 setts across each): torre-v01 the
