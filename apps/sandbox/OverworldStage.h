@@ -470,6 +470,7 @@ class OverworldStage : public Stage {
   // The list itself is ember::Overworld::kPartyHeroes, the one every screen reads (this file kept a copy of it until 2026-11-20).
   // EmberEngine's own heroes have no row in the world tables (baseClass, portraits): their class and bust from here.
   static const char* ownHeroClass(const std::string& hero) {
+    if (hero == "Kael V1") return "vanguard";
     if (hero == "Garam") return "moonwarden";
     if (hero == "Vespera") return "swordsman";  // the Guerreira: mace and shield
     return hero == "Isolde" || hero == "Isolde V1" || hero == "Selene" || hero == "VossFinal" ? "conjurer" : nullptr;

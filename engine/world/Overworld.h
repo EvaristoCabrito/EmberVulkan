@@ -99,8 +99,8 @@ class Overworld {
   // soon as possible in the main Isolde Slot"); never recruited in the campaign, so only Modo teste seats her
   // VossFinal, the new Voss from his final videos, his own unit (the user, 2026-12-02: "you can wire voss final in the party roster for
   // now"); as Isolde V1, only Modo teste seats him
-  static constexpr const char* kPartyHeroes[12] = {"Kael",   "Neera",  "Voss",   "Salazar", "Aldric",    "Malrec",
-                                                   "Isolde", "Selene", "Garam", "Vespera", "Isolde V1", "VossFinal"};
+  static constexpr const char* kPartyHeroes[13] = {"Kael",   "Neera",  "Voss",   "Salazar", "Aldric",    "Malrec",
+                                                   "Isolde", "Selene", "Garam", "Vespera", "Isolde V1", "VossFinal", "Kael V1"};
   bool heroRecruited(const std::string& hero, const Json& save) const;
   // In the party (active or reserve): recruited, or anyone in Modo teste (`test`). Every screen asks here.
   bool inParty(const std::string& hero, const Json& save, bool test) const;

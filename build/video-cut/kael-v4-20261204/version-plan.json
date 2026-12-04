@@ -1,0 +1,39 @@
+{
+ "mainHero": "kael",
+ "mainVersion": "V4",
+ "preservedHero": "kaelV1",
+ "preservedName": "Kael V1",
+ "frozenPoseCount": 24,
+ "inheritedV4Poses": [
+  "attack",
+  "walk",
+  "walkLeft",
+  "turnBack",
+  "castBack",
+  "doubleStrike",
+  "specialAttack",
+  "hit",
+  "death",
+  "walkUp",
+  "walkDown",
+  "emote01",
+  "emote02",
+  "emote03",
+  "emote04",
+  "emote05",
+  "emote06",
+  "emote07",
+  "specialAttackHigh",
+  "walkDownLeft",
+  "block",
+  "emote08",
+  "castBackLoop"
+ ],
+ "onlyReplacement": "idle",
+ "sourceFrames": [
+  0,
+  142
+ ],
+ "sourceColors": true,
+ "cookedByThisTask": false
+}

@@ -1,0 +1,12 @@
+{
+ "mainHeroKey": "kael",
+ "mainHeroName": "Kael",
+ "version": "V4",
+ "frozenHeroKey": "kaelV1",
+ "frozenHeroName": "Kael V1",
+ "frozenPoses": "content/data/kael-v1-frozen-20261204.json",
+ "inheritAllOtherV1Moves": true,
+ "futureChangesTarget": "V4 only",
+ "firstReplacement": "KaelFrameZeroIdle.mp4",
+ "preserveSourceColors": true
+}

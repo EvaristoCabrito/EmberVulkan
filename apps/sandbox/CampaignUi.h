@@ -32,7 +32,7 @@ namespace ember {
 // Vespera too (2026-11-20), as Garam: the Party screen puts her in.
 // Isolde V1 too (the original Isolde, 2026-12-01): the Party screen puts her in beside Isolde, the chosen six untouched.
 // VossFinal too (2026-12-02, "wire voss final in the party roster for now"): on the reserve, the Party screen puts him in.
-inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Vespera", "Isolde V1", "VossFinal"};
+inline constexpr const char* kTestReserve[] = {"Malrec", "Selene", "Garam", "Vespera", "Isolde V1", "VossFinal", "Kael V1"};
 
 // Modo teste's party is the player's, as the campaign save's is (the user, 2026-11-13: "the party size is 6 only 6 why each map keeps
 // changing and ignoring the party setup"): what the Party screen chose (the six, the formation, the leader, the class paths) is kept in

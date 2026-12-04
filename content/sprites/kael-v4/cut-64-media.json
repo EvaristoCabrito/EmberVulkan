@@ -1,0 +1,30 @@
+{
+ "about": "Kael V4 main slot. Complete new FrameZeroIdle; all other actions inherited unchanged from the frozen V1.",
+ "set": "kael-v4-64-media",
+ "version": "64-media-r01",
+ "figureUnits": 2.58,
+ "preserveSourceColor": true,
+ "edgeKey": true,
+ "clips": [
+  {
+   "clip": "base",
+   "pose": "idle",
+   "kind": "stand",
+   "mode": "pingpong",
+   "first": 0,
+   "last": 142,
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Kael\\V4\\KaelFrameZeroIdle.mp4",
+   "src": "build/video-cut/kael-v4-20261204/idle",
+   "bodyAtFrame": 0,
+   "sharedFrameZero": true,
+   "frameZeroIn": true,
+   "frameZeroOut": true,
+   "frameZeroLead": 1,
+   "frameZeroTail": 1,
+   "scaleTo": 610,
+   "bodyAt": -0.1897
+  }
+ ],
+ "frameCount": 64,
+ "result": "cut-result-64-media.json"
+}

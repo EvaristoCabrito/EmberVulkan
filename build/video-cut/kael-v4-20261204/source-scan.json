@@ -1,0 +1,16 @@
+{
+  "video": "C:\\Users\\evari\\Desktop\\Characters\\Kael\\V4\\KaelFrameZeroIdle.mp4",
+  "frames": 143,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "segments": [
+    {
+      "first": 0,
+      "last": 142,
+      "action": "Complete waiting animation: sword down, head turns sideways, sword brought to centre and held in both hands."
+    }
+  ],
+  "excludedFrames": [],
+  "colorCorrection": false
+}
