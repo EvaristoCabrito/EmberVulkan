@@ -340,6 +340,10 @@ def main():
                 pace += [b for b in back for _ in range(round(per))]
             fields = dict(set=st["set"], clip=name, box=r["box"], nat=r["nat"], crop=r["crop"], frames=r["frames"], pace=pace,
                           doneAt=-1)
+            # Verified shared-zero endpoints are data, never inferred from a unit name.
+            for field in ("sharedFrameZero", "frameZeroIn", "frameZeroOut", "frameZeroLead", "frameZeroTail"):
+                if field in r:
+                    fields[field] = r[field]
             if "impact" in r:
                 fields["impact"] = r["impact"]
             if "release" in r:  # a bow pose's own release (video_sprite.py releaseFrame): the game's arrow leaves there
@@ -348,6 +352,9 @@ def main():
             if p is None:
                 p = {"pose": pose, "label": st.get("labels", {}).get(pose, pose)}
                 hero["poses"].append(p)
+            for field in ("sharedFrameZero", "frameZeroIn", "frameZeroOut", "frameZeroLead", "frameZeroTail"):
+                if field not in fields:
+                    p.pop(field, None)
             p.pop("bodyShift", None)  # Ember's per-frame shift belonged to its own art
             p.pop("impact", None)
             p.pop("release", None)

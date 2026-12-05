@@ -204,6 +204,10 @@ std::optional<std::vector<Hero>> loadHeroes(const std::filesystem::path& heroesJ
       if (p.contains("cinema") && p["cinema"].is_string()) q.cinema = p["cinema"].get<std::string>();
       q.cutscene = flag(p, "cutscene");
       q.fromZero = flag(p, "fromZero");
+      q.frameZeroIn = flag(p, "sharedFrameZero") || flag(p, "frameZeroIn");
+      q.frameZeroOut = flag(p, "sharedFrameZero") || flag(p, "frameZeroOut");
+      q.frameZeroLead = std::max(1, static_cast<int>(num(p, "frameZeroLead", 1)));
+      q.frameZeroTail = std::max(1, static_cast<int>(num(p, "frameZeroTail", 1)));
       q.zeroFrame = static_cast<int>(num(p, "zeroFrame", 0));
       q.idleReturn = static_cast<int>(num(p, "idleReturn", -1));      q.centerIdle = flag(p, "centerIdle");
       q.turnRate = static_cast<float>(num(p, "turnRate", 0));

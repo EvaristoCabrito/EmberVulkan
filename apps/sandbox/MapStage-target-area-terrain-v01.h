@@ -50,6 +50,7 @@
 #include <functional>
 #include <memory>
 #include <optional>
+#include <deque>
 #include <chrono>
 #include <numbers>
 #include <map>
@@ -77,6 +78,7 @@
 #include "BattleStatus.h"
 #include "QuestLog.h"
 #include "world/ActionPoints.h"
+#include "world/SharedFrameZero.h"
 #include "world/HeroForms.h"
 #include "InventoryScreen.h"
 #include "EmberMenus.h"
@@ -751,6 +753,12 @@ class MapStage final : public Stage {
     now_ = time;
     laps.lap("camera");
     updateUnits(dt);
+    for (size_t ui = 0; ui < unitShot_.size(); ++ui)
+      if (sharedZeroUnit(ui)) {
+        if (!unitShot_[ui].pose.empty()) preloadShot(ui, unitShot_[ui].pose);
+        if (ui < unitShotQueue_.size()) for (const auto& queued : unitShotQueue_[ui]) preloadShot(ui, queued.pose);
+        advanceUnitShot(ui, now_);
+      }
     laps.lap("units");
     // The moon the map shows is the battle's (Garam's techniques read it as they commit, docs/SKILLS_MOONWARDEN.md)
     if (battle_ && battle_->moonPhase() != tonightsMoon()) battle_->setMoonPhase(tonightsMoon());
@@ -4696,9 +4704,19 @@ class MapStage final : public Stage {
       if (unitFoldAt_.size() <= ui) unitFoldAt_.resize(ui + 1, -1.0f), unitWasWalking_.resize(ui + 1, 0);
       if (walking) unitWasWalking_[ui] = 1, unitFoldAt_[ui] = -1.0f;
       else if (unitWasWalking_[ui]) unitWasWalking_[ui] = 0, unitFoldAt_[ui] = entry && entry->find("fold") ? time : -1.0f;
-      OneShot shotNow;  // this frame's (the stored one may move on to its next pose below)
+      advanceUnitShot(ui, time);
+      // The selector uses the gameplay queue/clock, including its shared F0.
+      if (entry && sharedZeroUnit(ui) && !walking) {
+        if (unitPreviewChoice_.size() <= ui) unitPreviewChoice_.resize(ui + 1, kIdle);
+        const bool changed = unitPreviewChoice_[ui] != chosen;
+        unitPreviewChoice_[ui] = chosen;
+        if (chosen != kIdle && entry->find(chosen) && (changed || unitShot_[ui].pose.empty()))
+          playUnitShot(ui, {chosen, time, false, 1.0f});
+      }
+      OneShot shotNow;  // resolve the pose after advancing at its exact boundary
       const OneShot* shot = nullptr;
-      if (ui < unitShot_.size() && !unitShot_[ui].pose.empty()) shotNow = unitShot_[ui], shot = &shotNow;
+      if (ui < unitShot_.size() && !unitShot_[ui].pose.empty() && (unitShot_[ui].visibleAt < 0.0f || time >= unitShot_[ui].visibleAt))
+        shotNow = unitShot_[ui], shot = &shotNow;
       if (shot && entry) {
         // Ember UnitActor.play: the left-facing cut when it faces left and has one.
         const std::string left = shot->pose + "Left";
@@ -4706,6 +4724,7 @@ class MapStage final : public Stage {
         p = l && !l->pace.empty() ? l : entry->find(shot->pose);
         if (p && p->pace.empty()) p = nullptr;
         if (p) shown = p == l ? left : shot->pose;
+        if (!sharedZeroUnit(ui)) {
         const bool over = shot->until >= 0.0f ? time > shot->until : time - shot->start > poseSeconds(ui, shot->pose) / shot->rate;
         if (!shot->hold && over) {
           OneShot& s = unitShot_[ui];
@@ -4716,6 +4735,7 @@ class MapStage final : public Stage {
                    next && !next->pace.empty())
             s = {p->then, time, false, s.rate};
           else s.pose.clear();
+        }
         }
       } else if (walking && entry) {
         p = walkPose(*entry, unitWalk_[ui].dir, unitFacing_[ui], u.sprite, shown);
@@ -4730,7 +4750,7 @@ class MapStage final : public Stage {
       } else if (unitFoldAt_[ui] >= 0.0f && entry && entry->find("fold") && !entry->find("fold")->pace.empty() &&
                  time - unitFoldAt_[ui] < poseSeconds(ui, "fold")) {
         p = entry->find("fold"), shown = "fold", unfoldClock = time - unitFoldAt_[ui];
-      } else if (chosen != kIdle && entry) {
+      } else if (chosen != kIdle && entry && !sharedZeroUnit(ui)) {
         p = entry->find(chosen);
         if (p && p->pace.empty()) p = nullptr;
         if (p) shown = chosen;
@@ -4811,7 +4831,7 @@ class MapStage final : public Stage {
       glm::vec3 anchor = static_cast<int>(ui) == hero_ && path_.size() > 1 ? heroAt_ : unitWorld(ui);
       // The hit react: knocked back along the blow, squashed (a little wider as it is shorter).
       float squash = 1.0f;
-      anchor += recoilOffset(ui, time, boxH, squash) + leapOffset(ui, time);
+      anchor += (sharedZeroUnit(ui) ? glm::vec3(0.0f) : recoilOffset(ui, time, boxH, squash)) + leapOffset(ui, time);
       boxW *= 1.0f + (1.0f - squash) * 0.6f, boxH *= squash;
       // Ember's mirroring: the art's facing against the unit's, except cuts drawn for the left (and directional
       // walks while moving), which are never mirrored.
@@ -6024,6 +6044,8 @@ class MapStage final : public Stage {
     unitPos_.resize(n), unitMoved_.assign(n, 0), unitFacing_.resize(n), unitReversed_.resize(n), unitIdleFacing_.assign(n, 0);
     unitWalk_.assign(n, {}), unitCard_.assign(n, {}), unitBattle_.assign(n, -1);
     unitShot_.assign(n, {}), unitDiedAt_.assign(n, -1.0f), unitEnterAt_.assign(n, -1.0f), unitRecoil_.assign(n, {}), unitLeap_.assign(n, {});
+    unitShotQueue_.assign(n, {}), unitZeroBoundary_.assign(n, -1.0f), unitZeroUpdate_.assign(n, -1.0f);
+    unitPreviewChoice_.assign(n, kIdle);
     unitHitAction_.assign(n, -1);
     for (size_t i = 0; i < n; ++i) {
       const ember::SceneUnit& u = scene_->units[i];
@@ -8691,8 +8713,11 @@ class MapStage final : public Stage {
 
   // A "pose" step's pose played once (its last frame kept with "hold").
   void playScenePose(Cutscene& c, size_t ui, const ember::CutsceneStep& st) {
-    unitShot_[ui] = {st.text, now_, st.flag, 1.0f};
-    if (st.flag) c.heldPoses.insert(ui);
+    const auto* p = shotPose(ui, st.text);
+    const bool held = st.flag && !(sharedZeroUnit(ui) && p && p->frameZeroOut);
+    playUnitShot(ui, {st.text, now_, held, 1.0f});
+    c.poseUntil = sharedZeroUnit(ui) ? queuedShotEnd(ui).first : -1.0f;
+    if (held) c.heldPoses.insert(ui);
     logInfo("cutscene {}: step {} pose {} {}{}", c.script.id, c.step, st.actor, st.text, st.flag ? " (held)" : "");
   }
 
@@ -8763,6 +8788,7 @@ class MapStage final : public Stage {
             c.poseLoading = false;
             playScenePose(c, it->second, st);
           }
+          if (c.poseUntil >= 0.0f && now_ < c.poseUntil) return;
           break;
       }
       c.waiting = false;
@@ -8772,6 +8798,7 @@ class MapStage final : public Stage {
     // The next step begins.
     const ember::CutsceneStep& st = c.script.steps[c.step];
     c.stepStart = now_;
+    c.poseUntil = -1.0f;
     c.waiting = true;
     auto fail = [&](const std::string& why) { stopCutscene(why); };
     auto unitOf = [&](const std::string& actor) -> std::optional<size_t> {
@@ -8998,7 +9025,8 @@ class MapStage final : public Stage {
         const std::optional<size_t> ui = unitOf(st.actor);
         if (!ui) return fail("actor \"" + st.actor + "\" is not standing on the map");
         if (st.text == "idle") {
-          unitShot_[*ui] = {};
+          if (sharedZeroUnit(*ui) && !unitShot_[*ui].pose.empty() && !unitShot_[*ui].hold) c.poseUntil = queuedShotEnd(*ui).first;
+          else clearUnitShot(*ui);
           logInfo("cutscene {}: step {} pose {} idle", c.script.id, c.step, st.actor);
           return;
         }
@@ -9696,7 +9724,7 @@ class MapStage final : public Stage {
           const size_t vs = static_cast<size_t>(vu);
           const std::string pose = hasPose(vs, "specialAttack") ? "specialAttack" : "attack";
           const float at = now_ + walkLead(ui) + routeSeconds(ui, route);
-          unitShot_[vs] = {pose, at, false, kClipRate};
+          playUnitShot(vs, {pose, at, false, kClipRate});
           const float lands = at + poseSeconds(vs, pose) * poseImpact(vs, pose) / kClipRate;
           const SpellEffects::Spot hit = hexSpot(route.back());
           const float height = cardHeightOf(unitSpot(ui));
@@ -9790,6 +9818,7 @@ class MapStage final : public Stage {
     std::string then;    // played next, as this one ends, until `thenUntil` (the cast pose, then its back still)
     float thenUntil = -1.0f;
     std::string next;    // played whole as this one ends, before `then` (the turn after the cast pose, then the back still)
+    float visibleAt = -1.0f; // a queued F0 handoff; its source clock can begin before this boundary
   };
   // An action in play (Ember's queue): its steps one after another (a strike and its counter, a spell's hits, a
   // heal), each a pose with the rules applied at its impact.
@@ -9799,6 +9828,8 @@ class MapStage final : public Stage {
     bool counter = false;  // the defender's strike back is playing
     int counterIndex = 0, counterCount = 1;
     float impact = 0.0f, end = 0.0f;
+    float sharedReadyAt = -1.0f;
+    bool waitingSharedZero = false, sharedZeroReady = false, sharedSkipLead = false;
     float release = 0.0f;  // a spell's cast pose is over and its effect leaves the caster (0: no cast pose to wait for)
     float poseEnd = 0.0f;  // the striker's whole pose has played (the camera never leaves a caster before it)
     bool landed = false;   // this step's roll is in
@@ -9918,6 +9949,203 @@ class MapStage final : public Stage {
     const ember::HeroPose* p = entry ? entry->find(pose) : nullptr;
     if (!p || p->pace.empty()) return 0.8f;
     return static_cast<float>(p->doneAt >= 0 ? p->doneAt : static_cast<int>(p->pace.size())) / 240.0f;
+  }
+  const ember::HeroPose* shotPose(size_t ui, const std::string& pose) const {
+    const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    if (!entry) return nullptr;
+    if (ui < unitFacing_.size() && unitFacing_[ui] == -1)
+      if (const auto* left = entry->find(pose + "Left"); left && !left->pace.empty()) return left;
+    return entry->find(pose);
+  }
+  bool sharedZeroUnit(size_t ui) const {
+    const auto* idle = shotPose(ui, "idle");
+    return idle && idle->fromZero && idle->frameZeroIn && idle->frameZeroOut;
+  }
+  int shotDrawnFrames(size_t ui, const ember::HeroPose& p) const {
+    if (!scene_ || ui >= scene_->units.size()) return p.frames;
+    const auto* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    const auto clip = sprites_.find(artSet(p, artTier(scene_->units[ui], entry)), p.clip);
+    return clip == kNoSpriteClip ? p.frames : static_cast<int>(sprites_.header(clip).frames);
+  }
+  float shotZeroLead(size_t ui, const std::string& pose, float rate = 1.0f) const {
+    const auto* p = shotPose(ui, pose);
+    if (!p || !p->frameZeroIn || p->pace.empty()) return 0.0f;
+    return static_cast<float>(ember::sharedZeroLead(p->pace, p->frames, shotDrawnFrames(ui, *p), p->frameZeroLead)) /
+           (240.0f * std::max(rate, 1e-6f));
+  }
+  float shotZeroRedundantLead(size_t ui, const std::string& pose, float rate = 1.0f) const {
+    const auto* p = shotPose(ui, pose);
+    if (!p || !p->frameZeroIn || p->pace.empty()) return 0.0f;
+    return static_cast<float>(ember::sharedZeroRedundantLead(p->pace, p->frames, p->frameZeroLead)) /
+           (240.0f * std::max(rate, 1e-6f));
+  }
+  float shotEnd(size_t ui, const OneShot& s, bool sharedDestination = false) const {
+    if (s.until >= 0.0f) return s.until;
+    const auto* p = shotPose(ui, s.pose);
+    if (!s.next.empty()) { const auto* next=shotPose(ui,s.next); sharedDestination=next && next->frameZeroIn; }
+    else if (!s.then.empty() && s.thenUntil > s.start + poseSeconds(ui,s.pose)/std::max(s.rate,1e-6f)) {
+      const auto* next=shotPose(ui,s.then); sharedDestination=next && next->frameZeroIn;
+    } else if (p && !p->then.empty() && p->then != s.pose) {
+      const auto* next=shotPose(ui,p->then); sharedDestination=next && next->frameZeroIn;
+    }
+    const float ticks = p && p->frameZeroOut && !p->pace.empty()
+                            ? static_cast<float>(sharedDestination
+                                  ? ember::sharedZeroArrival(p->pace,p->frames,shotDrawnFrames(ui,*p),p->frameZeroTail)
+                                  : ember::sharedZeroEnd(p->pace,p->frames,shotDrawnFrames(ui,*p),p->frameZeroTail))
+                            : poseSeconds(ui, s.pose) * 240.0f;
+    return s.start + ticks / (240.0f * std::max(s.rate, 1e-6f));
+  }
+  void sharedShotSlots(size_t ui) {
+    if (unitShotQueue_.size() <= ui) unitShotQueue_.resize(ui + 1);
+    if (unitZeroBoundary_.size() <= ui) unitZeroBoundary_.resize(ui + 1, -1.0f), unitZeroUpdate_.resize(ui + 1, -1.0f);
+  }
+  void preloadShot(size_t ui, const std::string& pose) {
+    if (!scene_ || ui >= scene_->units.size()) return;
+    const auto* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    if (!entry) return;
+    for (const std::string& name : {pose, pose + "Left"})
+      if (const auto* p = entry->find(name)) {
+        const auto clip = sprites_.find(artSet(*p, artTier(scene_->units[ui], entry)), p->clip);
+        if (clip != kNoSpriteClip && !sprites_.isPinned(clip)) sprites_.request(clip, SpriteSystem::kSoon);
+      }
+  }
+  bool shotTextureReady(size_t ui, const std::string& pose) const {
+    const auto* p = shotPose(ui, pose);
+    if (!p || !scene_ || ui >= scene_->units.size()) return false;
+    const auto* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    const auto clip = sprites_.find(artSet(*p, artTier(scene_->units[ui], entry)), p->clip);
+    return clip != kNoSpriteClip && sprites_.texture(clip).full;
+  }
+  OneShot connectedShot(size_t ui, OneShot next, float boundary, bool shared, float zeroAlreadyShown = 0.0f) const {
+    float lead = shotZeroRedundantLead(ui, next.pose, next.rate);
+    if (shared) lead += std::clamp(zeroAlreadyShown, 0.0f, std::max(0.0f,shotZeroLead(ui,next.pose,next.rate)-lead));
+    const float source = boundary - lead, delta = source - next.start;
+    next.start = source;
+    next.visibleAt = boundary;
+    if (next.until >= 0.0f) next.until += delta;
+    if (next.thenUntil >= 0.0f) next.thenUntil += delta;
+    return next;
+  }
+  std::optional<OneShot> followingShot(size_t ui, const OneShot& s, float end) const {
+    const auto* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    const auto* p = shotPose(ui, s.pose);
+    std::optional<OneShot> next;
+    if (!s.next.empty()) next = OneShot{s.next, end, false, s.next == "turnBack" ? kTurnRate : s.rate, -1.0f, s.then, s.thenUntil};
+    else if (!s.then.empty() && end < s.thenUntil) next = OneShot{s.then, end, false, s.rate, s.thenUntil};
+    else if (const auto* q = p && !p->then.empty() && p->then != s.pose && entry ? entry->find(p->then) : nullptr; q && !q->pace.empty())
+      next = OneShot{p->then, end, false, s.rate};
+    if (next) *next = connectedShot(ui, *next, end, p && p->frameZeroOut);
+    return next;
+  }
+  std::pair<float, bool> shotChainEnd(size_t ui, OneShot s, bool sharedDestination = false) const {
+    for (int n = 0; n < 64; ++n) {
+      const float end = shotEnd(ui, s, sharedDestination);
+      if (auto next = followingShot(ui, s, end); next && !s.hold) { s = *next; continue; }
+      const auto* p = shotPose(ui, s.pose);
+      return {end, p && p->frameZeroOut};
+    }
+    return {shotEnd(ui, s, sharedDestination), false};
+  }
+  std::pair<float, bool> queuedShotEnd(size_t ui, std::optional<bool> finalDestination = std::nullopt) const {
+    if (ui >= unitShot_.size() || unitShot_[ui].pose.empty()) return {now_, false};
+    const auto* idle=shotPose(ui,"idle");
+    const auto* next=ui<unitShotQueue_.size() && !unitShotQueue_[ui].empty() ? shotPose(ui,unitShotQueue_[ui].front().pose) : idle;
+    const bool hasQueue = ui < unitShotQueue_.size() && !unitShotQueue_[ui].empty();
+    auto end = shotChainEnd(ui, unitShot_[ui], !hasQueue && finalDestination ? *finalDestination : next && next->frameZeroIn);
+    if (ui < unitShotQueue_.size())
+      for (size_t k=0;k<unitShotQueue_[ui].size();++k) {
+        const auto* after=k+1<unitShotQueue_[ui].size() ? shotPose(ui,unitShotQueue_[ui][k+1].pose) : idle;
+        const bool last = k + 1 == unitShotQueue_[ui].size();
+        end = shotChainEnd(ui, connectedShot(ui,unitShotQueue_[ui][k],end.first,end.second),last && finalDestination ? *finalDestination : after && after->frameZeroIn);
+      }
+    return end;
+  }
+  float idleZeroBoundary(size_t ui, float at) {
+    const auto* idle = shotPose(ui, "idle");
+    if (!idle || idle->pace.empty() || ui >= unitIdleAt_.size() || ui >= unitWasIdle_.size() || !unitWasIdle_[ui]) return at;
+    return static_cast<float>(ember::sharedZeroIdleBoundary(idle->pace, idle->zeroFrame, paceLoop(idle->pace, idle->frames).period,
+                                                           unitIdleAt_[ui], at, 240.0, idle->frames, shotDrawnFrames(ui, *idle)));
+  }
+  float sharedStartBoundary(size_t ui, float at, bool& share) {
+    sharedShotSlots(ui);
+    advanceUnitShot(ui, at);
+    share = false;
+    if (!unitShot_[ui].pose.empty()) {
+      auto end = queuedShotEnd(ui);
+      share = end.second;
+      return end.first;
+    }
+    if (unitZeroUpdate_[ui] == at && unitZeroBoundary_[ui] >= 0.0f) {
+      share = true;
+      return unitZeroBoundary_[ui];
+    }
+    share = ui < unitWasIdle_.size() && unitWasIdle_[ui];
+    return share ? idleZeroBoundary(ui, at) : at;
+  }
+  OneShot& playUnitShot(size_t ui, OneShot s) {
+    if (!sharedZeroUnit(ui)) return unitShot_[ui] = std::move(s);
+    sharedShotSlots(ui);
+    advanceUnitShot(ui, now_);
+    if (unitShot_[ui].hold && unitShot_[ui].pose != "death" && now_ >= shotEnd(ui, unitShot_[ui])) {
+      unitShot_[ui].hold = false;
+      advanceUnitShot(ui, now_);
+    }
+    preloadShot(ui, s.pose);
+    if (!s.next.empty()) preloadShot(ui, s.next);
+    if (!s.then.empty()) preloadShot(ui, s.then);
+    if (!unitShot_[ui].pose.empty()) {
+      const auto* incoming = shotPose(ui, s.pose);
+      const auto end = queuedShotEnd(ui, incoming && incoming->frameZeroIn);
+      unitShotQueue_[ui].push_back(connectedShot(ui, std::move(s), end.first, end.second));
+      return unitShotQueue_[ui].back();
+    }
+    if (const auto* p = shotPose(ui, s.pose); p && p->frameZeroIn) {
+      const bool justConnected = unitZeroUpdate_[ui] == now_ && unitZeroBoundary_[ui] >= 0.0f;
+      const float zeroAt = justConnected ? unitZeroBoundary_[ui] : idleZeroBoundary(ui, s.start);
+      const float boundary = justConnected ? zeroAt : std::max(s.start,zeroAt);
+      const bool idleShown = ui < unitWasIdle_.size() && unitWasIdle_[ui];
+      s = connectedShot(ui, std::move(s), boundary, justConnected || idleShown, justConnected ? 0.0f : std::max(0.0f,boundary-zeroAt));
+    }
+    return unitShot_[ui] = std::move(s);
+  }
+  void clearUnitShot(size_t ui) {
+    unitShot_[ui] = {};
+    if (ui < unitShotQueue_.size()) unitShotQueue_[ui].clear();
+    if (ui < unitZeroBoundary_.size()) unitZeroBoundary_[ui] = unitZeroUpdate_[ui] = -1.0f;
+  }
+  // Advance BEFORE selecting the card. Carry the exact end time into the next
+  // pose/idle, including any elapsed fraction of a frame; never redraw the old
+  // pose once more or restart the successor's clock at the current update.
+  void advanceUnitShot(size_t ui, float time) {
+    if (ui >= unitShot_.size() || !sharedZeroUnit(ui)) return;
+    const ember::Hero* entry = ui < unitCatalog_.size() ? unitCatalog_[ui] : nullptr;
+    OneShot& s = unitShot_[ui];
+    for (size_t transitions = 0; !s.pose.empty() && !s.hold && transitions < 64; ++transitions) {
+      if (s.visibleAt >= 0.0f && time < s.visibleAt) break;
+      const auto* destination=ui<unitShotQueue_.size() && !unitShotQueue_[ui].empty() ? shotPose(ui,unitShotQueue_[ui].front().pose) : shotPose(ui,"idle");
+      const float end = shotEnd(ui, s, destination && destination->frameZeroIn);
+      if (time < end) break;
+      const ember::HeroPose* p = shotPose(ui, s.pose);
+      if (auto next = followingShot(ui, s, end)) {
+        s = *next;
+      } else if (ui < unitShotQueue_.size() && !unitShotQueue_[ui].empty()) {
+        s = connectedShot(ui, unitShotQueue_[ui].front(), end, p && p->frameZeroOut);
+        unitShotQueue_[ui].pop_front();
+        if (s.pose == "death" && ui < unitDiedAt_.size()) unitDiedAt_[ui] = s.start;
+      } else {
+        if (const ember::HeroPose* idle = entry ? entry->find("idle") : nullptr; idle && idle->fromZero) {
+          if (unitIdleAt_.size() <= ui) unitIdleAt_.resize(ui + 1, 0.0f), unitWasIdle_.resize(ui + 1, 0);
+          unitIdleAt_[ui] = end - (p && p->frameZeroOut ? shotZeroRedundantLead(ui, "idle") : 0.0f);
+          unitWasIdle_[ui] = 1;
+          if (p && p->frameZeroOut && idle->frameZeroIn) {
+            sharedShotSlots(ui);
+            unitZeroBoundary_[ui] = end;
+            unitZeroUpdate_[ui] = time;
+          }
+        }
+        s.pose.clear();
+      }
+    }
   }
   // How far into a unit's strike pose the blow lands: the pose's own moment (art cut from video), else kImpactShare.
   float poseImpact(size_t ui, const std::string& pose) const {
@@ -10352,31 +10580,70 @@ class MapStage final : public Stage {
         turnToCast = true;
       }
     }
+    const auto* connectionPose = striker >= 0 && !pose.empty() ? shotPose(static_cast<size_t>(striker), pose) : nullptr;
+    const bool sharedConnection = striker >= 0 && sharedZeroUnit(static_cast<size_t>(striker)) && connectionPose && connectionPose->frameZeroIn;
+    if (sharedConnection) {
+      const size_t su = static_cast<size_t>(striker);
+      preloadShot(su, pose);
+      if (!x.sharedZeroReady) {
+        bool share = false;
+        const float ready = sharedStartBoundary(su, now_, share);
+        x.sharedSkipLead = share;
+        x.sharedReadyAt = ready;
+        if (ready > now_ + 1e-6f) {
+          x.waitingSharedZero = true;
+          x.sharedReadyAt = ready;
+          return;
+        }
+      }
+      if (!shotTextureReady(su, pose)) {
+        x.waitingSharedZero = true;
+        x.sharedZeroReady = false;
+        x.sharedReadyAt = now_ + 1.0f / 240.0f;
+        return; // the current idle keeps moving while the requested frames arrive
+      }
+    } else x.sharedSkipLead = false;
+    const bool queuedConnection = sharedConnection && x.sharedZeroReady;
+    const float connectionAt = queuedConnection ? x.sharedReadyAt : now_;
+    float animationAt = now_;
+    if (sharedConnection) {
+      const size_t su = static_cast<size_t>(striker);
+      const float redundant = shotZeroRedundantLead(su, pose, poseRate);
+      const float shown = x.sharedSkipLead && !queuedConnection
+                              ? std::clamp(now_ - x.sharedReadyAt, 0.0f, std::max(0.0f, shotZeroLead(su, pose, poseRate) - redundant))
+                              : 0.0f;
+      animationAt = connectionAt - redundant - shown;
+    }
+    x.waitingSharedZero = x.sharedZeroReady = false;
+    const float exchangeGap = sharedConnection && connectionPose->frameZeroOut ? 0.0f : kExchangeGap;
     // the whole turn after the whole cast pose: the spell, the step's end and the camera wait for it
     const float turnLead = turnToCast ? poseSeconds(static_cast<size_t>(striker), "turnBack") / kTurnRate : 0.0f;
     const float length = (isMissile && missileAimedAway && missileIndex > 0)
                              ? (0.12f / actionRate())
                              : ((striker >= 0 && !pose.empty() ? poseSeconds(static_cast<size_t>(striker), pose) : 0.6f) / poseRate);
-    x.impact = now_ + length * (striker >= 0 && !pose.empty() ? poseImpact(static_cast<size_t>(striker), pose) : kImpactShare);
-    x.end = now_ + length + turnLead + kExchangeGap / actionRate();
-    x.poseEnd = now_ + length + turnLead;
+    x.impact = animationAt + length * (striker >= 0 && !pose.empty() ? poseImpact(static_cast<size_t>(striker), pose) : kImpactShare);
+    const float ending = sharedConnection && connectionPose->frameZeroOut
+                             ? (shotEnd(static_cast<size_t>(striker), OneShot{pose, animationAt, false, poseRate}, !turnToCast) - animationAt)
+                             : length;
+    x.end = animationAt + ending + turnLead + exchangeGap / actionRate();
+    x.poseEnd = animationAt + ending + turnLead;
     // The pose's own follow-up (the roster's "then": the fold after a skill that ends with the limbs open) plays whole before
     // anything else happens (the user, 2026-11-25: "he can take all the time in the world doing his moves ... everything runs
     // fast or gets cut short").
     if (striker >= 0 && !pose.empty()) x.end += poseThenSeconds(static_cast<size_t>(striker), pose) / poseRate;
-    if (formSwap_ && s.kind == "shiftForm" && !x.counter) formSwap_->at = now_ + length + turnLead;  // the new art from the clip's end
+    if (formSwap_ && s.kind == "shiftForm" && !x.counter) formSwap_->at = animationAt + length + turnLead;  // the new art from the clip's end
     if (comboStep) {
       const size_t su = static_cast<size_t>(striker);
       const std::string clipPose = doubleStrikeStep ? "doubleStrike" : neeraDaggerComboStep ? "attackShort" : "attack";
-      if (comboIndex == 0 || x.comboStart < 0.0f) x.comboStart = now_, x.comboLength = poseSeconds(su, clipPose) / kClipRate;
+      if (comboIndex == 0 || x.comboStart < 0.0f) x.comboStart = animationAt, x.comboLength = poseSeconds(su, clipPose) / kClipRate;
       // the overhead cut at the clip's own impact (its cut.json impactFrame), the low sweep at 66 % (frame ~42 of 64)
       // for Bandit Horseman: first slash at impact (frame 48 / 0.288), second thrust/cut at 60 % (frame ~86 of 124)
       // for Neera dagger: first slash reaches peak at frame 52 (0.423), second thrust connects at impact (frame 72 / 0.585)
       const float first = neeraDaggerComboStep ? 0.423f : poseImpact(su, clipPose);
       const float last = doubleStrikeStep ? std::max(first, 0.66f) : (neeraDaggerComboStep ? poseImpact(su, clipPose) : 0.60f);
       const float share = comboCount <= 1 ? first : first + (last - first) * static_cast<float>(comboIndex) / static_cast<float>(comboCount - 1);
-      x.impact = std::max(now_, x.comboStart + x.comboLength * share);
-      x.end = comboIndex + 1 >= comboCount ? x.comboStart + x.comboLength + kExchangeGap / actionRate() : x.impact + 0.01f;
+      x.impact = std::max(animationAt, x.comboStart + x.comboLength * share);
+      x.end = comboIndex + 1 >= comboCount ? x.comboStart + x.comboLength + exchangeGap / actionRate() : x.impact + 0.01f;
     }
     x.landed = false;
     x.release = 0.0f;
@@ -10386,12 +10653,12 @@ class MapStage final : public Stage {
     if (s.type == StepType::Combat && striker >= 0 && target >= 0 && !staffCounter && !pose.empty()) {
       if (const HandBoltFx::Track* hb = handBoltFor(strikerKey, pose)) {
         const size_t su = static_cast<size_t>(striker);
-        x.impact = now_ + length * HandBoltFx::releaseShare(*hb) + HandBoltFx::kFlight / actionRate();
-        x.end = std::max(x.end, x.impact + 0.5f / actionRate() + kExchangeGap / actionRate());
+        x.impact = animationAt + length * HandBoltFx::releaseShare(*hb) + HandBoltFx::kFlight / actionRate();
+        x.end = std::max(x.end, x.impact + 0.5f / actionRate() + exchangeGap / actionRate());
         const SpellEffects::Spot to = unitSpot(static_cast<size_t>(target));
         const HandBoltFx::Card card = su < unitBoltCard_.size() ? unitBoltCard_[su] : HandBoltFx::Card{unitWorld(su)};
-        spellFx_.handBolts().start(striker, *hb, card, to.feet, cardHeightOf(to), now_, length, x.impact,
-                                   static_cast<uint32_t>(now_ * 1000.0f) ^ (static_cast<uint32_t>(striker) * 0x9e37u));
+        spellFx_.handBolts().start(striker, *hb, card, to.feet, cardHeightOf(to), animationAt, length, x.impact,
+                                   static_cast<uint32_t>(animationAt * 1000.0f) ^ (static_cast<uint32_t>(striker) * 0x9e37u));
       } else if (const CastHand* hand = castHandFor(strikerKey, pose); hand && hand->projectile > 0.0f && hand->releaseFrame > 0) {
         // A plain attack thrown from the palm (cast-hands.json "projectile" on the attack pose; the Bruxa's, the user 2026-11-26: "also a
         // smaller version for her ranged ATT"): a small ball of fire kindles in her hand, flies straight to the body as the hand lets go,
@@ -10402,9 +10669,9 @@ class MapStage final : public Stage {
           const SpellEffects::Spot to = unitSpot(static_cast<size_t>(target));
           const glm::vec3 palm = palmOf(*hp, *hand, unitSize(strikerKey), unitWorld(su), to.feet);
           const glm::vec3 body = to.feet + glm::vec3(0.0f, cardHeightOf(to) * 0.55f, 0.0f);
-          const float release = now_ + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
+          const float release = animationAt + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
           x.impact = release + FireBolt::flightSeconds(palm, body);
-          x.end = std::max(x.end, x.impact + 0.5f / actionRate() + kExchangeGap / actionRate());
+          x.end = std::max(x.end, x.impact + 0.5f / actionRate() + exchangeGap / actionRate());
           spellFx_.fireBolt(palm, body, release - 0.3f, release, x.impact, hand->projectile, true);
         }
       }
@@ -10420,30 +10687,30 @@ class MapStage final : public Stage {
       const glm::vec2 from = unitPos_[ui], to = anchorWorld(bu, s.path.back());
       const float hexes = static_cast<float>(ember::Battle::distance(s.path.front(), s.path.back()));
       const float flight = (vault ? 0.5f : 0.34f + 0.05f * hexes) / actionRate();
-      unitLeap_[ui] = {now_, now_ + flight, from, to, vault ? 2.0f : 1.2f + 0.25f * hexes};
+      unitLeap_[ui] = {animationAt, animationAt + flight, from, to, vault ? 2.0f : 1.2f + 0.25f * hexes};
       unitPos_[ui] = to, unitWalk_[ui] = Walk{}, unitMoved_[ui] = 1;
       const glm::vec2 d = to - from;
       const float yaw = flat_ ? 0.0f : cam_.yaw;
       if (const float screenX = d.x * std::cos(yaw) - d.y * std::sin(yaw); std::abs(screenX) > 0.05f) unitFacing_[ui] = screenX > 0.0f ? 1 : -1;
       if (vault) {
         const int foe = x.step + 1 < x.steps.size() ? sceneUnitOf(static_cast<int>(x.steps[x.step + 1].def)) : -1;
-        spellFx_.vaultFlight(takeOff, foe >= 0 ? unitSpot(static_cast<size_t>(foe)) : hexSpot(s.path.back()), hexSpot(s.path.back()), now_, now_ + flight, striker);
+        spellFx_.vaultFlight(takeOff, foe >= 0 ? unitSpot(static_cast<size_t>(foe)) : hexSpot(s.path.back()), hexSpot(s.path.back()), animationAt, animationAt + flight, striker);
       } else {
-        spellFx_.leapFlight(takeOff, hexSpot(s.path.back()), now_, now_ + flight, striker);
+        spellFx_.leapFlight(takeOff, hexSpot(s.path.back()), animationAt, animationAt + flight, striker);
       }
-      x.impact = now_;
-      x.end = now_ + flight + 0.04f;
+      x.impact = animationAt;
+      x.end = animationAt + flight + 0.04f;
       return;
     }
     if (s.type == StepType::Spell && s.kind == "leapingStrike") {  // the Salto's shockwave: lands at once after the blow, no pose of its own
-      x.impact = now_;
-      x.end = now_ + 0.3f / actionRate();
+      x.impact = animationAt;
+      x.end = animationAt + 0.3f / actionRate();
       return;
     }
     if (s.type == StepType::Move) {  // a charge: the rules play at once (the unit is on its last hex), the card dashes the route
       const float dash = striker >= 0 ? animateAlong(static_cast<size_t>(striker), s.path, stepSeconds() * 0.5f) : 0.0f;
-      x.impact = now_;
-      x.end = now_ + dash + kExchangeGap / actionRate();
+      x.impact = animationAt;
+      x.end = animationAt + dash + exchangeGap / actionRate();
       return;
     }
     if (striker >= 0 && !pose.empty()) {
@@ -10452,7 +10719,8 @@ class MapStage final : public Stage {
         shot.pose = "castBack";
         shot.then = "castBack";
       } else {
-        unitShot_[static_cast<size_t>(striker)] = {pose, now_, false, poseRate};
+        unitShot_[static_cast<size_t>(striker)] = {pose, animationAt, false, poseRate};
+        unitShot_[static_cast<size_t>(striker)].visibleAt = connectionAt;
         if (turnToCast) unitShot_[static_cast<size_t>(striker)].next = "turnBack";
       }
     }
@@ -10474,14 +10742,14 @@ class MapStage final : public Stage {
       const bool cast = !attack && s.type != StepType::Potion && s.type != StepType::Move && !kNotCasts.contains(s.kind) &&
                         !kNoCasterLight.contains(s.kind);
       const bool heal = s.type == StepType::Heal || s.type == StepType::CureDisease || s.type == StepType::Food;
-      if (cast || (attack && malrec) || x.magicStaff) glows_.push_back({su, now_, now_ + length, castTint(s.kind, heal, hero, attack)});
+      if (cast || (attack && malrec) || x.magicStaff) glows_.push_back({su, animationAt, animationAt + length, castTint(s.kind, heal, hero, attack)});
     }
     // A spell waits for its caster's whole cast pose (the user, 2026-10-17: "as magias esperem a animação dos sprites de
     // casting antes de aparecerem em todos os casos"): its effect, its sound and its hit come after the pose. Weapon skills,
     // plain blows and potions keep the blow inside the pose.
     const bool magic = striker >= 0 && !x.counter && !s.kind.empty() && !pose.empty() && s.type != StepType::Combat &&
                        s.type != StepType::Potion && ember::spellPose(s.kind) != "attack";
-    const float fxStart = magic ? now_ + length + turnLead : now_;
+    const float fxStart = magic ? animationAt + length + turnLead : animationAt;
     x.release = magic ? fxStart : 0.0f;  // Câmera de ação: on the caster until then, then on the target / area
     auto afterPose = [&](ember::Json cues) {
       // Embered Zombie's cast sound starts with his casting pose; the spell effect and hit still wait for the pose to finish.
@@ -10499,17 +10767,17 @@ class MapStage final : public Stage {
       const ember::BattleUnit& by = battle_->units()[x.counter ? s.def : s.att];
       if (by.weaponType == "sword" && by.combat.staff && by.combat.staffElement == "ember") {
         const SpellEffects::Spot me = unitSpot(static_cast<size_t>(striker)), foe = unitSpot(static_cast<size_t>(target));
-        spellFx_.embers().swordAttack({me.feet, cardHeightOf(me)}, {foe.feet, cardHeightOf(foe)}, now_, x.impact);
+        spellFx_.embers().swordAttack({me.feet, cardHeightOf(me)}, {foe.feet, cardHeightOf(foe)}, animationAt, x.impact);
       }
     }
     x.bolt = striker >= 0 && target >= 0 && !staffCounter && strikeIsBolt(s, x.counter, x.element);
-    float boltLeaves = now_;  // when a bolt leaves the hand (Voss's counterspell sound starts there)
+    float boltLeaves = animationAt;  // when a bolt leaves the hand (Voss's counterspell sound starts there)
     if (x.bolt) {
       const SpellEffects::Spot from = unitSpot(static_cast<size_t>(striker)), to = unitSpot(static_cast<size_t>(target));
       const float release = x.impact;
       boltLeaves = release;
       x.impact = release + CombatFx::flightSeconds(from.feet, to.feet);
-      x.end = std::max(x.end, x.impact + 0.6f + kExchangeGap / actionRate());
+      x.end = std::max(x.end, x.impact + 0.6f + exchangeGap / actionRate());
       const size_t su = static_cast<size_t>(striker);
       const std::string hero = su < unitCatalog_.size() && unitCatalog_[su] ? unitCatalog_[su]->key : std::string();
       // Isolde's plain attack and counter (the user, 2026-10-24: like Voss's, "a different visual spell FX, weaker than regular
@@ -10531,10 +10799,10 @@ class MapStage final : public Stage {
       // "quando é que vai fazer um efeito na MÃO do cultista", "aparece uma bolha no inimigo eu quero na mão dele também"): it gathers
       // on the palm as drawn from the frame the hand starts up ("chargeFrame") until the release, then flies from it.
       if (hero == "voss" || (handArt && !handArt->hands.empty())) {
-        float gather = now_;
+        float gather = animationAt;
         if (handArt && handArt->releaseFrame > 1) {
-          const float perFrame = (release - now_) / static_cast<float>(handArt->releaseFrame - 1);
-          gather = now_ + perFrame * static_cast<float>(std::clamp(handArt->chargeFrame, 1, handArt->releaseFrame) - 1);
+          const float perFrame = (release - animationAt) / static_cast<float>(handArt->releaseFrame - 1);
+          gather = animationAt + perFrame * static_cast<float>(std::clamp(handArt->chargeFrame, 1, handArt->releaseFrame) - 1);
         }
         // the palm keeps its energy until the pose is over, at the Míssil Mágico's own size (the user, 2026-11-26: "nao pode nunca ficar
         // vazia"; "eu peço para não exagerar e ele faz a coisa mais minimalista possível")
@@ -10545,9 +10813,9 @@ class MapStage final : public Stage {
           spellFx_.arcaneKitAttack(from.feet, cardHeightOf(from), to.feet, cardHeightOf(to), gather, release, x.impact);
         else
           spellFx_.arcaneAttack(from.feet, cardHeightOf(from), to.feet, cardHeightOf(to), gather, release, x.impact, x.boltStrength, striker,
-                                palm ? now_ + length : 0.0f, palm ? kPalmScale : 0.0f);
+                                palm ? animationAt + length : 0.0f, palm ? kPalmScale : 0.0f);
       } else {
-        spellFx_.combat().bolt(from.feet, cardHeightOf(from), to.feet, cardHeightOf(to), now_, release, x.impact, CombatPalette::of(x.element.c_str()),
+        spellFx_.combat().bolt(from.feet, cardHeightOf(from), to.feet, cardHeightOf(to), animationAt, release, x.impact, CombatPalette::of(x.element.c_str()),
                                x.boltStrength, ember ? CombatFx::BoltLook::Ember : CombatFx::BoltLook::Arcane, striker);
       }
     }
@@ -10568,11 +10836,11 @@ class MapStage final : public Stage {
         }
         const float perFrame = length / static_cast<float>(palmArt->hands.size());
         const int releaseFrame = std::clamp(palmArt->releaseFrame, 1, static_cast<int>(palmArt->hands.size()));
-        const float gather = now_ + perFrame * static_cast<float>(std::clamp(palmArt->chargeFrame, 1, releaseFrame) - 1);
-        const float release = now_ + perFrame * static_cast<float>(releaseFrame - 1);
+        const float gather = animationAt + perFrame * static_cast<float>(std::clamp(palmArt->chargeFrame, 1, releaseFrame) - 1);
+        const float release = animationAt + perFrame * static_cast<float>(releaseFrame - 1);
         if (unitBoltRelease_.size() <= su) unitBoltRelease_.resize(su + 1);
         unitBoltRelease_[su] = std::move(palmArt);
-        spellFx_.arcaneCharge(from.feet, cardHeightOf(from), toward, gather, release, now_ + length, kPalmScale, striker);
+        spellFx_.arcaneCharge(from.feet, cardHeightOf(from), toward, gather, release, animationAt + length, kPalmScale, striker);
       }
     }
     // A bow's plain attack or counter shoots the arrow Tiro Longo already flies (SpellEffects::arrow), landing on the hit.
@@ -10583,8 +10851,8 @@ class MapStage final : public Stage {
       const SpellEffects::Spot from = unitSpot(static_cast<size_t>(striker)), to = unitSpot(static_cast<size_t>(target));
       if (const std::optional<float> release = arrowRelease(static_cast<size_t>(striker), pose)) {
         const float flight = std::clamp(glm::length(to.body - from.body) / 22.0f, 0.12f, 0.4f);
-        x.impact = now_ + *release / kClipRate + flight;
-        x.end = std::max(x.end, x.impact + 0.5f + kExchangeGap / actionRate());
+        x.impact = animationAt + *release / kClipRate + flight;
+        x.end = std::max(x.end, x.impact + 0.5f + exchangeGap / actionRate());
         // Neera's bow (the user, 2026-10-22, with her new attack): Bow2-Balanced-High at the release, in place of her old cue
         ember::Json cues = neeraBow(static_cast<size_t>(striker))
                             ? ember::Json::array({{{"file", "Bow2-Balanced-High.mp3"}, {"volume", 0.55}, {"offset", 0}, {"delay", 0}, {"exclusive", true}}})
@@ -10596,7 +10864,7 @@ class MapStage final : public Stage {
         playCues(cues);
       }
       spellFx_.cast("plainShot", std::max(spellLook("longShot", static_cast<size_t>(striker)), 1), unitSpot(static_cast<size_t>(striker)),
-                    {unitSpot(static_cast<size_t>(target))}, now_, x.impact, striker);
+                    {unitSpot(static_cast<size_t>(target))}, animationAt, x.impact, striker);
     }
     // Its sound as the pose begins (engine.ts startSeq; a counter's cue as the counter begins, stepCombat; the cures and
     // Criar Comida e Água: healBy).
@@ -10634,7 +10902,7 @@ class MapStage final : public Stage {
       // slash connects (x.impact)
       else if (neeraDagger && comboIndex > 0) {
         ember::Json second = cue("SelenesDagger.mp3", 1.03f);
-        second[0]["delay"] = std::max(0.0f, x.impact - now_);
+        second[0]["delay"] = std::max(0.0f, x.impact - animationAt);
         playCues(second);
       }
       // Voss's counter from a distance, against a cast or a ranged attack (the user, 2026-11-30: "counterspell for Voss castings and
@@ -10642,7 +10910,7 @@ class MapStage final : public Stage {
       // counter beside the foe keeps the staff's blow above
       else if (key == "voss" && x.counter && x.bolt) {
         constexpr float kCounterSpellStarts = 1.02f;
-        const float lead = boltLeaves - now_ - kCounterSpellStarts;
+        const float lead = boltLeaves - animationAt - kCounterSpellStarts;
         ember::Json counterSpell = cue("CounterSpell.mp3", std::max(0.0f, -lead));
         counterSpell[0]["delay"] = std::max(0.0f, lead);
         playCues(counterSpell);
@@ -10821,7 +11089,7 @@ class MapStage final : public Stage {
           casterSpot.fromBody = hand->beam;
           // the spell's own gathering ends on the art's release frame (the pose's whole length still plays; the step waits for it)
           if (hand->releaseFrame > 0 && !turnToCast && hp->frames > 0) {
-            const float release = now_ + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
+            const float release = animationAt + length * static_cast<float>(hand->releaseFrame - 1) / static_cast<float>(hp->frames);
             x.release = std::min(x.release, release);  // from here the framing holds the caster and what he strikes until x.poseEnd (planShot)
             if (hand->projectile > 0.0f) {
               // the Bruxa's Ignite (the user, 2026-11-26: "a fire ball ... a projetile for her ignite only"): a ball of fire her cast's
@@ -10832,7 +11100,7 @@ class MapStage final : public Stage {
             } else if (hand->beam) {
               beamRelease = release;  // the Birolho's lightning leaves his mouth at the glow's peak in the art
             } else {
-              spellStart = std::max(now_, release - (fxKind == "waterJet" ? WaterSpell::kJetGather : 0.0f));
+              spellStart = std::max(animationAt, release - (fxKind == "waterJet" ? WaterSpell::kJetGather : 0.0f));
             }
           }
         }
@@ -10840,14 +11108,14 @@ class MapStage final : public Stage {
       int look = spellLook(fxKind, static_cast<size_t>(striker));
       if (s.kind == "abyssalSwap" && s.att < battle_->units().size())
         look = battle_->units()[s.att].level >= 20 ? 3 : battle_->units()[s.att].level >= 12 ? 2 : 1;
-      if (projectileArrive >= 0.0f) spellStart = std::max(now_, projectileArrive - spellFx_.leadIn(fxKind, look, casterSpot, spots));
-      if (beamRelease >= 0.0f) spellStart = std::max(now_, beamRelease - spellFx_.leadIn(fxKind, look, casterSpot, spots));
+      if (projectileArrive >= 0.0f) spellStart = std::max(animationAt, projectileArrive - spellFx_.leadIn(fxKind, look, casterSpot, spots));
+      if (beamRelease >= 0.0f) spellStart = std::max(animationAt, beamRelease - spellFx_.leadIn(fxKind, look, casterSpot, spots));
       if (magic) {  // the effect starts as the pose ends and runs its own lead to the hit
         x.impact = spellStart + spellFx_.leadIn(fxKind, look, casterSpot, spots);
-        x.end = std::max(x.end, x.impact + 0.8f + kExchangeGap / actionRate());
+        x.end = std::max(x.end, x.impact + 0.8f + exchangeGap / actionRate());
       } else if (const float delay = spellFx_.impactDelay(fxKind, look, casterSpot, spots); delay > 0.0f) {
-        x.impact = now_ + delay;
-        x.end = std::max(x.end, x.impact + 0.8f + kExchangeGap);
+        x.impact = animationAt + delay;
+        x.end = std::max(x.end, x.impact + 0.8f + exchangeGap);
       }
       if (s.kind == "arcaneBanquet" && !spots.empty() && s.ids.size() > 0 && s.att < battle_->units().size() && s.ids.front() < battle_->units().size()) {
         const ember::BattleUnit& familiar = battle_->units()[s.att];
@@ -10861,7 +11129,7 @@ class MapStage final : public Stage {
         const auto& b = battle_->units()[s.ids[1]];
         const int tier = battle_->units()[s.att].level >= 60 ? 5 : battle_->units()[s.att].level >= 46 ? 4 : battle_->units()[s.att].level >= 31 ? 3 : battle_->units()[s.att].level >= 16 ? 2 : 1;
         const auto old = twinResonanceFx_.find(static_cast<int>(s.att));
-        if (old != twinResonanceFx_.end()) spellFx_.conjurer().twinResonanceEnd(old->second, now_);
+        if (old != twinResonanceFx_.end()) spellFx_.conjurer().twinResonanceEnd(old->second, animationAt);
         twinResonanceFx_[static_cast<int>(s.att)] = spellFx_.conjurer().twinResonanceStart(
             {spots[0].feet, a.size >= 4 ? 3.0f : 1.8f}, {spots[1].feet, b.size >= 4 ? 3.0f : 1.8f}, s.resonancePercent, tier, x.impact);
       }
@@ -10872,7 +11140,7 @@ class MapStage final : public Stage {
       if (s.type == StepType::Potion && !spots.empty()) {
         // its colour by what it does (Ember POTIONS effect)
         const std::string effect = s.potion == "disease" ? "disease" : s.potion.starts_with("mana") ? "mana" : "heal";
-        spellFx_.potion(effect, look, spots.front(), now_, x.impact, striker);
+        spellFx_.potion(effect, look, spots.front(), animationAt, x.impact, striker);
       } else if (!(doubleStrikeStep && comboIndex > 0) && spellFx_.cast(fxKind, look, casterSpot, spots, spellStart, x.impact, striker) && storm) {
         iceFx_.push_back({storm->center, storm->casterId, spellFx_.newestStorm()});
         spellFx_.stormStand(spellFx_.newestStorm());
@@ -11582,7 +11850,7 @@ class MapStage final : public Stage {
       const SpellEffects::Spot me = unitSpot(static_cast<size_t>(hero_)), them = unitSpot(target);
       const float start = static_cast<float>(cycle) * kFxTestCycle;
       logInfo("fx test: kael {} at {:.1f} s", kind, start);
-      if (hasPose(static_cast<size_t>(hero_), "specialAttack")) unitShot_[static_cast<size_t>(hero_)] = {"specialAttack", start, false, kClipRate};
+      if (hasPose(static_cast<size_t>(hero_), "specialAttack")) playUnitShot(static_cast<size_t>(hero_), {"specialAttack", start, false, kClipRate});
       if (kind == "riposte") spellFx_.vanguard().riposte({me.feet, me.cardHeight}, {them.feet, them.cardHeight}, start + 0.6f);
       else spellFx_.cast(kind, 1, me, {them}, start, start + 0.6f, static_cast<int>(hero_));
       if (kind == "crushAgainstStone") spellFx_.vanguard().stone({them.feet, them.cardHeight}, them.feet - me.feet, start + 0.7f);
@@ -12754,7 +13022,7 @@ class MapStage final : public Stage {
         if (e.text.empty() && e.unit < battle_->units().size() && battle_->units()[e.unit].name == "Garam" && battle_->units()[e.unit].alive &&
             unitShot_[u].pose != "death") {
           const char* guard = hasPose(u, "block") ? "block" : hasPose(u, "defend") ? "defend" : nullptr;
-          if (guard) unitShot_[u] = {guard, now_, false, kClipRate};
+          if (guard) playUnitShot(u, {guard, now_, false, kClipRate});
         }
         continue;
       }
@@ -12809,8 +13077,7 @@ class MapStage final : public Stage {
       if (!e.died || sounds(e.unit, "hitOnDeath") != ember::Json(false)) playCues(sounds(e.unit, "hit"));
       if (e.died) playCues(sounds(e.unit, "death"));
       if (e.died) {
-        unitShot_[u] = {"death", now_, true, kClipRate};
-        unitDiedAt_[u] = now_;
+        unitDiedAt_[u] = playUnitShot(u, {"death", now_, true, kClipRate}).start;
       } else {
         // A second hit in a row (Golpe Duplo's second blow, a spell's next missile): it comes from the same action as the one
         // before it, or lands while that one's reaction still plays. A unit with art of its own for that (the Cultista
@@ -12825,13 +13092,13 @@ class MapStage final : public Stage {
         const bool sameAction = action >= 0 && u < unitHitAction_.size() && unitHitAction_[u] == action;
         if ((reacting || sameAction) && hasPose(u, "hit2")) {
           if (!(reacting && was.pose == "hit2")) {
-            unitShot_[u] = {"hit2", now_, false, kClipRate};
+            playUnitShot(u, {"hit2", now_, false, kClipRate});
             logInfo("{}: second hit in a row: pose hit2", battle_->units()[e.unit].name);
           }
         } else if (magic) {
-          if (!(reacting && was.pose == "hitMagic")) unitShot_[u] = {"hitMagic", now_, false, kClipRate};
+          if (!(reacting && was.pose == "hitMagic")) playUnitShot(u, {"hitMagic", now_, false, kClipRate});
         } else {
-          unitShot_[u] = {"hit", now_, false, kClipRate};
+          playUnitShot(u, {"hit", now_, false, kClipRate});
         }
         if (u < unitHitAction_.size()) unitHitAction_[u] = action;
       }
@@ -12843,6 +13110,14 @@ class MapStage final : public Stage {
   void updateExchange() {
     if (!exchange_) return;
     Exchange& x = *exchange_;
+    if (x.waitingSharedZero) {
+      if (now_ < x.sharedReadyAt) return;
+      x.waitingSharedZero = false;
+      x.sharedZeroReady = true;
+      startStep(x);
+      if (x.waitingSharedZero) return;
+      planShot(x);
+    }
     const ember::BattleStep& s = x.steps[x.step];
     if (!x.landed && now_ >= x.impact) {
       x.landed = true;
@@ -13054,6 +13329,16 @@ class MapStage final : public Stage {
       planShot(x);
       return;
     }
+    // Reactions already queued on an actor are full recorded motions too. Do not
+    // release the action/turn while its last reaction is still returning to F0.
+    float lastConnection = now_;
+    for (const auto id : {s.att, s.def})
+      if (const int ui = sceneUnitOf(static_cast<int>(id)); ui >= 0 && sharedZeroUnit(static_cast<size_t>(ui)))
+        lastConnection = std::max(lastConnection, queuedShotEnd(static_cast<size_t>(ui)).first);
+    for (const auto id : s.ids)
+      if (const int ui = sceneUnitOf(static_cast<int>(id)); ui >= 0 && sharedZeroUnit(static_cast<size_t>(ui)))
+        lastConnection = std::max(lastConnection, queuedShotEnd(static_cast<size_t>(ui)).first);
+    if (lastConnection > now_ + 1e-6f) { x.end = std::max(x.end, lastConnection); return; }
     if (x.interrupt) {  // a sentinel's thrust out of its turn: nobody's action ends here
       exchange_.reset();
       return;
@@ -13227,7 +13512,7 @@ class MapStage final : public Stage {
   // seguida ela se move para o alvo"): close on the caster for the whole pose, then the step's own framing from the moment the
   // spell leaves its hands (x.release).
   void planShot(const Exchange& x) {
-    if (!actionCameraOn()) return;
+    if (x.waitingSharedZero || !actionCameraOn()) return;
     const ember::BattleStep& s = x.steps[x.step];
     const int striker = sceneUnitOf(static_cast<int>(x.counter ? s.def : s.att));
     if (striker < 0 || !unitOnLitHex(static_cast<size_t>(striker))) return;
@@ -17774,6 +18059,7 @@ class MapStage final : public Stage {
     size_t step = 0;
     bool waiting = false;                 // the step at `step` is playing
     float stepStart = 0.0f, started = 0.0f;
+    float poseUntil = -1.0f;              // full queued pose, including its return to F0
     int selected = -1;                    // the control state taken over: the picked unit and the turns' hold
     bool heldTurns = false;
     std::set<size_t> heldPoses;           // units a "pose" step left holding a frame: back to their idle at the end
@@ -18006,6 +18292,9 @@ class MapStage final : public Stage {
   std::string tip_;                       // why a click did nothing (Ember's tip line)
   float tipAt_ = -10.0f;
   std::vector<OneShot> unitShot_;         // per scene unit: a one-shot pose over its own
+  std::vector<std::deque<OneShot>> unitShotQueue_;
+  std::vector<float> unitZeroBoundary_, unitZeroUpdate_;
+  std::vector<std::string> unitPreviewChoice_;
   std::vector<int> unitHitAction_;        // per scene unit: the action (actionSerial_) whose blow it last reacted to (-1 = none)
   int actionSerial_ = 0;                  // counts the actions played (play()), so two hits from one action are told apart
   std::vector<float> unitDiedAt_;         // per scene unit: when it fell (-1 = alive)
