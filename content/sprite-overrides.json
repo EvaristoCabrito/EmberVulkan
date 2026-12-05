@@ -6002,6 +6002,69 @@
     "hero": "kael",
     "set": "kael-v4"
    }
+  },
+  {
+   "set": "kael-v4-fringe-r02",
+   "version": "r02",
+   "cut": "content/sprites/kael-v4-fringe-r02/cut.json",
+   "hero": "kael",
+   "poses": {
+    "idle": "base"
+   },
+   "packs": {
+    "base": "field"
+   },
+   "idleFromZero": true,
+   "centerIdle": true,
+   "sourceColors": true,
+   "why": "V4 main slot: replace only idle with the entire KaelFrameZeroIdle. All other V1 moves inherited unchanged.",
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "kael-v4-fringe-r02-64-media",
+   "version": "media64-r02",
+   "cut": "content/sprites/kael-v4-fringe-r02/cut-64-media.json",
+   "packs": {
+    "base": "field"
+   },
+   "preserveOtherSets": true,
+   "mediumOf": {
+    "hero": "kael",
+    "set": "kael-v4-fringe-r02"
+   },
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "kael-v4-fringe-r02-36-media",
+   "version": "media36-r02",
+   "cut": "content/sprites/kael-v4-fringe-r02/cut-36-media.json",
+   "packs": {
+    "base": "field"
+   },
+   "preserveOtherSets": true,
+   "lightOf": {
+    "hero": "kael",
+    "set": "kael-v4-fringe-r02"
+   },
+   "unused": true,
+   "pendingPackage": true
+  },
+  {
+   "set": "kael-v4-fringe-r02-cine-media",
+   "version": "cine-r02",
+   "cut": "content/sprites/kael-v4-fringe-r02/cut-cine-media.json",
+   "packs": {
+    "base": "field"
+   },
+   "preserveOtherSets": true,
+   "cinemaOf": {
+    "hero": "kael",
+    "set": "kael-v4-fringe-r02"
+   },
+   "unused": true,
+   "pendingPackage": true
   }
  ],
  "clips": [
