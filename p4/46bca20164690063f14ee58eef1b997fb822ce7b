@@ -1,0 +1,125 @@
+{
+ "clips": {
+  "move-up": {
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 0,
+   "last": 119,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 119,
+   "seamSteps": NaN,
+   "bootRow": 1031,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.01808,
+     0.02195
+    ],
+    "after": [
+     0.02003,
+     0.02004
+    ],
+    "seamAfter": 5e-06,
+    "neighbourMaxAfter": 5e-06
+   },
+   "figurePx": 963.0,
+   "bodyAt": -0.2265,
+   "scaledTo": 609.8,
+   "frames": 120,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    526,
+    637
+   ],
+   "crop": [
+    4,
+    3,
+    324,
+    631
+   ],
+   "box": {
+    "w": 2.29539,
+    "h": 2.77978,
+    "foot": 0.07104
+   },
+   "pattern": "content/sprites/isolde-v1-updown-v02/move-up-cine-r02/move-up-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda",
+     "salto de posi\u00e7\u00e3o"
+    ],
+    "frames": 120,
+    "seam": 3.242,
+    "light": 0.832,
+    "position": [
+     9.98,
+     1.93
+    ]
+   }
+  },
+  "move-down": {
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 120,
+   "last": 239,
+   "sizeAtSeams": true,
+   "loopFirst": 120,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 1057,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.0317,
+     0.03565
+    ],
+    "after": [
+     0.03409,
+     0.03411
+    ],
+    "seamAfter": 1.5e-05,
+    "neighbourMaxAfter": 8e-06
+   },
+   "figurePx": 999.0,
+   "bodyAt": -0.2263,
+   "scaledTo": 610.2,
+   "frames": 120,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    420,
+    642
+   ],
+   "crop": [
+    3,
+    3,
+    359,
+    639
+   ],
+   "box": {
+    "w": 1.83191,
+    "h": 2.80021,
+    "foot": 0.05777
+   },
+   "pattern": "content/sprites/isolde-v1-updown-v02/move-down-cine-r02/move-down-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda"
+    ],
+    "frames": 120,
+    "seam": 1.598,
+    "light": 0.721,
+    "position": [
+     1.4,
+     1.94
+    ]
+   }
+  }
+ }
+}

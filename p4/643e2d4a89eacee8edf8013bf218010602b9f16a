@@ -1,0 +1,192 @@
+{
+ "clips": {
+  "move": {
+   "video": "C:/Users/evari/Desktop/Characters/Isolde/V3/IsoldeV3WalkRight.mp4",
+   "first": 0,
+   "last": 142,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1034,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.01935,
+     0.03358
+    ],
+    "after": [
+     0.02502,
+     0.02516
+    ],
+    "seamAfter": 9e-05,
+    "neighbourMaxAfter": 9.7e-05
+   },
+   "frameCountFrom": 143,
+   "figurePx": 994.8,
+   "bodyAt": -0.2259,
+   "scaledTo": 609.6,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    438,
+    644
+   ],
+   "crop": [
+    3,
+    3,
+    393,
+    637
+   ],
+   "box": {
+    "w": 1.90917,
+    "h": 2.80709,
+    "foot": 0.07394
+   },
+   "pattern": "content/sprites/isolde-v3-sidewalks/move-media64-r01/move-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "pisco de luz"
+    ],
+    "frames": 64,
+    "seam": 0.692,
+    "light": 2.696,
+    "position": [
+     0.69,
+     6.43
+    ]
+   }
+  },
+  "move-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Isolde/V3/IsoldV3WalkLeft.mp4",
+   "first": 0,
+   "last": 142,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1053,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.01568,
+     0.02934
+    ],
+    "after": [
+     0.02286,
+     0.023
+    ],
+    "seamAfter": 1.1e-05,
+    "neighbourMaxAfter": 0.000131
+   },
+   "frameCountFrom": 143,
+   "figurePx": 1025.0,
+   "bodyAt": -0.2258,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    471,
+    633
+   ],
+   "crop": [
+    44,
+    3,
+    424,
+    627
+   ],
+   "box": {
+    "w": 2.05534,
+    "h": 2.76227,
+    "foot": 0.05623
+   },
+   "pattern": "content/sprites/isolde-v3-sidewalks/move-left-media64-r01/move-left-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 64,
+    "seam": 0.68,
+    "light": 0.45,
+    "position": [
+     1.94,
+     11.27
+    ]
+   }
+  },
+  "move-iso": {
+   "video": "C:/Users/evari/Desktop/Characters/Isolde/IsoldeIsometric.mp4",
+   "first": 0,
+   "last": 142,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 939,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.02495,
+     0.02924
+    ],
+    "after": [
+     0.02725,
+     0.02726
+    ],
+    "seamAfter": 8e-06,
+    "neighbourMaxAfter": 5e-06
+   },
+   "flatHair": {
+    "before": [
+     0.12556,
+     0.15079
+    ],
+    "after": 0.13971
+   },
+   "hairMatch": {
+    "reference": "build/video-cut/redo-sonnet/isolde-1080__idlecast",
+    "frames": "0:109"
+   },
+   "frameCountFrom": 143,
+   "figurePx": 850.0,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    763,
+    920
+   ],
+   "crop": [
+    5,
+    7,
+    751,
+    905
+   ],
+   "box": {
+    "w": 2.38774,
+    "h": 2.87906,
+    "foot": 0.13144
+   },
+   "pattern": "content/sprites/isolde-v3-sidewalks/move-iso-media64-r01/move-iso-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 64,
+    "seam": 0.826,
+    "light": 0.044,
+    "position": [
+     0.92,
+     8.83
+    ]
+   }
+  }
+ }
+}

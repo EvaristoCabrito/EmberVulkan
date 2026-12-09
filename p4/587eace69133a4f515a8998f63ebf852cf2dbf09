@@ -1,0 +1,864 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/Garan/Human Form/Garan Idle.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1000,
+   "bootRows": [
+    988,
+    1000
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 844.0,
+   "bodyAt": 0.0128,
+   "scaledTo": 609.7,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    450,
+    653
+   ],
+   "crop": [
+    6,
+    4,
+    430,
+    642
+   ],
+   "box": {
+    "w": 1.99301,
+    "h": 2.89208,
+    "foot": 0.04097
+   },
+   "pattern": "content/sprites/garam/base-media36-r01/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/Garan/Human Form/Garan ATT Shield2.mp4",
+   "first": 16,
+   "last": 104,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1029,
+   "bootRows": [
+    1008,
+    1030
+   ],
+   "frameCountFrom": 89,
+   "figurePx": 929.0,
+   "bodyAt": 0.0131,
+   "scaledTo": 610.4,
+   "frames": 36,
+   "frameMs": 103.00925925925925,
+   "nat": [
+    793,
+    638
+   ],
+   "crop": [
+    4,
+    3,
+    752,
+    628
+   ],
+   "box": {
+    "w": 3.50797,
+    "h": 2.8223,
+    "foot": 0.05156
+   },
+   "pattern": "content/sprites/garam/atk-media36-r01/atk-{}.png",
+   "impact": 0.6292
+  },
+  "atk2": {
+   "video": "Attachments/Garan/Human Form/Garan ATT Shield2.mp4",
+   "first": 152,
+   "last": 208,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1025,
+   "bootRows": [
+    1024,
+    1025
+   ],
+   "frameCountFrom": 57,
+   "figurePx": 934.0,
+   "bodyAt": 0.013,
+   "scaledTo": 610.3,
+   "frames": 36,
+   "frameMs": 65.97222222222223,
+   "nat": [
+    673,
+    675
+   ],
+   "crop": [
+    4,
+    0,
+    546,
+    671
+   ],
+   "box": {
+    "w": 2.98041,
+    "h": 2.98926,
+    "foot": 0.01949
+   },
+   "pattern": "content/sprites/garam/atk2-media36-r01/atk2-{}.png",
+   "impact": 0.4211
+  },
+  "special": {
+   "video": "Attachments/Garan/Human Form/Garan At4secsShieldHitReactSpecialATT_alternative.mp4",
+   "first": 40,
+   "last": 100,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1022,
+   "bootRows": [
+    1015,
+    1023
+   ],
+   "frameCountFrom": 61,
+   "figurePx": 936.0,
+   "bodyAt": 0.013,
+   "scaledTo": 610.4,
+   "frames": 36,
+   "frameMs": 70.60185185185185,
+   "nat": [
+    1127,
+    673
+   ],
+   "crop": [
+    342,
+    0,
+    782,
+    670
+   ],
+   "box": {
+    "w": 4.9875,
+    "h": 2.97834,
+    "foot": 0.0252
+   },
+   "pattern": "content/sprites/garam/special-media36-r01/special-{}.png",
+   "impact": 0.459
+  },
+  "block": {
+   "video": "Attachments/Garan/Human Form/GaramAltShield_performing_defensive_shi\u2026_ce698ba9_1080p.mp4",
+   "first": 6,
+   "last": 93,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1033,
+   "bootRows": [
+    1014,
+    1036
+   ],
+   "frameCountFrom": 88,
+   "figurePx": 908.5,
+   "bodyAt": 0.0119,
+   "scaledTo": 610.4,
+   "frames": 36,
+   "frameMs": 101.85185185185185,
+   "nat": [
+    469,
+    647
+   ],
+   "crop": [
+    3,
+    3,
+    443,
+    641
+   ],
+   "box": {
+    "w": 2.00758,
+    "h": 2.76952,
+    "foot": 0.02805
+   },
+   "pattern": "content/sprites/garam/block-media36-r01/block-{}.png",
+   "seamResize": 0.9664
+  },
+  "shield-bash": {
+   "video": "Attachments/Garan/Human Form/GaramShieldBash.mp4",
+   "first": 6,
+   "last": 93,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1046,
+   "bootRows": [
+    1005,
+    1046
+   ],
+   "frameCountFrom": 88,
+   "figurePx": 934.0,
+   "bodyAt": 0.013,
+   "scaledTo": 610.2,
+   "frames": 36,
+   "frameMs": 101.85185185185185,
+   "nat": [
+    509,
+    654
+   ],
+   "crop": [
+    3,
+    3,
+    501,
+    648
+   ],
+   "box": {
+    "w": 2.25193,
+    "h": 2.89344,
+    "foot": 0.03103
+   },
+   "pattern": "content/sprites/garam/shield-bash-media36-r01/shield-bash-{}.png",
+   "impact": 0.5
+  },
+  "cast": {
+   "video": "Attachments/Garan/Human Form/Garan Casting.mp4",
+   "first": 6,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1021,
+   "bootRows": [
+    1020,
+    1021
+   ],
+   "frameCountFrom": 137,
+   "figurePx": 935.0,
+   "bodyAt": 0.013,
+   "scaledTo": 610.3,
+   "frames": 36,
+   "frameMs": 158.5648148148148,
+   "nat": [
+    906,
+    705
+   ],
+   "crop": [
+    8,
+    0,
+    663,
+    696
+   ],
+   "box": {
+    "w": 4.01102,
+    "h": 3.12115,
+    "foot": 0.16685
+   },
+   "pattern": "content/sprites/garam/cast-media36-r01/cast-{}.png",
+   "impact": 0.6131
+  },
+  "cast2": {
+   "video": "Attachments/Garan/Human Form/GaramMoonlightCasting.mp4",
+   "first": 10,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1019,
+   "bootRows": [
+    1019,
+    1020
+   ],
+   "frameCountFrom": 133,
+   "figurePx": 939.0,
+   "bodyAt": 0.0129,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 153.93518518518516,
+   "nat": [
+    635,
+    631
+   ],
+   "crop": [
+    4,
+    3,
+    537,
+    625
+   ],
+   "box": {
+    "w": 2.81214,
+    "h": 2.79443,
+    "foot": 0.01647
+   },
+   "pattern": "content/sprites/garam/cast2-media36-r01/cast2-{}.png",
+   "impact": 0.6015
+  },
+  "hit": {
+   "video": "Attachments/Garan/Human Form/GaramReact.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1030,
+   "bootRows": [
+    1003,
+    1031
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 941.5,
+   "bodyAt": 0.0129,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    623,
+    652
+   ],
+   "crop": [
+    3,
+    4,
+    582,
+    645
+   ],
+   "box": {
+    "w": 2.64182,
+    "h": 2.7648,
+    "foot": 0.02397
+   },
+   "pattern": "content/sprites/garam/hit-media36-r01/hit-{}.png",
+   "seamResize": 0.9586
+  },
+  "turn": {
+   "video": "Attachments/Garan/Human Form/Garan Turn Around.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1020,
+   "bootRows": [
+    1012,
+    1031
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 954.0,
+   "bodyAt": 0.0127,
+   "scaledTo": 610.4,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    522,
+    636
+   ],
+   "crop": [
+    29,
+    3,
+    489,
+    630
+   ],
+   "box": {
+    "w": 2.31226,
+    "h": 2.81724,
+    "foot": 0.02471
+   },
+   "pattern": "content/sprites/garam/turn-media36-r01/turn-{}.png"
+  },
+  "move-left": {
+   "video": "Attachments/Garan/Human Form/Garan LeftandRight.mp4",
+   "first": 0,
+   "last": 118,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 118,
+   "seamSteps": NaN,
+   "bootRow": 994,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 119,
+   "figurePx": 798.0,
+   "scaledTo": 610.1,
+   "frames": 36,
+   "frameMs": 137.73148148148147,
+   "nat": [
+    417,
+    646
+   ],
+   "crop": [
+    4,
+    4,
+    410,
+    638
+   ],
+   "box": {
+    "w": 1.79751,
+    "h": 2.78464,
+    "foot": 0.05222
+   },
+   "pattern": "content/sprites/garam/move-left-media36-r01/move-left-{}.png",
+   "seamResize": 0.9748
+  },
+  "move": {
+   "video": "Attachments/Garan/Human Form/Garan LeftandRight.mp4",
+   "first": 126,
+   "last": 233,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 126,
+   "loopLast": 233,
+   "seamSteps": NaN,
+   "bootRow": 999,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 108,
+   "figurePx": 843.0,
+   "scaledTo": 609.8,
+   "frames": 36,
+   "frameMs": 125.0,
+   "nat": [
+    349,
+    646
+   ],
+   "crop": [
+    4,
+    3,
+    341,
+    640
+   ],
+   "box": {
+    "w": 1.51367,
+    "h": 2.80181,
+    "foot": 0.05274
+   },
+   "pattern": "content/sprites/garam/move-media36-r01/move-{}.png",
+   "seamResize": 0.9805
+  },
+  "move-up": {
+   "video": "Attachments/Garan/Human Form/Garan UpDown.mp4",
+   "first": 45,
+   "last": 118,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 45,
+   "loopLast": 118,
+   "seamSteps": NaN,
+   "bootRow": 1013,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 74,
+   "figurePx": 900.0,
+   "scaledTo": 609.7,
+   "frames": 36,
+   "frameMs": 85.64814814814814,
+   "nat": [
+    346,
+    630
+   ],
+   "crop": [
+    4,
+    3,
+    339,
+    623
+   ],
+   "box": {
+    "w": 1.53,
+    "h": 2.78584,
+    "foot": 0.02924
+   },
+   "pattern": "content/sprites/garam/move-up-media36-r01/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Garan/Human Form/Garan UpDown.mp4",
+   "first": 144,
+   "last": 220,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 144,
+   "loopLast": 220,
+   "seamSteps": NaN,
+   "bootRow": 1024,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 77,
+   "figurePx": 930.0,
+   "scaledTo": 610.4,
+   "frames": 36,
+   "frameMs": 89.12037037037037,
+   "nat": [
+    326,
+    634
+   ],
+   "crop": [
+    3,
+    3,
+    320,
+    627
+   ],
+   "box": {
+    "w": 1.4429,
+    "h": 2.80614,
+    "foot": 0.0341
+   },
+   "pattern": "content/sprites/garam/move-down-media36-r01/move-down-{}.png"
+  },
+  "fall": {
+   "video": "Attachments/Garan/Human Form/GaramFall.mp4",
+   "first": 0,
+   "last": 152,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1031,
+   "bootRows": [
+    1031,
+    1031
+   ],
+   "frameCountFrom": 153,
+   "figurePx": 983.0,
+   "bodyAt": 0.0124,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 177.08333333333334,
+   "nat": [
+    729,
+    648
+   ],
+   "crop": [
+    32,
+    3,
+    694,
+    643
+   ],
+   "box": {
+    "w": 3.22737,
+    "h": 2.86877,
+    "foot": 0.13093
+   },
+   "pattern": "content/sprites/garam/fall-media36-r01/fall-{}.png"
+  },
+  "transform": {
+   "video": "Attachments/werewolf/Garam_transformation_sequencw.mp4",
+   "first": 0,
+   "last": 189,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 991,
+   "bootRows": [
+    989,
+    1031
+   ],
+   "frameCountFrom": 190,
+   "figurePx": 921.0,
+   "bodyAt": 0.0132,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 219.9074074074074,
+   "nat": [
+    604,
+    667
+   ],
+   "crop": [
+    5,
+    1,
+    548,
+    660
+   ],
+   "box": {
+    "w": 2.67362,
+    "h": 2.95249,
+    "foot": 0.04323
+   },
+   "pattern": "content/sprites/garam/transform-media36-r01/transform-{}.png"
+  },
+  "great-slash": {
+   "video": "Attachments/Garan/Human Form/GaramGreatSlash.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1039,
+   "bootRows": [
+    1030,
+    1039
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 982.5,
+   "bodyAt": 0.0124,
+   "scaledTo": 609.8,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    864,
+    625
+   ],
+   "crop": [
+    3,
+    3,
+    810,
+    619
+   ],
+   "box": {
+    "w": 3.82534,
+    "h": 2.76718,
+    "foot": 0.0184
+   },
+   "pattern": "content/sprites/garam/great-slash-media36-r01/great-slash-{}.png",
+   "impact": 0.4255
+  },
+  "idle-v2": {
+   "video": "Attachments/Garan/Human Form/GaramIdleV2.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1031,
+   "bootRows": [
+    1029,
+    1031
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 982.5,
+   "bodyAt": 0.0124,
+   "scaledTo": 609.7,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    532,
+    628
+   ],
+   "crop": [
+    5,
+    5,
+    477,
+    620
+   ],
+   "box": {
+    "w": 2.35511,
+    "h": 2.7801,
+    "foot": 0.02114
+   },
+   "pattern": "content/sprites/garam/idle-v2-media36-r01/idle-v2-{}.png"
+  },
+  "fury": {
+   "video": "Attachments/Garan/Human Form/GaramFuryATT.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1043,
+   "bootRows": [
+    1027,
+    1045
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 982.5,
+   "bodyAt": 0.0124,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    867,
+    654
+   ],
+   "crop": [
+    2,
+    0,
+    673,
+    649
+   ],
+   "box": {
+    "w": 3.83908,
+    "h": 2.89592,
+    "foot": 0.02664
+   },
+   "pattern": "content/sprites/garam/fury-media36-r01/fury-{}.png",
+   "impact": 0.3147
+  },
+  "moon-slash": {
+   "video": "Attachments/Garan/Human Form/GaramMoonATT.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1033,
+   "bootRows": [
+    1030,
+    1033
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 982.0,
+   "bodyAt": 0.0124,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    913,
+    623
+   ],
+   "crop": [
+    3,
+    3,
+    864,
+    617
+   ],
+   "box": {
+    "w": 4.039,
+    "h": 2.75608,
+    "foot": 0.0184
+   },
+   "pattern": "content/sprites/garam/moon-slash-media36-r01/moon-slash-{}.png",
+   "impact": 0.5319
+  },
+  "shield-bash-v2": {
+   "video": "Attachments/Garan/Human Form/GaramShieldBashV2.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1032,
+   "bootRows": [
+    1027,
+    1059
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 981.5,
+   "bodyAt": 0.0124,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    585,
+    642
+   ],
+   "crop": [
+    40,
+    3,
+    543,
+    633
+   ],
+   "box": {
+    "w": 2.59134,
+    "h": 2.84383,
+    "foot": 0.04596
+   },
+   "pattern": "content/sprites/garam/shield-bash-v2-media36-r01/shield-bash-v2-{}.png",
+   "impact": 0.3723
+  },
+  "emote": {
+   "video": "Attachments/Garan/Human Form/GaramEmote.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1030,
+   "bootRows": [
+    1030,
+    1031
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 982.0,
+   "bodyAt": 0.0124,
+   "scaledTo": 610.3,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    649,
+    624
+   ],
+   "crop": [
+    4,
+    3,
+    579,
+    618
+   ],
+   "box": {
+    "w": 2.87322,
+    "h": 2.76254,
+    "foot": 0.01842
+   },
+   "pattern": "content/sprites/garam/emote-media36-r01/emote-{}.png"
+  },
+  "att-a": {
+   "video": "Attachments/Garan/Human Form/Garan ATT Shield2.mp4",
+   "first": 0,
+   "last": 114,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1022,
+   "bootRows": [
+    1008,
+    1030
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 115,
+   "figurePx": 939.5,
+   "bodyAt": 0.0129,
+   "scaledTo": 609.9,
+   "frames": 36,
+   "frameMs": 133.10185185185185,
+   "nat": [
+    775,
+    631
+   ],
+   "crop": [
+    15,
+    3,
+    733,
+    618
+   ],
+   "box": {
+    "w": 3.42853,
+    "h": 2.79148,
+    "foot": 0.05092
+   },
+   "pattern": "content/sprites/garam/att-a-media36-r01/att-a-{}.png",
+   "impact": 0.6261
+  },
+  "att-b": {
+   "video": "Attachments/Garan/Human Form/Garan ATT Shield2.mp4",
+   "first": 114,
+   "last": 239,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1025,
+   "bootRows": [
+    1016,
+    1025
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 126,
+   "figurePx": 937.0,
+   "bodyAt": 0.013,
+   "scaledTo": 609.5,
+   "frames": 36,
+   "frameMs": 145.83333333333334,
+   "nat": [
+    632,
+    672
+   ],
+   "crop": [
+    4,
+    0,
+    544,
+    669
+   ],
+   "box": {
+    "w": 2.79797,
+    "h": 2.97506,
+    "foot": 0.01939
+   },
+   "pattern": "content/sprites/garam/att-b-media36-r01/att-b-{}.png",
+   "impact": 0.4921
+  },
+  "move-down-left": {
+   "video": "C:/Users/evari/Desktop/34walk/GaramIsometric.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garran-human/idle 0:142 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1010,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 998.0,
+   "scaledTo": 609.7,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    446,
+    625
+   ],
+   "crop": [
+    3,
+    0,
+    440,
+    621
+   ],
+   "box": {
+    "w": 1.97224,
+    "h": 2.7638,
+    "foot": 0.03156
+   },
+   "pattern": "content/sprites/garam/move-down-left-media36-r1203/move-down-left-{}.png"
+  }
+ }
+}

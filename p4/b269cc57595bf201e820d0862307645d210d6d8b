@@ -1,0 +1,171 @@
+{
+ "clips": {
+  "move-up": {
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 0,
+   "last": 110,
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 110,
+   "seamSteps": NaN,
+   "bootRow": 1033,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.01808,
+     0.02195
+    ],
+    "after": [
+     0.02013,
+     0.02014
+    ],
+    "seamAfter": 1e-05,
+    "neighbourMaxAfter": 5e-06
+   },
+   "flatRegions": [
+    {
+     "name": "back-skirt",
+     "region": [
+      830,
+      520,
+      1080,
+      995
+     ],
+     "before": [
+      0.011102250978120908,
+      0.016195188562100855
+     ],
+     "after": [
+      0.013441443629405733,
+      0.013693601567834054
+     ],
+     "gain": [
+      0.8385406196314898,
+      1.2232045085879857
+     ]
+    }
+   ],
+   "figurePx": 965.0,
+   "bodyAt": -0.226,
+   "scaledTo": 610.1,
+   "frames": 111,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    525,
+    636
+   ],
+   "crop": [
+    4,
+    3,
+    323,
+    630
+   ],
+   "box": {
+    "w": 2.29063,
+    "h": 2.77494,
+    "foot": 0.0654
+   },
+   "pattern": "content/sprites/isolde-v3-walks-r04/move-up-cine-r04-local/move-up-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda"
+    ],
+    "frames": 111,
+    "seam": 1.644,
+    "light": 0.831,
+    "position": [
+     0.7,
+     1.79
+    ]
+   }
+  },
+  "move-down": {
+   "video": "Attachments/Isolde/IsoldeUPandDown.mp4",
+   "first": 120,
+   "last": 239,
+   "sizeAtSeams": true,
+   "loopFirst": 120,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 1057,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.0317,
+     0.03565
+    ],
+    "after": [
+     0.03409,
+     0.03411
+    ],
+    "seamAfter": 1.5e-05,
+    "neighbourMaxAfter": 8e-06
+   },
+   "flatRegions": [
+    {
+     "name": "front-hair",
+     "region": [
+      810,
+      35,
+      1100,
+      360
+     ],
+     "before": [
+      0.04743751360794872,
+      0.08790882012677056
+     ],
+     "after": [
+      0.06250102282344101,
+      0.0651397519913623
+     ],
+     "gain": [
+      0.727444319788612,
+      1.348063315228703
+     ]
+    }
+   ],
+   "figurePx": 999.0,
+   "bodyAt": -0.2263,
+   "scaledTo": 610.2,
+   "frames": 120,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    420,
+    642
+   ],
+   "crop": [
+    3,
+    3,
+    359,
+    639
+   ],
+   "box": {
+    "w": 1.83191,
+    "h": 2.80021,
+    "foot": 0.05777
+   },
+   "pattern": "content/sprites/isolde-v3-walks-r04/move-down-cine-r04-local/move-down-{}.png",
+   "loopCheck": {
+    "ok": false,
+    "failed": [
+     "emenda",
+     "pisco de luz"
+    ],
+    "frames": 120,
+    "seam": 1.617,
+    "light": 1.483,
+    "position": [
+     1.45,
+     1.97
+    ]
+   }
+  }
+ }
+}

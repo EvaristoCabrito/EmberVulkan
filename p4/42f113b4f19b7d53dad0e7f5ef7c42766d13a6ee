@@ -1,0 +1,24 @@
+{
+ "about": "Isolde, a new main character, cut from the user's videos (Attachments/Isolde, 2026-10-24) like Voss: every native frame at 24 fps, the video's own resolution (Personagens Alta); cut-64-media.json / cut-36-media.json are her Média / Leve. tools/scripts/sprites/video_matte.py (BiRefNet) then tools/scripts/sprites/video_sprite.py this file. IsoldeIdleandCasting.mp4: idle 0-5 s, the cast from 5 s (the red rune on the staff), at rest again by ~8.8 s; Fallat3sec.mp4: the fall (no death, the user) from 3 s, lying still by ~6.2 s; IsoldeHitReact.mp4: struck at ~0.7 s, upright again by ~2 s; IsoldeRightWalkstartsat2sec.mp4 / IsoldeLeftWalk.mp4: the walks, in place.",
+ "set": "isolde-v1-hit-final",
+ "version": "r01",
+ "figureUnits": 2.66,
+ "figureNote": "first value: Neera's height (2.66 units); each clip's median head top to boot row; the user judges her size in play",
+ "clips": [
+  {
+   "clip": "hit",
+   "pose": "hit",
+   "label": "Dano",
+   "kind": "stand",
+   "src": "build/video-cut/isolde-v1-hit-final-r01",
+   "video": "Attachments/Isolde/IsoldeHitReactFinal.mp4",
+   "first": 0,
+   "last": 93,
+   "mode": "once",
+   "bodyAt": -0.226,
+   "why": "User approved the complete 0-93 action and recovery, Isolde V1 only.",
+   "version": "r01"
+  }
+ ],
+ "bodyNote": "bodyAt -0.226 on every standing clip but the idle: the head where the idle has it (measured on its first frame), so she never slides sideways when a pose starts"
+}
