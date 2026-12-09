@@ -1,0 +1,732 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Background Work</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c2 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-5 0-9 2-12z' fill='%23e2611b'/%3E%3C/svg%3E">
+<style>
+/* always dark, whatever the Windows theme (the user, 2026-11-26: "não vai fazer fundo branco não") */
+:root {
+  --radius: 16px;
+  --bg: #14110e; --surface: #1d1915; --surface-2: #24201b; --border: #332c25; --border-strong: #463d34;
+  --text: #f2ece5; --muted: #b5aa9d; --faint: #857a6e;
+  --accent: #ff8a3d; --accent-2: #fbbf24; --accent-soft: #3a2416; --accent-ink: #ffb784;
+  --ok: #4cc283; --ok-soft: #16301f; --warn: #e8ad3f; --warn-soft: #382a12; --bad: #f2806b; --bad-soft: #3b1d17;
+  --info: #86b6ea; --info-soft: #172739; --bar-bg: #2d2721;
+  --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.28);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.5 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums;
+}
+.wrap { max-width: 940px; margin: 0 auto; padding: 22px 16px 48px; }
+h1, h2, h3 { margin: 0; font-weight: 650; letter-spacing: -0.01em; }
+button { font: inherit; }
+
+/* header */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent)); box-shadow: 0 4px 14px rgba(226,97,27,.35); }
+.logo svg { width: 22px; height: 22px; }
+.brand h1 { font-size: 21px; line-height: 1.15; }
+.brand .sub { color: var(--muted); font-size: 13px; }
+.live { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: var(--surface);
+  border: 1px solid var(--border); color: var(--muted); font-size: 13px; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 0 rgba(47,138,87,.5); animation: pulse 2.4s infinite; }
+.live.off .pulse { background: var(--bad); animation: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(47,138,87,.45); } 70% { box-shadow: 0 0 0 8px rgba(47,138,87,0); } 100% { box-shadow: 0 0 0 0 rgba(47,138,87,0); } }
+
+/* hero */
+.hero { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 18px 20px; margin-bottom: 26px; position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.hero-label { font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .08em; color: var(--accent-ink); margin-bottom: 6px; }
+.hero-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.hero-list li { font-size: 18px; font-weight: 600; line-height: 1.35; }
+.hero-list li span { color: var(--muted); font-weight: 500; }
+.hero-empty { font-size: 18px; font-weight: 600; margin: 0; }
+.hero-note { color: var(--muted); font-size: 14px; margin: 6px 0 0; }
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.tile.when b { font-size: 17px; line-height: 1.3; }
+.tile { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.tile b { display: block; font-size: 22px; line-height: 1.1; font-weight: 700; }
+.tile span { color: var(--muted); font-size: 12.5px; }
+.tile.hot b { color: var(--accent); }
+.tile.alert b { color: var(--warn); }
+@media (max-width: 620px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .hero-list li { font-size: 16px; } }
+
+/* sections */
+section.block { margin-bottom: 28px; }
+.block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 2px 10px; }
+.block-head h2 { font-size: 16px; }
+.block-head .hint { color: var(--muted); font-size: 13px; }
+.empty { color: var(--muted); background: var(--surface); border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: 16px 18px; }
+.stack { display: grid; gap: 12px; }
+
+/* cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px 18px; min-width: 0; }
+.job-top { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; font-weight: 700; font-size: 18px;
+  background: hsl(var(--h) 35% 22%); color: hsl(var(--h) 70% 80%); }
+.job-titles { min-width: 0; flex: 1; }
+.job-unit { font-size: 17px; font-weight: 650; line-height: 1.2; }
+.job-what { color: var(--muted); font-size: 14px; }
+.tag { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+  background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); white-space: nowrap; }
+.tag.now { background: var(--accent-soft); color: var(--accent-ink); border-color: transparent; }
+.tag.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.tag.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.tag.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.tag.info { background: var(--info-soft); color: var(--info); border-color: transparent; }
+.job-now { margin: 12px 0 0; font-size: 14.5px; font-weight: 550; }
+.progress { margin-top: 12px; }
+.bar { height: 12px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; position: relative; }
+.bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width .6s ease; position: relative; overflow: hidden; }
+.bar.moving i::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 0 35%, rgba(255,255,255,.35) 50%, transparent 65% 100%); animation: shine 2.6s linear infinite; }
+@keyframes shine { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .pulse { animation: none; } }
+.progress-text { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; font-size: 13.5px; color: var(--muted); flex-wrap: wrap; }
+.progress-text b { color: var(--text); font-size: 15px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0 0; }
+.facts div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; min-width: 0; }
+.facts dt { font-size: 12px; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 650; font-size: 15px; }
+.facts dd small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.warnline { margin-top: 12px; padding: 8px 12px; border-radius: 10px; background: var(--warn-soft); color: var(--warn); font-weight: 600; font-size: 14px; }
+.next { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+.next ol { margin: 4px 0 0; padding-left: 20px; }
+.next li { color: var(--text); }
+
+/* queue cards */
+.q-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.q-head h3 { font-size: 17px; }
+.q-head .muted { color: var(--muted); font-size: 13px; margin-top: 2px; }
+.q-sum { font-size: 13.5px; margin-top: 2px; }
+.q-state { margin: 10px 0 0; font-size: 14px; }
+.q-meta { margin-top: 8px; font-size: 13.5px; color: var(--muted); }
+.q-last { margin-top: 4px; font-size: 13.5px; color: var(--muted); }
+.q-last b { color: var(--text); font-weight: 600; }
+.steps { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--border); }
+.steps > li { border-bottom: 1px solid var(--border); }
+.steps > li:last-child { border-bottom: 0; }
+.row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 9px 2px; }
+details.rowwrap > summary { list-style: none; cursor: pointer; border-radius: 10px; }
+details.rowwrap > summary::-webkit-details-marker { display: none; }
+details.rowwrap > summary:hover { background: var(--surface-2); }
+details.rowwrap > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row-title { font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.row-sub { color: var(--muted); font-size: 13px; line-height: 1.35; overflow-wrap: anywhere; }
+.row-orig { color: var(--faint); font-size: 12.5px; line-height: 1.35; font-style: italic; overflow-wrap: anywhere; }
+.row-side { text-align: right; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.row-side .mini { width: 90px; height: 6px; border-radius: 999px; background: var(--bar-bg); overflow: hidden; margin: 4px 0 0 auto; }
+.row-side .mini i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); border-radius: 999px;
+  position: relative; overflow: hidden; }   /* no minimum: nothing done = no yellow at all (the user, 2026-11-29) */
+/* the same moving shine as the cutting bar, on every bar of something running now; a finished or waiting one stays still (the user,
+   2026-11-29: "the same effect that is on the cutting bar on all loading bars", "the ones that are finished shouldnt move, only the ones running") */
+li.is-now .row-side .mini i::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(110deg, transparent 0 35%, rgba(255,255,255,.35) 50%, transparent 65% 100%); animation: shine 2.6s linear infinite; }
+.st { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; }
+.st-done { background: var(--ok-soft); color: var(--ok); }
+.st-now { background: var(--accent); color: #fff; box-shadow: 0 0 0 4px var(--accent-soft); }
+.st-waiting, .st-left { border: 2px solid var(--border-strong); }
+.st-failed { background: var(--bad-soft); color: var(--bad); }
+.st-stopped { background: var(--warn-soft); color: var(--warn); }
+.st-unknown { border: 2px dashed var(--border-strong); color: var(--faint); }
+.st-moved { background: var(--info-soft); color: var(--info); }
+.st-doneElsewhere { background: var(--ok-soft); color: var(--ok); }
+li.is-done .row-title { color: var(--muted); font-weight: 550; }
+li.is-now { background: linear-gradient(90deg, var(--accent-soft), transparent 70%); border-radius: 10px; }
+.items { list-style: none; margin: 0 0 8px 36px; padding: 0; display: grid; gap: 2px; }
+.items li { display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 13.5px; padding: 3px 0; }
+.items .st { width: 16px; height: 16px; font-size: 9px; }
+.items .it-side { color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.more { margin-top: 10px; }
+.linkbtn { background: none; border: 0; padding: 4px 0; color: var(--accent-ink); font-weight: 600; cursor: pointer; font-size: 13.5px; }
+.linkbtn:hover { text-decoration: underline; }
+
+/* stopped */
+.card.stopped { border-left: 4px solid var(--warn); }
+.card.moved { border-left: 4px solid var(--info); }
+.card.failed { border-left: 4px solid var(--bad); }
+.restart { margin-top: 6px; font-size: 13px; color: var(--muted); }
+details.fold { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+details.fold > summary { cursor: pointer; padding: 14px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+details.fold > summary::-webkit-details-marker { display: none; }
+details.fold > summary .chev { transition: transform .2s; color: var(--muted); }
+details.fold[open] > summary .chev { transform: rotate(90deg); }
+details.fold > summary .hint { color: var(--muted); font-weight: 500; font-size: 13px; }
+.fold-body { padding: 0 18px 16px; }
+.fold-body .card { box-shadow: none; }
+.finished li { padding: 6px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px; }
+.finished li:last-child { border-bottom: 0; }
+.finished ul { list-style: none; margin: 0; padding: 0; }
+
+/* the saved list */
+.saved-intro { color: var(--muted); font-size: 13.5px; margin: -4px 2px 12px; }
+.search { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--text); font: inherit; margin-bottom: 12px; }
+.search:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.search::placeholder { color: var(--faint); }
+.unit-group { margin-top: 14px; }
+.unit-group:first-child { margin-top: 2px; }
+.unit-head { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 15px; }
+.unit-head .avatar { width: 28px; height: 28px; border-radius: 8px; font-size: 13px; }
+.unit-group .steps { margin-top: 6px; }
+.saved-empty { color: var(--muted); font-size: 14px; padding: 6px 2px; }
+.tile a { color: inherit; text-decoration: none; }
+
+/* notes */
+.md { font-size: 13.5px; color: var(--text); overflow-wrap: anywhere; }
+.md h1 { font-size: 17px; margin: 14px 0 6px; }
+.md h2 { font-size: 15px; margin: 16px 0 6px; }
+.md h3 { font-size: 14px; margin: 12px 0 4px; }
+.md p { margin: 6px 0; }
+.md code { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 0 5px; font-size: 12.5px; }
+.md .tbl { overflow-x: auto; }
+.md table { border-collapse: collapse; width: 100%; margin: 6px 0 10px; font-size: 13px; }
+.md th, .md td { border: 1px solid var(--border); padding: 5px 8px; text-align: left; vertical-align: top; }
+.md th { background: var(--surface-2); }
+.errorbox { background: var(--bad-soft); color: var(--bad); border-radius: var(--radius); padding: 14px 18px; font-weight: 600; margin-bottom: 18px; }
+footer { color: var(--faint); font-size: 12.5px; text-align: center; margin-top: 30px; }
+.muted { color: var(--muted); }
+.lineBox { text-align: left; margin-top: 10px; }
+.lineList { margin: 6px 0 0; padding-left: 26px; }
+.lineList li { margin: 4px 0; }
+.lineNow { font-weight: 600; }
+.lineJob { color: var(--muted); }
+.lineBtns { white-space: nowrap; margin-right: 6px; }
+/* the line board: one card per job, dragged into the user's order */
+.qboard { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.qcard { display: grid; grid-template-columns: 22px 30px minmax(0, 1fr) auto auto 40px; align-items: center; gap: 12px;
+  padding: 12px 14px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease, opacity .18s ease; user-select: none; }
+.qcard[draggable="true"] { cursor: grab; }
+.qcard[draggable="true"]:hover { border-color: var(--border-strong); box-shadow: 0 6px 18px rgba(0,0,0,.28); transform: translateY(-1px); }
+.qcard.run { border-color: rgba(255,138,61,.55); background: linear-gradient(90deg, var(--accent-soft), var(--surface-2) 60%); }
+.qcard.held { opacity: .62; }
+.qcard.dragging { opacity: .35; transform: scale(.98); }
+.qcard.drop-before { box-shadow: 0 -3px 0 0 var(--accent); }
+.qcard.drop-after { box-shadow: 0 3px 0 0 var(--accent); }
+.qgrip { color: var(--faint); font-size: 15px; letter-spacing: -3px; text-align: center; }
+.qnum { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 13px;
+  background: var(--surface); border: 1px solid var(--border-strong); color: var(--muted); }
+.qcard.run .qnum { background: var(--accent); border-color: transparent; color: #fff; }
+.qname { display: grid; min-width: 0; }
+.qname b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qname small { color: var(--faint); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qname em { font-style: normal; color: var(--muted); font-size: 12.5px; margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qcard.run .qname em { color: var(--accent-ink); }
+.qcard { position: relative; overflow: hidden; }
+.qcard.done { opacity: .7; padding: 9px 14px; }
+.qcard.done .qnum { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.qst.ok { background: var(--ok-soft); color: var(--ok); }
+.qdone { margin-top: 18px; }
+.qdone-head { padding: 12px 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); cursor: pointer;
+  font-weight: 650; font-size: 15px; display: flex; align-items: center; gap: 8px; list-style: none; }
+.qdone-head::-webkit-details-marker { display: none; }
+.qdone-head .chev { margin-left: auto; transition: transform .15s ease; }
+.qdone[open] .qdone-head { margin-bottom: 10px; }
+.qdone[open] .qdone-head .chev { transform: rotate(90deg); }
+.qmore { margin-top: 10px; width: 100%; padding: 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2);
+  color: var(--accent-ink); font-weight: 600; cursor: pointer; }
+.qprog { grid-column: 3 / -1; display: grid; gap: 6px; margin-top: 2px; }
+.qprog .bar { height: 10px; }
+.qprog-text { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--muted); }
+.qprog-text b { color: var(--text); }
+.qparts { grid-column: 3 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: -2px; }
+.qpart { font-size: 11.5px; padding: 3px 9px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+.qpart.now { background: var(--accent); color: #fff; border-color: transparent; }
+.qpart.done { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.qpart.bad { background: var(--bad-soft); color: var(--bad); border-color: transparent; }
+.qbar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--bar-bg); }
+.qbar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+.qlost { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; margin-bottom: 12px;
+  border-radius: 14px; background: var(--warn-soft); color: var(--warn); }
+.qact, .qst { font-size: 12px; font-weight: 650; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.qact { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.qact.matte { background: var(--info-soft); color: var(--info); border-color: transparent; }
+.qact.hr { background: #2a1d3a; color: #c9a6f2; border-color: transparent; }
+.qact.cut { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+.qact.cook { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+.qst.run { background: var(--accent); color: #fff; }
+.qst.wait { background: transparent; color: var(--faint); border: 1px solid var(--border); }
+.qst.held { background: var(--warn-soft); color: var(--warn); }
+.qhold { width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--surface);
+  color: var(--muted); cursor: pointer; font-size: 12px; }
+.qhold:hover { color: var(--text); border-color: var(--accent); }
+@media (max-width: 720px) { .qcard { grid-template-columns: 18px 26px minmax(0, 1fr) 36px; } .qact, .qst { display: none; } }
+.lineBtns button, #relaunchLost { cursor: pointer; border: 1px solid var(--border); background: var(--surface-2); border-radius: 6px; padding: 1px 7px; margin-right: 2px; font: inherit; }
+.lineBtns button:hover, #relaunchLost:hover { background: var(--border); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 2c2 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 3-8 1 3 2 4 3 4-1-5 0-9 2-12z" fill="#fff"/></svg></div>
+      <div>
+        <h1>Background work</h1>
+        <div class="sub">EmberEngineB on this PC · it holds the line: one matte and one cut at a time; a heavy job that comes in outside the line is paused (never killed) until its turn</div>
+      </div>
+    </div>
+    <div class="live" id="live" role="status"><span class="pulse"></span><span id="updated">Loading…</span></div>
+  </header>
+  <div id="app"></div>
+  <section class="block" id="savedBlock" hidden>
+    <div class="block-head"><h2>Saved list</h2><span class="hint" id="savedHint"></span></div>
+    <p class="saved-intro">Every job ever put in line or seen running on this PC, kept for good: nothing is ever taken off this list.
+      What runs or waits in an open queue is on top; a job whose queue ended goes to "Done or ended", with why.</p>
+    <input class="search" id="savedSearch" type="search" placeholder="Find a unit or a move…" aria-label="Find in the saved list" autocomplete="off">
+    <div id="savedBody"></div>
+  </section>
+  <div id="notesBox"></div>
+  <footer>Refreshes by itself every 10 seconds. Speeds and times come only from what the jobs measured on this PC.<br>
+    The saved list lives in EmberEngineB\build\status-app\saved-list.json and keeps growing while this page's reader runs.</footer>
+</div>
+<script>
+(() => {
+  const app = document.getElementById("app");
+  const updated = document.getElementById("updated");
+  const live = document.getElementById("live");
+  const openState = new Map();   // the folds a person opened or closed stay that way between refreshes
+  let lastOk = null, data = null, timer = null, pageVersion = null, lastAt = 0;
+  // ...and between page loads (the user, 2026-12-02: "do i have to fucking search everything every time why its not fucking save"): the
+  // search, the folds opened or closed and the "show more" counts are kept in this browser; the page reloads itself when the app
+  // changes, and the PC restarts, and nothing of what he set is lost. The scroll comes back after a reload too.
+  const SAVE_KEY = "emberStatusApp.view.v1";
+  let savedQuery = "";
+  try {
+    const s = JSON.parse(localStorage.getItem(SAVE_KEY) || "{}");
+    for (const [k, v] of Object.entries(s.open || {})) openState.set(k, v);
+    savedQuery = typeof s.query === "string" ? s.query : "";
+  } catch (e) { /* no storage here: the page works as before */ }
+  function saveView() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ query: (typeof query === "string" ? query : savedQuery), open: Object.fromEntries(openState) })); }
+    catch (e) { /* no storage here */ }
+  }
+  let scrollBack = null;
+  try { scrollBack = Number(sessionStorage.getItem(SAVE_KEY + ".scroll")); sessionStorage.removeItem(SAVE_KEY + ".scroll"); } catch (e) { }
+
+  document.addEventListener("toggle", (e) => {
+    const d = e.target;
+    if (d.tagName === "DETAILS" && d.dataset.key && d.dataset.rendering !== "1") { openState.set(d.dataset.key, d.open); saveView(); }
+  }, true);
+
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const hue = (s) => { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return (h + 20) % 360; };
+  const num = (n) => Number(n).toLocaleString("en-US");
+  const isOpen = (key, dflt) => openState.has(key) ? openState.get(key) : dflt;
+
+  const ICON = { done: "✓", now: "", waiting: "", left: "", failed: "✕", stopped: "–", unknown: "?", moved: "→", doneElsewhere: "✓" };
+  const WORD = { done: "Done", now: "Now", waiting: "In line", left: "Still to do", failed: "Error", stopped: "Not finished", unknown: "Not known",
+                 moved: "In line elsewhere", doneElsewhere: "Done elsewhere" };
+  const SAVED_DOT = { running: "now", inline: "waiting", todo: "left", done: "done", ended: "done" };
+  const PAGE = 150;
+  const savedBlock = document.getElementById("savedBlock");
+  const savedBody = document.getElementById("savedBody");
+  const savedHint = document.getElementById("savedHint");
+  const search = document.getElementById("savedSearch");
+  const notesBox = document.getElementById("notesBox");
+  let query = savedQuery;
+  search.value = savedQuery;
+  const TIP = { unknown: "This page can't see whether this ran: the queue's own window or log says it." };
+
+  function dot(st) { return `<span class="st st-${esc(st)}" title="${esc(TIP[st] || WORD[st] || st)}">${ICON[st] ?? ""}</span>`; }
+
+  function sideText(r) {
+    let s = "";
+    if (r.total) {
+      const pct = Math.round(100 * r.done / r.total);
+      s += `${num(r.done)} of ${num(r.total)} frames<div class="mini"><i style="width:${pct}%"></i></div>`;
+    } else if (r.count > 1) {
+      s += `${r.doneCount} of ${r.count} done`;
+    }
+    if (r.status === "moved" && r.where) s = `In line in the ${esc(r.where)}` + (s ? `<br>${s}` : "");
+    else if (r.status === "doneElsewhere" && r.where) s = `Done by the ${esc(r.where)}` + (s ? `<br>${s}` : "");
+    else if (!s) s = WORD[r.status] || "";
+    return s;
+  }
+
+  function rowHtml(r, key) {
+    const cls = `is-${r.status}`;
+    const head = `<div class="row">${dot(r.status)}<div><div class="row-title">${esc(r.title)}</div>` +
+      (r.sub ? `<div class="row-sub">${esc(r.sub)}</div>` : "") + (r.original ? `<div class="row-orig">${esc(r.original)}</div>` : "") +
+      `</div><div class="row-side">${sideText(r)}</div></div>`;
+    if (!r.items || !r.items.length) return `<li class="${cls}">${head}</li>`;
+    const items = r.items.map((it) => `<li>${dot(it.status)}<span>${esc(it.unit ? it.unit + ": " : "")}${esc(it.what)}</span>` +
+      `<span class="it-side">${it.total ? `${num(it.done)} of ${num(it.total)} frames` : esc(WORD[it.status] || "")}</span></li>`).join("");
+    const open = isOpen(key, r.status === "now" || r.status === "failed");
+    return `<li class="${cls}"><details class="rowwrap" data-key="${esc(key)}"${open ? " open" : ""}><summary title="${esc(r.original || "")}">${head}</summary>` +
+      `<ul class="items">${items}</ul></details></li>`;
+  }
+
+  function stepsHtml(rows, key) {
+    // finished rows at the top fold away behind one line, so what runs and what waits is what you see first
+    const firstOpen = rows.findIndex((r) => r.status !== "done");
+    const lead = firstOpen < 0 ? rows.length : firstOpen;
+    const showAll = isOpen(key + ":all", false);
+    let html = "";
+    if (lead > 1 && !showAll) {
+      html += `<li class="is-done"><div class="row">${dot("done")}<div><div class="row-title">${lead} steps done</div>` +
+        `<div class="row-sub">${esc(rows.slice(0, lead).map((r) => r.title).filter((v, i, a) => a.indexOf(v) === i).join(", "))}</div></div>` +
+        `<div class="row-side"><button class="linkbtn" data-show="${esc(key)}:all">Show</button></div></div></li>`;
+      rows = rows.slice(lead);
+      html += rows.map((r, i) => rowHtml(r, `${key}:${i + lead}`)).join("");
+    } else {
+      html += rows.map((r, i) => rowHtml(r, `${key}:${i}`)).join("");
+    }
+    return `<ol class="steps">${html}</ol>`;
+  }
+
+  function jobCard(c) {
+    const pct = c.total ? Math.round(100 * (c.done || 0) / c.total) : null;
+    const bar = c.total ? `<div class="progress"><div class="bar ${c.state === "waiting" ? "" : "moving"}"><i style="width:${pct}%"></i></div>` +
+      `<div class="progress-text"><span><b>${num(c.done)}</b> of ${num(c.total)} ${esc(c.label || "")}</span><span>${pct}%</span></div></div>` : "";
+    const facts = (c.facts || []).map(([k, v, s]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}${s ? `<small>${esc(s)}</small>` : ""}</dd></div>`).join("");
+    const next = c.next && c.next.length ? `<div class="next">Next in the ${esc(c.queue)}:<ol>${c.next.map((n) => `<li>${esc(n)}</li>`).join("")}</ol></div>`
+      : (c.queue ? `<div class="next">Part of the ${esc(c.queue)}.</div>` : `<div class="next">Not part of a queue: started on its own.</div>`);
+    // a waiting job: what works ahead of it now (each with its finish time) and the newest line of its own log
+    const ahead = c.state === "waiting" ? (c.ahead && c.ahead.length
+      ? `<div class="next">Working now, ahead of it:<ol>${c.ahead.map((n) => `<li>${esc(n)}</li>`).join("")}</ol></div>`
+      : `<div class="next">Nothing else is working right now: it should start within a minute.</div>`) : "";
+    const log = c.log ? `<div class="q-last">Its own log (${esc(c.log.at)}): <b>${esc(c.log.text)}</b></div>` : "";
+    return `<article class="card job">
+      <div class="job-top"><div class="avatar" style="--h:${hue(c.unit)}">${esc((c.unit || "?").slice(0, 1))}</div>
+        <div class="job-titles"><div class="job-unit">${esc(c.unit)}</div><div class="job-what">${esc(c.what)}</div></div>
+        <span class="tag ${c.state === "waiting" ? "" : "now"}">${esc(c.action)}</span></div>
+      ${c.about ? `<div class="q-last">What it does, in its author's words: ${esc(c.about)}</div>` : ""}
+      ${c.now ? `<p class="job-now">${esc(c.now)}</p>` : ""}
+      ${c.soFar ? `<div class="q-last"><b>${esc(c.soFar)}</b></div>` : ""}
+      ${bar}
+      ${facts ? `<dl class="facts">${facts}</dl>` : ""}
+      ${c.warn ? `<div class="warnline">${esc(c.warn)}</div>` : ""}
+      ${log}
+      ${ahead}
+      ${next}
+    </article>`;
+  }
+
+  function queueCard(q) {
+    const tag = { working: ["now", "Working"], waiting: ["", "Waiting"], idle: ["warn", "Idle"], failed: ["bad", "Error"] }[q.state] || ["", q.state];
+    return `<article class="card queue${q.state === "failed" ? " failed" : ""}">
+      <div class="q-head"><div><h3>${esc(q.name)}</h3>${q.summary ? `<div class="q-sum">${esc(q.summary)}</div>` : ""}<div class="muted">${esc(q.started || "")}</div></div>
+        <span class="tag ${tag[0]}" title="${esc(q.file)}">${esc(tag[1])}</span></div>
+      ${q.state !== "working" ? `<p class="q-state">${esc(q.stateText)}</p>` : ""}
+      ${q.mattesLeft ? `<div class="q-meta">${esc(q.mattesLeft)}</div>` : ""}
+      ${q.lastWord ? `<div class="q-last">Last word in its log${q.lastWordAt ? ` (${esc(q.lastWordAt)})` : ""}: <b>${esc(q.lastWord)}</b></div>` : ""}
+      ${stepsHtml(q.rows, q.id)}
+    </article>`;
+  }
+
+  // the saved list: every job ever put in line or seen running, kept for good
+  function savedSide(v) {
+    let s = esc(v.side);
+    if (v.total && v.group !== "done") {
+      const pct = Math.round(100 * (v.done || 0) / v.total);
+      s += `<br>${num(v.done || 0)} of ${num(v.total)} frames<div class="mini"><i style="width:${pct}%"></i></div>`;
+    }
+    return s;
+  }
+
+  function savedRow(v, withUnit) {
+    const bits = [];
+    if (v.why) bits.push(v.why);
+    bits.push(v.queues && v.queues.length ? `Put in line ${v.added} by the ${v.queues.join(", the ")}` : `First seen ${v.added}, started on its own`);
+    const st = SAVED_DOT[v.state] || "left";
+    return `<li class="is-${st}"><div class="row">${dot(st)}<div><div class="row-title">${esc(withUnit ? `${v.unit}: ${v.what}` : v.what)}</div>` +
+      (v.labels && v.labels.length ? `<div class="row-orig">${esc(v.labels.join(" · "))}</div>` : "") +
+      `<div class="row-sub">${esc(bits.join(". "))}</div></div><div class="row-side">${savedSide(v)}</div></div></li>`;
+  }
+
+  function byUnit(list) {
+    const groups = new Map();
+    for (const v of list) { if (!groups.has(v.unit)) groups.set(v.unit, []); groups.get(v.unit).push(v); }
+    return [...groups.entries()].map(([u, vs]) => `<div class="unit-group"><div class="unit-head"><span class="avatar" style="--h:${hue(u)}">` +
+      `${esc(u.slice(0, 1))}</span>${esc(u)} <span class="tag">${vs.length}</span></div><ol class="steps">${vs.map((v) => savedRow(v, false)).join("")}</ol></div>`).join("");
+  }
+
+  function limited(key, list, fn) {
+    const n = Number(openState.get(key + ":n")) || PAGE;
+    let html = fn(list.slice(0, n));
+    if (list.length > n) html += `<div class="more"><button class="linkbtn" data-more="${esc(key)}">Show ${Math.min(PAGE, list.length - n)} more ` +
+      `(${num(list.length - n)} not shown yet)</button></div>`;
+    return html;
+  }
+
+  function renderSaved(s) {
+    if (!s) { savedBlock.hidden = true; return; }
+    savedBlock.hidden = false;
+    // any language, any accents: "radiante" finds the Radiant Familiar through the queue's own name, "Familiar Radiante do zero"
+    const plain = (x) => String(x || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+    const q = plain(query.trim());
+    const items = q ? s.items.filter((v) => plain([v.unit, v.what, v.side, v.why, ...(v.queues || []), ...(v.labels || [])].join(" ")).includes(q)) : s.items;
+    const todo = items.filter((v) => v.group === "todo");
+    const live = items.filter((v) => v.group === "running" || v.group === "inline");
+    const done = items.filter((v) => v.group === "done");
+    const k = (name) => q ? name + ":q" : name;    // folds opened while searching are their own
+    savedHint.textContent = `${num(s.total)} jobs saved`;
+    let html = q && !items.length ? `<div class="empty">Nothing in the saved list matches “${esc(query.trim())}”.</div>` : "";
+    // only what runs or truly waits is live; a step whose queue ended is history ("Done or ended"), never "still to do"
+    html += `<div class="stack">` +
+      fold(k("saved-live"), `Running and in line <span class="tag now">${num(live.length)}</span>`, "by unit",
+        live.length ? limited(k("saved-live"), live, byUnit) : `<div class="saved-empty">Nothing is running or in line.</div>`, true) +
+      fold(k("saved-done"), `Done or ended <span class="tag ok">${num(done.length)}</span>`, "newest first; ended = its queue ended before it",
+        done.length ? limited(k("saved-done"), done, (l) => `<ol class="steps">${l.map((v) => savedRow(v, true)).join("")}</ol>`)
+          : `<div class="saved-empty">Nothing yet.</div>`, !!q) + `</div>`;
+    savedBody.querySelectorAll("details").forEach((x) => { x.dataset.rendering = "1"; });
+    savedBody.innerHTML = html;
+  }
+
+  function fold(key, title, hint, body, dflt) {
+    return `<details class="fold" data-key="${esc(key)}"${isOpen(key, dflt) ? " open" : ""}><summary><span>${title}</span>` +
+      `<span class="hint">${hint} <span class="chev">›</span></span></summary><div class="fold-body">${body}</div></details>`;
+  }
+
+  function markdown(src) {
+    const lines = esc(src).split(/\r?\n/);
+    const out = [];
+    const inline = (s) => s.replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+    for (let i = 0; i < lines.length; i++) {
+      const l = lines[i];
+      if (/^\s*\|/.test(l)) {
+        const rows = [];
+        while (i < lines.length && /^\s*\|/.test(lines[i])) rows.push(lines[i++]);
+        i--;
+        const cells = (r) => r.trim().replace(/^\||\|$/g, "").split("|").map((c) => inline(c.trim()));
+        const body = rows.filter((r) => !/^\s*\|[\s:|-]+\|\s*$/.test(r));
+        out.push(`<div class="tbl"><table>${body.map((r, k) => `<tr>${cells(r).map((c) => k === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`);
+      } else if (/^###\s/.test(l)) out.push(`<h3>${inline(l.slice(4))}</h3>`);
+      else if (/^##\s/.test(l)) out.push(`<h2>${inline(l.slice(3))}</h2>`);
+      else if (/^#\s/.test(l)) out.push(`<h1>${inline(l.slice(2))}</h1>`);
+      else if (/^\s*[-*]\s/.test(l)) out.push(`<p>• ${inline(l.replace(/^\s*[-*]\s/, ""))}</p>`);
+      else if (l.trim()) out.push(`<p>${inline(l)}</p>`);
+    }
+    return out.join("");
+  }
+
+  function render(d) {
+    const c = d.counts || {};
+    let html = "";
+    if (d.error) html += `<div class="errorbox">The status reader hit a problem: ${esc(d.error)}. It keeps trying every 10 seconds.</div>`;
+    for (const p of d.problems || []) html += `<div class="errorbox">${esc(p)}</div>`;
+    // ONLY THE LINE (the user, 2026-12-05: "SÓ EXISTE FILA ... só existe a fila", "EU QUERO A FILA INTEIRA"): no hero, no tiles, no
+    // cards of text; the jobs the PC lost are the one thing above it, with their button, only while there are some
+    // the top as it was (the user, 12:45 PM: "cadê a informação no topo"): what runs now, the line's size and end, the numbers
+    const heads = (d.headline || []).map((h) => { const k = h.indexOf(": "); return k > 0 ? `<li>${esc(h.slice(0, k))} <span>— ${esc(h.slice(k + 2))}</span></li>` : `<li>${esc(h)}</li>`; });
+    html += `<section class="hero"><div class="hero-label">Right now</div>` +
+      (heads.length ? `<ul class="hero-list">${heads.join("")}</ul>` : `<p class="hero-empty">Nothing is running right now.</p>`) +
+      (d.unreadable ? `<p class="hero-note">${d.unreadable} more job${d.unreadable === 1 ? "" : "s"} can't be read by this page (started as administrator).</p>` : "") +
+      (d.laneNotes || []).map((n) => `<p class="hero-note"><b>${esc(n)}</b></p>`).join("") +
+      (d.line ? `<p class="hero-note"><b>${esc(d.line)}</b></p>` : "") +
+      `<div class="tiles">
+        <div class="tile ${c.working ? "hot" : ""}"><b>${c.working || 0}</b><span>working now</span></div>
+        <div class="tile"><b>${num(c.inline || 0)}</b><span>in line</span></div>
+        <div class="tile"><b>${num(c.waitingJobs || 0)}</b><span>waiting their turn</span></div>
+        <div class="tile"><a href="#savedBlock"><b>${num(c.saved || 0)}</b><span>saved in the list</span></a></div>
+        <div class="tile when"><b>${esc(d.boot || "–")}</b><span>PC started</span></div>
+      </div></section>`;
+    if ((d.lostJobs || []).length) html += `<div class="qlost"><b>${d.lostJobs.length} job${d.lostJobs.length === 1 ? "" : "s"} lost when the PC went down</b>` +
+      `<button id="relaunchLost">Start them again</button></div>`;
+    const ICON = {   // drawn, never text symbols (the user, 2026-12-05: "não usar essas merdas de caracteres quebrados")
+      grip: `<svg viewBox="0 0 10 16" width="10" height="16" fill="currentColor"><circle cx="2" cy="3" r="1.5"/><circle cx="8" cy="3" r="1.5"/><circle cx="2" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="2" cy="13" r="1.5"/><circle cx="8" cy="13" r="1.5"/></svg>`,
+      pause: `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>`,
+      check: `<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg>`,
+      play: `<svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M4 2.5v11a1 1 0 0 0 1.5.86l9-5.5a1 1 0 0 0 0-1.72l-9-5.5A1 1 0 0 0 4 2.5z"/></svg>`,
+    };
+    // the line board: every job, running or waiting, one clean card each, in the user's own order; he drags a card where he wants it
+    // (the user, 2026-12-05: "eu quero um design decente, não wall of text com flechas"; "todas as filas")
+    // ONE line, no duplicates (the user: "eu quero ver o que está rodando no topo", "uma fila com toda a informação, não precisa de
+    // dupes"): what runs now first, then everything waiting in his order
+    const running = (j) => j.state !== "waiting" && !j.held;
+    const all = (d.jobs || []).slice().sort((a, b) => (running(b) - running(a)) || ((a.jobPos ?? 1e9) - (b.jobPos ?? 1e9)));
+    const fact = (j, name) => ((j.facts || []).find((f) => f[0] === name) || [])[1];
+    // EVERYTHING in the line (the user: "tudo tem que estar na fila"): each job carries every piece of its queue, in order, as chips;
+    // a queue no job card stands for gets its own entry, so nothing is left out and nothing shows twice
+    const qById = Object.fromEntries((d.queues || []).map((q) => [q.id, q]));
+    const usedQ = new Set(all.map((j) => j.queueId).filter(Boolean));
+    for (const q of d.queues || []) if (!usedQ.has(q.id) && q.id !== "q-loose") all.push({unit: q.name, what: q.summary || q.stateText || "", state: q.state === "working" ? "working" : "waiting", queueId: q.id, act: "",
+      jobKey: q.jobKey, jobPos: q.jobPos, held: q.held});
+    all.sort((a, b) => (running(b) - running(a)) || ((a.jobPos ?? 1e9) - (b.jobPos ?? 1e9)));
+    for (const j of all) if (j.pct == null && j.total) j.pct = Math.round(100 * (j.done || 0) / j.total);
+    const PART = {now: "now", done: "done", failed: "bad", waiting: "wait", left: "wait", todo: "wait"};
+    const parts = (j) => {
+      const q = qById[j.queueId];
+      const m = /^(Mattes|Cuts|Moves): (.+)$/.exec(j.what || "");
+      if ((!q || !(q.rows || []).length) && m)   // a script's own list of moves: one chip each
+        return `<div class="qparts">` + m[2].split(/,\s*/).map((x) => `<span class="qpart wait">${esc(x)}</span>`).join("") + `</div>`;
+      if (!q || !(q.rows || []).length) return "";
+      const done = q.rows.filter((r) => r.status === "done").length;
+      return `<div class="qparts">` + (done ? `<span class="qpart done">${done} done</span>` : "") +
+        q.rows.filter((r) => r.status !== "done").map((r) => `<span class="qpart ${PART[r.status] || "wait"}">${esc(r.title)}</span>`).join("") + `</div>`;
+    };
+    const info = (j, st) => st === "run"
+      ? [j.now || j.short].filter(Boolean).join(" · ")
+      : [fact(j, "In line since") ? `in line since ${fact(j, "In line since")}` : "", j.lineSize && !/not known/i.test(j.lineSize) ? `size: ${j.lineSize}` : "",
+         j.log && /waiting|esperando/i.test(j.log.text || "") ? "" : ""].filter(Boolean).join(" · ");
+    const actCls = (a) => /HR/i.test(a) ? "hr" : /^matte|vit/i.test(a) ? "matte" : /^cut/i.test(a) ? "cut" : /cook/i.test(a) ? "cook" : "";
+    // ONE card per character (the user, 1:20 PM: "why its not a single fucking job"): every job of the same unit is one job in the line,
+    // its scripts one after another inside it as steps; dragging or holding the card moves or holds all of them
+    const groups = [], byU = {};
+    for (const j of all) {
+      const u = j.unit || "?";
+      if (!byU[u]) { byU[u] = {unit: u, members: []}; groups.push(byU[u]); }
+      byU[u].members.push(j);
+    }
+    // a step's name: its script (build\video-cut\vespera-v3-hr.py -> vespera-v3-hr)
+    const stem = (j) => ((String(j.jobKey || "").match(/([\w.-]+)\.py\b/g) || []).pop() || "").replace(/\.py$/, "") ||
+      (/\(([^)]+)\)\s*$/.exec(j.what || "") || [])[1] || j.what || "";
+    for (const g of groups) g.members.sort((a, b) => (a.jobPos ?? 1e9) - (b.jobPos ?? 1e9));   // the steps in the chain's own order
+    const qcard = (g, i) => {
+      const ms = g.members, j = ms.find(running) || ms.find((m) => !m.held) || ms[0];
+      const keys = ms.map((m) => m.jobKey).filter(Boolean), allHeld = ms.every((m) => m.held);
+      const st = allHeld ? ["held", "Held"] : ms.some(running) ? ["run", "Working"] : ["wait", "Waiting"];
+      const act = j.act || "";
+      const small = ms.length > 1 ? `${ms.length} steps, one after another` : ((/^(Mattes|Cuts|Moves): /.exec(j.what || "") || [])[1] || j.what);
+      const steps = ms.length > 1 ? `<div class="qparts">` + ms.map((m, n) => `<span class="qpart ${running(m) ? "now" : m.held ? "bad" : "wait"}">` +
+        `${n + 1}. ${esc((m.act ? m.act + ": " : "") + stem(m))}</span>`).join("") + `</div>` : "";
+      const k = esc(JSON.stringify(keys));
+      return `<li class="qcard ${st[0]}" ${keys.length ? `draggable="true" data-keys="${k}"` : ""}>` +
+        `<span class="qgrip" aria-hidden="true">${keys.length ? ICON.grip : ""}</span><span class="qnum">${i + 1}</span>` +
+        `<span class="qname"><b>${esc(g.unit)}</b><small>${esc(small)}</small>${info(j, running(j) ? "run" : "wait") ? `<em>${esc(info(j, running(j) ? "run" : "wait"))}</em>` : ""}</span>` +
+        (act ? `<span class="qact ${actCls(act)}">${esc(act)}</span>` : "") +
+        `<span class="qst ${st[0]}">${st[1]}</span>` +
+        (keys.length ? `<button class="hold qhold" data-keys="${k}" data-on="${allHeld ? "0" : "1"}" title="${allHeld ? "Release" : "Hold"}">${allHeld ? ICON.play : ICON.pause}</button>` : `<span></span>`) +
+        steps + parts(j) +
+        // the progress, big, as before (the user, 12:52 PM: "essa merda não mostra mais o progresso"): frames done of all, %, end time
+        // only a bar that moves (the user: "barra que não se mexe não é barra"): a run with 1 part (a cut writes its frames at the end) has none
+        (running(j) && (j.total || j.pct != null) ? `<div class="qprog"><div class="bar moving"><i style="width:${Math.max(0, Math.min(100, j.pct || 0))}%"></i></div>` +
+          `<div class="qprog-text"><span>${j.total ? `<b>${num(j.done || 0)}</b> of ${num(j.total)} ${esc(j.label || "")}` : ""}</span>` +
+          `<span><b>${j.pct || 0}%</b>${(j.finishAt || fact(j, "Done at about")) ? ` · done about ${esc(j.finishAt || fact(j, "Done at about"))}` : ""}</span></div></div>` : "") +
+        `</li>`;
+    };
+    html += `<section class="block"><div class="block-head"><h2>The line <span class="tag">${groups.length}</span></h2><span class="hint">drag a card to change the order; the pause button holds a job</span></div>` +
+      (groups.length ? `<ol class="qboard">${groups.map(qcard).join("")}</ol>` : `<div class="empty">Nothing in line.</div>`);
+    // the end of the same line: what finished, newest first, same cards, dimmed (saved for good on disk; shown 20 more at a time)
+    // one card per unit + action + finish time; the moves (the key's last part: "cut|...cut-cine-media.json|heal,turn-back") as chips
+    const done = [], byDone = {};
+    for (const v of ((d.saved || {}).items || []).filter((v) => v.group === "done")) {
+      const k = [v.unit, v.what, v.side, v.why].join("|");
+      if (!byDone[k]) { byDone[k] = {...v, moves: []}; done.push(byDone[k]); }
+      for (const m of String((v.key || "").split("|")[2] || "").split(",").filter(Boolean))
+        if (!byDone[k].moves.includes(m)) byDone[k].moves.push(m);
+    }
+    const shown = Number(openState.get("line-done:n")) || 20;
+    // closed unless he opens it (the user: "DONE TEM QUE FICAR FECHADO PADRÃO"); a click on its bar opens or closes it
+    if (done.length) html += `<details class="qdone" data-key="line-done"${isOpen("line-done", false) ? " open" : ""}>` +
+      `<summary class="qdone-head">Done <span class="tag ok">${num(done.length)}</span><span class="chev">›</span></summary><ol class="qboard">` +
+      done.slice(0, shown).map((v) => `<li class="qcard done"><span class="qgrip"></span><span class="qnum">${ICON.check}</span>` +
+        `<span class="qname"><b>${esc(v.unit || "")}</b><small>${esc(v.what || "")}</small>${v.side ? `<em>${esc(v.side)}${v.why ? " · " + esc(v.why) : ""}</em>` : ""}</span>` +
+        `<span></span><span class="qst ok">Done</span><span></span>` +
+        (v.moves.length ? `<div class="qparts">${v.moves.map((m) => `<span class="qpart done">${esc(m)}</span>`).join("")}</div>` : "") +
+        `</li>`).join("") + `</ol>` +
+      (done.length > shown ? `<button class="qmore" data-more="line-done">Show more</button>` : "") + `</details>`;
+    html += `</section>`;
+    // keep the folds as the person left them while the page is redrawn
+    app.querySelectorAll("details").forEach((x) => { x.dataset.rendering = "1"; });
+    app.innerHTML = html;
+    // ONE line, nothing apart (the user, 12:46 PM: "eu nunca entendi o que é essa merda, por que ela é diferente do resto, por que não é
+    // tudo uma única fila"): the old saved list is gone from the page; what ended is the end of the same line, below (see doneCards)
+    savedBlock.hidden = true;
+    notesBox.hidden = true;     // the sessions' notes are no line either
+    return;
+    notesBox.querySelectorAll("details").forEach((x) => { x.dataset.rendering = "1"; });
+    notesBox.innerHTML = d.notes ? `<section class="block">` + fold("notes", "Notes the sessions wrote", `updated ${esc(d.notes.updated)}`,
+      `<div class="md">${markdown(d.notes.text)}</div>`, false) + `</section>` : "";
+  }
+
+  // drag a card of the line board onto another: it goes right before or after it, saved in the app's order at once
+  // a card is a character's whole job (data-keys: its scripts in order): all of them move together, in their order
+  let dragSrc = null;
+  window.__dragging = () => dragSrc !== null;
+  const keysOf = (el) => { try { return JSON.parse(el.dataset.keys || "[]"); } catch (e) { return []; } };
+  const post = (url, body) => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+  const clearMarks = () => document.querySelectorAll(".qcard.drop-before, .qcard.drop-after")
+    .forEach((x) => x.classList.remove("drop-before", "drop-after"));
+  document.addEventListener("dragstart", (e) => {
+    const c = e.target.closest && e.target.closest(".qcard[draggable]");
+    if (!c) return;
+    dragSrc = c;
+    c.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move";
+    e.dataTransfer.setData("text/plain", c.dataset.keys || "");
+  });
+  document.addEventListener("dragend", () => {
+    dragSrc = null; clearMarks();
+    document.querySelectorAll(".qcard.dragging").forEach((x) => x.classList.remove("dragging"));
+  });
+  document.addEventListener("dragover", (e) => {
+    const c = dragSrc && e.target.closest && e.target.closest(".qcard[draggable]");
+    if (!c || c === dragSrc) return;
+    e.preventDefault();
+    const r = c.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+    clearMarks();
+    c.classList.add(after ? "drop-after" : "drop-before");
+  });
+  document.addEventListener("drop", async (e) => {
+    const c = dragSrc && e.target.closest && e.target.closest(".qcard[draggable]");
+    if (!c || c === dragSrc) return;
+    e.preventDefault();
+    const after = c.classList.contains("drop-after"), src = dragSrc, mine = keysOf(src), theirs = keysOf(c);
+    c.parentNode.insertBefore(src, after ? c.nextSibling : c);      // the card moves at once; the numbers follow
+    c.parentNode.querySelectorAll(".qnum").forEach((n, i) => { n.textContent = i + 1; });
+    dragSrc = null; clearMarks();
+    if (mine.length && theirs.length) {
+      // the first goes right before their first (or after their last), each next one right after the one before it
+      await post("/api/move", {lane: "jobs", key: mine[0], how: after ? "after:" + theirs[theirs.length - 1] : "before:" + theirs[0]});
+      for (let n = 1; n < mine.length; n++) await post("/api/move", {lane: "jobs", key: mine[n], how: "after:" + mine[n - 1]});
+    }
+    setTimeout(() => refresh(true), 1500);
+  });
+
+  // the user's own hand on the line (2026-12-05: "EU ESCOLHO A FILA E A ORDEM E A PRIORIDADE"): move a job, start the lost ones
+  document.addEventListener("click", async (e) => {
+    const mv = e.target.closest("button.mv");
+    if (mv) {
+      e.preventDefault();
+      mv.disabled = true;
+      await fetch("/api/move", {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({lane: mv.dataset.lane, key: mv.dataset.key, how: mv.dataset.how})});
+      setTimeout(() => refresh(true), 2500);
+      return;
+    }
+    const hb = e.target.closest("button.hold");
+    if (hb) {
+      e.preventDefault();
+      hb.disabled = true;
+      for (const key of (hb.dataset.keys ? keysOf(hb) : [hb.dataset.key])) await post("/api/hold", {key, on: hb.dataset.on === "1"});
+      setTimeout(() => refresh(true), 2500);
+      return;
+    }
+    if (e.target.id === "relaunchLost") {
+      e.preventDefault();
+      e.target.disabled = true;
+      e.target.textContent = "starting…";
+      await fetch("/api/relaunch-lost", {method: "POST", headers: {"Content-Type": "application/json"}, body: "{}"});
+      setTimeout(() => refresh(true), 3000);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-show]");
+    if (b) { e.preventDefault(); openState.set(b.dataset.show, true); saveView(); if (data) render(data); return; }
+    const m = e.target.closest("[data-more]");
+    if (m) {
+      e.preventDefault();
+      const key = m.dataset.more;
+      openState.set(key + ":n", (Number(openState.get(key + ":n")) || PAGE) + PAGE);
+      saveView();
+      if (data) render(data);
+    }
+  });
+  search.addEventListener("input", () => { query = search.value; saveView(); if (data) renderSaved(data.saved); });
+
+  async function refresh(force) {
+    // every 10 s, seen or not (the user, 2026-11-29: "ele atualiza quando quer aleatoriamente

@@ -1,0 +1,104 @@
+#pragma once
+#include "world/Tempo.h"
+#include <cmath>
+
+namespace ember::tempo {
+// Projection into the existing effects. The full three-layer state remains available to cloud renderers.
+struct Controls {
+  float coverage=0, base=0, thickness=0, gray=0, scale=0;
+  float rain=0, heavyRain=0, lightning=0, windX=0, windZ=0;
+  float fogMultiplier=1, valleyExtra=0, mieScale=1, airExtra=0;
+};
+inline Controls controls(const Sample& s) {
+  Controls c;
+  const auto f=[&](int field){return static_cast<float>(s.value(field));};
+  c.coverage=1-(1-f(Low))*(1-f(Middle)*.75f)*(1-f(High)*.5f);
+  c.base=f(Base); c.thickness=f(Thickness)*(1+f(Vertical));
+  c.gray=std::clamp(f(Rain)*.7f+f(Vertical)*.25f,0.0f,1.0f);
+  c.scale=300+180*f(Shape)+220*f(Vertical);
+  c.rain=f(Rain); c.heavyRain=f(HeavyRain); c.lightning=f(Lightning);
+  const double angle=s.value(WindDirection)*3.14159265358979323846/180;
+  const float speed=f(WindSpeed)*(1+f(Gust)*.35f);
+  c.windX=static_cast<float>(std::cos(angle))*speed;
+  c.windZ=static_cast<float>(std::sin(angle))*speed;
+  c.fogMultiplier=1.0f+f(Fog)*1.2f;
+  // What the weather itself puts in the air, as extinction added to the map's own (1 / visibility in world units). The maps' profiles
+  // see 600 to 2600 units, so the multiplier above (at most 2.2) never showed on a board 40 units across: a fog was no fog (the
+  // user, 2026-12-05: "só vi chuva fraca e chuva forte"). A full fog sees about 120 units; rain fills the air with its own mist (the
+  // user's rain guide: "rain makes the air hazy, and lights get halos"), a downpour seeing about 225, so the distance greys out and
+  // every flame's light spreads in the air round it (volumetrics_v1's local lights).
+  c.airExtra=std::clamp(f(Fog),0.0f,1.0f)/120.0f+(std::clamp(f(Rain),0.0f,1.0f)+std::clamp(f(HeavyRain),0.0f,1.0f))/450.0f;
+  c.valleyExtra=f(ValleyFog)*0.35f;
+  c.mieScale=1.0f+f(Humidity)*0.15f+f(Haze)*0.35f;
+  return c;
+}
+// What the weather and the season leave on the world's surfaces (lighting.hlsli applyWeather; the user, 2026-12-04: "eu queria
+// weather effects e mudança de estações"): the water and the snow lying on the ground now, the rain falling now (the puddles'
+// rings), the wind over the water, and the season.
+struct Ground {
+  float wet=0, snow=0, rain=0, autumn=0, winter=0, wind=0;
+};
+inline float smooth01(float a, float b, float x) {
+  const float u=std::clamp((x-a)/(b-a),0.0f,1.0f);
+  return u*u*(3-2*u);
+}
+// The season from the day of the year (the calendar the sun already follows): autumn from September into December, winter from
+// late November to March; northern year, as tempo::summer. `chosen` (the Choices menu's "Estação"): 0 the calendar, 1 spring,
+// 2 summer, 3 autumn, 4 winter.
+struct Season {
+  float autumn=0, winter=0;
+};
+inline Season season(I minute, int chosen) {
+  if(chosen==1 || chosen==2) return {};
+  if(chosen==3) return {1.0f,0.0f};
+  if(chosen==4) return {0.0f,1.0f};
+  const float day=static_cast<float>(mod(floorDiv(minute,1440),365));
+  Season s;
+  s.autumn=smooth01(244,275,day)*(1-smooth01(320,350,day));
+  s.winter=day>=200 ? smooth01(320,350,day) : 1-smooth01(50,80,day);
+  return s;
+}
+// The ground's own memory of what fell on it. Before (2026-12-04) the wetness came from the forecast's Wetness field, which is the
+// SOIL's moisture (Atmos 2: a soil that holds 30 mm; the seeded Tempo: twelve hours of rain): the ground stood under water on a dry,
+// clear day (the user, 2026-12-05: "parece sempre tem chão molhado mesmo sem chuva agora"). Now the surface follows only what falls
+// on it: rain wets it within minutes and it dries in under an hour once the rain stops (sooner in wind and warmth); snow builds up
+// while it falls, stays while the air is frozen and melts into water when it warms. Time is the game's clock, and never less than
+// one game minute per real second, so the drying and the melting are seen happening whatever pace the clock keeps.
+struct GroundState {
+  float wet=0, snow=0;
+  I gameAt=0;
+  double realAt=0;
+  bool started=false;
+  // `rain` / `snowfall`: what falls now, 0..1 (the same strengths the particles are drawn with); `temperature` in C; `wind` in m/s.
+  Ground step(float rain, float snowfall, float temperature, float wind, I milliseconds, double seconds, Season season) {
+    rain=std::clamp(rain,0.0f,1.0f); snowfall=std::clamp(snowfall,0.0f,1.0f);
+    const float frozen=1-smooth01(-1.0f,2.0f,temperature);
+    const float wetTarget=rain>0.02f ? 0.4f+0.6f*rain : 0.0f;
+    const float snowTarget=snowfall>0.02f ? std::min(1.0f,0.55f+0.6f*snowfall) : 0.0f;
+    if(!started) { wet=wetTarget; snow=snowTarget; started=true; }
+    else {
+      const float minutes=std::clamp(std::max(static_cast<float>(milliseconds-gameAt)/60000.0f,static_cast<float>(seconds-realAt)),0.0f,600.0f);
+      const auto toward=[&](float& v, float target, float tau) { v+=(target-v)*(1-std::exp(-minutes/tau)); };
+      if(snowTarget>snow) toward(snow,snowTarget,20.0f);
+      else if(snowfall<=0.02f && frozen<1.0f) {
+        const float before=snow;
+        toward(snow,0.0f,std::clamp(120.0f/(1.0f+std::max(temperature,0.0f)),12.0f,120.0f));
+        wet=std::min(1.0f,wet+(before-snow)*0.8f);  // the melt water
+      }
+      if(wetTarget>wet) toward(wet,wetTarget,5.0f);
+      else toward(wet,wetTarget,40.0f*(1.0f+3.0f*frozen)/(1.0f+0.12f*std::max(wind,0.0f)+std::max(temperature-10.0f,0.0f)/12.0f));
+      if(snow<0.004f) snow=0;
+      if(wet<0.004f) wet=0;
+    }
+    gameAt=milliseconds; realAt=seconds;
+    Ground g;
+    g.wet=wet; g.snow=snow; g.rain=rain; g.autumn=season.autumn; g.winter=season.winter;
+    g.wind=std::clamp(wind/12.0f,0.0f,1.0f);
+    return g;
+  }
+};
+// One seeded decision per game minute; frame order and frame rate cannot change its probability.
+inline bool lightningAtMinute(I minute,const Config& c,const Sample& s) {
+  return hash(minute,c.seed,91)%Q < static_cast<std::uint32_t>(s.v[Lightning]);
+}
+} // namespace ember::tempo

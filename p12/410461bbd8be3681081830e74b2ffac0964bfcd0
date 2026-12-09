@@ -1,0 +1,1601 @@
+{
+  "_doc": "Fundo 'imagem alinhada ao céu' (2026-10-19; resolve.hlsl backgroundAt mode 2): how each painted backdrop sits against the real sky. Rows are shares of the painting's height (0 top .. 1 bottom): horizon = the painting's own horizon row, pinned to the world's horizon; bottom = the last row kept (1 = the whole painting, the user's choice: 'use the whole image and just add atmosphere and sky on the top layer'; less cuts the ground away and fades it into the sky's horizon colour); skyTop = above this row the painting is always sky (matted out; between skyTop and horizon the painting's sky is found by colour against its top rows). degreesPerHeight = the elevation the painting's whole height would span above the horizon (its vertical scale there); bottomDegrees = the scale of the rows just below the horizon (a cut painting: how far down its `bottom` row lands; a painting kept whole: its last row lands at the nadir, the ground compressing smoothly towards it, one continuous image at any tilt). spanDegrees = the azimuth the painting's width spans (mirrored beyond its edges); glowColumn = the column of the painting's own sun glow (0 left .. 1 right), turned to sit under the real sun; horizonDegrees = the elevation (degrees, negative = below the real horizon) where the painting's horizon row sits (the user: 'o cenário está muito alto'; the real sky reaches down to the painting's ridge). ground = the map's top-down ground image around the board (content/backdrops, cooked into the ground pack; the user's AldeiaGround for aldeia), groundTile = its width in world units (mirrored at its edges), groundFar = the distance along the view ray beyond which the painting takes over (the horizon band). 'default' serves paintings not listed.",
+  "default": {
+    "horizon": 0.4,
+    "bottom": 1.0,
+    "skyTop": 0.08,
+    "degreesPerHeight": 30.0,
+    "bottomDegrees": 40.0,
+    "spanDegrees": 150.0,
+    "glowColumn": 0.5,
+    "horizonDegrees": -6.0
+  },
+  "panoramas": {
+    "aldeia": [
+      "aldeia-fogo-v01.png",
+      "aldeia-fundo2-v01.jpg",
+      "aldeia-paisagem-v01.png"
+    ],
+    "vau": [
+      "vau-panorama-v01.png",
+      "vau-panorama-v02.png",
+      "vau-panorama-v03.png"
+    ],
+    "estalagem": [
+      "inn-panorama-v01.jpg",
+      "inn-panorama-v01.jpg#chao",
+      "inn-panorama-v01.jpg#teto",
+      "inn-panorama-v01.jpg#piso"
+    ],
+    "estalagem-andar-2": [
+      "inn-second-floor-v01.jpg#teto",
+      "inn-second-floor-v01.jpg#piso"
+    ],
+    "bosque": [
+      "bosque-morto-panorama-v01.png",
+      "bosque-morto-panorama-v02.png",
+      "bosque-morto-panorama-v04-alpha-sol.png"
+    ],
+    "thebridge": [
+      "bridge-panorama-v02-alpha.png"
+    ],
+    "wisp-forest-crossing-boss": [
+      "planta-carnivora-panorama-v01.png"
+    ],
+    "wisp-forest-crossing": [
+      "wisp-forest-crossing-panorama-v04-alpha.png",
+      "wisp-forest-crossing-panorama-v14-alpha.png",
+      "planta-carnivora-panorama-v01.png",
+      "wisp-forest-crossing-panorama-v18-alpha.png"
+    ],
+    "random-amanita-glade": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-blightwood-verge": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-13-v01.png"
+    ],
+    "random-broken-antler-grove": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-caravan-green-road": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-encounter-1": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-encounter-2": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-forest011-cedar-glade": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-forest011-hemlock-trail": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-forest011-hollow-grove": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-13-v01.png"
+    ],
+    "random-forest011-needle-crossing": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-13-v01.png"
+    ],
+    "random-hollow-root-den": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-mora-hollow-stream": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-mora-rootwatch": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "random-river-rope-ambush": [
+      "vau-panorama-tira-teima-v05.png",
+      "re-panorama-09-v01.png"
+    ],
+    "farmlands": [
+      "fields-revisited-panorama-v01.png",
+      "fields-revisited-panorama-v02-alpha.png"
+    ],
+    "watchtower-gate-floor": [
+      "watchtower-entry-panorama-v03-alpha.png#gate-floor",
+      "watchtower-upper-levels-panorama-v01-alpha.png#gate-floor"
+    ],
+    "watchtower-barracks": [
+      "watchtower-upper-levels-panorama-v01-alpha.png#barracks"
+    ],
+    "watchtower-command": [
+      "watchtower-upper-levels-panorama-v01-alpha.png#command"
+    ],
+    "watchtower-beacon": [
+      "watchtower-upper-levels-panorama-v01-alpha.png#beacon"
+    ],
+    "watchtower-undercroft": [
+      "watchtower-upper-bg.jpg#foundations",
+      "watchtower-foundations-panorama-v01.png#foundations"
+    ],
+    "watchtower-prison": [
+      "watchtower-dungeon-bg.jpg#prison",
+      "watchtower-prison-panorama-v01.png#prison"
+    ],
+    "ashen-forest-crossing": [
+      "ashen-forest-panorama-v06-wide-alpha.png",
+      "ashen-forest-panorama-v06-wide-alpha.png#cinzas",
+      "ashen-forest-panorama-user-v01-alpha.png"
+    ],
+    "deep-ashen-forest": [
+      "ashen-forest-panorama-user-v01-alpha.png"
+    ],
+    "deep-ashen-ravine": [
+      "deep-ashen-ravine-comparison-alpha-v04.png"
+    ],
+    "deep-ashen-root-sanctuary": [
+      "deep-ashen-root-sanctuary-comparison-alpha-v01.png"
+    ],
+    "random-backward-hunt": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-bell-beneath-ice": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-cairnkeepers-rise": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-coldwind-saddle": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-crystal-ossuary": [
+      "re-panorama-16-v01.png"
+    ],
+    "random-encounter-10": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-encounter-11": [
+      "re-panorama-20-v01.jpg"
+    ],
+    "random-encounter-12": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-encounter-13": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-encounter-14": [
+      "re-panorama-21-v01.jpg"
+    ],
+    "random-encounter-3": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-encounter-4": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-encounter-5": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-encounter-6": [
+      "re-panorama-22-v01.png"
+    ],
+    "random-encounter-7": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-encounter-8": [
+      "re-panorama-24-v01.jpg"
+    ],
+    "random-encounter-9": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-frostbound-sanctuary": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-greycairn-plateau": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-hollow-pine-basin": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-icelands-blue-antlers": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i1": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i10": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i11": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i12": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i13": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i14": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i2": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i3": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i4": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i5": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i6": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i7": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i8": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-i9": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-icelands-last-beacon": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-photographic-grassland": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-photographic-meadow": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-photographic-prairie": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-broken-caravan": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-hill-patrol": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-old-stones": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-silent-harvest": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-sunken-ford": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-windgrass": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-rimewater-shrine": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-road-broken-milepost": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-road-three-routes-market": [
+      "re-panorama-20-v01.jpg"
+    ],
+    "random-small-toll-collector": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-splintered-trunk-pass": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-stoneshelf-pass": [
+      "re-panorama-25-v01.png"
+    ],
+    "random-walking-campfire": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-whispering-reeds": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-forest-thorn-cache": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-forest-elder-root-vault": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-mountain-quarry-supplies": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-mountain-granite-stronghold": [
+      "re-panorama-14-v01.png"
+    ],
+    "random-swamp-reed-cache": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-swamp-venom-island": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-ice-frozen-convoy": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-ice-white-bastion": [
+      "re-panorama-11-v01.jpg"
+    ],
+    "random-dead-nature-ashen-stores": [
+      "re-panorama-13-v01.png"
+    ],
+    "random-dead-nature-hollow-harvest": [
+      "re-panorama-13-v01.png"
+    ],
+    "random-underworld-crystal-supplies": [
+      "re-panorama-16-v01.png"
+    ],
+    "random-underworld-basalt-treasury": [
+      "re-panorama-16-v01.png"
+    ],
+    "random-aquatic-ferrymen-cache": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-aquatic-sunken-vault": [
+      "re-panorama-09-v01.png"
+    ],
+    "random-road-veteran-supply-train": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-road-black-standard-convoy": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-highgrass-cache": [
+      "re-panorama-18-v01.png"
+    ],
+    "random-plains-ridge-war-stores": [
+      "re-panorama-18-v01.png"
+    ],
+    "cemiterio-esquecidos": [
+      "cemiterio-esquecidos-panorama-v03-alpha.png"
+    ],
+    "cemiterio-esquecidos-mausoleu": [
+      "cemiterio-mausoleu-ancestral-panorama-v01.png#sem-teto-sobreposto"
+    ],
+    "cemiterio-esquecidos-cripta": [
+      "cemiterio-cripta-expanded-panorama-v01.png",
+      "cemiterio-cripta-panorama-eixos-v02.png"
+    ],
+    "cemiterio-esquecidos-ruinas": [
+      "cemiterio-ruinas-expanded-panorama-v01.png#panorama-only"
+    ],
+    "cemetery-ground-deep-crypt-1": [
+      "cemiterio-deep-vestibule-panorama-v01.png#panorama-only"
+    ],
+    "cemetery-ground-part-ii": [
+      "cemiterio-esquecidos-panorama-v03-alpha.png"
+    ],
+    "farol": [
+      "farol-panorama-v02-alpha.png"
+    ]
+  },
+  "paintings": {
+    "cemiterio-mausoleu-ancestral-panorama-v01.png#pedra-envelhecida": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 82.0,
+      "bottomDegrees": 28.0,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 72.0,
+      "groundFromDegrees": 5.0,
+      "roomRadiusShare": 0.0,
+      "ceilingImage": "cemiterio-mausoleu-weathered-vault-v01.png",
+      "ceilingHeight": 18.0,
+      "ceilingTile": 8.0
+    },
+    "cemiterio-mausoleu-ancestral-panorama-v01.png#sem-teto-sobreposto": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 100.0,
+      "bottomDegrees": 28.0,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 5.0,
+      "groundFar": 90.0,
+      "groundFromDegrees": 5.0
+    },
+    "cemiterio-mausoleu-ancestral-panorama-v01.png#transicao-suave": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 54.0,
+      "bottomDegrees": 28.0,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 5.0,
+      "groundFar": 90.0,
+      "groundFromDegrees": 5.0,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "cemiterio-mausoleu-expanded-ceiling-v01.png",
+      "ceilingHeight": 18.0,
+      "ceilingTile": 8.0
+    },
+    "cemiterio-ruinas-expanded-panorama-v01.png#panorama-only": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 100.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 110.0,
+      "groundFromDegrees": -4.0
+    },
+    "cemiterio-deep-vestibule-panorama-v01.png#panorama-only": {
+      "horizon": 0.48,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 100.0,
+      "bottomDegrees": 30.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 120.0,
+      "groundFromDegrees": -4.0
+    },
+    "cemiterio-ruinas-expanded-panorama-v01.png#smaller-stone": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 48.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 110.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 0.0,
+      "ceilingImage": "cemiterio-ruinas-expanded-ceiling-v02.png",
+      "ceilingHeight": 17.0,
+      "ceilingTile": 7.0
+    },
+    "cemiterio-deep-vestibule-panorama-v01.png#smaller-stone": {
+      "horizon": 0.48,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 48.0,
+      "bottomDegrees": 30.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 120.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 0.0,
+      "ceilingImage": "cemiterio-deep-vestibule-ceiling-v02.png",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 7.0
+    },
+    "cemiterio-deep-vestibule-panorama-v01.png": {
+      "horizon": 0.48,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 48.0,
+      "bottomDegrees": 30.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 120.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 0.0,
+      "ceilingImage": "cemiterio-deep-vestibule-ceiling-v01.png",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 11.0
+    },
+    "cemiterio-ruinas-expanded-panorama-v01.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 48.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.2,
+      "groundFar": 110.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "cemiterio-ruinas-expanded-ceiling-v01.png",
+      "ceilingHeight": 17.0,
+      "ceilingTile": 9.0
+    },
+    "cemiterio-cripta-panorama-eixos-v02.png": {
+      "horizon": 0.48,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 48.0,
+      "bottomDegrees": 29.0,
+      "spanDegrees": 90.0,
+      "centreDegrees": -60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.6,
+      "groundFar": 120.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "cemiterio-cripta-expanded-ceiling-v01.png",
+      "ceilingHeight": 14.0,
+      "ceilingTile": 8.0
+    },
+    "cemiterio-cripta-expanded-panorama-v01.png": {
+      "horizon": 0.48,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 48.0,
+      "bottomDegrees": 29.0,
+      "spanDegrees": 122.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.6,
+      "groundFar": 120.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "cemiterio-cripta-expanded-ceiling-v01.png",
+      "ceilingHeight": 14.0,
+      "ceilingTile": 8.0
+    },
+    "cemiterio-mausoleu-ancestral-panorama-v01.png": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 54.0,
+      "bottomDegrees": 28.0,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 5.0,
+      "groundFar": 180.0,
+      "groundFromDegrees": -4.0,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "cemiterio-mausoleu-expanded-ceiling-v01.png",
+      "ceilingHeight": 18.0,
+      "ceilingTile": 8.0
+    },
+    "Andar 4Cemitério dos Esquecidos — Mausoléu✕.jpg#expanded": {
+      "horizon": 0.44,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 24.0,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "groundTile": 4.8,
+      "groundFar": 180.0,
+      "groundFromDegrees": -3.0,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "cemiterio-mausoleu-expanded-ceiling-v01.png",
+      "ceilingHeight": 18.0,
+      "ceilingTile": 8.0
+    },
+    "planta-carnivora-panorama-v01.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "inn-panorama-v01.jpg#chao": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "tavern-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "inn-panorama-v01.jpg#teto": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "tavern-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "tavern-ceiling-v01.jpg",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 80.0
+    },
+    "inn-panorama-v01.jpg#piso": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.10,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "inn-ground-v01.jpg",
+      "groundDepth": 0.0,
+      "roomDrop": 10.0,
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 5.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "tavern-ceiling-v01.jpg",
+      "ceilingHeight": 48.0,
+      "ceilingTile": 16.0
+    },
+    "inn-second-floor-v01.jpg#piso": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.10,
+      "degreesPerHeight": 43.8,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 65.3,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "inn-ground-v01.jpg",
+      "groundDepth": 0.0,
+      "roomDrop": 10.0,
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 5.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "tavern-ceiling-v01.jpg",
+      "ceilingHeight": 48.0,
+      "ceilingTile": 16.0
+    },
+    "inn-second-floor-v01.jpg#teto-salao": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.28,
+      "degreesPerHeight": 43.8,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 65.3,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "inn-ground-v01.jpg",
+      "groundDepth": 0.0,
+      "roomDrop": 10.0,
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 5.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "tavern-ceiling-v01.jpg",
+      "ceilingHeight": 24.0,
+      "ceilingTile": 16.0
+    },
+    "inn-second-floor-v01.jpg#teto": {
+      "horizon": 0.49,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 43.8,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 65.3,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "tavern-ceiling-v01.jpg",
+      "ceilingHeight": 16.0,
+      "ceilingTile": 80.0
+    },
+    "aldeia-paisagem-v01.png": {
+      "horizon": 0.62,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 15.2,
+      "spanDegrees": 113.0,
+      "glowColumn": 0.35,
+      "horizonDegrees": -4.0,
+      "alphaSky": true,
+      "ground": "aldeia-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "aldeia-fundo2-v01.jpg": {
+      "horizon": 0.63,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 14.8,
+      "spanDegrees": 113.0,
+      "glowColumn": 0.35,
+      "horizonDegrees": -4.0,
+      "keepSky": true,
+      "ground": "aldeia-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "aldeia-fogo-v01.png": {
+      "horizon": 0.74,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 10.4,
+      "spanDegrees": 60.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 1.0,
+      "keepSky": true,
+      "ground": "aldeia-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "aldeia-bg.jpg": {
+      "horizon": 0.42,
+      "bottom": 1.0,
+      "skyTop": 0.06,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "glowColumn": 0.2,
+      "horizonDegrees": 1.5,
+      "ground": "aldeia-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0
+    },
+    "vau-1-bg.jpg": {
+      "bottom": 1.0,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "horizonDegrees": 1.5,
+      "horizon": 0.31,
+      "skyTop": 0.05,
+      "glowColumn": 0.5,
+      "whole": true
+    },
+    "bosque-bg.jpg": {
+      "bottom": 1.0,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "horizonDegrees": 1.5,
+      "horizon": 0.46,
+      "skyTop": 0.0,
+      "glowColumn": 0.78,
+      "keepSky": true,
+      "whole": true
+    },
+    "wisp-forest-bg.jpg": {
+      "bottom": 1.0,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "horizonDegrees": 1.5,
+      "horizon": 0.3,
+      "skyTop": 0.0,
+      "glowColumn": 0.45,
+      "keepSky": true,
+      "whole": true
+    },
+    "wisp-forest-crossing-panorama-v04-alpha.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "thebridge-bg.jpg": {
+      "bottom": 1.0,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "horizonDegrees": 1.5,
+      "horizon": 0.14,
+      "skyTop": 0.03,
+      "glowColumn": 0.5,
+      "whole": true
+    },
+    "CemiteryBackground.jpg": {
+      "bottom": 1.0,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "horizonDegrees": 1.5,
+      "horizon": 0.1,
+      "skyTop": 0.02,
+      "glowColumn": 0.5,
+      "whole": true
+    },
+    "ashen-forest-bg-v03.jpg": {
+      "bottom": 1.0,
+      "degreesPerHeight": 26.0,
+      "bottomDegrees": 34.0,
+      "spanDegrees": 140.0,
+      "horizonDegrees": 1.5,
+      "horizon": 0.36,
+      "skyTop": 0.03,
+      "glowColumn": 0.5,
+      "whole": true
+    },
+    "vau-panorama-v01.png": {
+      "horizon": 0.41,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.65,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "vau-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "vau-panorama-v03.png": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.55,
+      "horizonDegrees": 4.0,
+      "alphaSky": true,
+      "ground": "vau-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "inn-panorama-v01.jpg": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "whole": true
+    },
+    "bosque-morto-panorama-v01.png": {
+      "horizon": 0.55,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true
+    },
+    "bosque-morto-panorama-v02.png": {
+      "horizon": 0.55,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "bosque-ground-v01.jpg",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "bridge-panorama-v02-alpha.png": {
+      "horizon": 0.29,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "bridge-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "vau-panorama-tira-teima-v04.jpg": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.7,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "vau-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "vau-panorama-tira-teima-v05.png": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.7,
+      "horizonDegrees": 4.0,
+      "alphaSky": true,
+      "ground": "vau-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "vau-panorama-v02.png": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.55,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "vau-ground-v01.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "bosque-morto-panorama-v04-alpha-sol.png": {
+      "horizon": 0.55,
+      "bottom": 1,
+      "skyTop": 0,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2,
+      "alphaSky": true,
+      "ground": "bosque-ground-v01.jpg",
+      "groundTile": 16,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "fields-revisited-panorama-v01.png": {
+      "horizon": 0.44,
+      "bottom": 1,
+      "skyTop": 0,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119,
+      "glowColumn": 0.8,
+      "horizonDegrees": 0,
+      "ground": "fields-revisited-ground-v03.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "fields-revisited-panorama-v02-alpha.png": {
+      "horizon": 0.44,
+      "bottom": 1,
+      "skyTop": 0,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119,
+      "glowColumn": 0.8,
+      "horizonDegrees": 0,
+      "alphaSky": true,
+      "ground": "fields-revisited-ground-v03.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "watchtower-entry-panorama-v01.png": {
+      "horizon": 0.35,
+      "bottom": 1,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0,
+      "ground": "watchtower-entry-bg.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "watchtower-entry-panorama-v02.png": {
+      "horizon": 0.35,
+      "bottom": 1,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0,
+      "ground": "watchtower-entry-bg.jpg",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "watchtower-entry-panorama-v03-alpha.png#gate-floor": {
+      "horizon": 0.50,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 10.0,
+      "alphaSky": true,
+      "ground": "watchtower-gate-floor-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-entry-panorama-v03-alpha.png#barracks": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 6.0,
+      "alphaSky": true,
+      "ground": "watchtower-barracks-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-entry-panorama-v03-alpha.png#command": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-command-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-entry-panorama-v03-alpha.png#beacon": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "ground": "watchtower-beacon-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#gate-floor": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 10.0,
+      "alphaSky": true,
+      "ground": "watchtower-gate-floor-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 360,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#barracks": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 10.0,
+      "alphaSky": true,
+      "ground": "watchtower-barracks-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 1440,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#command": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 10.0,
+      "alphaSky": true,
+      "ground": "watchtower-command-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 1800,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-upper-levels-panorama-v01-alpha.png#beacon": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.3,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+
+      "horizonDegrees": 10.0,
+      "alphaSky": true,
+      "ground": "watchtower-beacon-mountain-ground-v02.png",
+      "groundTile": 36.0,
+      "groundFar": 2160,
+      "groundFromDegrees": -3.0
+    },
+    "watchtower-upper-bg.jpg#foundations": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-foundations-ground-matched-v04.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": -3,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "watchtower-foundations-ceiling-matched-v03.png",
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 8.0,
+      "ceilingHeight": 64.0,
+      "ceilingTile": 80.0
+    },
+    "watchtower-dungeon-bg.jpg#prison": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "ceiling": true,
+      "ground": "watchtower-prison-ground-matched-v04.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": -3,
+      "roomRadiusShare": 1.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "watchtower-prison-ceiling-v02.png",
+      "ceilingHeight": 64.0,
+      "ceilingTile": 48.0
+    },
+    "watchtower-foundations-panorama-v01.png#foundations": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.025,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 12.0,
+      "ceiling": true,
+      "ground": "watchtower-foundations-ground-matched-v04.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": -3,
+      "roomRadiusShare": 1.0,
+      "ceilingImage": "watchtower-foundations-ceiling-matched-v03.png",
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 8.0,
+      "ceilingHeight": 96.0,
+      "ceilingTile": 80.0
+    },
+    "watchtower-prison-panorama-v01.png#prison": {
+      "horizon": 0.43,
+      "bottom": 1.0,
+      "skyTop": 0.24,
+      "degreesPerHeight": 51.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 12.0,
+      "ceiling": true,
+      "ground": "watchtower-prison-ground-matched-v04.png",
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": -3,
+      "roomRadiusShare": 1.0,
+      "ceilingPanoramaLocked": true,
+      "ceilingPanoramaOffsetDegrees": 0.0,
+      "ceilingImage": "watchtower-prison-ceiling-v02.png",
+      "ceilingHeight": 64.0,
+      "ceilingTile": 48.0
+    },
+    "wisp-forest-crossing-panorama-v10-alpha.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "wisp-forest-crossing-panorama-v14-alpha.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "wisp-forest-crossing-panorama-v18-alpha.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "ground": "wisp-crossing-ground-v02.png",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "ashen-forest-panorama-v06-wide-alpha.png": {
+      "horizon": 0.36,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 45.0,
+      "bottomDegrees": 28.0,
+      "spanDegrees": 360.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 1.5,
+      "alphaSky": true,
+      "ground": "ashen-crossing-ground-v03-single-road.png",
+      "groundTile": 36.0,
+      "groundFar": 600.0,
+      "groundFromDegrees": 3.0,
+      "groundDepth": 0.0
+    },
+    "ashen-forest-panorama-v06-wide-alpha.png#cinzas": {
+      "horizon": 0.36,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 45.0,
+      "bottomDegrees": 28.0,
+      "spanDegrees": 360.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 1.5,
+      "alphaSky": true,
+      "ground": "bosque-ground-v01.jpg",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "groundDepth": 0.0,
+      "_note": "Ashen Forest Crossing 007 (2026-11-05): the same painting over the Bosque Morto's ash ground photo at real size, as the Bosque itself (the user: 'o Bosque Morto tem as cinzas perfeitas')"
+    },
+    "ashen-forest-panorama-user-v01-alpha.png": {
+      "horizon": 0.84,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 45.0,
+      "bottomDegrees": 7.2,
+      "spanDegrees": 105.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 1.5,
+      "alphaSky": true,
+      "ground": "bosque-ground-v01.jpg",
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0,
+      "groundDepth": 0.0,
+      "_note": "Panorama supplied directly by the user, unchanged, with true alpha."
+    },
+    "re-panorama-09-v01.png": {
+      "horizon": 0.47,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2.0,
+      "alphaSky": true,
+      "groundTile": 16.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "re-panorama-11-v01.jpg": {
+      "horizon": 0.35,
+      "bottom": 1.0,
+      "skyTop": 0.08,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0,
+      "groundTile": 4.0
+    },
+    "re-panorama-13-v01.png": {
+      "horizon": 0.55,
+      "bottom": 1,
+      "skyTop": 0,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119,
+      "glowColumn": 0.5,
+      "horizonDegrees": 2,
+      "alphaSky": true,
+      "groundTile": 16,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "re-panorama-14-v01.png": {
+      "horizon": 0.48,
+      "bottom": 1.0,
+      "skyTop": 0,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0,
+      "alphaSky": true,
+      "groundTile": 36.0
+    },
+    "re-panorama-16-v01.png": {
+      "horizon": 0.4,
+      "bottom": 1.0,
+      "skyTop": 0.08,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0,
+      "groundTile": 4.0
+    },
+    "re-panorama-18-v01.png": {
+      "horizon": 0.44,
+      "bottom": 1,
+      "skyTop": 0,
+      "degreesPerHeight": 40,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119,
+      "glowColumn": 0.8,
+      "horizonDegrees": 0,
+      "groundTile": 36.0,
+      "groundFar": 300,
+      "groundFromDegrees": 3
+    },
+    "re-panorama-20-v01.jpg": {
+      "horizon": 0.4,
+      "bottom": 1.0,
+      "skyTop": 0.08,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0
+    },
+    "re-panorama-21-v01.jpg": {
+      "horizon": 0.4,
+      "bottom": 1.0,
+      "skyTop": 0.08,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0,
+      "groundTile": 4.0
+    },
+    "re-panorama-22-v01.png": {
+      "horizon": 0.41,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.65,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "re-panorama-24-v01.jpg": {
+      "horizon": 0.4,
+      "bottom": 1.0,
+      "skyTop": 0.08,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0
+    },
+    "re-panorama-25-v01.png": {
+      "horizon": 0.29,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 119.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "groundTile": 36.0,
+      "groundFar": 300.0,
+      "groundFromDegrees": 3.0
+    },
+    "cemiterio-panorama-v01-alpha.png": {
+      "horizon": 0.62,
+      "bottom": 1.0,
+      "skyTop": 0.05,
+      "degreesPerHeight": 30.0,
+      "bottomDegrees": 40.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -5.0
+    },
+    "cemiterio-esquecidos-panorama-v03-alpha.png": {
+      "horizon": 0.82,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 8.0,
+      "spanDegrees": 120.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 1.5,
+      "alphaSky": true,
+      "ground": "cemiterio-esquecidos-ground-v01.png",
+      "groundTile": 36.0,
+      "groundFar": 500.0,
+      "groundFromDegrees": 0.8
+    },
+    "farol-panorama-v02-alpha.png": {
+      "horizon": 0.5,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": 0.0,
+      "alphaSky": true,
+      "_note": "Céu em alfa verdadeiro para o clima dinâmico do jogo; o panorama fornece mar, naufrágios, falésias e rocha."
+    },
+    "ElysianA.png": {
+      "horizon": 0.82,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 35.0,
+      "bottomDegrees": 20.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0,
+      "alphaSky": true,
+      "ground": "ElysyanGround.png",
+      "groundTile": 36.0,
+      "groundFar": 500.0,
+      "groundFromDegrees": 0.8
+    },
+    "TestMapPanorama.png": {
+      "horizon": 0.82,
+      "bottom": 1.0,
+      "skyTop": 0.0,
+      "degreesPerHeight": 35.0,
+      "bottomDegrees": 20.0,
+      "spanDegrees": 150.0,
+      "glowColumn": 0.5,
+      "horizonDegrees": -6.0,
+      "ground": "ElysyanGround.png",
+      "groundTile": 36.0,
+      "groundFar": 500.0,
+      "groundFromDegrees": 0.8
+    },
+    "ElysyanGround.png": {
+      "horizon": 0.5,
+      "bottom": 1.0,
+      "degreesPerHeight": 40.0,
+      "bottomDegrees": 23.6,
+      "spanDegrees": 150.0,
+      "groundTile": 36.0,
+      "groundFar": 500.0,
+      "groundFromDegrees": 0.8
+    }
+  }
+}

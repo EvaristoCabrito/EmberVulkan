@@ -1,0 +1,7 @@
+{
+ "about": "How far toward the camera a unit's card stands, in world units, so its feet land on the middle of its hex (the user, 2026-12-08, Isolde: \"quantas vezes eu preciso pedir para centralizar ela no hex\", \"um por vez\"). Measured on his two pictures at two camera tilts (19.6 and 13 degrees): her front boot 0.21 and 0.20 behind the hex middle, the same depth at both tilts, so a depth step, not a height one. Her art and her foot line are right (the sole on the foot line within 0.01); this moves the whole card, every pose. Units not listed: 0.",
+ "forward": {
+  "isoldeV1": 0.2,
+  "isoldeV3": 0.2
+ }
+}

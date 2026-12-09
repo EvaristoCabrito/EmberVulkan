@@ -1,0 +1,3 @@
+#include "apps/sandbox/GamePrefs.h"
+#include <cstdio>
+int main(){_putenv_s("LOCALAPPDATA", "C:/EmberEngineB/work/camera-prefs-check");ember::GamePrefs p;if(!p.combatCinematicCamera)return 1;p.combatCinematicCamera=false;p.cameraType="travelling";if(!p.save())return 2;auto q=ember::GamePrefs::load();if(q.combatCinematicCamera||q.cameraType!="travelling")return 3;q.combatCinematicCamera=true;if(!q.save()||!ember::GamePrefs::load().combatCinematicCamera)return 4;std::puts("PASS: combat camera defaults on; off/on persist; walk style preserved");}

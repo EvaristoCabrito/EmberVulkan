@@ -1,0 +1,10 @@
+    {
+      auto& prefs = gamePrefs();
+      int enabled = prefs.combatCinematicCamera ? 1 : 0;
+      const std::string labels[2] = {tr("Desligada", "Off"), tr("Ligada", "On")};
+      if (dropdown(tr("Câmera cinematográfica do combate", "Cinematic combat camera").c_str(), enabled, 2,
+                   [&](int i) { return labels[i]; })) {
+        prefs.combatCinematicCamera = enabled != 0;
+        prefs.save();
+      }
+    }

@@ -1,0 +1,198 @@
+#pragma once
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <string_view>
+#include <vector>
+#include "render/Camera.h"
+#include "render/VfxDraw.h"
+
+namespace ember {
+// Camera-local world-space precipitation. Absolute world cells keep trajectories stable while panning.
+// No assets, global sky changes or map mutations. Appends to the spell frame without replacing spells.
+class WeatherFx {
+  static float random(uint32_t n) {
+    n ^= n >> 16; n *= 0x7feb352du; n ^= n >> 15; n *= 0x846ca68bu; n ^= n >> 16;
+    return float(n & 0xffffffu) / 16777216.0f;
+  }
+  static float fract(float x) { return x - std::floor(x); }
+  static void quad(VfxFrame& f, glm::vec3 p, glm::vec3 r, glm::vec3 u) {
+    const glm::vec3 n = glm::normalize(glm::cross(r, u));
+    const glm::vec3 a = p-r-u, b = p+r-u, c = p+r+u, d = p-r+u;
+    f.vertices.insert(f.vertices.end(), {{a,0,n,0},{b,1,n,0},{c,1,n,1},{a,0,n,0},{c,1,n,1},{d,0,n,1}});
+  }
+  static VfxDraw draw(const VfxFrame& f, float mode, glm::vec4 color) {
+    VfxDraw d;
+    d.gpu.model = glm::mat4(1);
+    d.gpu.firstVertex = static_cast<uint32_t>(f.vertices.size());
+    d.gpu.firstInstance = 0xffffffffu;
+    d.gpu.material = static_cast<uint32_t>(VfxMaterial::Weather);
+    d.gpu.params0.y = mode;
+    d.gpu.color = color;
+    d.blend = VfxBlend::Alpha;
+    return d;
+  }
+  static void finish(VfxFrame& f, VfxDraw d) {
+    d.gpu.vertexCount = static_cast<uint32_t>(f.vertices.size()) - d.gpu.firstVertex;
+    if (d.gpu.vertexCount) f.draws.push_back(d);
+  }
+  // The fall's volume follows the camera: a place carried out of it by the wind comes back in on the other side (where the taper
+  // at the volume's edge has already faded it out), so the volume stays full whatever the wind. Before, a slow faller on a real
+  // wind (snow at 1.2 m/s on the forecast's 4 m/s) was carried tens of metres away from the board before it reached the ground and
+  // the screen stayed empty (the user, 2026-12-05: "não vi neve ainda").
+  static float wrap(float v, float centre) {
+    const float d = v - centre;
+    return centre + d - 72.0f * std::floor((d + 36.0f) / 72.0f);
+  }
+ public:
+  struct TempoMotion { glm::vec2 wind; float heavyRain=0, flash=0; uint32_t lightningSeed=0; };
+  // Rings on standing water where something stepped in it (MapStage: the units' feet on a wet ground): `born` in the same seconds
+  // as append's `time`, `strength` 0..1 (how much water lies there).
+  struct Ripple { glm::vec3 at; float born=0, strength=1; };
+  static constexpr float kRippleLife = 1.3f;
+  // Two rings a step: the first wide and fading, the second following it. Drawn in four steps of age (a draw carries one colour).
+  static void ripples(VfxFrame& f, const std::vector<Ripple>& events, float time) {
+    static constexpr float kAlpha[4] = {0.60f, 0.42f, 0.26f, 0.12f};
+    for (int bucket = 0; bucket < 4; ++bucket) {
+      auto rings = draw(f, 2, glm::vec4(.82f, .88f, .94f, kAlpha[bucket]));
+      for (const Ripple& r : events) {
+        for (int ring = 0; ring < 2; ++ring) {
+          const float age = (time - r.born - 0.22f * float(ring)) / kRippleLife;
+          if (age < 0.0f || age >= 1.0f || std::min(int(age * 4.0f), 3) != bucket) continue;
+          const float size = (0.10f + 0.62f * std::sqrt(age)) * (ring ? 0.8f : 1.0f) * (0.6f + 0.4f * r.strength);
+          quad(f, r.at + glm::vec3(0, .02f, 0), {size,0,0}, {0,0,size});
+        }
+      }
+      finish(f, rings);
+    }
+  }
+  // Ground callback returns the actual elevation under each drop, including raised terrain.
+  template<class Ground>
+  static float append(VfxFrame& f, std::string_view kind, float intensity, float wind,
+                      float time, const Camera& camera, glm::vec3 center, Ground ground, const TempoMotion* tempo=nullptr) {
+    return appendCovered(f, kind, intensity, wind, time, camera, center, ground, [](float, float) { return -1.0e9f; }, tempo);
+  }
+  // `cover(x, z)`: the top of what stands over that place (a roof, a treetop), or far below the ground where the sky is open (the
+  // user's rain guide, 2026-12-05: "no rain under roofs ... each drop compares its height to the map and dies at the roof"): a drop
+  // ends on the cover, and no splash is drawn on the ground under it.
+  // `splash` false: the fall only, nothing where it lands (a cut through a building: the fall passes outside and over it).
+  template<class Ground, class Cover>
+  static float appendCovered(VfxFrame& f, std::string_view kind, float intensity, float wind,
+                             float time, const Camera& camera, glm::vec3 center, Ground ground, Cover cover, const TempoMotion* tempo,
+                             bool splash = true) {
+    if ((kind != "rain" && kind != "storm" && kind != "snow" && kind != "ash" && kind != "leaves") || !std::isfinite(time)) return 0;
+    intensity = std::clamp(intensity, 0.0f, 1.0f);
+    if (kind == "rain") intensity *= 0.72f;  // ordinary rain is lighter than a storm at the same setting
+    wind = std::clamp(wind, 0.0f, 1.0f);
+    if (intensity <= 0) return 0;
+    // Autumn leaves ("leaves") are the ash's tumbling flakes, larger, in a leaf's colour, falling a little faster.
+    const bool leaves = kind == "leaves";
+    const bool snow = kind == "snow", storm = kind == "storm", ash = kind == "ash" || leaves;
+    const glm::vec3 up = glm::normalize(glm::cross(camera.right, camera.forward));
+    const float speed = leaves ? 1.5f : ash ? .65f : snow ? 1.2f + .8f * intensity : tempo ? 13.0f+6.0f*tempo->heavyRain : storm ? 19.0f : 13.0f;
+    glm::vec3 velocity=tempo ? glm::vec3(tempo->wind.x,-speed,tempo->wind.y) : glm::vec3(wind * (ash ? 1.4f : snow ? 2.0f : 7.0f), -speed, wind * 1.6f);
+    if (tempo && (snow || ash)) {
+      // A flake rides the wind at a fraction of its speed and never lies flatter than about 70 degrees from the vertical.
+      glm::vec2 drift = tempo->wind * 0.35f;
+      const float most = speed * 2.6f, length = glm::length(drift);
+      if (length > most) drift *= most / length;
+      velocity.x = drift.x, velocity.z = drift.y;
+    }
+    const glm::vec3 axis = glm::normalize(velocity);
+    glm::vec3 side = glm::cross(axis, camera.forward);
+    side = glm::dot(side, side) < 0.001f ? camera.right : glm::normalize(side);
+    auto drops = draw(f, ash ? 4.0f : snow ? 1.0f : 0.0f, leaves ? glm::vec4(.62f,.31f,.07f,.9f) : ash ? glm::vec4(.23f,.215f,.20f,.8f) : snow ? glm::vec4(.92f,.94f,.96f,.9f) : glm::vec4(.84f,.90f,.96f,.58f));
+    // 49 x 49 cells with two or three drops each: bounded independently of map size.
+    const int cx = int(std::floor(center.x / 1.5f)), cz = int(std::floor(center.z / 1.5f));
+    const int layers = (!ash && !snow) ? 3 : snow ? 4 : tempo ? 3 : 2;
+    for (int z = cz-24; z <= cz+24; ++z) for (int x = cx-24; x <= cx+24; ++x) {
+      const uint32_t cell = uint32_t(x)*73856093u ^ uint32_t(z)*19349663u;
+      for (int k = 0; k < layers; ++k) {
+        const uint32_t seed = cell ^ uint32_t(k+1)*83492791u;
+        if (random(seed+1) > intensity * (tempo && k==2 && !snow && !ash ? tempo->heavyRain : 1.0f)) continue;
+        const float life = fract(random(seed+2) + time * speed * (ash ? .65f + random(seed+9)*.7f : 1.0f) / 18.0f);
+        const float h = (1.0f-life)*18.0f;
+        glm::vec3 p{(float(x)+random(seed+3))*1.5f, 0, (float(z)+random(seed+4))*1.5f};
+        p += glm::vec3(velocity.x, 0, velocity.z) * (h / speed);
+        if (snow) { p.x += std::sin(time*.8f+random(seed+5)*6.28f)*.32f; p.z += std::sin(time*.6f+random(seed+6)*6.28f)*.24f; }
+        if (ash) {
+          // Lightweight charred fragments drift in broad eddies and tumble, rather than fall like snow.
+          const float phase = random(seed+10)*6.283185f;
+          p.x += std::sin(time*.37f+phase)*(.4f+wind*.7f);
+          p.z += std::cos(time*.29f+phase)*(.3f+wind*.5f);
+        }
+        p.x = wrap(p.x, center.x), p.z = wrap(p.z, center.z);
+        const float floor = ground(p.x,p.z);
+        const float lid = cover(p.x,p.z);
+        // Under a cover the fall ends on it; the stretch from the cover down to the ground stays dry.
+        p.y = std::max(floor, lid) + h + .025f;
+        // Flakes right at the lens filled the screen as huge soft blobs (the editor preview): none within 2 units of the eye,
+        // faded in up to 5.
+        const float lens = std::clamp((glm::length(p-camera.position)-2.0f)/3.0f,0.0f,1.0f);
+        const float edge = std::clamp((36.0f-glm::length(glm::vec2(p.x-center.x,p.z-center.z)))/5.0f,0.0f,1.0f) * lens;
+        if (edge <= 0) continue;
+        // Taper geometry at the volume edge; no abrupt walls following the camera.
+        const float size = (.018f+random(seed+7)*.035f)*edge*(leaves ? 2.2f : snow ? 1.5f : 1.0f);
+        if (ash) {
+          const float turn = time*(.5f+random(seed+11)*1.2f)+random(seed+12)*6.283185f;
+          const glm::vec3 across = camera.right*std::cos(turn)+up*std::sin(turn);
+          const glm::vec3 along = up*std::cos(turn)-camera.right*std::sin(turn);
+          const float tumble = .25f+.75f*std::abs(std::sin(turn*.73f));
+          quad(f,p,across*size*1.5f*tumble,along*size*(.65f+random(seed+13)*1.4f));
+        }
+        else if (snow) quad(f,p,camera.right*size,up*size*(.7f+random(seed+8)*.6f));
+        else quad(f,p,side*.032f*edge,axis*(.34f+random(seed+8)*.44f)*edge*std::min(h/.5f,1.0f));
+      }
+    }
+    finish(f,drops);
+    if (!snow && !ash && splash) {
+      // Where the drops land: from the game's high camera the falling streaks are short and the ground is most of the picture, so
+      // the rain is read on the ground (the user's rain guide, 2026-12-05: "the ground should be covered in tiny flickering
+      // splashes"). A fine grid (0.75) of quick small rings, each cell at its own beat; none under a cover.
+      auto splashes = draw(f,2,glm::vec4(.84f,.89f,.95f,.30f+.25f*intensity));
+      const int sx = int(std::floor(center.x / .75f)), sz = int(std::floor(center.z / .75f));
+      for (int z = sz-32; z <= sz+32; ++z) for (int x = sx-32; x <= sx+32; ++x) {
+        const uint32_t seed = uint32_t(x)*73856093u ^ uint32_t(z)*19349663u;
+        if (random(seed+21) > .15f+intensity*.6f) continue;
+        // each place is struck now and then: a short ring, then a pause before the next drop finds it
+        const float beat = fract(time*(1.1f+random(seed+22)*1.3f)*(.45f+.55f*intensity)+random(seed+23));
+        const float age = beat * 2.6f;
+        if (age >= 1.0f) continue;
+        glm::vec3 p{(float(x)+random(seed+24))*.75f,0,(float(z)+random(seed+25))*.75f};
+        const float far = std::clamp((24.0f-glm::length(glm::vec2(p.x-center.x,p.z-center.z)))/4.0f,0.0f,1.0f);
+        if (far <= 0) continue;
+        const float floor = ground(p.x,p.z);
+        if (cover(p.x,p.z) > floor + .3f) continue;
+        p.y = floor+.018f;
+        const float size = (.03f+.11f*std::sqrt(age))*(.7f+.6f*random(seed+26))*far;
+        quad(f,p,{size,0,0},{0,0,size});
+      }
+      finish(f,splashes);
+    }
+    // An infrequent double lightning pulse, drawn in world space and occluded by scene depth.
+    // Stable event positions (not camera-relative) avoid moving a bolt during a pan.
+    const int event = int(std::floor(time/11.0f));
+    const float age = std::fmod(time,11.0f) - (3.0f+random(uint32_t(event)+92)*3.0f);
+    const float flash = tempo ? tempo->flash : storm ? (age >= 0 && age < .10f ? 1.0f-age/ .10f : age >= .18f && age < .24f ? .5f*(1.0f-(age-.18f)/.06f) : 0) : 0;
+    if (flash > 0) {
+      const uint32_t seed = tempo ? tempo->lightningSeed : uint32_t(event)*7919u;
+      glm::vec3 base{(random(seed+31)-.5f)*30,0,(random(seed+32)-.5f)*30};
+      base.y = ground(base.x,base.z);
+      auto bolt = draw(f,3,glm::vec4(.78f,.86f,1,flash*intensity));
+      bolt.blend = VfxBlend::Additive;
+      glm::vec3 p = base+glm::vec3(0,24,0);
+      for (int j=1; j<=16; ++j) {
+        glm::vec3 next = base+glm::vec3((random(seed+uint32_t(j)*3)-.5f)*1.6f,24.0f*(1.0f-float(j)/16), (random(seed+uint32_t(j)*3+1)-.5f)*1.2f);
+        const glm::vec3 along = (next-p)*.5f;
+        glm::vec3 across = glm::cross(along,camera.forward);
+        across = glm::dot(across,across) < .0001f ? camera.right : glm::normalize(across);
+        quad(f,(p+next)*.5f,across*.045f,along);
+        p = next;
+      }
+      finish(f,bolt);
+    }
+    return flash * intensity;
+  }
+};
+} // namespace ember

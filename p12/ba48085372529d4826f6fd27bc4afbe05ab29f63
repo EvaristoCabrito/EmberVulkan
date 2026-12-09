@@ -1,0 +1,135 @@
+"""2026-12-05 11:40 AM, the user: "um corte e um matte sempre foi assim" — TWO lines: ONE matte (any model run) and ONE cut at a time,
+each first come first served (kind_of). The text below was written for one-at-a-time and holds for each line.
+
+ONE heavy job at a time on this PC, whoever started it (the user, 2026-12-05, after the PC shut itself down at 9:01 AM with a matte,
+two cuts and more running together: "stop fucking doing all heavy processes at once", "nao e a placa de video pesando é o CPU a placa
+queima de ficar desligando assim").
+
+Every heavy run calls enter() before its work: video_matte.py, video_sprite.py (through cut_turn.py), hair_hr_matte.py, hr_matte.py,
+vit_matte.py. It writes build/heavy-turn/<pid>.json when it arrives and goes only when no run that arrived before it is still alive:
+first come, first served, one at a time, mattes and cuts in the same line. No heavy run starts while Cooker.exe runs either.
+
+Nothing running is stopped: this only holds runs that have not started their work. A run started by a heavy run that holds the turn
+(the matte's graphics-card copy, the cut's Cinemática copy) is inside its parent's turn and never waits (HEAVY_TURN_HELD).
+While it waits it also writes build/video-cut/cut-turn/<pid>.json, which the status app shows as "waiting for the heavy turn".
+"""
+import atexit
+import ctypes
+import json
+import os
+import subprocess
+import time
+from ctypes import wintypes
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
+DIR = os.path.join(ROOT, "build", "heavy-turn")
+SHOW = os.path.join(ROOT, "build", "video-cut", "cut-turn")
+
+_k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+_k32.OpenProcess.restype = wintypes.HANDLE
+
+
+def _created(pid):
+    """The process's creation time (FILETIME as an int), None when it is gone: a reused pid never counts as the old run."""
+    h = _k32.OpenProcess(0x1000, False, int(pid))  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not h:
+        return None
+    try:
+        code = wintypes.DWORD()
+        if not _k32.GetExitCodeProcess(h, ctypes.byref(code)) or code.value != 259:  # STILL_ACTIVE
+            return None
+        c, e, k, u = (wintypes.FILETIME() for _ in range(4))
+        if not _k32.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e), ctypes.byref(k), ctypes.byref(u)):
+            return None
+        return (c.dwHighDateTime << 32) | c.dwLowDateTime
+    finally:
+        _k32.CloseHandle(h)
+
+
+def _cooking():
+    out = subprocess.run(["tasklist", "/FI", "IMAGENAME eq Cooker.exe", "/NH"], capture_output=True, text=True,
+                         creationflags=0x08000000).stdout
+    return "cooker.exe" in out.lower()
+
+
+def _drop(path):
+    try:
+        os.remove(path)
+    except OSError:
+        pass
+
+
+def kind_of(what):
+    """Two lines, one run each at a time (the user, 2026-12-05 11:40 AM: "um corte e um matte sempre foi assim"): "cut" for
+    video_sprite.py, "matte" for every model run (video_matte, hair_hr_matte, hr_matte, vit_matte)."""
+    return "cut" if str(what).startswith("cut ") else "matte"
+
+
+def enter(what=""):
+    if os.environ.get("HEAVY_TURN_HELD"):
+        return
+    kind = kind_of(what)
+    me = os.getpid()
+    os.makedirs(DIR, exist_ok=True)
+    os.makedirs(SHOW, exist_ok=True)
+    mine = os.path.join(DIR, f"{me}.json")
+    show = os.path.join(SHOW, f"{me}.json")
+    arrived = time.time()
+    with open(mine, "w", encoding="utf-8") as f:
+        json.dump({"pid": me, "created": _created(me), "arrived": arrived, "what": what, "kind": kind}, f)
+    atexit.register(_drop, mine)
+    said, since = None, time.time()
+    turnfile = os.path.join(DIR, "turn.json")
+    try:
+        while True:
+            # the status app owns the line (tools/status-app/governor.py: the user's own order, set with the page's buttons): while it
+            # runs, go exactly when it says it is this run's turn; only with the app closed does the arrival order below decide
+            try:
+                t = json.load(open(turnfile, encoding="utf-8"))
+            except (OSError, ValueError):
+                t = None
+            if t and time.time() - (t.get("at") or 0) < 15:
+                if t.get(kind) == me or (str(what).lower().startswith("cook") and t.get("cook") == me):
+                    break       # its turn; a cook goes on its own go from the app (never behind a matte he played)
+                why = "the status app's line: " + ("a cook (Cooker.exe) is running" if t.get("cooking") else
+                                                   f"not its turn yet ({kind} line, the order set on the page)")
+                if why != said:
+                    print(f"{time.strftime('%I:%M %p')} waiting for the heavy turn: {why}", flush=True)
+                    said = why
+                with open(show, "w", encoding="utf-8") as f:
+                    json.dump({"pid": me, "what": what, "why": why, "turn": "heavy", "since": since, "at": time.time()}, f)
+                time.sleep(3)
+                continue
+            ahead = []
+            for n in os.listdir(DIR):
+                p = os.path.join(DIR, n)
+                try:
+                    r = json.load(open(p, encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if r.get("pid") == me:
+                    continue
+                if _created(r.get("pid") or 0) != r.get("created"):
+                    _drop(p)                    # its run is gone
+                    continue
+                if (r.get("kind") or kind_of(r.get("what") or "")) != kind:
+                    continue                    # the other line: one matte and one cut may run together
+                if (r.get("arrived") or 0, r.get("pid")) < (arrived, me):
+                    ahead.append(r)
+            cooking = _cooking()
+            if not ahead and not cooking:
+                break
+            why = ("a cook (Cooker.exe) is running" if cooking else
+                   f"one {kind} at a time: {len(ahead)} arrived before it ({', '.join(str(r.get('what') or r.get('pid'))[:60] for r in ahead[:3])})")
+            if why != said:
+                print(f"{time.strftime('%I:%M %p')} waiting for the heavy turn: {why}", flush=True)
+                said = why
+            with open(show, "w", encoding="utf-8") as f:
+                json.dump({"pid": me, "what": what, "why": why, "turn": "heavy", "since": since, "at": time.time()}, f)
+            time.sleep(15)
+    finally:
+        _drop(show)
+    if said:
+        print(f"{time.strftime('%I:%M %p')} heavy turn: going", flush=True)
+    os.environ["HEAVY_TURN_HELD"] = "1"       # its own children run inside this turn
+    os.environ["CUT_TURN_HELD"] = "1"

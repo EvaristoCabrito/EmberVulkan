@@ -1,0 +1,115 @@
+{
+  "_doc": "Céu do Submundo, look 001 (looks/undersky/001; o usuário, 2026-12-09). O equivalente do céu da superfície para os mapas de batalha do Submundo: a luz vem de cogumelos, plantas, insetos e criaturas, nunca de um astro. O relógio é o 'underCycle' do atlas (content/worldmap/underworld-light-fog.json: 14,4 h sobre o tempo total da campanha), a mesma fase nas duas telas. Toda posição de curva vai de 0 a 1 dentro do ciclo: Despertar 0.00, Pico 0.20, Esporação 0.50, Recolhimento 0.75 (os inícios e durações valem os do underCycle). 'enabled': false = OFF, o mapa como é hoje. Só os mapas listados em 'maps' usam este céu (a regra dele: subterrâneo comum é só tochas e afins; luz atmosférica só onde chegam os cogumelos).",
+  "version": 1,
+  "look": "001",
+  "enabled": true,
+  "cycleFile": "content/worldmap/underworld-light-fog.json",
+  "_phaseColors": "A cor de cada coisa por fase, na ordem [despertar, pico, esporacao, recolhimento]; o jogo passa de uma para a outra aos poucos.",
+  "vault": {
+    "_doc": "A abóbada: o teto da caverna no lugar do céu, 360 graus. 'height' = altura do teto acima do tabuleiro (unidades do mundo); 'fromDegrees' = a partir de que elevação acima do horizonte a abóbada toma o lugar da pintura do mapa (a pintura do horizonte fica como é abaixo disso), 'blendDegrees' = a faixa da passagem. 'rock' e 'haze' por fase. 'veins' = veios de cristal (cor, quanto, largura). 'stalactites' = camadas de profundidade, da mais distante (pequena e clara) à mais próxima (escura): scale = tamanho, length = comprimento, air = quanto a perspectiva aérea a clareia (1 = some na névoa).",
+    "height": 420.0,
+    "fromDegrees": 9.0,
+    "blendDegrees": 5.0,
+    "rock": [[0.03, 0.05, 0.07], [0.04, 0.075, 0.085], [0.07, 0.05, 0.075], [0.016, 0.02, 0.036]],
+    "haze": [[0.06, 0.15, 0.19], [0.09, 0.23, 0.24], [0.21, 0.14, 0.2], [0.03, 0.045, 0.085]],
+    "hazeDensity": 0.62,
+    "veins": {"color": [0.72, 0.88, 1.0], "amount": 0.22, "width": 0.035, "glow": 0.35},
+    "stalactites": [{"scale": 0.045, "length": 0.1, "air": 0.82}, {"scale": 0.085, "length": 0.19, "air": 0.55}, {"scale": 0.17, "length": 0.34, "air": 0.18}]
+  },
+  "wave": {"_doc": "A onda de despertar dos Gigantes de copa (o 'sol'): os bosques acendem em sequência e a onda atravessa o mapa; a direção da luz e das sombras gira com ela como o arco do sol. startAzimuthDegrees = de onde a onda vem no Despertar, turnDegrees = quanto a direção gira até o fim da Esporação, elevationDegrees = a altura de onde a luz chega (baixa: os bosques ficam no chão, sombras longas), widthShare = a largura da frente da onda (fração do mapa).", "startAzimuthDegrees": 250.0, "turnDegrees": 165.0, "elevationDegrees": [16.0, 34.0, 22.0, 12.0], "widthShare": 0.28},
+  "light": {
+    "_doc": "A luz da cena (unidades de tela: 1 = o branco de um objeto bem iluminado). giants = a luz principal com sombra; pendants = a luz que vem do teto (principal no Recolhimento); fill = o preenchimento das sombras (Musgo-véu e as outras plantas); fire = a contraluz fixa da cidade de fogo (azimuthDegrees = de que lado, do lado oposto aos cogumelos; flicker = oscilação). blackoutFloor = quanto sobra da luz dos cogumelos e plantas no Apagão.",
+    "giants": 1.0,
+    "pendants": 0.42,
+    "fill": 0.3,
+    "fire": {"color": [1.0, 0.3, 0.1], "strength": 0.22, "azimuthDegrees": 70.0, "elevationDegrees": 6.0, "flicker": 0.12, "flickerSpeed": 1.3},
+    "blackoutFloor": 0.04
+  },
+  "kinds": {
+    "_doc": "Cada tipo: group, color, curve = o brilho ao longo do ciclo (pares [posição, brilho]), amount = quanto aparece quando o mapa não diz (0 a 1), light = se ilumina a cena ('scene') ou é só cor e pontos ('points'). Na Qualidade Baixa só canopyGiants, pendants e lanterns iluminam; na Média entram metade dos insetos e das criaturas.",
+    "canopyGiants": {"group": "mushroom", "color": [0.25, 0.9, 1.0], "curve": [[0.0, 0.0], [0.05, 0.1], [0.2, 1.0], [0.5, 1.0], [0.62, 0.7], [0.75, 0.12], [0.8, 0.0]], "amount": 1.0, "light": "scene"},
+    "pendants": {"group": "mushroom", "color": [0.78, 0.86, 1.0], "curve": [[0.0, 0.7], [0.15, 0.3], [0.25, 0.12], [0.5, 0.12], [0.7, 0.4], [0.8, 0.9], [0.9, 1.0]], "amount": 1.0, "light": "scene", "openCycles": 7.0, "closedShare": 0.25, "size": 0.02, "density": 0.22},
+    "lanterns": {"group": "mushroom", "color": [1.0, 0.66, 0.24], "curve": [[0.0, 1.0]], "amount": 0.6, "light": "scene"},
+    "pulsing": {"group": "mushroom", "color": [1.0, 0.2, 0.78], "curve": [[0.0, 0.2], [0.2, 0.9], [0.5, 1.0], [0.75, 0.5], [0.85, 0.15]], "amount": 0.5, "light": "points", "beatsPerMinute": 26.0, "warningBeatsPerMinute": 78.0, "warningSeconds": 45.0},
+    "spiral": {"group": "mushroom", "color": [0.62, 1.0, 0.18], "curve": [[0.0, 0.0], [0.2, 1.0], [0.5, 1.0], [0.75, 0.6], [0.95, 0.0]], "amount": 0.5, "light": "points"},
+    "smoke": {"group": "mushroom", "color": [0.62, 0.35, 1.0], "curve": [[0.0, 0.3], [0.45, 0.5], [0.6, 1.0], [0.75, 0.6], [0.9, 0.3]], "amount": 0.5, "light": "points"},
+    "mirror": {"group": "mushroom", "color": [0.3, 0.95, 0.9], "curve": [[0.0, 0.3], [0.2, 0.9], [0.5, 1.0], [0.75, 0.6], [0.9, 0.3]], "amount": 0.4, "light": "points"},
+    "crystal": {"group": "mushroom", "color": [1.0, 0.8, 0.3], "curve": [[0.0, 0.8]], "amount": 0.0, "light": "points"},
+    "sleep": {"group": "mushroom", "color": [0.85, 1.0, 0.95], "curve": [[0.0, 0.0]], "amount": 0.4, "light": "scene", "_note": "só acendem na Aurora micelial"},
+    "carpet": {"group": "mushroom", "color": [0.35, 0.95, 0.8], "curve": [[0.0, 0.2]], "amount": 0.6, "light": "points", "stepSeconds": 4.0, "stepRadius": 1.4, "stepStrength": 0.9},
+    "columns": {"group": "mushroom", "color": [0.28, 0.92, 1.0], "curve": [[0.0, 0.15], [0.2, 0.9], [0.5, 1.0], [0.75, 0.4], [0.9, 0.15]], "amount": 0.5, "light": "points", "count": 9},
+    "mossVeil": {"group": "plant", "color": [0.3, 0.85, 0.9], "curve": [[0.0, 0.3], [0.04, 0.6], [0.2, 0.8], [0.5, 0.8], [0.75, 0.45], [0.9, 0.3]], "amount": 1.0, "light": "scene"},
+    "threadVines": {"group": "plant", "color": [0.4, 1.0, 0.45], "curve": [[0.0, 0.1], [0.12, 0.9], [0.5, 1.0], [0.75, 0.45], [0.9, 0.1]], "amount": 0.5, "light": "points", "swaySpeed": 0.25},
+    "chaliceFlowers": {"group": "plant", "color": [1.0, 0.45, 0.7], "curve": [[0.0, 0.0], [0.18, 0.0], [0.26, 1.0], [0.5, 1.0], [0.58, 0.0]], "amount": 0.4, "light": "points"},
+    "nightFlowers": {"group": "plant", "color": [1.0, 0.9, 0.72], "curve": [[0.0, 1.0], [0.08, 0.0], [0.72, 0.0], [0.8, 1.0]], "amount": 0.5, "light": "points"},
+    "veinRoots": {"group": "plant", "color": [0.3, 0.95, 0.85], "curve": [[0.0, 0.3], [0.1, 1.0], [0.5, 0.8], [0.75, 0.4], [0.9, 0.2]], "amount": 0.5, "light": "points", "pulseSeconds": 5.0},
+    "trailAlgae": {"group": "plant", "color": [0.25, 0.9, 1.0], "curve": [[0.0, 0.4], [0.2, 0.9], [0.5, 1.0], [0.75, 0.6], [0.9, 0.4]], "amount": 0.4, "light": "points"},
+    "lampReeds": {"group": "plant", "color": [0.85, 1.0, 0.55], "curve": [[0.0, 0.3]], "amount": 0.4, "light": "points", "nearRadius": 3.0},
+    "boneTrees": {"group": "plant", "color": [0.8, 0.95, 0.85], "curve": [[0.0, 0.35], [0.2, 0.7], [0.5, 0.7], [0.75, 0.5], [0.9, 0.35]], "amount": 0.3, "light": "points"},
+    "spiralFerns": {"group": "plant", "color": [0.45, 1.0, 0.55], "curve": [[0.0, 0.0], [0.16, 1.0], [0.5, 1.0], [0.75, 0.5], [0.88, 0.0]], "amount": 0.5, "light": "points"},
+    "bellPlants": {"group": "plant", "color": [0.9, 0.8, 1.0], "curve": [[0.0, 0.15]], "amount": 0.3, "light": "points", "_note": "brilham com o vento de esporos (Tempestade de esporos); o som ainda não existe"},
+    "swarmFireflies": {"group": "insect", "color": [0.75, 1.0, 0.3], "sporeColor": [1.0, 0.66, 0.24], "curve": [[0.0, 0.2], [0.1, 0.9], [0.5, 1.0], [0.6, 0.9], [0.75, 0.3], [0.85, 0.06]], "amount": 0.6, "light": "points"},
+    "dustMoths": {"group": "insect", "color": [1.0, 0.85, 0.6], "curve": [[0.0, 0.1], [0.45, 0.2], [0.55, 1.0], [0.72, 1.0], [0.8, 0.1]], "amount": 0.4, "light": "points"},
+    "sparkDragonflies": {"group": "insect", "color": [0.3, 0.55, 1.0], "curve": [[0.0, 0.3], [0.2, 1.0], [0.5, 1.0], [0.75, 0.4], [0.9, 0.3]], "amount": 0.4, "light": "points"},
+    "ceilingWorms": {"group": "insect", "color": [0.3, 0.62, 1.0], "curve": [[0.0, 0.8], [0.15, 0.5], [0.25, 0.3], [0.5, 0.3], [0.7, 0.6], [0.8, 1.0]], "amount": 1.0, "light": "points", "density": 0.55, "blinkSeconds": 7.0, "threads": 0.35},
+    "lanternBeetles": {"group": "insect", "color": [1.0, 0.7, 0.25], "curve": [[0.0, 0.6]], "amount": 0.4, "light": "points"},
+    "emberLarvae": {"group": "insect", "color": [1.0, 0.78, 0.25], "curve": [[0.0, 0.7]], "amount": 0.0, "light": "points"},
+    "darkEyes": {"group": "creature", "color": [1.0, 0.16, 0.1], "colorB": [0.1, 0.22, 1.0], "curve": [[0.0, 0.8], [0.12, 0.25], [0.22, 0.05], [0.5, 0.05], [0.7, 0.3], [0.8, 0.9], [0.9, 1.0]], "amount": 0.5, "light": "points"},
+    "lanternFish": {"group": "creature", "color": [0.4, 0.95, 0.85], "curve": [[0.0, 0.5]], "amount": 0.4, "light": "points"},
+    "airRays": {"group": "creature", "color": [0.55, 0.85, 1.0], "curve": [[0.0, 0.5], [0.2, 1.0], [0.5, 1.0], [0.75, 0.6], [0.9, 0.5]], "amount": 0.4, "light": "points", "count": 3, "span": 0.05},
+    "glassSlugs": {"group": "creature", "color": [0.7, 1.0, 0.9], "curve": [[0.0, 0.4]], "amount": 0.3, "light": "points"},
+    "mistJellies": {"group": "creature", "color": [0.72, 0.5, 1.0], "curve": [[0.0, 0.3], [0.5, 0.5], [0.6, 1.0], [0.75, 0.7], [0.9, 0.3]], "amount": 0.4, "light": "points"},
+    "mossDeer": {"group": "creature", "color": [0.4, 1.0, 0.6], "curve": [[0.0, 0.0], [0.2, 0.0], [0.26, 1.0], [0.46, 1.0], [0.5, 0.0]], "amount": 0.3, "light": "points"},
+    "sparkBats": {"group": "creature", "color": [1.0, 0.8, 0.45], "curve": [[0.0, 0.4], [0.06, 0.0], [0.74, 0.0], [0.78, 1.0]], "amount": 0.4, "light": "points", "count": 40},
+    "crystalCrabs": {"group": "creature", "color": [0.6, 0.95, 1.0], "curve": [[0.0, 0.4]], "amount": 0.3, "light": "points"}
+  },
+  "painting": {
+    "_doc": "O céu pintado do mapa (a imagem do fundo, do horizonte para cima) também segue o ciclo: 'tint' = a cor por fase [despertar, pico, esporacao, recolhimento] e 'level' = a intensidade por fase. 1 = a pintura como ela é.",
+    "tint": [[1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0]],
+    "level": [1.0, 1.0, 1.0, 1.0]
+  },
+  "skies": {
+    "_doc": "Os céus com nome: cada imagem de céu do Submundo tem a sua luminosidade, a ideia é a mesma. Cada céu aqui escreve SÓ o que muda em relação a este arquivo (qualquer valor dele: 'painting', 'vault', 'light', 'veils', 'mist', a cor ou o brilho de um tipo em 'kinds'...) e o resto vem da base. O mapa escolhe o seu em 'maps' com \"sky\": \"nome\"; sem isso usa a base. Um céu cuja imagem já tem a abóbada pintada: \"vault\": {\"draw\": false} (a pintura fica inteira; as luzes, o ar, o clima e a cor da fase continuam). Exemplo de forma: \"nome\": {\"painting\": {\"level\": [0.8, 1.0, 0.9, 0.5]}, \"light\": {\"giants\": 0.7}, \"kinds\": {\"canopyGiants\": {\"color\": [0.4, 1.0, 0.6]}}}"
+  },
+  "veils": {"_doc": "Véus de esporos (as nuvens): névoa colorida solta pelos cogumelos Fumaça, passando devagar sob as estalactites, com a cor da fase. coverage = quanto do teto cobrem por fase, speed = velocidade, scale = tamanho das manchas, layers = camadas.", "color": [[0.2, 0.55, 0.6], [0.3, 0.75, 0.55], [0.85, 0.5, 0.75], [0.16, 0.16, 0.34]], "coverage": [0.3, 0.38, 0.62, 0.26], "speed": 0.006, "scale": 2.6, "layers": 2, "glow": 0.55},
+  "mist": {"_doc": "A névoa do mapa (a névoa de guerra e a do ar) segue o ciclo: cor por fase e quanto ela se ilumina (0 = a luz do próprio mapa, como numa caverna comum).", "color": [[0.3, 0.75, 0.8], [0.45, 0.95, 0.8], [0.9, 0.6, 0.55], [0.18, 0.2, 0.38]], "light": [0.10, 0.16, 0.13, 0.05]},
+  "weather": {
+    "_doc": "Os climas do Submundo. Sorteio a cada 'drawEveryMinutes' minutos de jogo, pela mesma semente do dia da campanha (o mesmo dia dá o mesmo clima), com a chance de cada um por fase [despertar, pico, esporacao, recolhimento] (o que sobra de 1 é 'calmo'); minutes = duração [mínima, máxima] em minutos de jogo; transitionSeconds = a passagem de um para o outro, sempre gradual. 'force' = nome de um clima para testar ('' = sorteio).",
+    "drawEveryMinutes": 90,
+    "transitionSeconds": 25.0,
+    "force": "",
+    "states": {
+      "gotejamento": {"chance": [0.14, 0.1, 0.1, 0.16], "minutes": [40, 150], "drops": 0.7, "dropColor": [0.55, 0.95, 1.0], "rings": 0.6},
+      "tempestadeEsporos": {"chance": [0.02, 0.05, 0.24, 0.04], "minutes": [30, 110], "spores": 1.0, "visibility": 0.45, "veilCoverage": 0.92},
+      "mareNevoa": {"chance": [0.08, 0.05, 0.08, 0.14], "minutes": [50, 160], "rise": 1.0, "density": 0.8},
+      "chuvaBrasas": {"chance": [0.05, 0.05, 0.06, 0.07], "minutes": [20, 70], "embers": 0.8, "color": [1.0, 0.5, 0.15], "nearFireCityOnly": true},
+      "revoada": {"chance": [0.16, 0.07, 0.04, 0.02], "minutes": [15, 45], "color": [0.75, 1.0, 0.3], "light": 0.5, "crossSeconds": 140.0},
+      "auroraMicelial": {"chance": [0.012, 0.016, 0.02, 0.03], "minutes": [12, 30], "colors": [[0.3, 1.0, 0.7], [0.7, 0.4, 1.0]], "waves": 3, "speed": 0.05, "light": 0.5},
+      "apagao": {"chance": [0.02, 0.02, 0.03, 0.05], "minutes": [3, 8]}
+    }
+  },
+  "quality": {
+    "_doc": "Qualidade gráfica: Alta tudo; Média metade dos insetos e das criaturas; Baixa só Gigantes de copa, Pendentes e Lanternas iluminam, o resto é cor pintada ou pontos, sem partículas.",
+    "medium": {"insects": 0.5, "creatures": 0.5},
+    "low": {"insects": 0.5, "creatures": 0.5, "particles": false, "stalactiteLayers": 2}
+  },
+  "maps": {
+    "_doc": "Os mapas que usam este céu (pelo nome do mapa, sem o número da revisão) e o que cada um tem: 'kinds' = quanto de cada tipo (0 = não tem; o que não está escrito vale o 'amount' do tipo), nearFireCity = perto da cidade de fogo (Chuva de brasas, Cristal, Larvas-brasa, contraluz mais forte). Só mapas onde os cogumelos já chegaram.",
+    "misty-spore-basin": {
+      "nearFireCity": false,
+      "kinds": {"smoke": 0.9, "pulsing": 0.7, "columns": 0.3, "crystal": 0.0, "emberLarvae": 0.0}
+    },
+    "misty-deep-mycelium": {
+      "nearFireCity": false,
+      "kinds": {"canopyGiants": 1.0, "veinRoots": 0.9, "spiral": 0.8, "mossDeer": 0.5, "crystal": 0.0, "emberLarvae": 0.0}
+    },
+    "misty-sporehaven": {
+      "nearFireCity": false,
+      "kinds": {"lanterns": 1.0, "bellPlants": 0.6, "carpet": 0.8, "crystal": 0.0, "emberLarvae": 0.0}
+    },
+    "misty-hollow-earth": {
+      "nearFireCity": true,
+      "kinds": {"columns": 1.0, "airRays": 0.8, "ceilingWorms": 1.0, "crystal": 0.6, "emberLarvae": 0.6}
+    }
+  }
+}

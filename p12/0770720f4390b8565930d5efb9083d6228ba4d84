@@ -1,0 +1,743 @@
+"""The status app OWNS the line (the user, 2026-12-05: "the app has to control the flow and stop them from crowding it", "most agents
+dont read anything", "and even if you ask they forget", "um matte e um cut sempre, nunca diferente", "EU ESCOLHO A FILA E A ORDEM E A
+PRIORIDADE EU QUERO MUDAR A FILA MANUALMENTE QUANDO E COMO EU BEM ENTENDER", "salva tudo de verdade sem você precisar ficar escaneando
+por coisas perdidas").
+
+Two lines, ONE run each at a time: the matte line (every model run: video_matte, hair_hr_matte, hr_matte, vit_matte) and the cut line
+(video_sprite). Every 2 s:
+
+1. Every heavy run on the PC is in a line: one that took its place itself (tools/scripts/sprites/heavy_turn.py, its mark in
+   build/heavy-turn/<pid>.json) or one the app found outside the line (any of those scripts, or any other python using 4+ cores for
+   15 s): the app writes its mark.
+2. THE ORDER IS THE USER'S: build/heavy-turn/order.json, one list per line, changed by the buttons on the page (top, up, down,
+   bottom). A run new to the line goes to the end. The order is kept by the run's name ("matte UndeadHuntsmanWalkright.mp4"), so a
+   job relaunched after a crash keeps its place.
+3. The first of each line is ITS TURN (build/heavy-turn/turn.json, which heavy_turn.enter obeys). Every other run of the line that is
+   working is PAUSED (NtSuspendProcess: nothing is killed, nothing is lost) and resumed when its turn comes. Strictly in order:
+   nobody is passed over ("FILA É FILA"); the page says when the first does nothing, and the user moves it. Nothing new starts while
+   Cooker.exe runs.
+4. EVERY JOB IS SAVED: build/heavy-turn/jobs.json, every queue script running (its command line, when it started, the order it came
+   in). A job that ends while the PC runs leaves the list; a job the PC lost (a shutdown, a crash) stays, marked lost, and the page
+   offers to start the lost ones again in their order, each one's waits pointed at the new copies.
+Its log: build/heavy-turn/governor.log.
+"""
+import ctypes
+import json
+import os
+import re
+import shutil
+import subprocess
+import threading
+import time
+from ctypes import wintypes
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+DIR = os.path.join(ROOT, "build", "heavy-turn")
+LOG = os.path.join(DIR, "governor.log")
+ORDER = os.path.join(DIR, "order.json")
+TURN = os.path.join(DIR, "turn.json")
+JOBS = os.path.join(DIR, "jobs.json")
+PLAYED = os.path.join(DIR, "played.json")         # the runs the user started with play, per line (survive an app restart)
+ENDED = os.path.join(DIR, "ended-jobs.jsonl")     # every job that ended: its command, start and end (the line's rough end time)
+HEAVY = re.compile(r"sprites[\\/]+(video_matte|video_sprite|hair_hr_matte|hr_matte|vit_matte)\.py", re.I)
+JOB = re.compile(r"build[\\/]+video-cut[\\/]+\S+\.py", re.I)
+NEVER = re.compile(r"status-app|blender|claude|pip |ensurepip", re.I)
+HOT_CORES, HOT_SECONDS, IDLE_HEAD, RETRY = 4.0, 15, 180, 600
+LANES = ("matte", "cut")
+
+_k32 = ctypes.WinDLL("kernel32", use_last_error=True)
+_k32.OpenProcess.restype = wintypes.HANDLE
+_nt = ctypes.WinDLL("ntdll")
+_lock = threading.Lock()
+
+
+def log(s):
+    os.makedirs(DIR, exist_ok=True)
+    with open(LOG, "a", encoding="utf-8") as f:
+        f.write(f"{time.strftime('%m/%d %I:%M:%S %p')} {s}\n")
+
+
+def _read(path, default):
+    # the PC switched itself off at 3:37 AM, 2026-12-07, while jobs.json was being written: it came back empty and every saved job
+    # was gone. A file that does not read falls back to its last good copy (.bak) before the default.
+    for p in (path, path + ".bak"):
+        try:
+            with open(p, encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            pass
+    return default
+
+
+def _write(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+        f.flush()
+        os.fsync(f.fileno())        # on the disk before the swap, so a sudden power-off leaves the old file or the new one, never an empty one
+    try:
+        if path not in (JOBS, ORDER):
+            raise OSError("no copy kept")      # only the saved jobs and his order get a .bak (a run's mark file comes and goes)
+        with open(path, encoding="utf-8") as f:
+            json.load(f)
+        shutil.copyfile(path, path + ".bak")   # the last good copy (copied: the file itself never goes missing for a reader)
+    except (OSError, ValueError):
+        pass
+    os.replace(tmp, path)
+
+
+def _times(pid):
+    """(creation FILETIME int, processor seconds) or (None, None)."""
+    h = _k32.OpenProcess(0x1000, False, int(pid))
+    if not h:
+        return None, None
+    try:
+        c, e, k, u = (wintypes.FILETIME() for _ in range(4))
+        if not _k32.GetProcessTimes(h, ctypes.byref(c), ctypes.byref(e), ctypes.byref(k), ctypes.byref(u)):
+            return None, None
+        ft = lambda t: (t.dwHighDateTime << 32) | t.dwLowDateTime
+        return ft(c), (ft(k) + ft(u)) / 1e7
+    finally:
+        _k32.CloseHandle(h)
+
+
+def _pause(pids, on):
+    """Windows counts pauses: a run paused by the line and again by the page's pause needed two resumes, so one play left it
+    standing still (the user, 2026-12-07 10:05 AM: "clicando play e nada acontecer"; the Voss HR sat with all 47 threads
+    suspended). A resume now lets go of every pause it has; the line's own waits are kept by the callers (pausedpids)."""
+    for pid in pids:
+        h = _k32.OpenProcess(0x0800, False, int(pid))   # PROCESS_SUSPEND_RESUME
+        if h:
+            try:
+                if on:
+                    _nt.NtSuspendProcess(h)
+                else:
+                    for _ in range(16):                 # a resume on a running process changes nothing
+                        _nt.NtResumeProcess(h)
+            finally:
+                _k32.CloseHandle(h)
+
+
+def _boot():
+    return time.time() - ctypes.windll.kernel32.GetTickCount64() / 1000.0
+
+
+def kind_of(what):
+    return "cut" if str(what).startswith("cut ") else "matte"
+
+
+def _short(cmd):
+    m = HEAVY.search(cmd or "")
+    tail = (cmd or "")[m.end():].strip() if m else (cmd or "")[-120:]
+    head = "cut" if m and m.group(1).lower() == "video_sprite" else (m.group(1) if m else "python")
+    return f"{head} {tail}"[:160]
+
+
+def key_of(m):
+    return str(m.get("what") or m.get("pid"))
+
+
+# ---- the user's order (the page's buttons) ----
+
+def load_order():
+    """{"jobs": [...], "matte": [...], "cut": [...], "held": [keys]}: "jobs" is THE line (the user, 12:25 PM: "eu quero controle total
+    de toda a fila"): every job in his order; each matte and cut takes its turn by its job's place."""
+    o = _read(ORDER, {})
+    out = {lane: [e for e in o.get(lane, []) if isinstance(e, dict) and e.get("key")] for lane in LANES + ("jobs",)}
+    # a job's key is its command line without the blanks at its ends: the same script started again by a queue (PowerShell's `&`
+    # writes no trailing blank) keeps its place in his line, not a new one at the end (the user, 2026-12-09 1:3x AM: "quero mandar o
+    # vossex para o topo de fila mas ele está travado como último": vossex-next.ps1's vossex.py would have come in last)
+    seen = set()
+    jobs = []
+    for e in out["jobs"]:
+        e["key"] = str(e["key"]).strip()
+        if e["key"] not in seen:
+            seen.add(e["key"])
+            jobs.append(e)
+    out["jobs"] = jobs
+    out["held"] = [k.strip() for k in o.get("held", []) if isinstance(k, str)]
+    return out
+
+
+def hold(key, on):
+    """The page's Hold / Release: a held job is paused whole (every process of it) until he releases it."""
+    with _lock:
+        o = load_order()
+        held = [k for k in o["held"] if k != key] + ([key] if on else [])
+        o["held"] = held
+        _write(ORDER, o)
+        log(f"the user {'held' if on else 'released'} '{key}'")
+        if _g is not None:
+            _g.apply_hold(key, on)      # at once, not on the next round (the user, 2026-12-07: "não tão travados")
+        return held
+
+
+def go_now(keys):
+    """The page's play (the user, 2026-12-07 10:00 AM: "clicando play e nada acontecer"): the job runs NOW: released, put first in
+    the line, and in each line where it has a run that run takes the turn at once; the run that had it waits, paused where it is
+    (nothing lost), and takes the turn back after it. The other line keeps running."""
+    keys = [k for k in keys if isinstance(k, str)]
+    with _lock:
+        o = load_order()
+        o["held"] = [k for k in o["held"] if k not in keys]
+        mine = [e for k in keys for e in o["jobs"] if e["key"] == k]
+        o["jobs"] = mine + [e for e in o["jobs"] if e["key"] not in keys]
+        _write(ORDER, o)
+        log(f"the user pressed play: runs now, first in the line: {[k[-60:] for k in keys]}")
+        if _g is not None:
+            for k in keys:
+                _g.apply_hold(k, False)
+            _g.now = {"keys": set(keys), "at": time.time(), "lanes": set()}
+        return [e["key"] for e in o["jobs"]]
+
+
+def set_order(shown, moved=()):
+    """A card dragged in the line (the user, 12-07 2:43 PM: "essa fila fica bugando toda vez mudo alguma ordem"): the line is now
+    exactly what he sees after the drop. Before, the card was placed next to one script of the target card, but a card is a
+    character's whole job with its scripts scattered in the line, and the working cards always show on top whatever their place,
+    so the dropped card landed elsewhere and jumped on the next redraw. shown = every card's scripts, top to bottom, as the page
+    shows them; the scripts not on the page (ended, dead) keep their old order after them."""
+    shown = [k for k in shown if isinstance(k, str)]
+    with _lock:
+        o = load_order()
+        by = {e["key"]: e for e in o["jobs"]}
+        seen = set()
+        first = []
+        for k in shown:
+            if k in by and k not in seen:
+                first.append(by[k])
+                seen.add(k)
+        if not first:
+            return [e["key"] for e in o["jobs"]]
+        o["jobs"] = first + [e for e in o["jobs"] if e["key"] not in seen]
+        _write(ORDER, o)
+        log(f"the user moved {[k[-50:] for k in moved]}: the line is now as the page shows it ({len(first)} scripts)")
+        return [e["key"] for e in o["jobs"]]
+
+
+def move(lane, key, how):
+    """The page's buttons: top / up / down / bottom. Returns the new order of that line (keys)."""
+    with _lock:
+        o = load_order()
+        line = o.get(lane, [])
+        i = next((n for n, e in enumerate(line) if e["key"] == key), None)
+        if i is None:
+            return [e["key"] for e in line]
+        e = line.pop(i)
+        live = [n for n, x in enumerate(line) if x.get("live")]
+        if how.startswith("before:") or how.startswith("after:"):   # dragged onto another card: right before / after it
+            ref = how.split(":", 1)[1]
+            r = next((n for n, x in enumerate(line) if x["key"] == ref), None)
+            j = len(line) if r is None else r + (1 if how.startswith("after:") else 0)
+        elif how == "top":
+            j = 0
+        elif how == "bottom":
+            j = len(line)
+        elif how == "up":   # above the live one just before it (dead keys in between are skipped)
+            before = [n for n in live if n < i]
+            j = before[-1] if before else 0
+        else:               # down: below the live one just after it
+            after = [n for n in live if n >= i]
+            j = after[0] + 1 if after else len(line)
+        line.insert(j, e)
+        o[lane] = line
+        _write(ORDER, o)
+        log(f"the user moved {lane} '{key}' {how}: now {[x['key'][:40] for x in line if x.get('live')]}")
+        return [x["key"] for x in line]
+
+
+# ---- the saved jobs (survive a crash) ----
+
+def relaunch_lost():
+    """Start every job the PC lost again, in the order they came in, hidden; a job's pid arguments (the job it waits for) point at the
+    new copy of that job. Returns the lines it started."""
+    with _lock:
+        jobs = _read(JOBS, {})
+        lost = sorted([j for j in jobs.values() if j.get("lost")], key=lambda j: (j.get("started") or 0, j.get("pid") or 0))
+        new_pid, out = {}, []
+        for j in lost:
+            cmd = j["cmd"]
+            for old, new in new_pid.items():
+                cmd = re.sub(rf"(?<!\d){old}(?!\d)", str(new), cmd)
+            p = subprocess.Popen(cmd, cwd=ROOT, creationflags=0x08000000 | 0x00000200, close_fds=True)
+            new_pid[j["pid"]] = p.pid
+            jobs.pop(str(j["pid"]), None)
+            out.append(f"{p.pid}: {cmd}")
+            log(f"relaunched lost job (was pid {j['pid']}): pid {p.pid} {cmd}")
+            time.sleep(1.5)
+        _write(JOBS, jobs)
+        return out
+
+
+class Governor:
+    def __init__(self, list_processes):
+        self.list_processes = list_processes
+        self.cpu = {}       # pid -> [(when, processor seconds), ...]
+        self.idle = {}      # pid -> since when the first of the line did nothing
+        # line -> the pid that has the turn (keeps it until it ends). Read back from turn.json at start: a restart of the app gave
+        # the cut turn to Salazar while Vespera's cut still worked through its child (two cuts at once, 12:33 PM, the user: "TEM 3
+        # TRABALHOS RODANDO")
+        t = _read(TURN, {})
+        self.current = {lane: t.get(lane) for lane in LANES} if isinstance(t, dict) and time.time() - (t.get("at") or 0) < 300 else {}
+        self.blocked = {}   # line -> {pid: since}: had the turn, did nothing (its own script waits inside); keeps its place
+        self.held_now = {}  # job key -> True while the app keeps it paused for the user
+        self.pending_fn = None   # the server's pending_mattes(script) -> {"videos": n, ...}
+        self.pend = {}           # job key -> (when read, videos still to matte)
+        self.why_waits = {}      # pid -> the job ahead it waits for (logged once)
+        self.now = None          # the page's play: {"keys", "at", "lanes" where it already took the turn}
+        # lane -> pid of the run the user started with play: it keeps the turn (even beside a cook) until it ends; kept on disk, so a
+        # restart of the app never forgets his play (the user, 2026-12-07 10:13 PM: a restart gave the turn back to the cook)
+        self.played = {k: int(v) for k, v in (_read(PLAYED, {}) or {}).items() if str(v).isdigit()}
+        for lane, pid in self.played.items():
+            self.current[lane] = pid
+        self.state = {"turns": [], "lost": []}
+
+    def apply_hold(self, key, on):
+        """Pause / resume a job's processes right when he clicks (the round every 2 s does the same if this missed any). A release
+        resumes only what the line itself had not paused (a run waiting its turn stays paused until its turn)."""
+        pids = [p for p, k in self.state.get("jobpids", {}).items() if k == key]
+        if not pids:
+            return
+        if on:
+            _pause(pids, True)
+            self.held_now[key] = True
+            log(f"held by the user (on the click): {key}")
+        else:
+            keep = self.state.get("pausedpids", set())
+            _pause([p for p in pids if p not in keep], False)
+            self.held_now.pop(key, None)
+            log(f"released by the user (on the click): {key}")
+
+    def pending(self, key):
+        """Mattes a job still has to do (the server's pending_mattes on its script), read again at most once a minute."""
+        if not self.pending_fn:
+            return 0
+        t, n = self.pend.get(key, (0, 0))
+        if time.time() - t < 60:
+            return n
+        m = re.search(r"[A-Za-z]:\\[^\s\"]+?\.py", key)
+        try:
+            n = (self.pending_fn(m.group(0)) or {}).get("videos", 0) if m else 0
+        except Exception:
+            n = 0
+        self.pend[key] = (time.time(), n)
+        return n
+
+    def matte_job_ahead(self, m, jpos, held, live_keys, line):
+        """The first live job ahead of this run's job in the user's order that still has mattes to do and no run in the line."""
+        mine = jpos.get(m.get("_jobkey"), 1e9)
+        in_line = {x.get("_jobkey") for x in line}
+        for k in sorted([k for k in live_keys if jpos.get(k, 1e9) < mine and k not in held and k not in in_line],
+                        key=lambda k: jpos[k]):
+            if self.pending(k) > 0:
+                return k
+        return None
+
+    def marks(self):
+        out = []
+        try:
+            names = os.listdir(DIR)
+        except OSError:
+            return out
+        for n in names:
+            if not re.fullmatch(r"\d+\.json", n):
+                continue
+            p = os.path.join(DIR, n)
+            m = _read(p, None)
+            if not isinstance(m, dict):
+                continue
+            if _times(m.get("pid") or 0)[0] != m.get("created"):
+                if m.get("governor"):
+                    try:
+                        os.remove(p)
+                    except OSError:
+                        pass
+                continue
+            m["_path"] = p
+            out.append(m)
+        return out
+
+    def save(self, m):
+        _write(m.get("_path") or os.path.join(DIR, f"{m['pid']}.json"), {k: v for k, v in m.items() if not k.startswith("_")})
+
+    def step(self):
+        procs = self.list_processes()
+        now = time.time()
+        by = {p["pid"]: p for p in procs}
+        kids = {}
+        for p in procs:
+            kids.setdefault(p["ppid"], []).append(p["pid"])
+
+        def tree(pid):
+            out, todo = [], [pid]
+            while todo:
+                x = todo.pop()
+                if x in out:
+                    continue
+                out.append(x)
+                todo += kids.get(x, [])
+            return out
+
+        def ancestors(pid):
+            out, x = [], by.get(pid, {}).get("ppid")
+            while x in by and x not in out and len(out) < 8:
+                out.append(x)
+                x = by[x].get("ppid")
+            return out
+
+        def cores(pids):
+            busy = 0.0
+            for x in pids:
+                h = [s for s in self.cpu.get(x, []) if now - s[0] <= 12]
+                if len(h) >= 2 and h[-1][0] > h[0][0]:
+                    busy += (h[-1][1] - h[0][1]) / (h[-1][0] - h[0][0])
+            return busy
+
+        py = [p for p in procs if p["name"].lower() == "python.exe" and p.get("cmd") and not NEVER.search(p["cmd"])]
+        for p in py:
+            if p.get("cpu") is not None:
+                h = self.cpu.setdefault(p["pid"], [])
+                h.append((now, p["cpu"]))
+                del h[:-10]
+        for pid in [k for k in self.cpu if k not in by]:
+            self.cpu.pop(pid, None)
+
+        # 4. every queue job saved (the top script of each job; a cmd.exe wrapper kept with its own line, for its "> out")
+        with _lock:
+            jobs = _read(JOBS, {})
+            boot = _boot()
+            for j in jobs.values():
+                if not j.get("lost") and (j.get("seen") or 0) < boot - 5:
+                    j["lost"] = True        # alive when the PC went down
+            roots = [p for p in py if JOB.search(p["cmd"]) and not HEAVY.search(p["cmd"])
+                     and not any(JOB.search(by[a].get("cmd") or "") for a in ancestors(p["pid"])
+                                 if a in by and (by[a].get("name") or "").lower() != "cmd.exe")]   # its own cmd wrapper is no job above it
+            live_jobs = []      # (key, pid of its top process, every pid of it, started)
+            for p in roots:
+                wrap = by.get(p["ppid"])
+                cmd = wrap["cmd"] if wrap and wrap["name"].lower() == "cmd.exe" and JOB.search(wrap.get("cmd") or "") else p["cmd"]
+                pid = wrap["pid"] if cmd is not p["cmd"] else p["pid"]
+                cmd = (cmd or "").strip()       # the key without the blanks at its ends (load_order)
+                j = jobs.setdefault(str(pid), {"pid": pid, "cmd": cmd, "started": p.get("start") or now})
+                j["seen"], j["lost"] = now, False
+                live_jobs.append((cmd, pid, tree(pid), p.get("start") or now))
+            for k in [k for k, j in jobs.items() if not j.get("lost") and int(k) not in by]:
+                j = jobs.pop(k)             # ended while the PC ran: kept with how long it ran, for the line's rough end time
+                try:
+                    with open(ENDED, "a", encoding="utf-8") as f:
+                        f.write(json.dumps({"cmd": j.get("cmd"), "started": j.get("started"), "ended": now}) + "\n")
+                except OSError:
+                    pass
+            _write(JOBS, jobs)
+        self.state["lost"] = sorted([j for j in jobs.values() if j.get("lost")], key=lambda j: j.get("started") or 0)
+
+        # 1. every heavy run in a line
+        heavy = {p["pid"] for p in py if HEAVY.search(p["cmd"])}
+        tops = [p for p in py if p["pid"] in heavy and not any(a in heavy for a in ancestors(p["pid"]))]
+        under = {x for t in tops for x in tree(t["pid"])}
+        above = {a for h in heavy for a in ancestors(h)}
+        hot = []
+        for p in py:
+            if p["pid"] in heavy or p["pid"] in under or p["pid"] in above or JOB.search(p["cmd"]):
+                continue
+            h = [s for s in self.cpu.get(p["pid"], []) if now - s[0] <= HOT_SECONDS + 6]
+            if len(h) >= 3 and h[-1][0] - h[0][0] >= HOT_SECONDS and (h[-1][1] - h[0][1]) / (h[-1][0] - h[0][0]) >= HOT_CORES:
+                if not any(a in [x["pid"] for x in hot] for a in ancestors(p["pid"])):
+                    hot.append(p)
+        marks = self.marks()
+        marked = {m["pid"] for m in marks}
+        cooking = any(p["name"].lower() == "cooker.exe" for p in procs)
+        for t in tops + hot:
+            if any(x in marked for x in tree(t["pid"])):
+                continue
+            if any(a in marked for a in ancestors(t["pid"])):
+                continue        # started by a run that holds its turn (the cook's own steps, a cut's Cinemática copy): inside that turn
+            created, _ = _times(t["pid"])
+            if created is None:
+                continue
+            # "young": caught in its first seconds, before any work (the only kind the app may hold: "NÃO VAI PARAR NADA NO MEIO")
+            m = {"pid": t["pid"], "created": created, "arrived": now, "kind": "cut" if re.search(r"video_sprite\.py", t["cmd"], re.I) else "matte",
+                 "what": _short(t["cmd"]), "governor": True, "paused": False, "young": now - (t.get("start") or 0) < 20,
+                 "_path": os.path.join(DIR, f"{t['pid']}.json")}
+            self.save(m)
+            marks.append(m)
+            marked.add(m["pid"])
+            log(f"came in outside the line: {m['kind']} pid {m['pid']} ({m['what']})")
+        tree_of = {m["pid"]: tree(m["pid"]) for m in marks}
+        self.state["pausedpids"] = {x for m in marks if m.get("paused") for x in tree_of[m["pid"]]}
+        # a run the app held whose own child has since taken its place in the line itself (the venv launcher of hair_hr_matte.py and
+        # the real python under it): one job, one place; the app lets go of the launcher so the child waits its turn by itself
+        own = {m["pid"] for m in marks if not m.get("governor")}
+        for m in [m for m in marks if m.get("governor") and any(x in own for x in tree_of[m["pid"]] if x != m["pid"])]:
+            if m.get("paused"):
+                _pause(tree_of[m["pid"]], False)
+            try:
+                os.remove(m["_path"])
+            except OSError:
+                pass
+            marks.remove(m)
+            log(f"pid {m['pid']}: its child took its own place in the line, one place for the job ({m['what']})")
+        # the job each run belongs to (shown on the page)
+        for m in marks:
+            owner = next((by[a]["cmd"] for a in reversed(ancestors(m["pid"])) if a in by and JOB.search(by[a].get("cmd") or "")), "")
+            mm = JOB.search(owner)
+            m["_job"] = os.path.basename(mm.group(0)) if mm else ""
+
+        # 2. THE LINE IS THE USER'S, JOB BY JOB ("eu quero controle total de toda a fila"): every job (a queue script, or a heavy run
+        # no queue script started) has a place in order.json "jobs"; new ones at the end in the order they started; his buttons move
+        # them; each matte and cut takes its turn by its job's place; a job he holds is paused whole
+        job_of = {}
+        for key, jpid, pids_, started in live_jobs:
+            for x in pids_:
+                job_of[x] = key
+        for m in marks:
+            m["_jobkey"] = job_of.get(m["pid"]) or f"run: {key_of(m)}"
+        with _lock:
+            order = load_order()
+            entries = order["jobs"]
+            keys = [e["key"] for e in entries]
+            cands = [(started, key) for key, _, _, started in live_jobs] + \
+                    [(m.get("arrived") or now, m["_jobkey"]) for m in marks if m["_jobkey"].startswith("run: ")]
+            for _, key in sorted(cands):
+                if key not in keys:
+                    entries.append({"key": key})
+                    keys.append(key)
+            live = {k for _, k in cands}
+            for e in entries:
+                e["live"] = e["key"] in live
+                if e["live"]:
+                    e["seen"] = now
+            order["jobs"] = [e for e in entries if e.get("live") or now - (e.get("seen") or now) < 12 * 3600]
+            jpos = {e["key"]: n for n, e in enumerate(order["jobs"])}
+            live_keys = {j[0] for j in live_jobs}
+            held = set(order["held"])
+            # the held jobs: every process of them paused; released ones resumed
+            for key, jpid, pids_, _ in live_jobs:
+                was = self.held_now.get(key)
+                if key in held and not was:
+                    _pause(pids_, True)
+                    self.held_now[key] = True
+                    log(f"held by the user: {key}")
+                elif key not in held and was:
+                    _pause([x for x in pids_ if x not in self.state.get("pausedpids", set())], False)   # the line's own waits stay
+                    self.held_now.pop(key, None)
+                    log(f"released by the user: {key}")
+            for key in [k for k in self.held_now if k not in {j[0] for j in live_jobs}]:
+                self.held_now.pop(key, None)
+            self.state["jobpids"] = {x: key for key, jpid, pids_, _ in live_jobs for x in pids_}
+            # a run no queue script started is a job of its own ("run: ..."): its card gets that key too, so he can drag it, pause it
+            # and play it like any other (the user, 2026-12-07: "os novos itens da fila ficam travados no final e não me permite mover")
+            for m in marks:
+                if m["_jobkey"].startswith("run: "):
+                    for x in tree_of.get(m["pid"]) or [m["pid"]]:
+                        self.state["jobpids"].setdefault(x, m["_jobkey"])
+                    for a in ancestors(m["pid"]):       # its launcher (the venv python above hair_hr_matte.py): the same card
+                        if a not in by or JOB.search(by[a].get("cmd") or "") or not re.search(r"python", by[a].get("name") or "", re.I):
+                            break
+                        self.state["jobpids"].setdefault(a, m["_jobkey"])
+            self.state["jobpos"] = jpos
+            self.state["held"] = sorted(held)
+            self.state["jobs"] = []
+            runs_of = {}
+            for m in marks:
+                runs_of.setdefault(m["_jobkey"], []).append(m)
+            for e in order["jobs"]:
+                if not e.get("live"):
+                    continue
+                self.state["jobs"].append({"key": e["key"], "held": e["key"] in held,
+                                           "runs": [{"what": m.get("what"), "kind": m.get("kind") or kind_of(m.get("what"))}
+                                                    for m in runs_of.get(e["key"], [])]})
+            turns = {}
+            for lane in LANES:
+                line_marks = [m for m in marks if (m.get("kind") or kind_of(m.get("what"))) == lane]
+                entries = order[lane]
+                keys = [e["key"] for e in entries]
+                for m in sorted(line_marks, key=lambda m: (m.get("arrived") or 0, m["pid"])):
+                    if key_of(m) not in keys:
+                        entries.append({"key": key_of(m)})
+                        keys.append(key_of(m))
+                live = {key_of(m) for m in line_marks}
+                for e in entries:
+                    e["live"] = e["key"] in live
+                    if e["live"]:
+                        e["seen"] = now
+                order[lane] = [e for e in entries if e.get("live") or now - (e.get("seen") or now) < 12 * 3600]
+                pos = {e["key"]: n for n, e in enumerate(order[lane])}
+                line_marks = [m for m in line_marks if m["_jobkey"] not in held]    # a held job's runs wait for his release
+                line = sorted(line_marks, key=lambda m: (jpos.get(m["_jobkey"], 1e9), pos.get(key_of(m), 1e9),
+                                                          m.get("arrived") or 0, m["pid"]))
+                # 3. the turn: strictly the first of the user's order (the user: "FILA É FILA NÃO TEM ESSA DE PASSAR NA FRENTE NÃO TEM
+                # ESSA DE FICAR ESPERANDO UM TEMPO LIVRE É FILA"): nobody is passed over; the page shows when the first does nothing
+                # NOTHING STOPS IN THE MIDDLE (the user, 12:10 PM: "NÃO VAI PARAR NADA NO MEIO"): the run working now keeps the
+                # turn until it ends; the user's order decides who starts after it
+                # ... and the line NEVER STANDS STILL (the user, 12:15 PM: "UM matte and um cut always all the time never stop"): a
+                # run given the turn that does nothing for 30 s is blocked by its own script (an old wait inside it); it keeps its place
+                # at the top, is held, and the next one in the user's order works; the blocked one gets the turn back each time the
+                # line frees
+                blocked = self.blocked.setdefault(lane, {})
+                pids = {m["pid"] for m in line}
+                for b in [b for b in blocked if b not in pids]:
+                    blocked.pop(b)
+                working = [m for m in line if not m.get("paused") and cores(tree_of[m["pid"]]) > 0.3]
+                cur = self.current.get(lane)
+                if cur is not None and cur not in pids:
+                    blocked.clear()     # the one with the turn ended: the line is free, everyone tried again from the top, in order
+                    cur = None
+                if cur is not None:
+                    if cur in [m["pid"] for m in working]:
+                        self.idle.pop(cur, None)
+                    elif cur == self.played.get(lane):
+                        self.idle.pop(cur, None)     # what the user started with play is never set aside ("quando eu estou mandando rodar")
+                    elif now - self.idle.setdefault(cur, now) >= 30 and len(line) > 1:
+                        blocked[cur] = now
+                        self.idle.pop(cur, None)
+                        bm = next(m for m in line if m["pid"] == cur)
+                        if not bm.get("paused"):
+                            _pause(tree_of[cur], True)
+                            bm["paused"] = True
+                            self.save(bm)
+                        log(f"{lane} pid {cur} had the turn and did nothing for 30 s (its own script waits inside): it keeps its "
+                            f"place, the next one works ({bm['what']})")
+                        cur = None
+                # THE COOK IS NEVER HELD (the user, 2026-12-05 2:00 PM: "você não vai bloquear o cook, ele ativa só quando eu peço, eu
+                # pedi agora"): a run that says it is a cook ("cook ..." in heavy_turn.enter) gets the turn at once; while it waits or
+                # cooks no new matte or cut starts; what already works finishes (nothing stops in the middle)
+                # ... and the CUTS KEEP GOING beside the cook (the user, 2026-12-07 10:00 AM: "eu cliquei para iniciar um cut e tudo que
+                # estava rodando parou, nada a ver isso"): the cook takes the matte line only; a cut of a unit the cook is packing waits
+                cooks = [m for m in marks if str(m.get("what") or "").lower().startswith("cook")]
+                cook_units = []
+                # ... but what the user starts with play runs (the user, 2026-12-07: "você nao vai travar processos quando eu estou
+                # mandando rodar", "eu quero controlar essa porra sim"): a run of a played job takes the matte line beside the cook
+                # until it ends
+                nw = self.now
+                if lane in self.played and self.played.get(lane) not in pids:
+                    self.played.pop(lane, None)
+                    _write(PLAYED, self.played)
+                played = self.played.get(lane) or (nw and now - nw["at"] < 600 and lane not in nw["lanes"] and
+                                                   any(m["_jobkey"] in nw["keys"] for m in line))
+                if cooks:
+                    ck = cooks[0]
+                    if lane == "matte" and played:
+                        if self.current.get("cook") != ck["pid"]:
+                            self.current["cook"] = ck["pid"]
+                        if ck.get("paused"):
+                            _pause(tree_of.get(ck["pid"]) or [ck["pid"]], False)
+                            ck["paused"] = False
+                            self.save(ck)
+                    elif lane == "matte":
+                        if ck.get("paused"):
+                            _pause(tree_of.get(ck["pid"]) or [ck["pid"]], False)
+                            ck["paused"] = False
+                            self.save(ck)
+                        if self.current.get("cook") != ck["pid"]:
+                            log(f"a cook asked by the user goes now, ahead of the line: pid {ck['pid']} ({ck.get('what')})")
+                        self.current["cook"] = ck["pid"]
+                        turns[lane] = ck["pid"]
+                        self.current[lane] = cur if cur in [m["pid"] for m in working] else None
+                        self.state.setdefault("lines", {})[lane] = []
+                        continue
+                    label = re.sub(r"^cook[^:]*:", "", str(ck.get("what") or ""), flags=re.I)
+                    cook_units = [u for u in (re.sub(r"[^a-z0-9]+", "-", x.strip().lower()).strip("-") for x in label.split(",")) if u]
+                else:
+                    self.current.pop("cook", None)
+                # the page's play: that job's run takes this line's turn now; whatever had it waits paused where it is
+                nw = self.now
+                if nw and now - nw["at"] < 600 and lane not in nw["lanes"]:
+                    pick = next((m for m in line if m["_jobkey"] in nw["keys"]), None)
+                    if pick is not None:
+                        nw["lanes"].add(lane)
+                        for m in line:
+                            if m is not pick and not m.get("paused") and (m["pid"] == cur or m in working):
+                                _pause(tree_of[m["pid"]], True)
+                                m["paused"] = True
+                                self.save(m)
+                                log(f"play: {lane} pid {m['pid']} waits, paused where it is, for the one he started ({m['what']})")
+                        cur = pick["pid"]
+                        self.played[lane] = cur
+                        _write(PLAYED, self.played)
+                        blocked.pop(cur, None)
+                        self.idle.pop(cur, None)
+                        working = [m for m in working if m is pick]
+                        log(f"play: {lane} pid {cur} runs now ({pick['what']})")
+                if cur is not None:
+                    head = next(m for m in line if m["pid"] == cur)
+                elif working:
+                    head = working[0]           # already working: it finishes ("NÃO VAI PARAR NADA NO MEIO")
+                elif line and not (cooking and lane == "matte"):
+                    free = [m for m in line if m["pid"] not in blocked]
+                    if not free:
+                        blocked.clear()
+                        free = line
+                    if cooking and lane == "cut":    # beside a cook: never a cut of a unit the cook is packing
+                        free = [m for m in free if not any(u in str(m.get("what") or "").lower().replace("\\", "/") for u in cook_units)]
+                    # FILA É FILA for whole jobs (the user, 6:10 PM: "undead huntsman ainda conseguiu passar na frente da fila, faz esse
+                    # negócio funcionar direito"): a matte never starts while a job ahead of it in his order still has mattes to do
+                    # and no run of its own in the line yet (New Moves waiting for its own pids); a job whose run is in the line but
+                    # waits inside itself (blocked) does not hold the others
+                    if lane == "matte":
+                        allowed = []
+                        for m in free:
+                            k = self.matte_job_ahead(m, jpos, held, live_keys, line)
+                            if k:
+                                if self.why_waits.get(m["pid"]) != k:
+                                    self.why_waits[m["pid"]] = k
+                                    log(f"matte pid {m['pid']} waits: '{k[-70:]}' is ahead of it in the user's order and still has "
+                                        f"mattes to do ({m['what']})")
+                                continue
+                            allowed.append(m)
+                        free = allowed
+                    head = free[0] if free else None
+                else:
+                    head = None
+                self.current[lane] = head["pid"] if head else None
+                turns[lane] = head["pid"] if head else None
+                for m in line:
+                    t = tree_of[m["pid"]]
+                    if head is not None and m is head:
+                        if m.get("paused"):
+                            _pause(t, False)
+                            m["paused"] = False
+                            self.save(m)
+                            log(f"its turn: {lane} pid {m['pid']} resumed ({m['what']})")
+                    elif not m.get("paused") and m.get("governor") and m.get("young") and cores(t) < 2:
+                        _pause(t, True)
+                        m["paused"] = True
+                        self.save(m)
+                        log(f"paused: {lane} pid {m['pid']} is not first in the line ({m['what']})")
+                self.state.setdefault("lines", {})[lane] = [
+                    {"key": key_of(m), "pid": m["pid"], "what": m.get("what"), "job": m.get("_job"), "arrived": m.get("arrived"),
+                     "turn": head is not None and m is head, "paused": bool(m.get("paused")),
+                     "idleSince": self.idle.get(m["pid"]) if head is not None and m is head else None,
+                     "blocked": m["pid"] in blocked,
+                     "outside": bool(m.get("governor"))} for m in line]
+                self.state["cooking"] = cooking
+            _write(ORDER, order)
+            # the cook's own go (the user, 2026-12-08 1:16 AM pressed Cook while Neera's played matte had the matte turn: the cook sat
+            # "waiting for the heavy turn"): a cook never waits, and what he played keeps running beside it
+            _write(TURN, {"matte": turns.get("matte"), "cut": turns.get("cut"), "cook": self.current.get("cook"), "at": now,
+                          "cooking": cooking})
+
+    def run(self):
+        log("governor started: the user's order, one matte and one cut at a time, every job saved")
+        while True:
+            try:
+                self.step()
+            except Exception as e:  # never let the page die with it
+                log(f"error: {e!r}")
+            time.sleep(2)
+
+
+_g = None
+
+
+def start(list_processes, pending_fn=None):
+    global _g
+    _g = Governor(list_processes)
+    _g.pending_fn = pending_fn
+    threading.Thread(target=_g.run, daemon=True).start()
+    return _g
+
+
+def state():
+    return _g.state if _g else {"lines": {}, "lost": []}

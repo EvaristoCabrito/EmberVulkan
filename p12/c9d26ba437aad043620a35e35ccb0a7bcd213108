@@ -1,0 +1,213 @@
+[info] mounted build/sprites/battle.pak (8473 assets)
+[info] mounted build/meshes/props-v52.pak (943 assets)
+[info] mounted build/meshes\architecture.pak (33 assets)
+[info] mounted build/meshes\effects.pak (5 assets)
+[info] mounted build/ground/ground-v93-restored-missing-terrain.pak (431 assets)
+[info] GPU: NVIDIA GeForce RTX 3060 (Vulkan 1.4.341, driver 0x98960000)
+[info] transfer queue: dedicated (family 1)
+[info] pipeline cache: 14996798 bytes restored for this GPU/driver
+[info] bindless: 65536 textures, 16384 storage images, 256 samplers, 4096 storage buffers
+[info] bindless: creating descriptor set layout
+[info] bindless: descriptor set layout ready
+[info] bindless: creating descriptor pool
+[info] bindless: descriptor pool ready
+[info] bindless: allocating descriptor set
+[info] bindless: descriptor set ready
+[info] bindless: creating pipeline layout
+[info] bindless: ready
+[info] startup: GPU timer ready
+[info] startup: renderer resources begin
+[info] startup: renderer frame buffers ready
+[info] pipeline compute: volumetrics_v1.CSInject creating
+[info] pipeline compute: volumetrics_v1.CSInject ready in 12 ms
+[info] pipeline compute: volumetrics_v1.CSIntegrate creating
+[info] pipeline compute: volumetrics_v1.CSIntegrate ready in 2 ms
+[info] pipeline compute: volumetrics_clouds006.CSMaterial creating
+[info] pipeline compute: volumetrics_clouds006.CSMaterial ready in 11 ms
+[info] pipeline compute: volumetrics_clouds006.CSInject creating
+[info] pipeline compute: volumetrics_clouds006.CSInject ready in 7 ms
+[info] pipeline compute: volumetrics_clouds006.CSIntegrate creating
+[info] pipeline compute: volumetrics_clouds006.CSIntegrate ready in 0 ms
+[info] startup: renderer volumetrics ready
+[info] startup: arcane texture kit 512x512 on the GPU, 10 sizes
+[info] startup: renderer images and buffers ready
+[info] startup: renderer targets ready
+[info] pipeline graphics: triangle.VSMain + triangle.PSMain creating
+[info] pipeline graphics: triangle.VSMain + triangle.PSMain ready in 1 ms
+[info] pipeline graphics: tonemap.VSMain + tonemap.PSMain creating
+[info] pipeline graphics: tonemap.VSMain + tonemap.PSMain ready in 2 ms
+[info] pipeline graphics: ground.VSMain + ground.PSMain creating
+[info] pipeline graphics: ground.VSMain + ground.PSMain ready in 1 ms
+[info] pipeline graphics: terrain.VSMain + terrain.PSMain creating
+[info] pipeline graphics: terrain.VSMain + terrain.PSMain ready in 38 ms
+[info] pipeline graphics: terrain.VSShadow + terrain.PSShadow creating
+[info] pipeline graphics: terrain.VSShadow + terrain.PSShadow ready in 4 ms
+[info] pipeline graphics: water.VSMain + water.PSMain creating
+[info] pipeline graphics: water.VSMain + water.PSMain ready in 121 ms
+[info] pipeline graphics: sprites.VSMain + sprites.PSMain creating
+[info] pipeline graphics: sprites.VSMain + sprites.PSMain ready in 24 ms
+[info] pipeline graphics: sprites.VSMain + sprites.PSDepth creating
+[info] pipeline graphics: sprites.VSMain + sprites.PSDepth ready in 6 ms
+[info] pipeline graphics: sprites_standing.VSMain + sprites_standing.PSDepth creating
+[info] pipeline graphics: sprites_standing.VSMain + sprites_standing.PSDepth ready in 5 ms
+[info] pipeline graphics: sprites_standing.VSMain + sprites_standing.PSMain creating
+[info] pipeline graphics: sprites_standing.VSMain + sprites_standing.PSMain ready in 19 ms
+[info] pipeline graphics: effects.VSMain + effects.PSMain creating
+[info] pipeline graphics: effects.VSMain + effects.PSMain ready in 15 ms
+[info] pipeline graphics: vfx.VSMain + vfx.PSMain creating
+[info] pipeline graphics: vfx.VSMain + vfx.PSMain ready in 162 ms
+[info] pipeline graphics: vfx.VSMain + vfx.PSMain creating
+[info] pipeline graphics: vfx.VSMain + vfx.PSMain ready in 1 ms
+[info] pipeline graphics: vfx.VSMain + vfx.PSMain creating
+[info] pipeline graphics: vfx.VSMain + vfx.PSMain ready in 139 ms
+[info] startup: renderer graphics pipelines ready
+[info] pipeline compute: cull.CSInstancesEarly creating
+[info] pipeline compute: cull.CSInstancesEarly ready in 3 ms
+[info] pipeline compute: cull.CSInstancesLate creating
+[info] pipeline compute: cull.CSInstancesLate ready in 3 ms
+[info] pipeline compute: hiz.CSDownsample creating
+[info] pipeline compute: hiz.CSDownsample ready in 1 ms
+[info] pipeline compute: bloom.CSDown creating
+[info] pipeline compute: bloom.CSDown ready in 4 ms
+[info] pipeline compute: bloom.CSUp creating
+[info] pipeline compute: bloom.CSUp ready in 1 ms
+[info] pipeline compute: cull.CSPrepare creating
+[info] pipeline compute: cull.CSPrepare ready in 2 ms
+[info] pipeline compute: cull.CSTraverse creating
+[info] pipeline compute: cull.CSTraverse ready in 2 ms
+[info] pipeline compute: cull.CSPrepareDraw creating
+[info] pipeline compute: cull.CSPrepareDraw ready in 2 ms
+[info] pipeline compute: resolve.CSResolve creating
+[info] pipeline compute: resolve.CSResolve ready in 194 ms
+[info] pipeline compute: resolve_panorama.CSResolve creating
+[info] pipeline compute: resolve_panorama.CSResolve ready in 210 ms
+[info] pipeline compute: lights.CSClusters creating
+[info] pipeline compute: lights.CSClusters ready in 3 ms
+[info] pipeline compute: volume.CSInject creating
+[info] pipeline compute: volume.CSInject ready in 4 ms
+[info] pipeline compute: atmosphere.CSTransmittance creating
+[info] pipeline compute: atmosphere.CSTransmittance ready in 1 ms
+[info] pipeline compute: atmosphere.CSMultiScattering creating
+[info] pipeline compute: atmosphere.CSMultiScattering ready in 1 ms
+[info] pipeline compute: atmosphere.CSSkyView creating
+[info] pipeline compute: atmosphere.CSSkyView ready in 2 ms
+[info] pipeline compute: atmosphere.CSAerial creating
+[info] pipeline compute: atmosphere.CSAerial ready in 2 ms
+[info] pipeline compute: atmosphere.CSAmbient creating
+[info] pipeline compute: atmosphere.CSAmbient ready in 3 ms
+[info] pipeline compute: skyreflect.CSBase creating
+[info] pipeline compute: skyreflect.CSBase ready in 31 ms
+[info] pipeline compute: skyreflect.CSFilter creating
+[info] pipeline compute: skyreflect.CSFilter ready in 4 ms
+[info] pipeline compute: skyreflect.CSCloudShadow creating
+[info] pipeline compute: skyreflect.CSCloudShadow ready in 8 ms
+[info] pipeline compute: cloudsvol.CSNoiseBase creating
+[info] pipeline compute: cloudsvol.CSNoiseBase ready in 34 ms
+[info] pipeline compute: cloudsvol.CSNoiseDetail creating
+[info] pipeline compute: cloudsvol.CSNoiseDetail ready in 34 ms
+[info] pipeline compute: cloudsvol.CSMarch creating
+[info] pipeline compute: cloudsvol.CSMarch ready in 17 ms
+[info] pipeline compute: sunglare.CSGlare creating
+[info] pipeline compute: sunglare.CSGlare ready in 4 ms
+[info] pipeline compute: probes.CSRelight creating
+[info] pipeline compute: probes.CSRelight ready in 23 ms
+[info] pipeline compute: volume.CSIntegrate creating
+[info] pipeline compute: volume.CSIntegrate ready in 3 ms
+[info] pipeline compute: fog_look001.CSMarch creating
+[info] pipeline compute: fog_look001.CSMarch ready in 13 ms
+[info] pipeline compute: fog_look001.CSComposite creating
+[info] pipeline compute: fog_look001.CSComposite ready in 4 ms
+[info] pipeline compute: fog_look002.CSMarch creating
+[info] pipeline compute: fog_look002.CSMarch ready in 7 ms
+[info] pipeline compute: fog_look002.CSComposite creating
+[info] pipeline compute: fog_look002.CSComposite ready in 3 ms
+[info] pipeline compute: fog_look003.CSMarch creating
+[info] pipeline compute: fog_look003.CSMarch ready in 5 ms
+[info] pipeline compute: fog_look003.CSComposite creating
+[info] pipeline compute: fog_look003.CSComposite ready in 0 ms
+[info] pipeline compute: fog_look004.CSMarch creating
+[info] pipeline compute: fog_look004.CSMarch ready in 9 ms
+[info] pipeline compute: fog_look004.CSComposite creating
+[info] pipeline compute: fog_look004.CSComposite ready in 4 ms
+[info] pipeline compute: fog_look005.CSMarch creating
+[info] pipeline compute: fog_look005.CSMarch ready in 6 ms
+[info] pipeline compute: fog_look005.CSComposite creating
+[info] pipeline compute: fog_look005.CSComposite ready in 3 ms
+[info] pipeline compute: fog_look006.CSMarch creating
+[info] pipeline compute: fog_look006.CSMarch ready in 6 ms
+[info] pipeline compute: fog_look006.CSComposite creating
+[info] pipeline compute: fog_look006.CSComposite ready in 3 ms
+[info] pipeline compute: fog_look007.CSMarch creating
+[info] pipeline compute: fog_look007.CSMarch ready in 0 ms
+[info] pipeline compute: fog_look007.CSComposite creating
+[info] pipeline compute: fog_look007.CSComposite ready in 0 ms
+[info] pipeline compute: fog_look008.CSMarch creating
+[info] pipeline compute: fog_look008.CSMarch ready in 6 ms
+[info] pipeline compute: fog_look008.CSComposite creating
+[info] pipeline compute: fog_look008.CSComposite ready in 3 ms
+[info] pipeline compute: fog_look009.CSMarch creating
+[info] pipeline compute: fog_look009.CSMarch ready in 5 ms
+[info] pipeline compute: fog_look009.CSComposite creating
+[info] pipeline compute: fog_look009.CSComposite ready in 0 ms
+[info] pipeline compute: fog_look011.CSMarch creating
+[info] pipeline compute: fog_look011.CSMarch ready in 8 ms
+[info] pipeline compute: fog_look011.CSComposite creating
+[info] pipeline compute: fog_look011.CSComposite ready in 0 ms
+[info] pipeline compute: fog_look010.CSMarch creating
+[info] pipeline compute: fog_look010.CSMarch ready in 6 ms
+[info] pipeline compute: fog_look010.CSComposite creating
+[info] pipeline compute: fog_look010.CSComposite ready in 3 ms
+[info] startup: renderer compute pipelines ready
+[info] pipeline graphics: meshlet.MSMain + meshlet.PSMain creating
+[info] pipeline graphics: meshlet.MSMain + meshlet.PSMain ready in 15 ms
+[info] pipeline graphics: meshlet.MSMain + meshlet.PSShadow creating
+[info] pipeline graphics: meshlet.MSMain + meshlet.PSShadow ready in 7 ms
+[info] pipeline graphics: sprites.VSShadow + sprites.PSShadow creating
+[info] pipeline graphics: sprites.VSShadow + sprites.PSShadow ready in 4 ms
+[info] startup: renderer ready
+[info] campaign: save bank work/terrain-repair-20261203/wisp-forest-2-briefing-bank.json (1 of 6 slots used)
+[info] overworld: 490 cells, 18 locations, 31 missions
+[info] overworld: 13 road encounters field undead
+[info] inn: 153 weapons, 292 gear, 7 potions
+[info] underworld: 170 cells, 1 locations, start (5,1)
+[info] pipeline graphics: worldmap.VSMain + worldmap.PSMain creating
+[info] pipeline graphics: worldmap.VSMain + worldmap.PSMain ready in 18 ms
+[info] worldmap: world-map-v05.jpg 4096x4096 on the GPU (64.0 MB)
+[info] worldmap: night-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: dawn-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: day-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: day-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: dusk-v02.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: night-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: surface-wisps-v01.png 2048x2048 on the GPU (16.0 MB)
+[info] worldmap: surface-height-v01.png 2048x2048 on the GPU (16.0 MB)
+[info] worldmap: surface-water-v01.png 2048x2048 on the GPU (16.0 MB)
+[info] worldmap: surface-mist-v01.png 2048x2048 on the GPU (16.0 MB)
+[info] worldmap look: 6 LUTs, lights on, height on, water on, mist on
+[info] worldmap: underworld-atlas-v03.png 4220x5964 on the GPU (96.0 MB)
+[info] worldmap: underworld-bloom-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: underworld-dormant-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: underworld-dormant-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: underworld-awakening-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: underworld-bloom-v01.png 1024x32 on the GPU (0.1 MB)
+[info] worldmap: light mask underworld-fungal-v01.png 2110x2982 + glow 527x745 (radius 10) on the GPU
+[info] worldmap: underworld-plants-v01.png 2110x2982 on the GPU (24.0 MB)
+[info] worldmap: underworld-water-v01.png 2110x2982 on the GPU (24.0 MB)
+[info] worldmap: underworld-spores-v01.png 2110x2982 on the GPU (24.0 MB)
+[info] worldmap: underworld-windows-v01.png 2110x2982 on the GPU (24.0 MB)
+[info] worldmap: light mask underworld-ember-v01.png 2110x2982 + glow 527x745 (radius 10) on the GPU
+[info] worldmap: underworld-heat-v01.png 2110x2982 on the GPU (24.0 MB)
+[info] underworld look: 5 LUTs, fungal on, plants on, water on, spores on, windows on, ember on, heat on
+[info] worldmap: light + fog on / on (396.6 MB of textures)
+[warn] slow frame: 2605.4 ms busy = assets 0.1, stage 2577.4, ui 20.6, render 7.4 (record 6.9, submit 0.4, present 0.0; waits 0.1 not counted)
+[info] sprites: roster lists 2824 clips
+[info] sprites: 2824 clips measured in 12.8 ms (largest full clip 588.8 MB)
+[warn] slow frame: 87.9 ms busy = assets 0.5, stage 83.5, ui 0.5, render 3.6 (record 2.9, submit 0.3, present 0.0; waits 0.2 not counted)
+[warn] slow frame: 83.8 ms busy = assets 1.2, stage 80.5, ui 0.7, render 1.7 (record 1.1, submit 0.2, present 0.0; waits 0.2 not counted)
+[warn] slow frame: 100.3 ms busy = assets 0.3, stage 96.3, ui 0.6, render 3.3 (record 2.7, submit 0.2, present 0.0; waits 0.2 not counted)
+[info] captured 1280x720 -> work/terrain-repair-20261203/wisp2-briefing.png
+[info] capture GPU frame: 0.8765 ms
+[info] capture GPU scene: 0.0901 ms
+[info] capture GPU tonemap: 0.2130 ms
+[info] capture GPU ui: 0.5202 ms
+[info] pipeline cache: 14996798 bytes saved

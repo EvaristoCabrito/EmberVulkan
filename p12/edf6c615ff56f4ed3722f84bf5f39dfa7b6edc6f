@@ -1,0 +1,21 @@
+{
+ "cameraTurnStops": true,
+ "cameraType": "travelling",
+ "characterArt": "media",
+ "combatCinematicCamera": true,
+ "cutscene": 1.0,
+ "cutsceneEnabled": true,
+ "dialogueLanguage": "pt",
+ "dialogueScale": 1.0,
+ "enemyArt": "media",
+ "meshTextures": "alta",
+ "music": 1.0,
+ "muted": false,
+ "normalMaps": true,
+ "partyLight": false,
+ "sfx": 1.0,
+ "subtitleLanguage": "pt",
+ "subtitles": true,
+ "summonArt": "media",
+ "uiLanguage": "pt"
+}

@@ -1,0 +1,87 @@
+diff --git a/content/data/backdrop-fit.json b/content/data/backdrop-fit.json
+index c2f5b569..51d5ac1c 100644
+--- a/content/data/backdrop-fit.json
++++ b/content/data/backdrop-fit.json
+@@ -11,6 +11,9 @@
+     "horizonDegrees": -6.0
+   },
+   "panoramas": {
++    "cemetery-ground-deep-crypt-3": [
++      "ElysianA.png#cemetery-deep-crypt-floor3-ceiling"
++    ],
+     "aldeia": [
+       "aldeia-fogo-v01.png",
+       "aldeia-fundo2-v01.jpg",
+@@ -137,6 +140,12 @@
+     "deep-ashen-forest": [
+       "ashen-forest-panorama-user-v01-alpha.png"
+     ],
++    "deep-ashen-ravine": [
++      "deep-ashen-ravine-comparison-alpha-v04.png"
++    ],
++    "deep-ashen-root-sanctuary": [
++      "deep-ashen-root-sanctuary-comparison-alpha-v01.png"
++    ],
+     "random-backward-hunt": [
+       "re-panorama-11-v01.jpg"
+     ],
+@@ -366,6 +375,9 @@
+     "cemetery-ground-deep-crypt-1": [
+       "cemiterio-deep-vestibule-panorama-v01.png#panorama-only"
+     ],
++    "cemetery-ground-deep-crypt-4": [
++      "cemiterio-mausoleu-ancestral-panorama-v01.png#santuario-vigilia"
++    ],
+     "cemetery-ground-part-ii": [
+       "cemiterio-esquecidos-panorama-v03-alpha.png"
+     ],
+@@ -374,6 +386,22 @@
+     ]
+   },
+   "paintings": {
++    "ElysianA.png#cemetery-deep-crypt-floor3-ceiling": {
++      "horizon": 0.82,
++      "bottom": 1.0,
++      "skyTop": 0.0,
++      "degreesPerHeight": 35.0,
++      "bottomDegrees": 20.0,
++      "spanDegrees": 150.0,
++      "glowColumn": 0.5,
++      "horizonDegrees": -6.0,
++      "alphaSky": true,
++      "ground": "ElysyanGround.png",
++      "groundTile": 36.0,
++      "groundFar": 500.0,
++      "groundFromDegrees": 0.8,
++      "ceilingImage": "cemetery-deep-crypt-floor3-gothic-ceiling-v01.jpg"
++    },
+     "cemiterio-mausoleu-ancestral-panorama-v01.png#pedra-envelhecida": {
+       "horizon": 0.49,
+       "bottom": 1.0,
+@@ -439,6 +467,26 @@
+       "groundFar": 110.0,
+       "groundFromDegrees": -4.0
+     },
++    "cemiterio-mausoleu-ancestral-panorama-v01.png#santuario-vigilia": {
++      "_note": "Cripta Profunda Andar 4 (2026-12-07): the painting at its own proportions (degreesPerHeight = spanDegrees x 724/2172, no stretch), its horizon on its eye-level row (0.75: the side walls' mouldings run level there), the sarcophagus resting just behind the board's far edge; the crypt floor plane from the painting's wall base down; the stone vault over the painting's open oculus (no sky four floors down), at stone size (roomRadiusShare 0, 10 units across).",
++      "horizon": 0.75,
++      "bottom": 1.0,
++      "skyTop": 0.2,
++      "degreesPerHeight": 50.0,
++      "bottomDegrees": 12.5,
++      "spanDegrees": 150.0,
++      "glowColumn": 0.5,
++      "horizonDegrees": 0.0,
++      "ceiling": true,
++      "ground": "cemiterio-cripta-expanded-ground-v01.png",
++      "groundTile": 5.0,
++      "groundFar": 300.0,
++      "groundFromDegrees": 3.0,
++      "roomRadiusShare": 0.0,
++      "ceilingImage": "cemiterio-mausoleu-expanded-ceiling-v01.png",
++      "ceilingHeight": 18.0,
++      "ceilingTile": 10.0
++    },
+     "cemiterio-deep-vestibule-panorama-v01.png#panorama-only": {
+       "horizon": 0.48,
+       "bottom": 1.0,

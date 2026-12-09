@@ -1,0 +1,3 @@
+#include "world/HexMovement.h"
+#include <cstdio>
+int main(){int fails=0;for(int n=2;n<=30;++n){std::vector<ember::HexWaypoint> r{{0,0,{0,0}}};for(int k=1;k<=n;++k)r.push_back({0,k,{k%2?0.5f:0.0f,k*std::sqrt(0.75f)}});auto h=ember::walkRunHeadings(r);for(auto d:h)if(glm::length(d-h[0])>1e-5f){std::printf("FAIL %d\n",n);++fails;break;}}std::printf("straight-run failures: %d\n",fails);return fails?1:0;}

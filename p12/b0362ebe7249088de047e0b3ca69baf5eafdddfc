@@ -1,0 +1,50 @@
+{
+ "figureUnits": 2.594,
+ "edgeKey": true,
+ "edgeDefringe": true,
+ "about": "Requested Salazar lateral walks: corrected right loop; post-reduction exposure on right and left only. Originals preserved.",
+ "set": "salazar-v2-walks-r04",
+ "version": "r04-walks",
+ "sizeAtSeams": false,
+ "seamlessProcedure": true,
+ "clips": [
+  {
+   "clip": "move",
+   "pose": "walk",
+   "kind": "walk",
+   "src": "build/video-cut/salazar-v2/right-34",
+   "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+   "first": 36,
+   "last": 78,
+   "mode": "loop",
+   "floorRow": 989,
+   "figurePx": 906.0,
+   "inPlace": true,
+   "why": "User reported the right walk turning toward camera at the end. Largest measured loop in the uninterrupted right-facing walk: 36..78; closing frame 79 excluded. The turn beginning at 107 is excluded. Original cadence, source scale, floor and grade preserved.",
+   "version": "r07-cor-video",
+   "sizeAtSeams": false,
+   "postReduceLight": false
+  },
+  {
+   "clip": "move-left",
+   "pose": "walkLeft",
+   "kind": "walk",
+   "src": "build/video-cut/salazar-v2/left",
+   "video": "Attachments/Salazar V2/SalazarWalkleft.mp4",
+   "first": 0,
+   "last": 142,
+   "mode": "loop",
+   "floorRow": 982,
+   "figurePx": 909.0,
+   "inPlace": true,
+   "why": "SalazarWalkleft: his sideways left walk, whole",
+   "sizeAtSeams": false,
+   "flatLight": false,
+   "postReduceLight": false,
+   "version": "r07-cor-video"
+  }
+ ],
+ "result": "cut-result.json",
+ "preserveSourceColor": true,
+ "preserveSourceColorWhy": "the user, 2026-12-04: \"I already told you not to fucking color correct salazar\", \"tudo mudou de cor ele esta lavado\": the video's own colours, no correction of any kind"
+}

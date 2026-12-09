@@ -1,0 +1,462 @@
+#pragma once
+
+// Falling leaves out of ONE real leaf (the user's brief of 2026-12-08: "montar o sistema de folhas caindo usando UMA folha real (2
+// imagens fornecidas), substituindo as folhas em forma de triângulo").
+//
+// The leaf's three textures are made once by tools/scripts/fx/make_leaf_textures.py into content/fx/leaves (albedo + alpha, normal,
+// translucency; leaf.json = where the leaf lies in the 512 x 512 picture). The renderer loads them (Renderer.cpp, the leaf's
+// textures) and gives them to every VfxMaterial::Leaf draw; shaders/vfx.hlsl kMaterialLeaf lights the leaf.
+//
+// Here: a fixed pool of 512 leaves, each one falling (gravity against a strong drag: a terminal speed of 0.5 to 1.5 m/s, a side
+// sway A * sin(t * f + phase), a spin on three axes that is stronger edge-on than flat, the weather's wind plus a 3D divergence-free
+// turbulence), then lying flat on the ground at a random turn until it fades, or floating on the water with its current until it
+// sinks. They leave the crowns of the trees near the camera. One instanced draw for all of them.
+//
+// The same system in every mode of the game (no path of its own for the test mode).
+
+#include <algorithm>
+#include <cmath>
+#include <cstdint>
+#include <fstream>
+#include <vector>
+
+#include <glm/glm.hpp>
+#include <glm/gtc/quaternion.hpp>
+#include <nlohmann/json.hpp>
+
+#include "render/Camera.h"
+#include "render/VfxDraw.h"
+
+namespace ember {
+
+class LeafFall {
+ public:
+  static constexpr int kPool = 512;  // the fixed pool: never more leaves than this
+
+  // --- the numbers to tune ---------------------------------------------------------------------------------------------------
+  static constexpr float kLength = 0.20f;          // a leaf's length at scale 1, world units (metres)
+  static constexpr float kFoldDegrees = 15.0f;     // the fold along the midrib
+  static constexpr float kNearFold = 8.0f;         // beyond this distance from the eye the leaf is a flat quad
+  static constexpr float kAutumnCalm = 80.0f, kAutumnWindy = 200.0f;  // leaves on show in autumn
+  static constexpr float kWinterCalm = 10.0f, kWinterWindy = 30.0f;   // ... at the end of winter
+  static constexpr float kSummer = 2.0f;                               // ... the rest of the year: almost none
+  static constexpr float kGustMost = 400.0f;       // ... in a gust, for a few seconds
+  static constexpr float kAirShare = 0.15f;        // the part of the leaves on show that is in the air (the rest lies on the ground)
+  static constexpr float kGustAirShare = 0.5f;     // ... in a gust
+  static constexpr float kStayMin = 90.0f, kStayMax = 180.0f;  // seconds a leaf lies on the ground before it fades (sooner when
+                                                               // the leaves on show are over their number: the oldest goes first)
+  static constexpr float kFadeSeconds = 3.0f;
+  static constexpr float kFloatMin = 8.0f, kFloatMax = 16.0f;  // seconds afloat before it sinks
+  static constexpr float kReach = 34.0f;           // trees this near the camera's look point drop leaves
+
+  // A tree's crown: its middle, its radius and half its height.
+  struct Tree {
+    glm::vec3 crown{0.0f};
+    float radius = 1.0f, half = 1.0f;
+  };
+
+  struct Weather {
+    glm::vec2 wind{0.0f};   // the air over the ground, m/s (world x, z): the weather system's
+    float gustiness = 0.0f; // 0..1: how gusty the weather is (the bursts themselves are made here)
+    float autumn = 0.0f, winter = 0.0f;  // the season, from the calendar
+    float wet = 0.0f;       // rain: the leaves darker and glossier (the shader's)
+  };
+
+  struct Counts {
+    int falling = 0, lying = 0, floating = 0;
+    int leaving = 0;  // fading on the ground or sinking: on their way out, no longer counted as on show
+    int shown() const { return falling + lying + floating; }
+    int all() const { return shown() + leaving; }
+  };
+
+  // Where the leaf lies in its textures (content/fx/leaves/leaf.json).
+  struct Picture {
+    float u0 = 0.0f, u1 = 1.0f, v0 = 0.0f, v1 = 1.0f, aspect = 0.36f, midribU = 0.5f;
+    bool read = false;
+  };
+
+  LeafFall() { loadPicture(); }
+
+  void clear() {
+    for (Leaf& l : leaves_) l.state = Free;
+    near_.clear();
+    primed_ = false;
+    emit_ = 0.0f;
+    burst_ = 0.0f;
+  }
+
+  Counts counts() const {
+    Counts c;
+    for (const Leaf& l : leaves_) {
+      if (l.state == Falling) ++c.falling;
+      else if (l.state == Lying) ++c.lying;
+      else if (l.state == Floating) ++c.floating;
+      else if (l.state == Fading || l.state == Sinking) ++c.leaving;
+    }
+    return c;
+  }
+
+  // One step. `ground(x, z)` = the ground's height; `water(x, z)` = the water's surface there, or far below where there is none;
+  // `boardHalf` = the board's half extents (a leaf that comes down outside it is gone). `on` false: no new leaf, the ones on show
+  // fade out.
+  template <class Ground, class Water>
+  void update(float dt, float time, bool on, const Weather& w, const std::vector<Tree>& trees, glm::vec3 focus, glm::vec2 boardHalf,
+              Ground ground, Water water) {
+    dt = std::clamp(dt, 0.0f, 0.1f);
+    ++frame_;
+    const float windSpeed = glm::length(w.wind);
+    const float windy = std::clamp(windSpeed / 6.0f, 0.0f, 1.0f);
+    // A gust: a burst of a few seconds now and then, more often the gustier the weather.
+    {
+      const float period = glm::mix(38.0f, 14.0f, std::clamp(w.gustiness, 0.0f, 1.0f));
+      const float slot = std::floor(time / period);
+      const float start = slot * period + hash(static_cast<uint32_t>(slot) * 2654435761u + 17u) * (period - 6.0f);
+      const float length = 3.0f + 2.0f * hash(static_cast<uint32_t>(slot) * 40503u + 5u);
+      const float age = time - start;
+      // (as strong as the weather is gusty and the wind is up: a light breeze shakes few leaves loose)
+      const float strength = std::clamp((w.gustiness - 0.12f) / 0.5f, 0.0f, 1.0f) * std::clamp((windSpeed - 1.0f) / 4.0f, 0.0f, 1.0f);
+      const float now = (age >= 0.0f && age < length) ? std::sin(3.14159265f * age / length) * strength : 0.0f;
+      burst_ = std::max(now, burst_ - dt / 2.5f);
+    }
+    // The trees near the look point (looked up twice a second).
+    if (frame_ % 30 == 1 || near_.empty()) {
+      near_.clear();
+      for (size_t i = 0; i < trees.size(); ++i) {
+        const glm::vec2 d{trees[i].crown.x - focus.x, trees[i].crown.z - focus.z};
+        if (glm::dot(d, d) < kReach * kReach) near_.push_back(static_cast<uint32_t>(i));
+      }
+    }
+    for (uint32_t& i : near_) i = std::min<uint32_t>(i, trees.empty() ? 0u : static_cast<uint32_t>(trees.size() - 1));
+    const bool sources = on && !trees.empty() && !near_.empty();
+    // How many leaves are on show, by the season and the wind.
+    float show = std::clamp(w.autumn, 0.0f, 1.0f) * glm::mix(kAutumnCalm, kAutumnWindy, windy) +
+                 std::clamp(w.winter, 0.0f, 1.0f) * glm::mix(kWinterCalm, kWinterWindy, windy);
+    show = std::max(show, kSummer);
+    const float seasonMost = std::clamp(std::max(w.autumn, w.winter * 0.15f), 0.0f, 1.0f) * kGustMost;
+    show = glm::mix(show, std::max(show, seasonMost), burst_);
+    if (!sources) show = 0.0f;
+    show = std::min(show, static_cast<float>(kPool));
+    const float airWanted = show * glm::mix(kAirShare, kGustAirShare, burst_);
+
+    Counts have = counts();
+    // The first frame on a map: the season is already there (leaves in the air and on the ground), not a wait for the first fall.
+    if (sources && !primed_) {
+      primed_ = true;
+      const int air = static_cast<int>(airWanted), lying = static_cast<int>((show - airWanted) * 0.7f);
+      for (int k = 0; k < air + lying; ++k) {
+        Leaf* l = freeLeaf();
+        if (!l) break;
+        spawn(*l, trees[near_[pick(static_cast<uint32_t>(near_.size()))]], w);
+        const float floor = ground(l->at.x, l->at.z);
+        if (k < air) {
+          l->at.y = glm::mix(floor + 0.3f, std::max(l->at.y, floor + 0.4f), random());
+          l->vel = glm::vec3(w.wind.x * 0.3f, -l->fall, w.wind.y * 0.3f);
+        } else {
+          // already down, somewhere under and around its crown
+          const float a = random() * 6.2831853f, r = 2.5f * std::sqrt(random());
+          l->at.x += std::cos(a) * r, l->at.z += std::sin(a) * r;
+          land(*l, ground(l->at.x, l->at.z), water(l->at.x, l->at.z), boardHalf);
+          l->settle = 1.0f;
+          l->stay *= random();
+        }
+      }
+      have = counts();
+    }
+    if (!sources) primed_ = false;
+    // New leaves: as many a second as keep the air's share, a fall lasting about six seconds.
+    if (sources && have.falling < static_cast<int>(std::ceil(airWanted))) {
+      emit_ += dt * std::max(airWanted / 6.0f, 0.4f) * (1.0f + 3.0f * burst_);
+      int most = 6;
+      while (emit_ >= 1.0f && most-- > 0) {
+        emit_ -= 1.0f;
+        Leaf* l = freeLeaf();
+        if (!l) break;
+        spawn(*l, trees[near_[pick(static_cast<uint32_t>(near_.size()))]], w);
+        ++have.falling;
+      }
+      emit_ = std::min(emit_, 4.0f);
+    }
+    // Over their number (a gust is over, the season turns, the system is switched off): the leaf nearest its end fades first, some
+    // twenty a second (the ones already fading are no longer counted, or every leaf on the ground would follow them).
+    {
+      int over = have.shown() - static_cast<int>(show + 0.5f);
+      leave_ = std::min(leave_ + dt * (on ? 20.0f : 400.0f), 16.0f);
+      for (; leave_ >= 1.0f && over > 0; leave_ -= 1.0f, --over) {
+        Leaf* oldest = nullptr;
+        for (Leaf& l : leaves_)
+          if (l.state == Lying && (!oldest || l.stay < oldest->stay)) oldest = &l;
+        if (!oldest) break;
+        oldest->state = Fading;
+      }
+      // switched off: the ones in the air and on the water go too
+      if (!on)
+        for (Leaf& l : leaves_)
+          if ((l.state == Falling || l.state == Floating) && (l.alpha -= dt / 1.5f) <= 0.0f) l.state = Free;
+    }
+
+    const float gustWind = 1.0f + 0.9f * burst_;
+    glm::vec2 air = w.wind * 0.45f * gustWind;  // a leaf rides the wind at a part of its speed
+    if (const float s = glm::length(air); s > 4.5f) air *= 4.5f / s;
+    const float churn = std::min(0.22f + 0.10f * windSpeed * gustWind, 1.1f);  // the turbulence's speed, m/s
+    for (size_t i = 0; i < leaves_.size(); ++i) {
+      Leaf& l = leaves_[i];
+      if (l.state == Free) continue;
+      l.age += dt;
+      if (l.state == Falling) {
+        const glm::vec3 normal = l.turn * glm::vec3(0.0f, 0.0f, 1.0f);
+        const float edge = 1.0f - std::abs(normal.y);  // 0 flat (it floats down), 1 edge-on (it slips down)
+        const float fall = std::clamp(l.fall * (0.75f + 0.5f * edge), 0.5f, 1.5f);
+        // (the turbulence mostly sideways: a leaf keeps coming down)
+        const glm::vec3 target = glm::vec3(air.x, -fall, air.y) +
+                                 curl(l.at * 0.55f + glm::vec3(l.seed * 7.0f), time * 0.6f) * glm::vec3(churn, churn * 0.3f, churn);
+        // gravity against a drag that balances it at the terminal speed: v' = g - (g / fall) (v - air)
+        l.vel = target + (l.vel - target) * std::exp(-dt * 9.8f / fall);
+        l.at += l.vel * dt;
+        // the spin: stronger edge-on, weaker flat
+        const glm::vec3 turn = l.spin * (0.35f + 1.25f * edge) * dt;
+        if (const float angle = glm::length(turn); angle > 1e-6f) l.turn = glm::normalize(l.turn * glm::angleAxis(angle, turn / angle));
+        if (on) l.alpha = std::min(l.alpha + dt * 2.5f, 1.0f);
+        // the ground under it: looked up now and then, every frame once it is near
+        if (l.at.y - l.floor < 0.6f || (frame_ + i) % 6 == 0) {
+          const glm::vec2 s = swayOf(l, time);
+          const float x = l.at.x + s.x, z = l.at.z + s.y;
+          l.floor = std::max(ground(x, z), water(x, z));
+          if (l.at.y <= l.floor + 0.012f) {
+            l.at.x = x, l.at.z = z;
+            land(l, ground(x, z), water(x, z), boardHalf);
+          }
+        }
+        if (l.age > 60.0f) l.state = Free;  // never: a leaf carried off for a minute
+      } else if (l.state == Lying || l.state == Fading) {
+        l.settle = std::min(l.settle + dt * 4.0f, 1.0f);
+        if (l.state == Lying) {
+          l.alpha = std::min(l.alpha + dt * 2.5f, 1.0f);
+          if ((l.stay -= dt) <= 0.0f) l.state = Fading;
+        } else if ((l.alpha -= dt / kFadeSeconds) <= 0.0f) {
+          l.state = Free;
+        }
+      } else {  // Floating, Sinking
+        l.settle = std::min(l.settle + dt * 4.0f, 1.0f);
+        // the water's current (water.hlsl: its ripples run this way) and a breath of the wind
+        l.at.x += (-0.08f + w.wind.x * 0.02f) * dt, l.at.z += (-0.052f + w.wind.y * 0.02f) * dt;
+        l.yaw += l.spin.y * 0.06f * dt;
+        if (l.state == Floating) {
+          const float surface = water(l.at.x, l.at.z);
+          if (surface < -1.0e8f) l.state = Sinking;  // carried to the bank
+          else l.at.y = surface + 0.006f + 0.004f * std::sin(time * 1.7f + l.swayPhase);
+          if ((l.stay -= dt) <= 0.0f) l.state = Sinking;
+        } else {
+          l.at.y -= 0.035f * dt;
+          if ((l.alpha -= dt / 2.5f) <= 0.0f) l.state = Free;
+        }
+      }
+    }
+  }
+
+  // The leaves into the frame: one instanced draw, the far ones first.
+  void append(VfxFrame& f, const Camera& camera, float time, const Weather& w) {
+    order_.clear();
+    for (size_t i = 0; i < leaves_.size(); ++i) {
+      const Leaf& l = leaves_[i];
+      if (l.state == Free || l.alpha <= 0.0f) continue;
+      const glm::vec2 s = l.state == Falling ? swayOf(l, time) : glm::vec2(0.0f);
+      const glm::vec3 at{l.at.x + s.x, l.at.y, l.at.z + s.y};
+      order_.push_back({glm::dot(at - camera.position, camera.forward), static_cast<uint32_t>(i)});
+    }
+    if (order_.empty()) return;
+    std::sort(order_.begin(), order_.end(), [](const Order& a, const Order& b) { return a.depth > b.depth; });
+    VfxDraw d;
+    d.gpu.model = glm::mat4(1.0f);
+    d.gpu.material = static_cast<uint32_t>(VfxMaterial::Leaf);
+    d.gpu.params0 = {time, kNearFold, std::clamp(w.wet, 0.0f, 1.0f), 0.0f};
+    d.gpu.params1 = {1.6f, 0.0f, 0.0f, 0.0f};  // the light coming through the blade
+    d.gpu.color = glm::vec4(1.0f);
+    d.gpu.firstVertex = static_cast<uint32_t>(f.vertices.size());
+    d.gpu.firstInstance = static_cast<uint32_t>(f.instances.size());
+    d.blend = VfxBlend::Alpha;
+    d.depthTest = true;
+    mesh(f);
+    d.gpu.vertexCount = static_cast<uint32_t>(f.vertices.size()) - d.gpu.firstVertex;
+    const glm::quat flat = glm::angleAxis(-1.5707963f, glm::vec3(1.0f, 0.0f, 0.0f));  // the blade's face up
+    for (const Order& o : order_) {
+      const Leaf& l = leaves_[o.leaf];
+      glm::vec3 at = l.at;
+      glm::quat turn = l.turn;
+      if (l.state == Falling) {
+        const glm::vec2 s = swayOf(l, time);
+        at.x += s.x, at.z += s.y;
+      } else {
+        const glm::quat down = glm::angleAxis(l.yaw, glm::vec3(0.0f, 1.0f, 0.0f)) * flat;
+        const float k = l.settle * l.settle * (3.0f - 2.0f * l.settle);
+        turn = glm::slerp(l.turn, down, k);
+      }
+      // nothing right at the lens
+      const float lens = std::clamp((glm::length(at - camera.position) - 0.45f) / 0.8f, 0.0f, 1.0f);
+      if (lens <= 0.0f) continue;
+      const float size = kLength * l.size;
+      VfxInstance inst;
+      glm::mat4 m = glm::mat4_cast(turn);
+      m[0] *= size * l.mirror, m[1] *= size, m[2] *= size;
+      m[3] = glm::vec4(at, 1.0f);
+      inst.matrix = m;
+      inst.b = {l.amount, l.bright, l.alpha * lens, l.dry};
+      inst.c = {l.tone, l.seed};
+      f.instances.push_back(inst);
+    }
+    d.instances = static_cast<uint32_t>(f.instances.size()) - d.gpu.firstInstance;
+    if (d.instances) f.draws.push_back(d);
+  }
+
+  const Picture& picture() const { return picture_; }
+
+ private:
+  enum State : uint8_t { Free = 0, Falling, Lying, Fading, Floating, Sinking };
+  struct Leaf {
+    glm::vec3 at{0.0f}, vel{0.0f};
+    glm::quat turn{1.0f, 0.0f, 0.0f, 0.0f};
+    glm::vec3 spin{0.0f};   // rad/s about its own axes
+    glm::vec3 tone{1.0f};   // the colour it turns to
+    float amount = 0.0f;    // how far it has turned (0 = the leaf's own green)
+    float dry = 0.0f;       // winter's end: dry, little colour left
+    float size = 1.0f, mirror = 1.0f, bright = 1.0f;
+    float fall = 1.0f;      // its terminal speed, m/s
+    float swayA = 0.5f, swayF = 2.0f, swayPhase = 0.0f, swayTurn = 0.0f;
+    float floor = -1.0e9f;  // the ground under it, as last looked up
+    float stay = 0.0f, settle = 0.0f, yaw = 0.0f, alpha = 0.0f, age = 0.0f, seed = 0.0f;
+    State state = Free;
+  };
+  struct Order {
+    float depth;
+    uint32_t leaf;
+  };
+
+  static float hash(uint32_t n) {
+    n ^= n >> 16, n *= 0x7feb352du, n ^= n >> 15, n *= 0x846ca68bu, n ^= n >> 16;
+    return static_cast<float>(n & 0xffffffu) / 16777216.0f;
+  }
+  float random() { return hash(seed_ += 0x9e3779b9u); }
+  float random(float a, float b) { return a + (b - a) * random(); }
+  uint32_t pick(uint32_t n) { return std::min(static_cast<uint32_t>(random() * static_cast<float>(n)), n - 1); }
+
+  // A divergence-free 3D turbulence: two Arnold-Beltrami-Childress flows (each the curl of itself) at different sizes, drifting.
+  static glm::vec3 curl(glm::vec3 p, float t) {
+    const glm::vec3 a = p + glm::vec3(t * 0.7f, t * 0.4f, -t * 0.5f);
+    const glm::vec3 b = p * 2.3f + glm::vec3(-t * 0.9f, t * 1.1f, t * 0.6f) + glm::vec3(1.7f, 4.1f, 2.9f);
+    const glm::vec3 u{std::sin(a.z) + 0.8f * std::cos(a.y), 0.9f * std::sin(a.x) + std::cos(a.z), 0.8f * std::sin(a.y) + 0.9f * std::cos(a.x)};
+    const glm::vec3 v{std::sin(b.z) + 0.8f * std::cos(b.y), 0.9f * std::sin(b.x) + std::cos(b.z), 0.8f * std::sin(b.y) + 0.9f * std::cos(b.x)};
+    return u * 0.5f + v * 0.25f;
+  }
+
+  // The side sway: A * sin(t * f + phase), along the leaf's own slowly turning direction.
+  static glm::vec2 swayOf(const Leaf& l, float time) {
+    const float s = l.swayA * std::sin(time * l.swayF + l.swayPhase) * std::min(l.age * 0.8f, 1.0f);
+    const float a = l.swayTurn + time * 0.13f;
+    return {std::cos(a) * s, std::sin(a) * s};
+  }
+
+  Leaf* freeLeaf() {
+    for (size_t k = 0; k < leaves_.size(); ++k) {
+      Leaf& l = leaves_[(next_ + k) % leaves_.size()];
+      if (l.state == Free) {
+        next_ = (next_ + k + 1) % leaves_.size();
+        return &l;
+      }
+    }
+    return nullptr;
+  }
+
+  // A new leaf in a tree's crown, anywhere across it.
+  void spawn(Leaf& l, const Tree& tree, const Weather& w) {
+    l = Leaf{};
+    const float a = random() * 6.2831853f, r = tree.radius * std::sqrt(random());
+    l.at = tree.crown + glm::vec3(std::cos(a) * r, tree.half * random(-1.0f, 0.6f), std::sin(a) * r);
+    l.vel = glm::vec3(0.0f);
+    const glm::vec3 axis = glm::normalize(glm::vec3(random(-1.0f, 1.0f), random(-1.0f, 1.0f), random(-1.0f, 1.0f)) + glm::vec3(1e-3f));
+    l.turn = glm::angleAxis(random() * 6.2831853f, axis);
+    l.spin = glm::vec3(random(-1.0f, 1.0f), random(-1.0f, 1.0f), random(-1.0f, 1.0f)) * 3.2f;
+    l.size = random(0.8f, 1.2f);
+    l.mirror = random() < 0.5f ? -1.0f : 1.0f;
+    l.bright = random(0.85f, 1.15f);
+    l.fall = random(0.5f, 1.5f);
+    l.swayA = random(0.3f, 0.8f), l.swayF = random(1.5f, 3.0f);
+    l.swayPhase = random() * 6.2831853f, l.swayTurn = random() * 6.2831853f;
+    l.yaw = random() * 6.2831853f;
+    l.seed = random();
+    l.stay = random(kStayMin, kStayMax);
+    l.alpha = 0.0f;
+    // The season's colour, one target for each leaf: summer its own green; autumn yellow, orange, red or brown; winter's end dry
+    // brown.
+    static const glm::vec3 kYellow{0.62f, 0.42f, 0.04f}, kOrange{0.60f, 0.22f, 0.03f}, kRed{0.42f, 0.05f, 0.03f}, kBrown{0.22f, 0.11f, 0.045f},
+        kDry{0.17f, 0.12f, 0.08f};
+    const float autumn = std::clamp(w.autumn, 0.0f, 1.0f), winter = std::clamp(w.winter, 0.0f, 1.0f);
+    if (winter > 0.0f && random() * (autumn + winter) < winter) {
+      l.tone = glm::mix(kDry, kBrown, random() * 0.4f);
+      l.amount = 1.0f, l.dry = random(0.7f, 1.0f);
+    } else if (autumn > 0.0f) {
+      const float t = random();
+      l.tone = t < 0.34f ? kYellow : t < 0.62f ? kOrange : t < 0.80f ? kRed : kBrown;
+      l.tone *= random(0.88f, 1.12f);
+      l.amount = std::clamp(autumn * 2.5f, 0.0f, 1.0f) * random(0.55f, 1.0f);
+      l.dry = t >= 0.80f ? random(0.1f, 0.4f) : 0.0f;
+    }
+    l.floor = -1.0e9f;
+    l.state = Falling;
+  }
+
+  // It has come down: flat on the ground at a random turn, afloat on the water, or gone when it fell outside the board.
+  void land(Leaf& l, float ground, float water, glm::vec2 boardHalf) {
+    if (std::abs(l.at.x) > boardHalf.x || std::abs(l.at.z) > boardHalf.y) {
+      l.state = Free;
+      return;
+    }
+    l.vel = glm::vec3(0.0f);
+    l.settle = 0.0f;
+    if (water > ground) {
+      l.at.y = water + 0.006f;
+      l.state = Floating;
+      l.stay = random(kFloatMin, kFloatMax);
+    } else {
+      // a hair over the ground, each leaf at its own height so two that overlap do not flicker
+      l.at.y = ground + 0.012f + 0.006f * l.seed;
+      l.state = Lying;
+    }
+  }
+
+  // The leaf's mesh: 3 x 3 points (8 triangles) over the cropped leaf, folded along the midrib; x across, y from stem (-0.5) to
+  // tip (+0.5), z its face. The shader flattens it far from the eye.
+  void mesh(VfxFrame& f) const {
+    const float half = picture_.aspect * 0.5f, rise = std::tan(glm::radians(kFoldDegrees * 0.5f));
+    const float xs[3] = {-half, 0.0f, half}, us[3] = {picture_.u0, picture_.midribU, picture_.u1};
+    const float ys[3] = {0.5f, 0.0f, -0.5f}, vs[3] = {picture_.v0, (picture_.v0 + picture_.v1) * 0.5f, picture_.v1};
+    for (int col = 0; col < 2; ++col) {
+      // the left half's face leans one way, the right half's the other
+      const glm::vec3 n = glm::normalize(glm::vec3(col == 0 ? rise : -rise, 0.0f, 1.0f));
+      for (int row = 0; row < 2; ++row) {
+        auto v = [&](int c, int r) { return VfxVertex{{xs[c], ys[r], std::abs(xs[c]) * rise}, us[c], n, vs[r]}; };
+        const VfxVertex a = v(col, row), b = v(col + 1, row), c = v(col + 1, row + 1), d = v(col, row + 1);
+        f.vertices.insert(f.vertices.end(), {a, b, c, a, c, d});
+      }
+    }
+  }
+
+  void loadPicture() {
+    std::ifstream in("content/fx/leaves/leaf.json", std::ios::binary);
+    const nlohmann::json j = in ? nlohmann::json::parse(in, nullptr, false) : nlohmann::json();
+    if (!j.is_object()) return;
+    picture_.u0 = j.value("u0", 0.0f), picture_.u1 = j.value("u1", 1.0f);
+    picture_.v0 = j.value("v0", 0.0f), picture_.v1 = j.value("v1", 1.0f);
+    picture_.aspect = j.value("aspect", 0.36f), picture_.midribU = j.value("midribU", 0.5f);
+    picture_.read = true;
+  }
+
+  std::vector<Leaf> leaves_ = std::vector<Leaf>(kPool);
+  std::vector<Order> order_;
+  std::vector<uint32_t> near_;
+  Picture picture_;
+  size_t next_ = 0;
+  uint32_t seed_ = 0x51ed270bu, frame_ = 0;
+  float emit_ = 0.0f, burst_ = 0.0f, leave_ = 0.0f;
+  bool primed_ = false;
+};
+
+}  // namespace ember

@@ -1,0 +1,137 @@
+"""What waits for the cook (the user, 2026-12-07 9:50 PM: "deixa uma sessão de ready to cook com quais arquivos vão acumulando para não se
+perder, como agora que o cara fez o cook sem ground e panorama"). The same list the app shows and the Cook button cooks
+(build/video-cut/cook-button.py):
+
+- ground and panoramas: every ground tile (content/assets/game/ground-*), map background, backdrop (content/backdrops) and
+  content/data/board.json newer than the newest ground pack (build/ground/ground-v*.pak);
+- sprites: every unit apply written down for the cook (build/video-cut/deferred-apply.jsonl), the manifest
+  (build/sprites/battle.sprites.json) when it is newer than the newest sprite pack, and every frame folder of the manifest written
+  after that pack (a set cut again).
+"""
+import glob
+import json
+import os
+import re
+import time
+
+ROOT = r"C:\EmberEngineB"
+GAME = os.path.join(ROOT, "content", "assets", "game")
+DEFERRED = os.path.join(ROOT, "build", "video-cut", "deferred-apply.jsonl")
+MANIFEST = os.path.join(ROOT, "build", "sprites", "battle.sprites.json")
+MESH_JOBS = os.path.join(ROOT, "build", "meshes", "status-mesh-cook.json")
+MISTY_MAPS = os.path.join(ROOT, "build", "ground", "misty-caves-v01-maps", "publish.json")
+_cache = {"at": 0, "r": None}
+
+
+def _mt(p):
+    try:
+        return os.path.getmtime(p)
+    except OSError:
+        return 0
+
+
+def _newest(paths):
+    paths = [p for p in paths if _mt(p)]
+    return max(paths, key=_mt) if paths else None
+
+
+def mesh_jobs():
+    if not os.path.isfile(MESH_JOBS):
+        return []
+    with open(MESH_JOBS, encoding="utf-8") as f:
+        jobs = json.load(f)
+    with open(os.path.join(ROOT, "content", "maps", "active.json"), encoding="utf-8-sig") as f:
+        active = json.load(f)
+    return [job for job in jobs if not job.get("awaitingPreview", False)
+            and (not os.path.isfile(os.path.join(ROOT, job["pack"]))
+                 or active.get(job["map"], 0) < job["revision"])]
+
+
+def sync_mesh_panel():
+    """Publish current mesh jobs to the page served by an already-running STATUS."""
+    page = os.path.join(os.path.dirname(__file__), "index.html")
+    jobs = [{key: job[key] for key in ("label", "model", "pack")} for job in mesh_jobs()]
+    payload = json.dumps(jobs).replace("<", "\\u003c").encode("ascii")
+    with open(page, "rb") as f:
+        original = f.read()
+    pattern = rb'(<script type="application/json" id="pendingMeshJobs">)[^\r\n]*(</script>)'
+    updated, count = re.subn(pattern, lambda m: m[1] + payload + m[2], original)
+    if count != 1:
+        raise ValueError("STATUS mesh list placeholder missing")
+    if updated != original:
+        temp = page + "." + str(os.getpid()) + ".tmp"
+        with open(temp, "xb") as f:
+            f.write(updated)
+        os.replace(temp, page)
+
+
+def scan():
+    gpak = _newest(glob.glob(os.path.join(ROOT, "build", "ground", "ground-v*.pak")))
+    g_at = _mt(gpak) if gpak else 0
+    roots = glob.glob(os.path.join(GAME, "ground-*")) + [os.path.join(GAME, "map-backgrounds"), os.path.join(ROOT, "content", "backdrops")]
+    gfiles = []
+    for d in roots:
+        for r, _, fs in os.walk(d):
+            for f in fs:
+                p = os.path.join(r, f)
+                if _mt(p) > g_at:
+                    gfiles.append((_mt(p), os.path.relpath(p, ROOT)))
+    if os.path.isfile(MISTY_MAPS):
+        with open(MISTY_MAPS, encoding="utf-8") as f:
+            misty = json.load(f)
+        with open(os.path.join(ROOT, "content", "maps", "active.json"), encoding="utf-8-sig") as f:
+            active = json.load(f)
+        if any(active.get(job["map"], 0) < job["revision"] for job in misty):
+            listed = {path for _, path in gfiles}
+            for p in glob.glob(os.path.join(GAME, "ground-misty-caves-v01", "*.png")):
+                path = os.path.relpath(p, ROOT)
+                if path not in listed:
+                    gfiles.append((_mt(p), path))
+    board = os.path.join(ROOT, "content", "data", "board.json")
+    if _mt(board) > g_at:
+        gfiles.append((_mt(board), os.path.relpath(board, ROOT)))
+    gfiles.sort(reverse=True)
+
+    spak = _newest([os.path.join(ROOT, "build", "sprites", n) for n in ("battle.pak", "battle-new.pak")])
+    s_at = _mt(spak) if spak else 0
+    units = []
+    if os.path.exists(DEFERRED):
+        for ln in open(DEFERRED, encoding="utf-8"):
+            try:
+                row = json.loads(ln)
+            except ValueError:
+                continue
+            units.append({"heroes": row.get("heroes", []), "sets": row.get("sets", []), "since": _mt(DEFERRED)})
+    recut = []
+    try:
+        m = json.load(open(MANIFEST, encoding="utf-8"))
+        seen = set()
+        for st in m.get("sets", []):
+            for c in st.get("clips", []):
+                pat = ((c.get("frames") or {}).get("pattern") or "")
+                d = os.path.dirname(pat)
+                if d and d not in seen:
+                    seen.add(d)
+                    t = _mt(os.path.join(GAME, d))
+                    if t > s_at:
+                        recut.append((t, st.get("name"), c.get("name")))
+    except (OSError, ValueError):
+        pass
+    recut.sort(reverse=True)
+    return {
+        "meshes": mesh_jobs(),
+        "ground": {"pack": os.path.basename(gpak) if gpak else None, "packAt": g_at, "files": [f for _, f in gfiles]},
+        "sprites": {"pack": os.path.basename(spak) if spak else None, "packAt": s_at, "units": units,
+                    "manifestNewer": _mt(MANIFEST) > s_at, "recut": [{"set": s, "clip": c, "at": t} for t, s, c in recut]},
+    }
+
+
+def cached(ttl=60):
+    """For the page (every 10 s): the folders are read once a minute."""
+    if _cache["r"] is None or time.time() - _cache["at"] > ttl:
+        _cache["r"], _cache["at"] = scan(), time.time()
+    return _cache["r"]
+
+
+def anything(r):
+    return bool(r["meshes"] or r["ground"]["files"] or r["sprites"]["units"] or r["sprites"]["manifestNewer"] or r["sprites"]["recut"])

@@ -1,0 +1,77 @@
+[0/2] Re-checking globbed directories...
+[1/126] Sun lock (tools/scripts/sky/check_sun_lock.py)
+[2/126] Scanning C:\EmberEngineB\engine\render\UiArt.cpp for CXX dependencies
+[3/126] Generating CXX dyndep file engine\CMakeFiles\EmberEngine.dir\CXX.dd
+[4/12] Building CXX object engine\CMakeFiles\EmberEngine.dir\render\DebugUi.cpp.obj
+C:\EmberEngineB\engine\render/UiArt.h(274): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+[5/12] Building CXX object engine\CMakeFiles\EmberEngine.dir\render\UiArt.cpp.obj
+C:\EmberEngineB\engine\render/UiArt.h(274): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+C:\EmberEngineB\engine\render\UiArt.cpp(2): warning C4005: 'WIN32_LEAN_AND_MEAN': redefinição de macro
+C:\EmberEngineB\engine\render\UiArt.cpp(2): note: 'WIN32_LEAN_AND_MEAN' declarado anteriormente na linha de comando
+C:\EmberEngineB\engine\render\UiArt.cpp(450): warning C4456: a declaração de 'error' oculta uma declaração local anterior
+C:\EmberEngineB\engine\render\UiArt.cpp(442): note: consulte a declaração de 'error'
+[6/12] Building CXX object engine\CMakeFiles\EmberEngine.dir\media\VideoPlayer.cpp.obj
+C:\EmberEngineB\engine\render/UiArt.h(274): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+C:\EmberEngineB\engine\media\VideoPlayer.cpp(77): warning C4996: '_wfopen': This function or variable may be unsafe. Consider using _wfopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+[7/12] Linking CXX static library engine\EmberEngine.lib
+[8/12] Scanning C:\EmberEngineB\apps\sandbox\main.cpp for CXX dependencies
+[9/12] Generating CXX dyndep file apps\sandbox\CMakeFiles\Sandbox.dir\CXX.dd
+[10/12] Building CXX object apps\sandbox\CMakeFiles\Sandbox.dir\main.cpp.obj
+C:\EmberEngineB\apps\sandbox\BattleStage.h(347): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\GamePrefs.h(97): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\engine\render/UiArt.h(274): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+C:\EmberEngineB\apps\sandbox\QuestLog.h(110): warning C4244: 'inicializando': conversão de 'int' para 'float', possível perda de dados
+C:\EmberEngineB\apps\sandbox\QuestLog.h(110): warning C4244: 'inicializando': conversão de 'int' para 'const float', possível perda de dados
+C:\EmberEngineB\apps\sandbox\DevGfxSettings.h(69): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(718): warning C4244: '=': conversão de 'genTypeT' para 'T', possível perda de dados
+        with
+        [
+            genTypeT=double
+        ]
+        and
+        [
+            T=float
+        ]
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(719): warning C4244: '=': conversão de 'genTypeT' para 'T', possível perda de dados
+        with
+        [
+            genTypeT=double
+        ]
+        and
+        [
+            T=float
+        ]
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(1344): warning C4456: a declaração de 'dt' oculta uma declaração local anterior
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(726): note: consulte a declaração de 'dt'
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(711): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(1636): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(3913): warning C4459: a declaração de 'kStep' oculta uma declaração global
+C:\EmberEngineB\engine\world/Hex.h(20): note: consulte a declaração de 'ember::kStep'
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(4352): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(5176): warning C4189: 'hero': variável local é inicializada mas não referenciada
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(9969): warning C4456: a declaração de 'b' oculta uma declaração local anterior
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(9952): note: consulte a declaração de 'b'
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(11692): warning C4456: a declaração de 'steps' oculta uma declaração local anterior
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(11637): note: consulte a declaração de 'steps'
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(16927): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapStage-target-area-terrain-v01.h(17006): warning C4996: 'fopen': This function or variable may be unsafe. Consider using fopen_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\LoadingScreens.h(78): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\CutsceneScreen.h(126): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\CutsceneScreen.h(127): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\InnScreen.h(388): warning C4458: a declaração de 'id' oculta o membro da classe
+C:\EmberEngineB\apps\sandbox\InnScreen.h(401): note: consulte a declaração de 'ember::InnScreen::drawQuests::<lambda_1>::id'
+C:\EmberEngineB\apps\sandbox\OverworldStage.h(1549): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\OverworldStage.h(1582): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\OverworldStage.h(2591): warning C4456: a declaração de 'who' oculta uma declaração local anterior
+C:\EmberEngineB\apps\sandbox\OverworldStage.h(2373): note: consulte a declaração de 'who'
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(159): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(194): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(735): warning C4100: 'point': parâmetro não referenciado
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(2040): warning C4996: 'getenv': This function or variable may be unsafe. Consider using _dupenv_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(3302): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(3323): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+C:\EmberEngineB\apps\sandbox\MapEditorStage.h(3324): warning C4996: 'std::filesystem::u8path': warning STL4021: The std::filesystem::u8path() overloads are deprecated in C++20. The constructors of std::filesystem::path provide equivalent functionality via construction from u8string, u8string_view, or iterators with value_type char8_t. You can define _SILENCE_CXX20_U8PATH_DEPRECATION_WARNING or _SILENCE_ALL_CXX20_DEPRECATION_WARNINGS to suppress this warning.
+C:\EmberEngineB\apps\sandbox\TestModeStage.h(817): warning C4244: 'inicializando': conversão de 'int' para 'float', possível perda de dados
+C:\EmberEngineB\apps\sandbox\TestModeStage.h(817): warning C4244: 'inicializando': conversão de 'int' para 'const float', possível perda de dados
+C:\EmberEngineB\apps\sandbox\main.cpp(1181): warning C4996: 'sscanf': This function or variable may be unsafe. Consider using sscanf_s instead. To disable deprecation, use _CRT_SECURE_NO_WARNINGS. See online help for details.
+[11/12] Linking CXX executable bin\Sandbox.exe

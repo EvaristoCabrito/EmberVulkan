@@ -1,0 +1,101 @@
+// HDR scene colour -> display. ACES filmic as three.js fits it (Stephen Hill's RRT + ODT fit, input scaled by
+// exposure / 0.6), so EmberEngine compares like for like with Ember's prototype (the colour floor); the
+// film look is tuned later. Exposure itself lives in the lights (lighting.hlsli); push.exposure is 1.
+#include "common.hlsli"
+#include "scene.hlsli"
+#include "aces.hlsli"
+
+struct Push {
+  uint source;
+  uint samplerIndex;
+  float exposure;
+  float bloom;  // Ember's full-scene bloom strength (the map's bloomIntensity); 0 = none
+  uint bloomTexture;  // the bloom pyramid (shaders/bloom.hlsl): level 0 holds the finished bloom
+  uint glareTexture;  // the sun's glare and rays (shaders/sunglare.hlsl, half resolution); kNoTexture = none
+  uint depthTexture;  // reversed-Z scene depth for selective focus (tilt-shift DoF); kNoTexture = off
+  float dofFocusDist;
+  float dofStrength;
+  float dofNearPlane;
+  uint pad0;
+  uint64_t frame;
+};
+[[vk::push_constant]] Push push;
+
+FullscreenOut VSMain(uint id : SV_VertexID) {
+  return fullscreenTriangle(id);
+}
+
+float3 linearToSrgb(float3 c) {
+  return select(c <= 0.0031308, c * 12.92, 1.055 * pow(c, 1.0 / 2.4) - 0.055);
+}
+
+// Ember's bloom, built by bloom.hlsl as a mip pyramid; level 0 (half resolution) is sampled bilinearly here.
+float3 bloomAt(float2 uv) {
+  return push.bloomTexture != 0xFFFFFFFFu ? gTextures[push.bloomTexture].SampleLevel(gSamplers[push.samplerIndex], uv, 0).rgb
+                                          : float3(0.0, 0.0, 0.0);
+}
+
+float depthToDist(float2 uv) {
+  const float raw = gTextures[push.depthTexture].SampleLevel(gSamplers[push.samplerIndex], uv, 0).r;
+  return raw > 1e-5 ? push.dofNearPlane / raw : 500.0;
+}
+
+float3 sampleDofHdr(float2 uv) {
+  const float3 center = gTextures[push.source].SampleLevel(gSamplers[push.samplerIndex], uv, 0).rgb;
+  if (push.depthTexture == 0xFFFFFFFFu || push.dofStrength <= 0.001 || push.dofFocusDist <= 0.01) return center;
+  const float centerDist = depthToDist(uv);
+  const float coc = saturate(abs(centerDist - push.dofFocusDist) / max(push.dofFocusDist * 0.6, 2.5)) * push.dofStrength;
+  if (coc <= 0.01) return center;
+  static const float2 kPoisson[8] = {
+    float2(-0.7071, -0.7071), float2(0.0, -1.0), float2(0.7071, -0.7071), float2(1.0, 0.0),
+    float2(0.7071, 0.7071), float2(0.0, 1.0), float2(-0.7071, 0.7071), float2(-1.0, 0.0),
+  };
+  const float2 radius = float2(0.0045, 0.0080) * coc;
+  float3 sum = center;
+  float weight = 1.0;
+  [unroll] for (int i = 0; i < 8; ++i) {
+    const float2 tapUv = clamp(uv + kPoisson[i] * radius, 0.001, 0.999);
+    const float tapDist = depthToDist(tapUv);
+    const float tapCoc = saturate(abs(tapDist - push.dofFocusDist) / max(push.dofFocusDist * 0.6, 2.5)) * push.dofStrength;
+    const float w = tapDist >= centerDist - 1.0 ? 1.0 : saturate(tapCoc * 2.0);
+    sum += gTextures[push.source].SampleLevel(gSamplers[push.samplerIndex], tapUv, 0).rgb * w;
+    weight += w;
+  }
+  return sum / weight;
+}
+
+float3 whiteBalanceGain(uint64_t frameAddr) {
+  if (frameAddr == 0) return float3(1.0, 1.0, 1.0);
+  const MeshFrame f = loadFrame(frameAddr);
+  if (f.atmosphere == 0 || (f.lightingLayers & 5u) == 0 || probesAddress(f) != 0) return float3(1.0, 1.0, 1.0);
+  float3 skyIrr = 0.0;
+  if (f.lightingLayers & 4u) {
+    const uint64_t sh = loadAtmosphere(f).ambient;
+    skyIrr = max(vk::RawBufferLoad<float4>(sh).rgb * 0.282095, 0.0);
+  }
+  float3 sunIrr = 0.0;
+  if (f.lightingLayers & 1u) {
+    sunIrr = f.sunColor * f.sunIntensity * max(f.sunDirection.y, 0.05);
+  }
+  const float3 illuminant = skyIrr + sunIrr;
+  const float lum = dot(illuminant, float3(0.2126, 0.7152, 0.0722));
+  if (lum <= 1e-6) return float3(1.0, 1.0, 1.0);
+  const float3 tint = clamp(illuminant / lum, 0.45, 2.2);
+  // Partial chromatic adaptation (65%): noon grey stays grey, sunset stays warm without nuclear orange,
+  // and twilight stays cool blue without dyeing characters violet/pink.
+  const float3 targetWhite = lerp(float3(1.0, 1.0, 1.0), tint, 0.65);
+  const float3 gain = 1.0 / targetWhite;
+  return gain / dot(gain, float3(0.2126, 0.7152, 0.0722));
+}
+
+float4 PSMain(FullscreenOut i) : SV_Target0 {
+  const float3 hdr = push.exposure < 0.0
+      ? gTextures[push.source].SampleLevel(gSamplers[push.samplerIndex], i.uv, 0).rgb
+      : sampleDofHdr(i.uv);
+  if (push.exposure < 0.0) return float4(hdr, 1.0);  // debug views: values written as they are
+  float3 c = hdr * push.exposure;
+  if (push.bloom > 0.0) c += bloomAt(i.uv) * push.bloom;
+  if (push.glareTexture != 0xFFFFFFFFu) c += gTextures[push.glareTexture].SampleLevel(gSamplers[push.samplerIndex], i.uv, 0).rgb;
+  c *= whiteBalanceGain(push.frame);
+  return float4(linearToSrgb(acesFilmic(c)), 1.0);
+}
