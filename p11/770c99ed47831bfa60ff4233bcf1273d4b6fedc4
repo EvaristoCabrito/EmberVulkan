@@ -1,0 +1,426 @@
+{
+ "clips": {
+  "base": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalIdle0.mp4",
+   "first": 0,
+   "last": 142,
+   "bootRow": 1017,
+   "bootRows": [
+    1015,
+    1017
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 824.0,
+   "bodyAt": -0.2413,
+   "scaledTo": 610.1,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    412,
+    656
+   ],
+   "crop": [
+    4,
+    5,
+    388,
+    648
+   ],
+   "box": {
+    "w": 1.81307,
+    "h": 2.88683,
+    "foot": 0.01898
+   },
+   "pattern": "content/sprites/vossfinal/base-media36-r01/base-{}.png"
+  },
+  "atk": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalATT.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "bootRow": 1015,
+   "bootRows": [
+    1015,
+    1015
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 824.0,
+   "bodyAt": -0.2413,
+   "scaledTo": 610.2,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    1402,
+    759
+   ],
+   "crop": [
+    412,
+    88,
+    713,
+    666
+   ],
+   "box": {
+    "w": 6.17619,
+    "h": 3.3436,
+    "foot": 0.02879
+   },
+   "pattern": "content/sprites/vossfinal/atk-media36-r01/atk-{}.png",
+   "impact": 0.266
+  },
+  "cast": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinaCastingGayMagic.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "bootRow": 1015,
+   "bootRows": [
+    1015,
+    1015
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 825.0,
+   "bodyAt": -0.2426,
+   "scaledTo": 610.3,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    1004,
+    799
+   ],
+   "crop": [
+    77,
+    0,
+    625,
+    753
+   ],
+   "box": {
+    "w": 4.42296,
+    "h": 3.51987,
+    "foot": 0.20801
+   },
+   "pattern": "content/sprites/vossfinal/cast-media36-r02/cast-{}.png"
+  },
+  "counter-staff": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalStaffCounter.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "bootRow": 1015,
+   "bootRows": [
+    1015,
+    1015
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 94,
+   "figurePx": 824.0,
+   "bodyAt": -0.2413,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    937,
+    664
+   ],
+   "crop": [
+    4,
+    4,
+    659,
+    657
+   ],
+   "box": {
+    "w": 4.12833,
+    "h": 2.92552,
+    "foot": 0.019
+   },
+   "pattern": "content/sprites/vossfinal/counter-staff-media36-r01/counter-staff-{}.png"
+  },
+  "turn-back": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalTurnAround.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "bootRow": 1015,
+   "bootRows": [
+    1010,
+    1034
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 818.5,
+   "bodyAt": -0.2413,
+   "scaledTo": 609.9,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    536,
+    690
+   ],
+   "crop": [
+    33,
+    5,
+    498,
+    680
+   ],
+   "box": {
+    "w": 2.36036,
+    "h": 3.03852,
+    "foot": 0.04866
+   },
+   "pattern": "content/sprites/vossfinal/turn-back-media36-r01/turn-back-{}.png"
+  },
+  "cast-back": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalTurnAround.mp4",
+   "first": 142,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "bootRow": 1010,
+   "bootRows": [
+    1010,
+    1010
+   ],
+   "sizeAtSeams": true,
+   "figurePx": 814.0,
+   "bodyAt": -0.2426,
+   "scaledTo": 609.6,
+   "frames": 1,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    715,
+    653
+   ],
+   "crop": [
+    4,
+    5,
+    465,
+    644
+   ],
+   "box": {
+    "w": 3.14914,
+    "h": 2.87607,
+    "foot": 0.03903
+   },
+   "pattern": "content/sprites/vossfinal/cast-back-media36-r01/cast-back-{}.png"
+  },
+  "move": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalRight.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1012,
+   "bodyDrift": [
+    -10,
+    9
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 830.0,
+   "bodyAt": -0.2428,
+   "scaledTo": 609.8,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    696,
+    648
+   ],
+   "crop": [
+    4,
+    4,
+    413,
+    640
+   ],
+   "box": {
+    "w": 3.06577,
+    "h": 2.85434,
+    "foot": 0.02531
+   },
+   "pattern": "content/sprites/vossfinal/move-media36-r02/move-{}.png"
+  },
+  "move-left": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalWalkLeft.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1045,
+   "bodyDrift": [
+    -23,
+    16
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 864.0,
+   "bodyAt": -0.2426,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    496,
+    635
+   ],
+   "crop": [
+    55,
+    5,
+    436,
+    627
+   ],
+   "box": {
+    "w": 2.18319,
+    "h": 2.79501,
+    "foot": 0.03041
+   },
+   "pattern": "content/sprites/vossfinal/move-left-media36-r02/move-left-{}.png"
+  },
+  "move-dl": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalIsometric.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 995,
+   "bodyDrift": [
+    -41,
+    23
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 835.8,
+   "bodyAt": -0.2427,
+   "scaledTo": 610.2,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    666,
+    676
+   ],
+   "crop": [
+    86,
+    13,
+    576,
+    659
+   ],
+   "box": {
+    "w": 2.93519,
+    "h": 2.97926,
+    "foot": 0.0348
+   },
+   "pattern": "content/sprites/vossfinal/move-dl-media36-r02/move-dl-{}.png"
+  },
+  "move-up": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalUpandDown.mp4",
+   "first": 0,
+   "last": 119,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 119,
+   "seamSteps": NaN,
+   "bootRow": 1029,
+   "bodyDrift": [
+    -43,
+    6
+   ],
+   "frameCountFrom": 120,
+   "figurePx": 870.3,
+   "bodyAt": -0.2424,
+   "scaledTo": 610.1,
+   "frames": 36,
+   "frameMs": 138.88888888888889,
+   "nat": [
+    596,
+    647
+   ],
+   "crop": [
+    4,
+    4,
+    369,
+    639
+   ],
+   "box": {
+    "w": 2.62741,
+    "h": 2.85224,
+    "foot": 0.03333
+   },
+   "pattern": "content/sprites/vossfinal/move-up-media36-r02/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalUpandDown.mp4",
+   "first": 120,
+   "last": 239,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "sizeAtSeams": true,
+   "loopFirst": 120,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 1029,
+   "bodyDrift": [
+    -21,
+    29
+   ],
+   "frameCountFrom": 120,
+   "figurePx": 864.0,
+   "bodyAt": -0.2426,
+   "scaledTo": 609.9,
+   "frames": 36,
+   "frameMs": 138.88888888888889,
+   "nat": [
+    393,
+    665
+   ],
+   "crop": [
+    5,
+    9,
+    375,
+    650
+   ],
+   "box": {
+    "w": 1.72913,
+    "h": 2.92589,
+    "foot": 0.04594
+   },
+   "pattern": "content/sprites/vossfinal/move-down-media36-r02/move-down-{}.png"
+  },
+  "cast-back-loop": {
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Voss\\Final\\VossFinalTurnAround.mp4",
+   "first": 96,
+   "last": 142,
+   "colorMatch": "build/video-cut/voss-final/idle 0:142",
+   "bootRow": 1010,
+   "bootRows": [
+    1010,
+    1010
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 47,
+   "figurePx": 812.0,
+   "bodyAt": -0.2416,
+   "scaledTo": 609.9,
+   "frames": 36,
+   "frameMs": 54.398148148148145,
+   "nat": [
+    714,
+    655
+   ],
+   "crop": [
+    4,
+    4,
+    468,
+    647
+   ],
+   "box": {
+    "w": 3.14697,
+    "h": 2.88692,
+    "foot": 0.03918
+   },
+   "pattern": "content/sprites/vossfinal/cast-back-loop-media36-r01/cast-back-loop-{}.png"
+  }
+ }
+}
