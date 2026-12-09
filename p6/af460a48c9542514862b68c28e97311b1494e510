@@ -1,0 +1,84 @@
+{
+ "clips": {
+  "move-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarWalkLeft.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 976,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.07872,
+     0.10049
+    ],
+    "after": [
+     0.08785,
+     0.088
+    ],
+    "seamAfter": 8.9e-05,
+    "neighbourMaxAfter": 7.4e-05
+   },
+   "keepLoopFrames": true,
+   "figurePx": 904.0,
+   "postOutputLight": {
+    "method": "scalar linear exposure on 8-bit output",
+    "gain": [
+     0.98218809,
+     1.02173712
+    ],
+    "before": [
+     0.08358233,
+     0.08694841
+    ],
+    "target": 0.08538249
+   },
+   "scaledTo": 609.7,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    433,
+    632
+   ],
+   "crop": [
+    3,
+    3,
+    426,
+    626
+   ],
+   "box": {
+    "w": 1.8422,
+    "h": 2.68884,
+    "foot": 0.03374
+   },
+   "pattern": "content/sprites/salazar-v2-walk-fringe-r07/move-left-r07-cine-media/move-left-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 143,
+    "seam": 0.851,
+    "light": 0.36,
+    "position": [
+     0.33,
+     2.81
+    ]
+   },
+   "fringeCleanup": {
+    "sourcePattern": "content/sprites/salazar-v2-new-20261203-r06/move-left-cine-r06-native-output-light/move-left-{}.png",
+    "tool": "video_sprite.edge_defringe",
+    "recipe": "build/video-cut/salazar-new-20261203/local_fringe.py",
+    "changedPixelsRange": [
+     4361,
+     6016
+    ],
+    "scope": "robe outer 5px, boot outer 6px, staff outer 3px; face/hair and staff-grip hand excluded; no retime, resize or frame replacement"
+   }
+  }
+ }
+}

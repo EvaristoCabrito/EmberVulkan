@@ -1,0 +1,9660 @@
+{
+ "about": "Every cut version of a clip, kept and switchable (tools/scripts/sprites/clip_versions.py; the user, 2026-11-30: \"allow me to go back between versions\"). Never delete a version's frame folders without his yes.",
+ "clips": {
+  "cast": {
+   "r09-cores-fonte": {
+    "note": "r09 source colours before the r10 fix (light FX / whole right walk)",
+    "saved": "2026-12-04 12:30 PM",
+    "spec": {
+     "cut.json": {
+      "clip": "cast",
+      "pose": "cast",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/casting",
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarCasting: casting and release, whole",
+      "bodyAt": -0.1548,
+      "impactFrame": 99,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true
+     },
+     "cut-64-media.json": {
+      "clip": "cast",
+      "pose": "cast",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/casting",
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarCasting: casting and release, whole",
+      "bodyAt": -0.1548,
+      "impactFrame": 99,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "cast",
+      "pose": "cast",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/casting",
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarCasting: casting and release, whole",
+      "bodyAt": -0.1548,
+      "impactFrame": 99,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 143,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       982,
+       985
+      ],
+      "crop": [
+       77,
+       0,
+       851,
+       980
+      ],
+      "box": {
+       "w": 2.87506,
+       "h": 2.88385,
+       "foot": 0.02634
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/cast-r09-source-colors/cast-{}.png",
+      "impact": 0.6923,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/cast-r02/cast-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 30785040,
+       "minimumTextureRankCorrelation": 0.9992426217937305,
+       "origins": [
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization.",
+       "preservedLiveUnitsPerPixel": 0.002927761953204476,
+       "geometryBaseline": {
+        "set": "salazar-v2",
+        "clip": "cast",
+        "nat": [
+         983,
+         985
+        ],
+        "box": {
+         "w": 2.87799,
+         "h": 2.88385,
+         "foot": 0.02635
+        }
+       }
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 64,
+      "frameMs": 93.09895833333333,
+      "nat": [
+       669,
+       671
+      ],
+      "crop": [
+       76,
+       0,
+       556,
+       667
+      ],
+      "box": {
+       "w": 2.87506,
+       "h": 2.88366,
+       "foot": 0.02565
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/cast-r09-source-colors-64-media/cast-{}.png",
+      "impact": 0.6923,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/cast-r02/cast-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 30785040,
+       "minimumTextureRankCorrelation": 0.9992426217937305,
+       "origins": [
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.7,
+      "frameCountFrom": 143
+     },
+     "cut-result-36-media.json": {
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 36,
+      "frameMs": 165.50925925925924,
+      "nat": [
+       669,
+       671
+      ],
+      "crop": [
+       83,
+       29,
+       484,
+       639
+      ],
+      "box": {
+       "w": 2.87506,
+       "h": 2.88366,
+       "foot": 0.02565
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/cast-r09-source-colors-36-media/cast-{}.png",
+      "impact": 0.6923,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/cast-r02/cast-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 30785040,
+       "minimumTextureRankCorrelation": 0.9992426217937305,
+       "origins": [
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.7,
+      "frameCountFrom": 143
+     },
+     "cut-result-cine-media.json": {
+      "video": "Attachments/Salazar V2/SalazarCasting.mp4",
+      "first": 0,
+      "last": 142,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 143,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       669,
+       671
+      ],
+      "crop": [
+       52,
+       0,
+       580,
+       668
+      ],
+      "box": {
+       "w": 2.87506,
+       "h": 2.88366,
+       "foot": 0.02565
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/cast-r09-source-colors-cine-media/cast-{}.png",
+      "impact": 0.6923,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/cast-r02/cast-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 30785040,
+       "minimumTextureRankCorrelation": 0.9992426217937305,
+       "origins": [
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ],
+        [
+         457,
+         0
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.7
+     }
+    }
+   }
+  },
+  "heal": {
+   "r09-cores-fonte": {
+    "note": "r09 source colours before the r10 fix (light FX / whole right walk)",
+    "saved": "2026-12-04 12:30 PM",
+    "spec": {
+     "cut.json": {
+      "clip": "heal",
+      "pose": "heal",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/heal-holy",
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarHealingandHolyBolt: the Healing half",
+      "bodyAt": -0.1548,
+      "wholeWhy": "the user, 2026-12-01: \"his image is really bad ... his staff in particular is awful\": the heal was cut to 27-30 (4 still frames, the healing sparkles left out); he moves the whole half, so the whole Healing half 0-119",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true
+     },
+     "cut-64-media.json": {
+      "clip": "heal",
+      "pose": "heal",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/heal-holy",
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarHealingandHolyBolt: the Healing half",
+      "bodyAt": -0.1548,
+      "wholeWhy": "the user, 2026-12-01: \"his image is really bad ... his staff in particular is awful\": the heal was cut to 27-30 (4 still frames, the healing sparkles left out); he moves the whole half, so the whole Healing half 0-119",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "heal",
+      "pose": "heal",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/heal-holy",
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarHealingandHolyBolt: the Healing half",
+      "bodyAt": -0.1548,
+      "wholeWhy": "the user, 2026-12-01: \"his image is really bad ... his staff in particular is awful\": the heal was cut to 27-30 (4 still frames, the healing sparkles left out); he moves the whole half, so the whole Healing half 0-119",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 120,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       499,
+       906
+      ],
+      "crop": [
+       21,
+       5,
+       472,
+       897
+      ],
+      "box": {
+       "w": 1.45931,
+       "h": 2.64957,
+       "foot": 0.01755
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/heal-r09-source-colors/heal-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/heal-r02/heal-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 28329267,
+       "minimumTextureRankCorrelation": 0.9999442104975653,
+       "origins": [
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization.",
+       "preservedLiveUnitsPerPixel": 0.002924468937875752,
+       "geometryBaseline": {
+        "set": "salazar-v2",
+        "clip": "heal",
+        "nat": [
+         499,
+         906
+        ],
+        "box": {
+         "w": 1.45931,
+         "h": 2.64956,
+         "foot": 0.01755
+        }
+       }
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 64,
+      "frameMs": 78.125,
+      "nat": [
+       340,
+       617
+      ],
+      "crop": [
+       14,
+       3,
+       322,
+       611
+      ],
+      "box": {
+       "w": 1.45931,
+       "h": 2.64822,
+       "foot": 0.01686
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/heal-r09-source-colors-64-media/heal-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/heal-r02/heal-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 28329267,
+       "minimumTextureRankCorrelation": 0.9999442104975653,
+       "origins": [
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.5,
+      "frameCountFrom": 120
+     },
+     "cut-result-36-media.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 36,
+      "frameMs": 138.88888888888889,
+      "nat": [
+       340,
+       617
+      ],
+      "crop": [
+       14,
+       3,
+       322,
+       611
+      ],
+      "box": {
+       "w": 1.45931,
+       "h": 2.64822,
+       "foot": 0.01686
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/heal-r09-source-colors-36-media/heal-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/heal-r02/heal-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 28329267,
+       "minimumTextureRankCorrelation": 0.9999442104975653,
+       "origins": [
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.5,
+      "frameCountFrom": 120
+     },
+     "cut-result-cine-media.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 0,
+      "last": 119,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 120,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       340,
+       617
+      ],
+      "crop": [
+       14,
+       3,
+       322,
+       611
+      ],
+      "box": {
+       "w": 1.45931,
+       "h": 2.64822,
+       "foot": 0.01686
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/heal-r09-source-colors-cine-media/heal-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/heal-r02/heal-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 28329267,
+       "minimumTextureRankCorrelation": 0.9999442104975653,
+       "origins": [
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ],
+        [
+         698,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.5
+     }
+    }
+   }
+  },
+  "holy-bolt": {
+   "r09-cores-fonte": {
+    "note": "r09 source colours before the r10 fix (light FX / whole right walk)",
+    "saved": "2026-12-04 12:30 PM",
+    "spec": {
+     "cut.json": {
+      "clip": "holy-bolt",
+      "pose": "castHoly",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/heal-holy",
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarHealingandHolyBolt: the Holy Bolt half, his holy damage spells (the user: \"Holy bolt is when he is casting holy dmg spells\")",
+      "bodyAt": -0.1548,
+      "impactFrame": 157,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true
+     },
+     "cut-64-media.json": {
+      "clip": "holy-bolt",
+      "pose": "castHoly",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/heal-holy",
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarHealingandHolyBolt: the Holy Bolt half, his holy damage spells (the user: \"Holy bolt is when he is casting holy dmg spells\")",
+      "bodyAt": -0.1548,
+      "impactFrame": 157,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "holy-bolt",
+      "pose": "castHoly",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/heal-holy",
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "SalazarHealingandHolyBolt: the Holy Bolt half, his holy damage spells (the user: \"Holy bolt is when he is casting holy dmg spells\")",
+      "bodyAt": -0.1548,
+      "impactFrame": 157,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "version": "r09-source-colors",
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 120,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       851,
+       958
+      ],
+      "crop": [
+       124,
+       5,
+       721,
+       949
+      ],
+      "box": {
+       "w": 2.48872,
+       "h": 2.80164,
+       "foot": 0.02632
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/holy-bolt-r09-source-colors/holy-bolt-{}.png",
+      "impact": 0.3083,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/holy-bolt-r02/holy-bolt-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 26941928,
+       "minimumTextureRankCorrelation": 0.9998817045193694,
+       "origins": [
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization.",
+       "preservedLiveUnitsPerPixel": 0.002924466588511137,
+       "geometryBaseline": {
+        "set": "salazar-v2",
+        "clip": "holy-bolt",
+        "nat": [
+         853,
+         958
+        ],
+        "box": {
+         "w": 2.49457,
+         "h": 2.80164,
+         "foot": 0.02632
+        }
+       }
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 64,
+      "frameMs": 78.125,
+      "nat": [
+       580,
+       653
+      ],
+      "crop": [
+       85,
+       3,
+       407,
+       647
+      ],
+      "box": {
+       "w": 2.48872,
+       "h": 2.80196,
+       "foot": 0.02564
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/holy-bolt-r09-source-colors-64-media/holy-bolt-{}.png",
+      "impact": 0.3083,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/holy-bolt-r02/holy-bolt-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 26941928,
+       "minimumTextureRankCorrelation": 0.9998817045193694,
+       "origins": [
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 610.1,
+      "frameCountFrom": 120
+     },
+     "cut-result-36-media.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 36,
+      "frameMs": 138.88888888888889,
+      "nat": [
+       580,
+       653
+      ],
+      "crop": [
+       87,
+       3,
+       489,
+       647
+      ],
+      "box": {
+       "w": 2.48872,
+       "h": 2.80196,
+       "foot": 0.02564
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/holy-bolt-r09-source-colors-36-media/holy-bolt-{}.png",
+      "impact": 0.3083,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/holy-bolt-r02/holy-bolt-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 26941928,
+       "minimumTextureRankCorrelation": 0.9998817045193694,
+       "origins": [
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 610.1,
+      "frameCountFrom": 120
+     },
+     "cut-result-cine-media.json": {
+      "video": "Attachments/Salazar V2/SalazarHealingandHolyBolt.mp4",
+      "first": 120,
+      "last": 239,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 120,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       580,
+       653
+      ],
+      "crop": [
+       85,
+       3,
+       491,
+       647
+      ],
+      "box": {
+       "w": 2.48872,
+       "h": 2.80196,
+       "foot": 0.02564
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/holy-bolt-r09-source-colors-cine-media/holy-bolt-{}.png",
+      "impact": 0.3083,
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/holy-bolt-r02/holy-bolt-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 26941928,
+       "minimumTextureRankCorrelation": 0.9998817045193694,
+       "origins": [
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ],
+        [
+         522,
+         27
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 610.1
+     }
+    }
+   }
+  },
+  "move": {
+   "r09-cores-fonte": {
+    "note": "r09 source colours before the r10 fix (light FX / whole right walk)",
+    "saved": "2026-12-04 12:30 PM",
+    "spec": {
+     "cut.json": {
+      "clip": "move",
+      "pose": "walk",
+      "kind": "walk",
+      "src": "build/video-cut/salazar-v2/right-34",
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "mode": "loop",
+      "floorRow": 989,
+      "figurePx": 906.0,
+      "inPlace": true,
+      "why": "User reported the right walk turning toward camera at the end. Largest measured loop in the uninterrupted right-facing walk: 36..78; closing frame 79 excluded. The turn beginning at 107 is excluded. Original cadence, source scale, floor and grade preserved.",
+      "version": "r09-source-colors",
+      "sizeAtSeams": false,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "keepLoopFrames": true
+     },
+     "cut-64-media.json": {
+      "clip": "move",
+      "pose": "walk",
+      "kind": "walk",
+      "src": "build/video-cut/salazar-v2/right-34",
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "mode": "loop",
+      "floorRow": 989,
+      "figurePx": 906.0,
+      "inPlace": true,
+      "why": "User reported the right walk turning toward camera at the end. Largest measured loop in the uninterrupted right-facing walk: 36..78; closing frame 79 excluded. The turn beginning at 107 is excluded. Original cadence, source scale, floor and grade preserved.",
+      "version": "r09-source-colors",
+      "sizeAtSeams": false,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "move",
+      "pose": "walk",
+      "kind": "walk",
+      "src": "build/video-cut/salazar-v2/right-34",
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "mode": "loop",
+      "floorRow": 989,
+      "figurePx": 906.0,
+      "inPlace": true,
+      "why": "User reported the right walk turning toward camera at the end. Largest measured loop in the uninterrupted right-facing walk: 36..78; closing frame 79 excluded. The turn beginning at 107 is excluded. Original cadence, source scale, floor and grade preserved.",
+      "version": "r09-source-colors",
+      "sizeAtSeams": false,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "loopFirst": 36,
+      "loopLast": 78,
+      "seamSteps": NaN,
+      "bootRow": 989,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "figurePx": 906.0,
+      "frames": 43,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       624,
+       933
+      ],
+      "crop": [
+       5,
+       7,
+       615,
+       922
+      ],
+      "box": {
+       "w": 1.7866,
+       "h": 2.6713,
+       "foot": 0.01432
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/move-r09-source-colors/move-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2-walks-r04",
+       "sourcePatternBefore": "content/sprites/salazar-v2-right-loop-r03/move-r03-right-loop/move-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 8501053,
+       "minimumTextureRankCorrelation": 0.9999627878895809,
+       "origins": [
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization.",
+       "preservedLiveUnitsPerPixel": 0.002863141025641026,
+       "geometryBaseline": {
+        "set": "salazar-v2-walks-r04",
+        "clip": "move",
+        "nat": [
+         624,
+         933
+        ],
+        "box": {
+         "w": 1.7866,
+         "h": 2.6713,
+         "foot": 0.01432
+        }
+       }
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "loopFirst": 36,
+      "loopLast": 78,
+      "seamSteps": NaN,
+      "bootRow": 989,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "figurePx": 906.0,
+      "frames": 43,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       420,
+       628
+      ],
+      "crop": [
+       3,
+       5,
+       414,
+       620
+      ],
+      "box": {
+       "w": 1.7866,
+       "h": 2.67139,
+       "foot": 0.01363
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/move-r09-source-colors-64-media/move-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2-walks-r04",
+       "sourcePatternBefore": "content/sprites/salazar-v2-right-loop-r03/move-r03-right-loop/move-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 8501053,
+       "minimumTextureRankCorrelation": 0.9999627878895809,
+       "origins": [
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.8
+     },
+     "cut-result-36-media.json": {
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "loopFirst": 36,
+      "loopLast": 78,
+      "seamSteps": NaN,
+      "bootRow": 989,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "figurePx": 906.0,
+      "frames": 36,
+      "frameMs": 49.76851851851851,
+      "nat": [
+       420,
+       628
+      ],
+      "crop": [
+       3,
+       5,
+       414,
+       620
+      ],
+      "box": {
+       "w": 1.7866,
+       "h": 2.67139,
+       "foot": 0.01363
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/move-r09-source-colors-36-media/move-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2-walks-r04",
+       "sourcePatternBefore": "content/sprites/salazar-v2-right-loop-r03/move-r03-right-loop/move-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 8501053,
+       "minimumTextureRankCorrelation": 0.9999627878895809,
+       "origins": [
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.8,
+      "frameCountFrom": 43
+     },
+     "cut-result-cine-media.json": {
+      "video": "Attachments/Salazar V2/SalazarWalkrightandLeft34.mp4",
+      "first": 36,
+      "last": 78,
+      "loopFirst": 36,
+      "loopLast": 78,
+      "seamSteps": NaN,
+      "bootRow": 989,
+      "bodyDrift": [
+       0,
+       0
+      ],
+      "figurePx": 906.0,
+      "frames": 43,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       420,
+       628
+      ],
+      "crop": [
+       3,
+       5,
+       414,
+       620
+      ],
+      "box": {
+       "w": 1.7866,
+       "h": 2.67139,
+       "foot": 0.01363
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/move-r09-source-colors-cine-media/move-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2-walks-r04",
+       "sourcePatternBefore": "content/sprites/salazar-v2-right-loop-r03/move-r03-right-loop/move-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 8501053,
+       "minimumTextureRankCorrelation": 0.9999627878895809,
+       "origins": [
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ],
+        [
+         686,
+         62
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 609.8
+     }
+    }
+   }
+  },
+  "hit": {
+   "r09-cores-fonte": {
+    "note": "r09 hit 0-93 before r10 (7-93, frame zero)",
+    "saved": "2026-12-04 12:40 PM",
+    "spec": {
+     "cut.json": {
+      "clip": "hit",
+      "pose": "hit",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/inpain",
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "the user, 2026-12-02: \"SalazarinPain new pain react for him\" (and \"remove the hit animation from the queue if we are making a better one\"): one move, frame zero 0.54x at the start and 0.86x at the end, cut whole 0-93",
+      "bodyAt": -0.1548,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "version": "r09-source-colors",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "keepLoopFrames": true
+     },
+     "cut-64-media.json": {
+      "clip": "hit",
+      "pose": "hit",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/inpain",
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "the user, 2026-12-02: \"SalazarinPain new pain react for him\" (and \"remove the hit animation from the queue if we are making a better one\"): one move, frame zero 0.54x at the start and 0.86x at the end, cut whole 0-93",
+      "bodyAt": -0.1548,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "version": "r09-source-colors",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     },
+     "cut-36-media.json": {
+      "clip": "hit",
+      "pose": "hit",
+      "kind": "stand",
+      "src": "build/video-cut/salazar-v2/inpain",
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "mode": "once",
+      "floorRow": 975,
+      "figurePx": 895.0,
+      "why": "the user, 2026-12-02: \"SalazarinPain new pain react for him\" (and \"remove the hit animation from the queue if we are making a better one\"): one move, frame zero 0.54x at the start and 0.86x at the end, cut whole 0-93",
+      "bodyAt": -0.1548,
+      "stillFramesBack": "the user, 2026-12-01: the still frames at the start and end kept (\"quero ver como fica\")",
+      "version": "r09-source-colors",
+      "bodyAtFrame": 0,
+      "flatLight": false,
+      "postOutputLight": false,
+      "postReduceLight": false,
+      "keepLoopFrames": true,
+      "scaleTo": 610
+     }
+    },
+    "result": {
+     "cut-result.json": {
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 94,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       548,
+       905
+      ],
+      "crop": [
+       15,
+       4,
+       529,
+       897
+      ],
+      "box": {
+       "w": 1.6008,
+       "h": 2.64365,
+       "foot": 0.0146
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/hit-r09-source-colors/hit-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/hit-r04/hit-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 23040793,
+       "minimumTextureRankCorrelation": 0.9999303057779305,
+       "origins": [
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization.",
+       "preservedLiveUnitsPerPixel": 0.0029211657559198544,
+       "geometryBaseline": {
+        "set": "salazar-v2",
+        "clip": "hit",
+        "nat": [
+         549,
+         905
+        ],
+        "box": {
+         "w": 1.60372,
+         "h": 2.64366,
+         "foot": 0.01461
+        }
+       }
+      }
+     },
+     "cut-result-64-media.json": {
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 64,
+      "frameMs": 61.197916666666664,
+      "nat": [
+       373,
+       617
+      ],
+      "crop": [
+       10,
+       3,
+       360,
+       611
+      ],
+      "box": {
+       "w": 1.6008,
+       "h": 2.64797,
+       "foot": 0.01394
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/hit-r09-source-colors-64-media/hit-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/hit-r04/hit-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 23040793,
+       "minimumTextureRankCorrelation": 0.9999303057779305,
+       "origins": [
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 610.2,
+      "frameCountFrom": 94
+     },
+     "cut-result-36-media.json": {
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 36,
+      "frameMs": 108.79629629629629,
+      "nat": [
+       373,
+       617
+      ],
+      "crop": [
+       12,
+       3,
+       358,
+       611
+      ],
+      "box": {
+       "w": 1.6008,
+       "h": 2.64797,
+       "foot": 0.01394
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/hit-r09-source-colors-36-media/hit-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/hit-r04/hit-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 23040793,
+       "minimumTextureRankCorrelation": 0.9999303057779305,
+       "origins": [
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 610.2,
+      "frameCountFrom": 94
+     },
+     "cut-result-cine-media.json": {
+      "video": "C:/Users/evari/Desktop/Characters/Salazar/VeoSalazar/SalazarinPain.mp4",
+      "first": 0,
+      "last": 93,
+      "bootRow": 975,
+      "bootRows": [
+       975,
+       975
+      ],
+      "figurePx": 895.0,
+      "bodyAt": -0.1551,
+      "frames": 94,
+      "frameMs": 41.666666666666664,
+      "nat": [
+       373,
+       617
+      ],
+      "crop": [
+       10,
+       3,
+       360,
+       611
+      ],
+      "box": {
+       "w": 1.6008,
+       "h": 2.64797,
+       "foot": 0.01394
+      },
+      "pattern": "content/sprites/salazar-v2-source-colors-r09/hit-r09-source-colors-cine-media/hit-{}.png",
+      "sourceColors": {
+       "sourceSet": "salazar-v2",
+       "sourcePatternBefore": "content/sprites/salazar-v2/hit-r04/hit-{}.png",
+       "colorCorrection": false,
+       "opaqueRGBSourceExact": true,
+       "sourceOpaquePixelsVerified": 23040793,
+       "minimumTextureRankCorrelation": 0.9999303057779305,
+       "origins": [
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ],
+        [
+         674,
+         76
+        ]
+       ],
+       "alphaReference": "existing Native sprite",
+       "method": "Original photographic source RGB; approved unmix only for background separation. No grading, matching, exposure, flatLight or post-normalization."
+      },
+      "scaledTo": 610.2
+     }
+    }
+   }
+  }
+ },
+ "active": {
+  "cast": "r09-cores-fonte",
+  "heal": "r09-cores-fonte",
+  "holy-bolt": "r09-cores-fonte",
+  "move": "r09-cores-fonte",
+  "hit": "r09-cores-fonte"
+ }
+}

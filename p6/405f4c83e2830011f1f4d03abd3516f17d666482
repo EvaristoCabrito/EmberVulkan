@@ -1,0 +1,43 @@
+{
+ "about": "Kael V4 idle: KaelIdle12 whole (0-142), ping-pong, two frame zeros (0 = sword low in his right hand, 142 = sword planted). The V4 idle's own settings (kael-v4-fringe-r02), only the video changed. The user, 2026-12-05.",
+ "set": "kael-v4-idle12-36-media",
+ "version": "media36-r01",
+ "figureUnits": 2.58,
+ "preserveSourceColor": true,
+ "edgeKey": true,
+ "clips": [
+  {
+   "clip": "base",
+   "pose": "idle",
+   "kind": "stand",
+   "mode": "pingpong",
+   "first": 0,
+   "last": 142,
+   "video": "C:\\Users\\evari\\Desktop\\Characters\\Kael\\V4\\KaelIdle12.mp4",
+   "src": "build/video-cut/kael-v4-idle12/idle",
+   "bodyAtFrame": 0,
+   "sharedFrameZero": true,
+   "frameZeroIn": true,
+   "frameZeroOut": true,
+   "frameZeroLead": 1,
+   "frameZeroTail": 1,
+   "scaleTo": 610,
+   "bodyAt": -0.1897,
+   "figurePx": 1028,
+   "floorRow": 1049,
+   "edgeDefringe": {
+    "reach": 3,
+    "inside": 3,
+    "minsep": 30,
+    "region": [
+     611,
+     0,
+     1437,
+     444
+    ]
+   }
+  }
+ ],
+ "frameCount": 36,
+ "result": "cut-result-36-media.json"
+}

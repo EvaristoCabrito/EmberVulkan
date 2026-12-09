@@ -1,0 +1,106 @@
+{
+ "clips": {
+  "move-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarWalkLeft.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 976,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.07872,
+     0.10049
+    ],
+    "after": [
+     0.08785,
+     0.088
+    ],
+    "seamAfter": 8.9e-05,
+    "neighbourMaxAfter": 7.4e-05
+   },
+   "keepLoopFrames": true,
+   "figurePx": 904.0,
+   "frames": 143,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    642,
+    937
+   ],
+   "crop": [
+    4,
+    5,
+    633,
+    928
+   ],
+   "box": {
+    "w": 1.8422,
+    "h": 2.68869,
+    "foot": 0.03443
+   },
+   "pattern": "content/sprites/salazar-v2-new-20261203-r06/move-left-r06-native-output-light/move-left-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 143,
+    "seam": 0.856,
+    "light": 0.17,
+    "position": [
+     0.48,
+     4.02
+    ]
+   },
+   "postOutputLight": {
+    "method": "scalar linear exposure on 8-bit output",
+    "gain": [
+     0.99020813,
+     1.00785499
+    ],
+    "before": [
+     0.08789154,
+     0.08926166
+    ],
+    "target": 0.0884308,
+    "sourcePattern": "content/sprites/salazar-v2-new-20261203-r06/move-left-r06-new-source/move-left-{}.png"
+   }
+  },
+  "block": {
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarDEF.mp4",
+   "first": 0,
+   "last": 93,
+   "sharedFrameZero": true,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 976,
+   "bootRows": [
+    976,
+    976
+   ],
+   "figurePx": 872.5,
+   "bodyAt": -0.1546,
+   "frames": 94,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    664,
+    1006
+   ],
+   "crop": [
+    52,
+    5,
+    608,
+    997
+   ],
+   "box": {
+    "w": 1.97412,
+    "h": 2.9909,
+    "foot": 0.13081
+   },
+   "pattern": "content/sprites/salazar-v2-new-20261203-r06/block-r06-new-source/block-{}.png"
+  }
+ }
+}

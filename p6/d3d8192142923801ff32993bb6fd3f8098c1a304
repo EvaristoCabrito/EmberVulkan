@@ -1,0 +1,54 @@
+{
+ "tool": "tools/scripts/sprites/video_sprite.py:edge_defringe",
+ "sourceSet": "salazar-v2-new-20261203-r06",
+ "operation": "Versioned output-edge cleanup only; source and original versions unchanged",
+ "referenceCanvas": [
+  642,
+  937
+ ],
+ "wallRGB": [
+  190,
+  190,
+  190
+ ],
+ "regions": [
+  {
+   "name": "robe",
+   "reach": 5,
+   "inside": 5,
+   "xMin": 160,
+   "yMin": 330
+  },
+  {
+   "name": "boots",
+   "reach": 6,
+   "inside": 6,
+   "xMin": 180,
+   "xMax": 430,
+   "yMin": 825
+  },
+  {
+   "name": "staff",
+   "reach": 3,
+   "inside": 4,
+   "xMax": 165,
+   "excludeY": [
+    245,
+    355
+   ]
+  }
+ ],
+ "scale": "Regions scale with each output canvas. All variants read original source output independently.",
+ "preserve": [
+  "full frame range",
+  "frameMs",
+  "order",
+  "canvas dimensions",
+  "position",
+  "face",
+  "hair",
+  "staff-grip hand",
+  "all earlier assets"
+ ],
+ "status": "REJECTED BY USER: fringe and staff flicker; NEVER register or publish this set"
+}

@@ -1,0 +1,109 @@
+{
+ "clips": {
+  "move-left": {
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarWalkLeft.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 976,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "flatLight": {
+    "before": [
+     0.07872,
+     0.10049
+    ],
+    "after": [
+     0.08785,
+     0.088
+    ],
+    "seamAfter": 8.9e-05,
+    "neighbourMaxAfter": 7.4e-05
+   },
+   "keepLoopFrames": true,
+   "frameCountFrom": 143,
+   "figurePx": 904.0,
+   "postOutputLight": {
+    "method": "scalar linear exposure on 8-bit output",
+    "gain": [
+     0.98349612,
+     1.0113163
+    ],
+    "before": [
+     0.08456481,
+     0.08694841
+    ],
+    "target": 0.08550507
+   },
+   "scaledTo": 609.7,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    433,
+    632
+   ],
+   "crop": [
+    4,
+    3,
+    425,
+    626
+   ],
+   "box": {
+    "w": 1.8422,
+    "h": 2.68884,
+    "foot": 0.03374
+   },
+   "pattern": "content/sprites/salazar-v2-new-20261203-r06/move-left-media36-r06/move-left-{}.png",
+   "loopCheck": {
+    "ok": true,
+    "failed": [],
+    "frames": 36,
+    "seam": 0.798,
+    "light": 0.217,
+    "position": [
+     2.29,
+     7.17
+    ]
+   }
+  },
+  "block": {
+   "video": "C:/Users/evari/Desktop/Characters/Salazar/SalazarDEF.mp4",
+   "first": 0,
+   "last": 93,
+   "sharedFrameZero": true,
+   "colorMatch": "build/video-cut/salazar-v2/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 976,
+   "bootRows": [
+    976,
+    976
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 872.5,
+   "bodyAt": -0.1546,
+   "scaledTo": 609.7,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    464,
+    703
+   ],
+   "crop": [
+    36,
+    3,
+    424,
+    697
+   ],
+   "box": {
+    "w": 1.97412,
+    "h": 2.99096,
+    "foot": 0.13018
+   },
+   "pattern": "content/sprites/salazar-v2-new-20261203-r06/block-media36-r06/block-{}.png"
+  }
+ }
+}
