@@ -1,0 +1,503 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/Base/BaseFamiliarATT.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 899,
+   "bootRows": [
+    781,
+    928
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 752.0,
+   "bodyAt": -0.0918,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    807,
+    626
+   ],
+   "crop": [
+    5,
+    4,
+    780,
+    617
+   ],
+   "box": {
+    "w": 1.98471,
+    "h": 1.53956,
+    "foot": 0.03168
+   },
+   "pattern": "content/sprites/familiar-base/base-media64-r02/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/Base/BaseFamiliarATT.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 899,
+   "bootRows": [
+    781,
+    928
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 752.0,
+   "bodyAt": -0.0918,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    807,
+    626
+   ],
+   "crop": [
+    5,
+    3,
+    794,
+    619
+   ],
+   "box": {
+    "w": 1.98471,
+    "h": 1.53956,
+    "foot": 0.03168
+   },
+   "pattern": "content/sprites/familiar-base/atk-media64-r02/atk-{}.png",
+   "impact": 0.2517
+  },
+  "cast": {
+   "video": "Attachments/Base/BaseFamiliarCastingRelease.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 896,
+   "bootRows": [
+    868,
+    935
+   ],
+   "sizeAtSeams": true,
+   "idleZeroDropped": {
+    "gap": 0.667,
+    "neighbourMedian": 1.845
+   },
+   "frameCountFrom": 142,
+   "figurePx": 752.0,
+   "bodyAt": -0.0918,
+   "scaledTo": 609.9,
+   "frames": 64,
+   "frameMs": 92.44791666666666,
+   "nat": [
+    1603,
+    863
+   ],
+   "crop": [
+    0,
+    6,
+    1497,
+    857
+   ],
+   "box": {
+    "w": 3.94149,
+    "h": 2.12196,
+    "foot": 0.36473
+   },
+   "pattern": "content/sprites/familiar-base/cast-media64-r02/cast-{}.png",
+   "impact": 0.7042
+  },
+  "bluemagic": {
+   "video": "Attachments/Base/BaseFamiliarBlueMagic.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 929,
+   "bootRows": [
+    886,
+    961
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 752.0,
+   "bodyAt": -0.0918,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    737,
+    626
+   ],
+   "crop": [
+    4,
+    4,
+    695,
+    618
+   ],
+   "box": {
+    "w": 1.81316,
+    "h": 1.54008,
+    "foot": 0.0257
+   },
+   "pattern": "content/sprites/familiar-base/bluemagic-media64-r02/bluemagic-{}.png",
+   "impact": 0.6294
+  },
+  "defend": {
+   "video": "Attachments/Base/BaseFamiliarDefenseandSpecial.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 917,
+   "bootRows": [
+    862,
+    951
+   ],
+   "sizeAtSeams": true,
+   "idleZeroDropped": {
+    "gap": 0.736,
+    "neighbourMedian": 1.792
+   },
+   "frameCountFrom": 239,
+   "figurePx": 753.0,
+   "bodyAt": -0.0916,
+   "scaledTo": 609.9,
+   "frames": 64,
+   "frameMs": 155.59895833333331,
+   "nat": [
+    1511,
+    622
+   ],
+   "crop": [
+    386,
+    4,
+    1125,
+    614
+   ],
+   "box": {
+    "w": 3.71514,
+    "h": 1.52933,
+    "foot": 0.02366
+   },
+   "pattern": "content/sprites/familiar-base/defend-media64-r02/defend-{}.png"
+  },
+  "special": {
+   "video": "Attachments/Base/BaseFamiliarDefenseandSpecial.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 917,
+   "bootRows": [
+    862,
+    951
+   ],
+   "sizeAtSeams": true,
+   "idleZeroDropped": {
+    "gap": 0.736,
+    "neighbourMedian": 1.792
+   },
+   "frameCountFrom": 239,
+   "figurePx": 753.0,
+   "bodyAt": -0.0916,
+   "scaledTo": 609.9,
+   "frames": 64,
+   "frameMs": 155.59895833333331,
+   "nat": [
+    1511,
+    622
+   ],
+   "crop": [
+    386,
+    4,
+    1125,
+    614
+   ],
+   "box": {
+    "w": 3.71514,
+    "h": 1.52933,
+    "foot": 0.02366
+   },
+   "pattern": "content/sprites/familiar-base/special-media64-r02/special-{}.png",
+   "impact": 0.7741
+  },
+  "move": {
+   "video": "Attachments/Base/BaseFamiliarLeftandRight.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 859,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 667.0,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    952,
+    736
+   ],
+   "crop": [
+    6,
+    4,
+    941,
+    726
+   ],
+   "box": {
+    "w": 2.34108,
+    "h": 1.80991,
+    "foot": 0.07634
+   },
+   "pattern": "content/sprites/familiar-base/move-media64-r02/move-{}.png"
+  },
+  "move-left": {
+   "video": "Attachments/Base/BaseFamiliarLeftandRight.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 859,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 667.0,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    952,
+    736
+   ],
+   "crop": [
+    5,
+    4,
+    941,
+    726
+   ],
+   "box": {
+    "w": 2.34108,
+    "h": 1.80991,
+    "foot": 0.07634
+   },
+   "pattern": "content/sprites/familiar-base/move-left-media64-r02/move-left-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Base/BaseFamiliarUpandDownoheadtilt.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 878,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 240,
+   "figurePx": 672.5,
+   "scaledTo": 610.2,
+   "frames": 64,
+   "frameMs": 156.25,
+   "nat": [
+    755,
+    696
+   ],
+   "crop": [
+    5,
+    8,
+    745,
+    680
+   ],
+   "box": {
+    "w": 1.85576,
+    "h": 1.71074,
+    "foot": 0.03557
+   },
+   "pattern": "content/sprites/familiar-base/move-up-media64-r02/move-up-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Base/BaseFamiliarUpandDownoheadtilt.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 878,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 240,
+   "figurePx": 672.5,
+   "scaledTo": 610.2,
+   "frames": 64,
+   "frameMs": 156.25,
+   "nat": [
+    755,
+    696
+   ],
+   "crop": [
+    5,
+    8,
+    745,
+    680
+   ],
+   "box": {
+    "w": 1.85576,
+    "h": 1.71074,
+    "foot": 0.03557
+   },
+   "pattern": "content/sprites/familiar-base/move-down-media64-r02/move-down-{}.png"
+  },
+  "hit": {
+   "video": "Attachments/Base/BaseFamiliarHitandFall.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 903,
+   "bootRows": [
+    825,
+    1015
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 240,
+   "figurePx": 762.0,
+   "bodyAt": -0.0915,
+   "scaledTo": 610.4,
+   "frames": 64,
+   "frameMs": 156.25,
+   "nat": [
+    1002,
+    632
+   ],
+   "crop": [
+    4,
+    4,
+    809,
+    621
+   ],
+   "box": {
+    "w": 2.46457,
+    "h": 1.5545,
+    "foot": 0.04507
+   },
+   "pattern": "content/sprites/familiar-base/hit-media64-r02/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/Base/BaseFamiliarHitandFall.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 902,
+   "bootRows": [
+    902,
+    902
+   ],
+   "frameCountFrom": 240,
+   "figurePx": 762.0,
+   "bodyAt": -0.0915,
+   "scaledTo": 609.6,
+   "frames": 64,
+   "frameMs": 156.25,
+   "nat": [
+    1002,
+    732
+   ],
+   "crop": [
+    4,
+    3,
+    809,
+    721
+   ],
+   "box": {
+    "w": 2.46457,
+    "h": 1.80046,
+    "foot": 0.24572
+   },
+   "pattern": "content/sprites/familiar-base/death-media64-r02/death-{}.png"
+  },
+  "emote": {
+   "video": "Attachments/Base/BaseFamiliarUpandDow.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 898,
+   "bootRows": [
+    866,
+    934
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 240,
+   "figurePx": 741.0,
+   "bodyAt": -0.0921,
+   "scaledTo": 610.0,
+   "frames": 64,
+   "frameMs": 156.25,
+   "nat": [
+    716,
+    624
+   ],
+   "crop": [
+    4,
+    3,
+    632,
+    618
+   ],
+   "box": {
+    "w": 1.76113,
+    "h": 1.53484,
+    "foot": 0.02206
+   },
+   "pattern": "content/sprites/familiar-base/emote-media64-r02/emote-{}.png"
+  },
+  "emote02": {
+   "video": "Attachments/Base/BaseFamiliarSideEmote.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/familiar-base/att 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 911,
+   "bootRows": [
+    893,
+    929
+   ],
+   "sizeAtSeams": true,
+   "frameCountFrom": 143,
+   "figurePx": 767.0,
+   "bodyAt": -0.0919,
+   "scaledTo": 609.9,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    563,
+    629
+   ],
+   "crop": [
+    5,
+    4,
+    535,
+    622
+   ],
+   "box": {
+    "w": 1.38462,
+    "h": 1.54693,
+    "foot": 0.02908
+   },
+   "pattern": "content/sprites/familiar-base/emote02-media64-r02/emote02-{}.png"
+  }
+ }
+}

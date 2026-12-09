@@ -1,0 +1,51 @@
+{
+ "figureUnits": 1.5,
+ "figureNote": "floating, head to the tips below; the old Familiar was 1.48; the user's to judge in play",
+ "scaleNote": "one scale per video: the height of its initial pose on that video's first frames: {'att': 752.0, 'bluemagic': 752.0, 'castrelease': 752.0, 'defspecial': 753.0, 'hitfall': 762.0, 'leftright': 661.0, 'updown-back': 631.0, 'updown-front': 703.0, 'updown': 741.0, 'sideemote': 767.0}",
+ "bodyAtWhy": "docs/SPRITE_STANDARD.md: every standing pose has its head where the idle has it",
+ "light": {
+  "why": "docs/SPRITE_STANDARD.md: every video to the idle's light; the grade is the identity",
+  "reference": "build/video-cut/familiar-base/att 0:142",
+  "grade": {
+   "gain": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "a": 1.0,
+   "toe": 1e-09,
+   "toePower": 0.8,
+   "shoulder": 0.999
+  },
+  "videos": {
+   "build/video-cut/familiar-base/bluemagic": "0:20",
+   "build/video-cut/familiar-base/castrelease": "0:20",
+   "build/video-cut/familiar-base/defspecial": "0:20",
+   "build/video-cut/familiar-base/hitfall": "0:14",
+   "build/video-cut/familiar-base/leftright": "24:128",
+   "build/video-cut/familiar-base/updown-notilt": "0:239",
+   "build/video-cut/familiar-base/updown": "0:239",
+   "build/video-cut/familiar-base/sideemote": "0:142"
+  }
+ },
+ "about": "familiar-base-idle-all-frames-r02's Personagens Cinemática (tools/scripts/sprites/quality_copies.py, the rule of 2026-10-25): every clip of cut.json from the same matted frames, every frame (the clip's own timing), the figure ~610 px tall (a clip already shorter keeps its own size).",
+ "set": "familiar-base-idle-all-frames-r02-cine-media",
+ "version": "cine-r02",
+ "result": "cut-result-cine-media.json",
+ "edgeNote": "Frames 0-142 retained from the complete source video; no video frames removed.",
+ "clips": [
+  {
+   "clip": "base",
+   "pose": "idle",
+   "kind": "stand",
+   "src": "build/video-cut/familiar-base/att",
+   "video": "Attachments/Base/BaseFamiliarATT.mp4",
+   "figurePx": 752.0,
+   "first": 0,
+   "last": 142,
+   "mode": "loop",
+   "bodyAt": -0.0219,
+   "scaleTo": 610
+  }
+ ]
+}

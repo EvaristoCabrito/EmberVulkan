@@ -1,0 +1,35 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/Base/BaseFamiliarATT.mp4",
+   "first": 96,
+   "last": 142,
+   "bootRow": 906,
+   "bootRows": [
+    891,
+    924
+   ],
+   "sizeAtSeams": true,
+   "figurePx": 752.0,
+   "bodyAt": -0.0219,
+   "frames": 47,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    824,
+    763
+   ],
+   "crop": [
+    5,
+    5,
+    815,
+    754
+   ],
+   "box": {
+    "w": 1.64362,
+    "h": 1.52194,
+    "foot": 0.02992
+   },
+   "pattern": "content/sprites/familiar-base-idle-full/base-r01/base-{}.png"
+  }
+ }
+}

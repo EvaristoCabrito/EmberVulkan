@@ -1,0 +1,53 @@
+{
+ "figureUnits": 1.5,
+ "figureNote": "floating, head to the tips below; the old Familiar was 1.48; the user's to judge in play",
+ "scaleNote": "one scale per video: the height of its initial pose on that video's first frames: {'att': 752.0, 'bluemagic': 752.0, 'castrelease': 752.0, 'defspecial': 753.0, 'hitfall': 762.0, 'leftright': 661.0, 'updown-back': 631.0, 'updown-front': 703.0, 'updown': 741.0, 'sideemote': 767.0}",
+ "bodyAtWhy": "docs/SPRITE_STANDARD.md: every standing pose has its head where the idle has it",
+ "light": {
+  "why": "docs/SPRITE_STANDARD.md: every video to the idle's light; the grade is the identity",
+  "reference": "build/video-cut/familiar-base/att 0:142",
+  "grade": {
+   "gain": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "a": 1.0,
+   "toe": 1e-09,
+   "toePower": 0.8,
+   "shoulder": 0.999
+  },
+  "videos": {
+   "build/video-cut/familiar-base/bluemagic": "0:20",
+   "build/video-cut/familiar-base/castrelease": "0:20",
+   "build/video-cut/familiar-base/defspecial": "0:20",
+   "build/video-cut/familiar-base/hitfall": "0:14",
+   "build/video-cut/familiar-base/leftright": "24:128",
+   "build/video-cut/familiar-base/updown-notilt": "0:239",
+   "build/video-cut/familiar-base/updown": "0:239",
+   "build/video-cut/familiar-base/sideemote": "0:142"
+  }
+ },
+ "about": "familiar-base-idle-all-frames-r02: all frames of BaseFamiliarATT from frame 0 through the final frame, without a partial cut.",
+ "set": "familiar-base-idle-all-frames-r02-64-media",
+ "version": "media64-r02",
+ "result": "cut-result-64-media.json",
+ "edgeNote": "Frames 0-142 retained from the complete source video; no video frames removed.",
+ "clips": [
+  {
+   "clip": "base",
+   "pose": "idle",
+   "kind": "stand",
+   "src": "build/video-cut/familiar-base/att",
+   "video": "Attachments/Base/BaseFamiliarATT.mp4",
+   "figurePx": 752.0,
+   "first": 0,
+   "last": 142,
+   "mode": "loop",
+   "bodyAt": -0.0219,
+   "scaleTo": 610,
+   "why": "The complete BaseFamiliarATT source video, frame 0 through frame 142."
+  }
+ ],
+ "frameCount": 64
+}
