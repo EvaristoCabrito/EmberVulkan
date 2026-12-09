@@ -1,4 +1,0 @@
-{
- "about": "Heroes that walk with their back walk (walkUp), turned over to the left, on a left heading into the screen (the upper-left hex) instead of their left walk (MapStage syncUnitFacing). The user, 2026-11-27, of Neera: \"upper left hex on Neera is mirrored wrong and she just glides\", \"faz ela de costas no ângulo errado\"; with her new profile walk left (NeerawalkleftV4) and her old three-quarter left walk as walkDownLeft (\"wire it all up for more walking angles\"): left = profile, down-left = three-quarters, up-left = back.",
- "heroes": ["neera"]
-}

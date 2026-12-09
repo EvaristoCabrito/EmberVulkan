@@ -1,3 +1,0 @@
-[warn] slow stage frame: 174.3 ms = sprites 170.3, uploads 3.7, rest 0.1
-[warn] slow frame: 176.1 ms busy = assets 0.1, stage 174.7, ui 0.6, render 0.7 (record 0.5, submit 0.1, present 0.0; waits 0.1 not counted)
-[ERROR] cutscene estranhos-na-costa: FAIL at step 1 ((17, 8) is off the board); controls back

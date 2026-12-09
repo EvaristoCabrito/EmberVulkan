@@ -1,3 +1,0 @@
-[warn] slow stage frame: 226.0 ms = sprites 192.5, meshes 32.1, rest 0.1
-[warn] slow frame: 229.5 ms busy = assets 0.5, stage 226.9, ui 1.2, render 0.9 (record 0.7, submit 0.1, present 0.0; waits 0.1 not counted)
-[warn] slow frame: 367.5 ms busy = assets 0.0, stage 0.1, ui 0.9, render 383.9 (record 0.9, submit 0.1, present 0.0; waits 17.5 not counted)
