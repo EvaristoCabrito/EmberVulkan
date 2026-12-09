@@ -1,0 +1,516 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/werewolf/Werewolf_idleuntil 5and_attack_animationNotinUse.mp4",
+   "first": 0,
+   "last": 113,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 990,
+   "bootRows": [
+    990,
+    990
+   ],
+   "frameCountFrom": 114,
+   "figurePx": 932.0,
+   "bodyAt": 0.1929,
+   "scaledTo": 609.5,
+   "frames": 64,
+   "frameMs": 74.21875,
+   "nat": [
+    509,
+    637
+   ],
+   "crop": [
+    4,
+    4,
+    500,
+    630
+   ],
+   "box": {
+    "w": 2.4177,
+    "h": 3.02569,
+    "foot": 0.02714
+   },
+   "pattern": "content/sprites/garam-werewolf/base-media64-r01/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/werewolf/WerewolfMainATT.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 985,
+   "bootRows": [
+    959,
+    986
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 895.0,
+   "bodyAt": 0.1928,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    830,
+    650
+   ],
+   "crop": [
+    11,
+    4,
+    790,
+    643
+   ],
+   "box": {
+    "w": 3.88463,
+    "h": 3.04218,
+    "foot": 0.03433
+   },
+   "pattern": "content/sprites/garam-werewolf/atk-media64-r01/atk-{}.png",
+   "impact": 0.4476,
+   "seamResize": 0.9843
+  },
+  "special": {
+   "video": "Attachments/werewolf/Werewolf_attacks_with_axe_Special.mp4",
+   "first": 0,
+   "last": 239,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 990,
+   "bootRows": [
+    971,
+    991
+   ],
+   "frameCountFrom": 240,
+   "figurePx": 927.0,
+   "bodyAt": 0.1924,
+   "scaledTo": 610.3,
+   "frames": 64,
+   "frameMs": 156.25,
+   "nat": [
+    931,
+    638
+   ],
+   "crop": [
+    5,
+    3,
+    916,
+    632
+   ],
+   "box": {
+    "w": 4.42665,
+    "h": 3.03351,
+    "foot": 0.03362
+   },
+   "pattern": "content/sprites/garam-werewolf/special-media64-r01/special-{}.png",
+   "impact": 0.3
+  },
+  "defend": {
+   "video": "Attachments/werewolf/Werewolf_defends_and_MagicATT.mp4",
+   "first": 0,
+   "last": 119,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 991,
+   "bootRows": [
+    982,
+    991
+   ],
+   "frameCountFrom": 120,
+   "figurePx": 930.0,
+   "bodyAt": 0.1933,
+   "scaledTo": 610.1,
+   "frames": 64,
+   "frameMs": 78.125,
+   "nat": [
+    523,
+    635
+   ],
+   "crop": [
+    3,
+    3,
+    489,
+    629
+   ],
+   "box": {
+    "w": 2.48839,
+    "h": 3.02127,
+    "foot": 0.03039
+   },
+   "pattern": "content/sprites/garam-werewolf/defend-media64-r01/defend-{}.png"
+  },
+  "magic": {
+   "video": "Attachments/werewolf/Werewolf_defends_and_MagicATT.mp4",
+   "first": 120,
+   "last": 239,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 990,
+   "bootRows": [
+    990,
+    991
+   ],
+   "frameCountFrom": 120,
+   "figurePx": 930.0,
+   "bodyAt": 0.1933,
+   "scaledTo": 610.1,
+   "frames": 64,
+   "frameMs": 78.125,
+   "nat": [
+    962,
+    635
+   ],
+   "crop": [
+    52,
+    3,
+    906,
+    629
+   ],
+   "box": {
+    "w": 4.57452,
+    "h": 3.01956,
+    "foot": 0.03038
+   },
+   "pattern": "content/sprites/garam-werewolf/magic-media64-r01/magic-{}.png",
+   "impact": 0.5
+  },
+  "cast": {
+   "video": "Attachments/werewolf/Werewolf_casting_moon_magic.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 990,
+   "bootRows": [
+    989,
+    991
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 930.0,
+   "bodyAt": 0.1933,
+   "scaledTo": 610.4,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    728,
+    659
+   ],
+   "crop": [
+    40,
+    0,
+    607,
+    655
+   ],
+   "box": {
+    "w": 3.46129,
+    "h": 3.13323,
+    "foot": 0.03975
+   },
+   "pattern": "content/sprites/garam-werewolf/cast-media64-r01/cast-{}.png",
+   "impact": 0.7692
+  },
+  "hit": {
+   "video": "Attachments/werewolf/Werewolf_collapses_in_pain_d6af31ad_1080p.mp4",
+   "first": 0,
+   "last": 119,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 990,
+   "bootRows": [
+    974,
+    990
+   ],
+   "frameCountFrom": 120,
+   "figurePx": 931.0,
+   "bodyAt": 0.1931,
+   "scaledTo": 609.8,
+   "frames": 64,
+   "frameMs": 78.125,
+   "nat": [
+    726,
+    634
+   ],
+   "crop": [
+    3,
+    3,
+    627,
+    628
+   ],
+   "box": {
+    "w": 3.45134,
+    "h": 3.01398,
+    "foot": 0.03032
+   },
+   "pattern": "content/sprites/garam-werewolf/hit-media64-r01/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/werewolf/Werewolf_collapses_in_pain_d6af31ad_1080p.mp4",
+   "first": 120,
+   "last": 215,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 990,
+   "bootRows": [
+    990,
+    990
+   ],
+   "frameCountFrom": 96,
+   "figurePx": 931.0,
+   "bodyAt": 0.1931,
+   "scaledTo": 610.2,
+   "frames": 64,
+   "frameMs": 62.5,
+   "nat": [
+    801,
+    662
+   ],
+   "crop": [
+    117,
+    3,
+    681,
+    656
+   ],
+   "box": {
+    "w": 3.80644,
+    "h": 3.1459,
+    "foot": 0.16426
+   },
+   "pattern": "content/sprites/garam-werewolf/death-media64-r01/death-{}.png"
+  },
+  "turn-back": {
+   "video": "Attachments/werewolf/Werewolf_turns_around_93ff0e1c_1080p.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 974,
+   "bootRows": [
+    961,
+    992
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 931.0,
+   "bodyAt": 0.1931,
+   "scaledTo": 609.9,
+   "frames": 64,
+   "frameMs": 61.197916666666664,
+   "nat": [
+    486,
+    642
+   ],
+   "crop": [
+    6,
+    3,
+    477,
+    631
+   ],
+   "box": {
+    "w": 2.33763,
+    "h": 3.08798,
+    "foot": 0.06849
+   },
+   "pattern": "content/sprites/garam-werewolf/turn-back-media64-r01/turn-back-{}.png",
+   "seamResize": 1.0114
+  },
+  "transform": {
+   "video": "Attachments/werewolf/wolftoman.mp4",
+   "first": 0,
+   "last": 189,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "bootRow": 1011,
+   "bootRows": [
+    986,
+    1029
+   ],
+   "frameCountFrom": 190,
+   "figurePx": 915.0,
+   "bodyAt": 0.1933,
+   "scaledTo": 609.7,
+   "frames": 64,
+   "frameMs": 123.69791666666666,
+   "nat": [
+    622,
+    671
+   ],
+   "crop": [
+    47,
+    3,
+    571,
+    661
+   ],
+   "box": {
+    "w": 2.8367,
+    "h": 3.06017,
+    "foot": 0.04179
+   },
+   "pattern": "content/sprites/garam-werewolf/transform-media64-r01/transform-{}.png",
+   "seamResize": 0.9593
+  },
+  "move-left": {
+   "video": "Attachments/werewolf/Werewolf_walking_left_and_right_92c83bda_1080p.mp4",
+   "first": 15,
+   "last": 113,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "loopFirst": 15,
+   "loopLast": 113,
+   "seamSteps": NaN,
+   "bootRow": 989,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 99,
+   "figurePx": 889.0,
+   "scaledTo": 609.7,
+   "frames": 64,
+   "frameMs": 64.453125,
+   "nat": [
+    471,
+    644
+   ],
+   "crop": [
+    4,
+    3,
+    464,
+    637
+   ],
+   "box": {
+    "w": 2.21013,
+    "h": 3.02192,
+    "foot": 0.03788
+   },
+   "pattern": "content/sprites/garam-werewolf/move-left-media64-r01/move-left-{}.png",
+   "seamResize": 0.9862
+  },
+  "move": {
+   "video": "Attachments/werewolf/Werewolf_walking_left_and_right_92c83bda_1080p.mp4",
+   "first": 127,
+   "last": 239,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "loopFirst": 127,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 981,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 113,
+   "figurePx": 906.0,
+   "scaledTo": 609.7,
+   "frames": 64,
+   "frameMs": 73.56770833333333,
+   "nat": [
+    425,
+    644
+   ],
+   "crop": [
+    2,
+    3,
+    421,
+    636
+   ],
+   "box": {
+    "w": 2.01976,
+    "h": 3.06053,
+    "foot": 0.0408
+   },
+   "pattern": "content/sprites/garam-werewolf/move-media64-r01/move-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/werewolf/Werewolf_walking_UPDown.mp4",
+   "first": 35,
+   "last": 86,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "loopFirst": 35,
+   "loopLast": 86,
+   "seamSteps": NaN,
+   "bootRow": 988,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 929.0,
+   "scaledTo": 610.5,
+   "frames": 52,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    468,
+    642
+   ],
+   "crop": [
+    2,
+    3,
+    463,
+    636
+   ],
+   "box": {
+    "w": 2.2226,
+    "h": 3.04896,
+    "foot": 0.03351
+   },
+   "pattern": "content/sprites/garam-werewolf/move-down-media64-r01/move-down-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/werewolf/Werewolf_walking_UPDown.mp4",
+   "first": 156,
+   "last": 197,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "loopFirst": 156,
+   "loopLast": 197,
+   "seamSteps": NaN,
+   "bootRow": 1003,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "figurePx": 936.5,
+   "scaledTo": 610.2,
+   "frames": 42,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    461,
+    647
+   ],
+   "crop": [
+    2,
+    4,
+    457,
+    640
+   ],
+   "box": {
+    "w": 2.18932,
+    "h": 3.07265,
+    "foot": 0.05487
+   },
+   "pattern": "content/sprites/garam-werewolf/move-up-media64-r01/move-up-{}.png"
+  },
+  "move-down-left": {
+   "video": "C:/Users/evari/Desktop/34walk/GaramWereWolfIsometric.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/garam-werewolf/idle 0:113 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 978,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 954.0,
+   "scaledTo": 609.6,
+   "frames": 64,
+   "frameMs": 93.09895833333333,
+   "nat": [
+    494,
+    639
+   ],
+   "crop": [
+    3,
+    0,
+    489,
+    635
+   ],
+   "box": {
+    "w": 2.34675,
+    "h": 3.03557,
+    "foot": 0.06289
+   },
+   "pattern": "content/sprites/garam-werewolf/move-down-left-media64-r1203/move-down-left-{}.png"
+  }
+ }
+}
