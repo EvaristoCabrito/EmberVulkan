@@ -1,0 +1,478 @@
+{
+ "clips": {
+  "base": {
+   "video": "Attachments/Vespera/Vespera IdleV3.mp4",
+   "first": 0,
+   "last": 127,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 128,
+   "figurePx": 1049.0,
+   "bodyAt": 0.1483,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 148.14814814814815,
+   "nat": [
+    438,
+    621
+   ],
+   "crop": [
+    7,
+    5,
+    423,
+    616
+   ],
+   "box": {
+    "w": 1.90942,
+    "h": 2.70719,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/base-media36-r02/base-{}.png"
+  },
+  "atk": {
+   "video": "Attachments/Vespera/VesperaSwingMace.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 1050.0,
+   "bodyAt": 0.1482,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    762,
+    616
+   ],
+   "crop": [
+    87,
+    4,
+    670,
+    612
+   ],
+   "box": {
+    "w": 3.3212,
+    "h": 2.68485,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/atk-media36-r02/atk-{}.png",
+   "impact": 0.2979
+  },
+  "hit": {
+   "video": "Attachments/Vespera/VesperaPainReact.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 1049.0,
+   "bodyAt": 0.1483,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    644,
+    617
+   ],
+   "crop": [
+    4,
+    3,
+    616,
+    614
+   ],
+   "box": {
+    "w": 2.80961,
+    "h": 2.69181,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/hit-media36-r02/hit-{}.png"
+  },
+  "death": {
+   "video": "Attachments/Vespera/VesperaFall.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 1051.0,
+   "bodyAt": 0.1481,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    855,
+    617
+   ],
+   "crop": [
+    145,
+    5,
+    693,
+    612
+   ],
+   "box": {
+    "w": 3.72805,
+    "h": 2.6903,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/death-media36-r02/death-{}.png"
+  },
+  "turn-back": {
+   "video": "Attachments/Vespera/VesperaTurnAroundWalkUpandDown.mp4",
+   "first": 0,
+   "last": 38,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 39,
+   "figurePx": 1051.0,
+   "bodyAt": 0.1481,
+   "scaledTo": 610.3,
+   "frames": 36,
+   "frameMs": 45.138888888888886,
+   "nat": [
+    476,
+    626
+   ],
+   "crop": [
+    79,
+    4,
+    393,
+    622
+   ],
+   "box": {
+    "w": 2.07536,
+    "h": 2.72936,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/turn-back-media36-r02/turn-back-{}.png"
+  },
+  "move-up": {
+   "video": "Attachments/Vespera/VesperaTurnAroundWalkUpandDown.mp4",
+   "first": 38,
+   "last": 117,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 38,
+   "loopLast": 117,
+   "seamSteps": NaN,
+   "bootRow": 1079,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 80,
+   "figurePx": 1051.0,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 92.59259259259258,
+   "nat": [
+    366,
+    617
+   ],
+   "crop": [
+    3,
+    5,
+    360,
+    612
+   ],
+   "box": {
+    "w": 1.59448,
+    "h": 2.68796,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/move-up-media36-r02/move-up-{}.png"
+  },
+  "turn-front": {
+   "video": "Attachments/Vespera/VesperaTurnAroundWalkUpandDown.mp4",
+   "first": 117,
+   "last": 140,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "figurePx": 1051.0,
+   "bodyAt": 0.1481,
+   "scaledTo": 610.0,
+   "frames": 24,
+   "frameMs": 41.666666666666664,
+   "nat": [
+    376,
+    599
+   ],
+   "crop": [
+    25,
+    4,
+    347,
+    574
+   ],
+   "box": {
+    "w": 1.63751,
+    "h": 2.60869,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/turn-front-media36-r02/turn-front-{}.png"
+  },
+  "move-down": {
+   "video": "Attachments/Vespera/VesperaTurnAroundWalkUpandDown.mp4",
+   "first": 140,
+   "last": 227,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 140,
+   "loopLast": 227,
+   "seamSteps": NaN,
+   "bootRow": 1079,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 88,
+   "figurePx": 1051.0,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 101.85185185185185,
+   "nat": [
+    380,
+    617
+   ],
+   "crop": [
+    3,
+    5,
+    374,
+    612
+   ],
+   "box": {
+    "w": 1.65522,
+    "h": 2.68756,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/move-down-media36-r02/move-down-{}.png"
+  },
+  "special": {
+   "video": "Attachments/Vespera/VesperaHolyStrike.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 1050.0,
+   "bodyAt": 0.1482,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    1214,
+    627
+   ],
+   "crop": [
+    98,
+    0,
+    1116,
+    627
+   ],
+   "box": {
+    "w": 5.29213,
+    "h": 2.73325,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/special-media36-r02/special-{}.png",
+   "impact": 0.1189
+  },
+  "move-down-left": {
+   "video": "C:/Users/evari/Desktop/34walk/Vespera Isometric.mp4",
+   "first": 0,
+   "last": 142,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "sizeAtSeams": true,
+   "loopFirst": 0,
+   "loopLast": 142,
+   "seamSteps": NaN,
+   "bootRow": 1028,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 143,
+   "figurePx": 1012.0,
+   "scaledTo": 609.9,
+   "frames": 36,
+   "frameMs": 165.50925925925924,
+   "nat": [
+    435,
+    628
+   ],
+   "crop": [
+    3,
+    2,
+    429,
+    621
+   ],
+   "box": {
+    "w": 1.89775,
+    "h": 2.73974,
+    "foot": 0.03331
+   },
+   "pattern": "content/sprites/vespera-v3/move-down-left-media36-r02/move-down-left-{}.png"
+  },
+  "block": {
+   "video": "Attachments/Vespera/VesperaShieldDEF.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 1050.0,
+   "bodyAt": 0.1482,
+   "scaledTo": 610.0,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    495,
+    617
+   ],
+   "crop": [
+    38,
+    5,
+    454,
+    612
+   ],
+   "box": {
+    "w": 2.1584,
+    "h": 2.69037,
+    "foot": -0.00091
+   },
+   "pattern": "content/sprites/vespera-v3/block-media36-r02/block-{}.png"
+  },
+  "shield-bash": {
+   "video": "Attachments/Vespera/VesperaShiledBash.mp4",
+   "first": 0,
+   "last": 93,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "bootRow": 1079,
+   "bootRows": [
+    1079,
+    1079
+   ],
+   "frameCountFrom": 94,
+   "figurePx": 1050.0,
+   "bodyAt": 0.1482,
+   "scaledTo": 609.6,
+   "frames": 36,
+   "frameMs": 108.79629629629629,
+   "nat": [
+    565,
+    620
+   ],
+   "crop": [
+    47,
+    4,
+    515,
+    616
+   ],
+   "box": {
+    "w": 2.46493,
+    "h": 2.70488,
+    "foot": -0.00092
+   },
+   "pattern": "content/sprites/vespera-v3/shield-bash-media36-r02/shield-bash-{}.png"
+  },
+  "move-left": {
+   "video": "Attachments/Vespera/VesperaLeftandRightV3.mp4",
+   "first": 0,
+   "last": 117,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 0,
+   "loopLast": 117,
+   "seamSteps": NaN,
+   "bootRow": 1054,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 118,
+   "figurePx": 1020.0,
+   "scaledTo": 610.4,
+   "frames": 36,
+   "frameMs": 136.57407407407405,
+   "nat": [
+    536,
+    629
+   ],
+   "crop": [
+    6,
+    4,
+    526,
+    622
+   ],
+   "box": {
+    "w": 2.33924,
+    "h": 2.74511,
+    "foot": 0.01741
+   },
+   "pattern": "content/sprites/vespera-v3/move-left-media36-r02/move-left-{}.png"
+  },
+  "move": {
+   "video": "Attachments/Vespera/VesperaLeftandRightV3.mp4",
+   "first": 135,
+   "last": 239,
+   "colorMatch": "build/video-cut/vespera-v3/idle 0:142 + the set's grade (match_set_light.py)",
+   "loopFirst": 135,
+   "loopLast": 239,
+   "seamSteps": NaN,
+   "bootRow": 1054,
+   "bodyDrift": [
+    0,
+    0
+   ],
+   "frameCountFrom": 105,
+   "figurePx": 1020.0,
+   "scaledTo": 610.5,
+   "frames": 36,
+   "frameMs": 121.52777777777777,
+   "nat": [
+    631,
+    632
+   ],
+   "crop": [
+    7,
+    3,
+    621,
+    626
+   ],
+   "box": {
+    "w": 2.75127,
+    "h": 2.75563,
+    "foot": 0.03566
+   },
+   "pattern": "content/sprites/vespera-v3/move-media36-r02/move-{}.png"
+  }
+ }
+}
